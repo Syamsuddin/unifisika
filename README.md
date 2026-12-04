@@ -25,7 +25,7 @@ Every field carries provenance: its origin, a review status (`unverified` → `s
 
 **Honest limits:** UNIFISIKA maps the requirements and gaps on the way to a ToE. It does not discover a ToE and does not judge whether a candidate theory is true.
 
-The project is pre-release (v0.1.0) and under active development. The rest of this document is in Indonesian.
+The project is pre-release (v0.2.0) and under active development. The rest of this document is in Indonesian.
 
 ---
 
@@ -99,10 +99,12 @@ Kemajuan Fase 1:
 | Slice | Fitur | Status |
 |---|---|---|
 | Akun dan dwibahasa | F-19, F-20 | Selesai (v0.1.0) |
-| Skema inti dan *seed import* | F-01 (bagian 1) | Selesai |
-| `/graf.json` dan kartu teori | F-01 (bagian 2), F-21 (butir 1) | Selesai; bukti klik dari view menunggu peta relasi |
-| Peta relasi | F-02 | Berikutnya |
-| Panel admin, garis waktu, tokoh dan media | F-05, F-03, F-04 | Direncanakan |
+| Skema inti dan *seed import* | F-01 (bagian 1) | Selesai (v0.2.0) |
+| `/graf.json` dan kartu teori | F-01 (bagian 2), F-21 (butir 1) | Selesai (v0.2.0) |
+| Peta relasi | F-02 | Selesai (v0.2.0) |
+| Panel admin bagian 1: dasbor, teori, pengguna | F-05, F-21 (butir 2) | Selesai (v0.2.0) |
+| Panel admin bagian 2: tokoh, variabel, eksperimen, sumber, riwayat | F-05, F-21 | Berikutnya |
+| Garis waktu, tokoh dan media | F-03, F-04 | Direncanakan |
 
 Riwayat perubahan lengkap ada di [CHANGELOG.md](CHANGELOG.md).
 
@@ -467,7 +469,7 @@ Bila UNIFISIKA membantu riset, pengajaran, atau tulisan Anda, kutip perangkat lu
   author  = {Syamsuddin},
   title   = {{UNIFISIKA}: Atlas teori fisika dan ukuran jaraknya menuju Theory of Everything},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.2.0},
   url     = {https://github.com/Syamsuddin/unifisika},
   license = {GPL-3.0-only}
 }
