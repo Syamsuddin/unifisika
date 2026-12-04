@@ -1,0 +1,36 @@
+{
+  "versi": "1.1",
+  "genesis": "2026-12-05T02:02:14+08:00",
+  "perintah": {
+    "test": "php artisan test",
+    "run": "php artisan serve + npm run dev",
+    "migrate": "php artisan migrate",
+    "lint": "vendor/bin/pint && npm run lint",
+    "build": "npm run build"
+  },
+  "sesi": [
+    {
+      "mulai": "2026-12-05T02:02:15+08:00",
+      "selesai": null,
+      "step": 0,
+      "detik": 0,
+      "tok_est": 0
+    }
+  ],
+  "fitur_aktif": null,
+  "step_berjalan": null,
+  "blueprint": {
+    "sidik_awal": "ec6503009d8b5c48",
+    "sidik": "ec6503009d8b5c48",
+    "dokumen": 27,
+    "disegel": "2026-12-05T02:02:15+08:00"
+  },
+  "riwayat_fitur": [],
+  "akumulasi": {
+    "detik": 0,
+    "tok_est": 0,
+    "tok_terukur": 0,
+    "step": 0,
+    "fitur": 0
+  }
+}

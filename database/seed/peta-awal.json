@@ -1,0 +1,8041 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "Isi awal dari peta gabungan; semua klaim origin=ai, review_status=unverified; teks en kosong.",
+ "theories": [
+  {
+   "slug": "euclid",
+   "name": {
+    "id": "Geometri Euclid",
+    "en": ""
+   },
+   "year_label": "~300 SM; 1637",
+   "pillar": "gr",
+   "map_col": 0,
+   "map_row": 0,
+   "who": "Euclid; René Descartes",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Geometri ruang datar, lalu sistem koordinat yang mengubah bentuk menjadi angka.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Bagaimana menggambarkan posisi dan bentuk secara tepat.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Jarak dihitung dengan teorema Pythagoras; koordinat menjembatani geometri dan aljabar.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Mengandaikan ruang selalu datar. Postulat kesejajaran Euclid ternyata bukan keharusan logis.",
+    "en": ""
+   },
+   "equation_text": "ds² = dx² + dy² + dz²"
+  },
+  {
+   "slug": "kalkulus",
+   "name": {
+    "id": "Kalkulus",
+    "en": ""
+   },
+   "year_label": "1665–1684",
+   "pillar": "shared",
+   "map_col": 0,
+   "map_row": 7,
+   "who": "Isaac Newton; Gottfried Leibniz",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Matematika perubahan: turunan dan integral.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menghitung laju dan jumlah dari besaran yang terus berubah.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Besaran sesaat didefinisikan lewat limit; hukum alam ditulis sebagai persamaan diferensial.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Perlu diperluas ke ruang lengkung (relativitas) dan ke amplitudo kompleks (kuantum).",
+    "en": ""
+   },
+   "equation_text": "v = dx/dt,  a = d²x/dt²"
+  },
+  {
+   "slug": "gauss",
+   "name": {
+    "id": "Kelengkungan Gauss",
+    "en": ""
+   },
+   "year_label": "1827",
+   "pillar": "gr",
+   "map_col": 1,
+   "map_row": 0,
+   "who": "Carl Friedrich Gauss",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Kelengkungan permukaan bisa diukur dari dalam permukaan itu sendiri (Theorema Egregium).",
+    "en": ""
+   },
+   "problem": {
+    "id": "Bisakah makhluk di sebuah permukaan tahu permukaannya lengkung tanpa keluar darinya?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Kelengkungan intrinsik terbaca dari cara jarak diukur, misalnya jumlah sudut segitiga tidak lagi 180°.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Masih terbatas pada permukaan dua dimensi.",
+    "en": ""
+   },
+   "equation_text": "ds² = E du² + 2F du dv + G dv²"
+  },
+  {
+   "slug": "variasi",
+   "name": {
+    "id": "Prinsip aksi",
+    "en": ""
+   },
+   "year_label": "1744–1834",
+   "pillar": "gr",
+   "map_col": 1,
+   "map_row": 1,
+   "who": "Euler; Lagrange; Hamilton",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Alam memilih lintasan yang membuat sebuah besaran, yaitu aksi, stasioner.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Merumuskan hukum fisika secara ringkas dan bebas sistem koordinat.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Cukup tulis satu fungsi (Lagrangian), lalu turunkan persamaan geraknya lewat kalkulus variasi.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Belum diterapkan pada geometri ruang-waktu; itu dilakukan Hilbert pada November 1915.",
+    "en": ""
+   },
+   "equation_text": "δS = 0,  S = ∫ L dt"
+  },
+  {
+   "slug": "riemann",
+   "name": {
+    "id": "Geometri Riemann",
+    "en": ""
+   },
+   "year_label": "1854",
+   "pillar": "gr",
+   "map_col": 2,
+   "map_row": 0,
+   "who": "Bernhard Riemann",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Kelengkungan diperumum ke ruang berdimensi berapa pun lewat tensor metrik.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menggambarkan ruang lengkung n-dimensi yang tidak perlu tertanam di ruang lain.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Metrik g menentukan cara mengukur jarak di setiap titik; geometri boleh berbeda dari titik ke titik.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Butuh alat hitung sistematis yang tidak bergantung pada pilihan koordinat.",
+    "en": ""
+   },
+   "equation_text": "ds² = gᵢⱼ dxⁱ dxʲ"
+  },
+  {
+   "slug": "tensor",
+   "name": {
+    "id": "Kalkulus tensor",
+    "en": ""
+   },
+   "year_label": "1869–1900",
+   "pillar": "gr",
+   "map_col": 3,
+   "map_row": 0,
+   "who": "Elwin Christoffel; Gregorio Ricci-Curbastro; Tullio Levi-Civita",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Bahasa untuk besaran yang bentuk hukumnya tetap di semua sistem koordinat.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menulis persamaan yang berlaku sama untuk koordinat apa pun.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Tensor berubah menurut aturan tertentu saat koordinat diganti, jadi persamaan tensor yang benar di satu koordinat benar di semua koordinat.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Perlu cara menurunkan tensor di ruang lengkung.",
+    "en": ""
+   },
+   "equation_text": "T′ᵘᵛ = (∂x′ᵘ/∂xᵅ)(∂x′ᵛ/∂xᵝ) Tᵅᵝ"
+  },
+  {
+   "slug": "christoffel",
+   "name": {
+    "id": "Turunan kovarian",
+    "en": ""
+   },
+   "year_label": "1869",
+   "pillar": "gr",
+   "map_col": 4,
+   "map_row": 0,
+   "who": "Elwin Christoffel; Levi-Civita",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Cara menurunkan vektor di ruang lengkung dengan koreksi simbol Christoffel (koneksi).",
+    "en": ""
+   },
+   "problem": {
+    "id": "Turunan biasa gagal di ruang lengkung karena arah \"lurus\" berubah dari titik ke titik.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Tambahkan koreksi Γ yang dihitung dari turunan metrik; ini juga mendefinisikan transport paralel.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Γ sendiri bukan tensor; kelengkungan sejati butuh besaran lain.",
+    "en": ""
+   },
+   "equation_text": "∇ᵤVᵛ = ∂ᵤVᵛ + Γᵛᵤλ Vλ"
+  },
+  {
+   "slug": "kelengkungan",
+   "name": {
+    "id": "Tensor kelengkungan",
+    "en": ""
+   },
+   "year_label": "1854–1900",
+   "pillar": "gr",
+   "map_col": 5,
+   "map_row": 0,
+   "who": "Riemann; Ricci-Curbastro",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Tensor Riemann mengukur kelengkungan; diringkas menjadi tensor Ricci dan skalar Ricci.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Membedakan ruang yang benar-benar lengkung dari koordinat yang sekadar bengkok.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Bawa sebuah vektor mengelilingi lingkaran kecil secara paralel; kalau arahnya berubah saat kembali, ruangnya lengkung.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Tensor Ricci saja belum cocok dengan hukum kekekalan energi.",
+    "en": ""
+   },
+   "equation_text": "Rᵖσμν  →  Rμν  →  R = gᵘᵛ Rμν"
+  },
+  {
+   "slug": "bianchi",
+   "name": {
+    "id": "Identitas Bianchi",
+    "en": ""
+   },
+   "year_label": "1880–1902",
+   "pillar": "gr",
+   "map_col": 5,
+   "map_row": 1,
+   "who": "Luigi Bianchi",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Identitas yang membuat tensor Einstein otomatis memiliki divergensi nol.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Ruas geometri persamaan medan harus selaras dengan kekekalan energi-momentum.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Kombinasi Gμν = Rμν − ½R gμν selalu berdivergensi nol, persis seperti yang dibutuhkan.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Inilah kunci terakhir yang ditemukan Einstein pada November 1915.",
+    "en": ""
+   },
+   "equation_text": "∇ᵘ Gμν = 0"
+  },
+  {
+   "slug": "galileo",
+   "name": {
+    "id": "Relativitas Galileo",
+    "en": ""
+   },
+   "year_label": "1632–1638",
+   "pillar": "gr",
+   "map_col": 0,
+   "map_row": 3,
+   "who": "Galileo Galilei",
+   "branch": "mekanika-klasik",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Hukum mekanika sama bagi semua pengamat yang bergerak lurus beraturan.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mengapa kita tidak merasakan bumi bergerak?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Tak ada eksperimen mekanika yang membedakan diam dari bergerak beraturan; semua benda jatuh dengan percepatan sama.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Waktu dianggap mutlak, sehingga bertentangan dengan kecepatan cahaya yang tetap.",
+    "en": ""
+   },
+   "equation_text": "x′ = x − vt,  t′ = t"
+  },
+  {
+   "slug": "newtonmek",
+   "name": {
+    "id": "Mekanika Newton",
+    "en": ""
+   },
+   "year_label": "1687",
+   "pillar": "shared",
+   "map_col": 1,
+   "map_row": 7,
+   "who": "Isaac Newton",
+   "branch": "mekanika-klasik",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Tiga hukum gerak dengan ruang dan waktu mutlak.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menjelaskan gerak semua benda dalam satu kerangka.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Gaya mengubah gerak; tanpa gaya, benda bergerak lurus beraturan (inersia).",
+    "en": ""
+   },
+   "gap": {
+    "id": "Ruang mutlak tidak bisa diamati, dan teorinya gagal total pada skala atom.",
+    "en": ""
+   },
+   "equation_text": "F = m·a"
+  },
+  {
+   "slug": "newtongrav",
+   "name": {
+    "id": "Gravitasi Newton",
+    "en": ""
+   },
+   "year_label": "1687",
+   "pillar": "gr",
+   "map_col": 2,
+   "map_row": 3,
+   "who": "Isaac Newton",
+   "branch": "mekanika-klasik",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Gaya tarik universal yang sebanding massa dan berbanding terbalik kuadrat jarak.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menyatukan apel yang jatuh dan orbit Bulan dalam satu hukum.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Gravitasi adalah gaya yang bekerja seketika dari jarak jauh.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Aksi seketika bertentangan dengan relativitas khusus, dan orbit Merkurius meleset 43″ per abad.",
+    "en": ""
+   },
+   "equation_text": "F = G m₁m₂ / r²"
+  },
+  {
+   "slug": "poisson",
+   "name": {
+    "id": "Medan & pers. Poisson",
+    "en": ""
+   },
+   "year_label": "1782–1813",
+   "pillar": "gr",
+   "map_col": 3,
+   "map_row": 2,
+   "who": "Pierre-Simon Laplace; Siméon Poisson",
+   "branch": "mekanika-klasik",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Gravitasi sebagai medan potensial yang ditentukan oleh sebaran massa.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menghitung gravitasi dari sebaran massa apa pun.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Massa adalah sumber; potensial memenuhi persamaan diferensial.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Bentuk \"operator medan = sumber\" inilah yang dicari padanan relativistiknya.",
+    "en": ""
+   },
+   "equation_text": "∇²Φ = 4πGρ"
+  },
+  {
+   "slug": "massa",
+   "name": {
+    "id": "Kesetaraan massa",
+    "en": ""
+   },
+   "year_label": "1687; 1889–1908",
+   "pillar": "gr",
+   "map_col": 3,
+   "map_row": 3,
+   "who": "Isaac Newton; Loránd Eötvös",
+   "branch": "mekanika-klasik",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Massa yang melawan percepatan sama persis dengan massa yang merasakan gravitasi.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mengapa dua \"massa\" yang konsepnya berbeda selalu bernilai sama?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Eötvös mengukurnya dengan neraca torsi sampai ketelitian sangat tinggi; bagi Newton ini sekadar kebetulan.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Fakta ini menuntut penjelasan, bukan cuma pengukuran.",
+    "en": ""
+   },
+   "equation_text": "m(inersia) = m(gravitasi)"
+  },
+  {
+   "slug": "mach",
+   "name": {
+    "id": "Prinsip Mach",
+    "en": ""
+   },
+   "year_label": "1883",
+   "pillar": "gr",
+   "map_col": 3,
+   "map_row": 4,
+   "who": "Ernst Mach",
+   "branch": "mekanika-klasik",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Inersia mungkin berasal dari seluruh materi di alam semesta, bukan dari ruang mutlak.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mengkritik ruang mutlak Newton (percobaan ember berputar).",
+    "en": ""
+   },
+   "idea": {
+    "id": "Gerak hanya bermakna relatif terhadap materi lain.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Menginspirasi Einstein, tetapi tidak sepenuhnya terwujud dalam relativitas umum.",
+    "en": ""
+   },
+   "equation_text": ""
+  },
+  {
+   "slug": "maxwell",
+   "name": {
+    "id": "Elektromagnetik Maxwell",
+    "en": ""
+   },
+   "year_label": "1865",
+   "pillar": "shared",
+   "map_col": 2,
+   "map_row": 7,
+   "who": "James Clerk Maxwell",
+   "branch": "elektromagnetik-optik",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Listrik, magnet, dan cahaya disatukan; cahaya adalah gelombang elektromagnetik.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menyatukan gejala listrik dan magnet.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Persamaannya memberi kecepatan gelombang yang tetap tanpa menyebut siapa pengamatnya.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Tidak tetap bentuknya di bawah transformasi Galileo (c relatif terhadap apa?), dan elektron yang mengorbit seharusnya terus memancar lalu jatuh ke inti.",
+    "en": ""
+   },
+   "equation_text": "c = 1/√(μ₀ε₀) ≈ 3×10⁸ m/s"
+  },
+  {
+   "slug": "lorentz",
+   "name": {
+    "id": "Transformasi Lorentz",
+    "en": ""
+   },
+   "year_label": "1889–1905",
+   "pillar": "gr",
+   "map_col": 3,
+   "map_row": 5,
+   "who": "George FitzGerald; Hendrik Lorentz; Henri Poincaré",
+   "branch": "relativitas-khusus",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Transformasi koordinat yang menjaga persamaan Maxwell tetap sama bentuknya.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menjelaskan hasil nol Michelson–Morley.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Panjang menyusut dan waktu melambat pada kecepatan tinggi.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Awalnya ditafsirkan sebagai efek pada materi, belum sebagai sifat ruang-waktu.",
+    "en": ""
+   },
+   "equation_text": "t′ = γ(t − vx/c²),  γ = 1/√(1 − v²/c²)"
+  },
+  {
+   "slug": "rk",
+   "name": {
+    "id": "Relativitas khusus",
+    "en": ""
+   },
+   "year_label": "1905",
+   "pillar": "gr",
+   "map_col": 4,
+   "map_row": 5,
+   "who": "Albert Einstein",
+   "branch": "relativitas-khusus",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Dua postulat: hukum fisika sama di semua kerangka inersia, dan kecepatan cahaya tetap.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mendamaikan mekanika dengan elektromagnetik.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Simultanitas bersifat relatif; jarak dan selang waktu bergantung pada pengamat.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Hanya untuk kerangka inersia, dan gravitasi belum tercakup.",
+    "en": ""
+   },
+   "equation_text": "Δt = γ Δt₀"
+  },
+  {
+   "slug": "minkowski",
+   "name": {
+    "id": "Ruang-waktu Minkowski",
+    "en": ""
+   },
+   "year_label": "1908",
+   "pillar": "gr",
+   "map_col": 4,
+   "map_row": 6,
+   "who": "Hermann Minkowski",
+   "branch": "relativitas-khusus",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Ruang dan waktu menyatu menjadi geometri empat dimensi dengan kerucut cahaya.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Memberi bentuk geometris pada relativitas khusus.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Interval ruang-waktu sama bagi semua pengamat; kerucut cahaya memisahkan masa lalu, masa depan, dan \"tempat lain\".",
+    "en": ""
+   },
+   "gap": {
+    "id": "Ruang-waktunya masih datar. Inilah yang nanti dilengkungkan.",
+    "en": ""
+   },
+   "equation_text": "ds² = −c²dt² + dx² + dy² + dz²"
+  },
+  {
+   "slug": "emc2",
+   "name": {
+    "id": "E = mc²",
+    "en": ""
+   },
+   "year_label": "1905",
+   "pillar": "gr",
+   "map_col": 5,
+   "map_row": 6,
+   "who": "Albert Einstein",
+   "branch": "relativitas-khusus",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Massa dan energi setara.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Konsekuensi relativitas khusus bagi energi benda.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Energi, momentum, dan massa menyatu dalam vektor-4 momentum.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Artinya energi dalam bentuk apa pun ikut menjadi sumber gravitasi.",
+    "en": ""
+   },
+   "equation_text": "E² = (pc)² + (mc²)²"
+  },
+  {
+   "slug": "ekuivalensi",
+   "name": {
+    "id": "Prinsip ekuivalensi",
+    "en": ""
+   },
+   "year_label": "1907",
+   "pillar": "gr",
+   "map_col": 4,
+   "map_row": 3,
+   "who": "Albert Einstein",
+   "branch": "relativitas-umum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Secara lokal, efek gravitasi tidak bisa dibedakan dari efek percepatan.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menjelaskan kesetaraan massa dan memperluas relativitas ke kerangka yang dipercepat.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Orang di dalam lift yang jatuh bebas tidak merasakan beratnya. Jatuh bebas adalah gerak \"alami\".",
+    "en": ""
+   },
+   "gap": {
+    "id": "Sudah memprediksi pembelokan cahaya dan perlambatan jam, tetapi belum punya persamaan medan.",
+    "en": ""
+   },
+   "equation_text": ""
+  },
+  {
+   "slug": "geodesik",
+   "name": {
+    "id": "Persamaan geodesik",
+    "en": ""
+   },
+   "year_label": "1912–1915",
+   "pillar": "gr",
+   "map_col": 5,
+   "map_row": 2,
+   "who": "Albert Einstein; Marcel Grossmann",
+   "branch": "relativitas-umum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Benda jatuh bebas mengikuti lintasan \"paling lurus\" di ruang-waktu lengkung.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Bagaimana benda bergerak kalau gravitasi bukan gaya?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Garis lurus diperumum menjadi geodesik; orbit planet adalah garis \"lurus\" di ruang-waktu yang lengkung.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Belum menjelaskan apa yang membuat ruang-waktu lengkung.",
+    "en": ""
+   },
+   "equation_text": "d²xᵘ/dτ² + Γᵘαβ (dxᵅ/dτ)(dxᵝ/dτ) = 0"
+  },
+  {
+   "slug": "kovariansi",
+   "name": {
+    "id": "Kovariansi umum",
+    "en": ""
+   },
+   "year_label": "1912–1915",
+   "pillar": "gr",
+   "map_col": 5,
+   "map_row": 3,
+   "who": "Albert Einstein; Marcel Grossmann",
+   "branch": "relativitas-umum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Hukum fisika harus berbentuk sama di semua sistem koordinat.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menghapus status istimewa kerangka inersia.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Tulis semua hukum dalam bentuk tensor.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Einstein sempat ragu (argumen lubang, 1913) sebelum kembali sepenuhnya pada 1915.",
+    "en": ""
+   },
+   "equation_text": ""
+  },
+  {
+   "slug": "energimomentum",
+   "name": {
+    "id": "Tensor energi-momentum",
+    "en": ""
+   },
+   "year_label": "1905–1915",
+   "pillar": "gr",
+   "map_col": 5,
+   "map_row": 4,
+   "who": "Albert Einstein; Max von Laue; Minkowski",
+   "branch": "relativitas-umum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Satu tensor yang memuat kerapatan energi, momentum, tekanan, dan tegangan.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Merumuskan \"sumber\" gravitasi secara relativistik.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Bukan hanya massa: energi, tekanan, dan aliran momentum ikut menarik.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Perlu dipasangkan dengan ruas geometri yang juga berdivergensi nol.",
+    "en": ""
+   },
+   "equation_text": "Tᵘᵛ,  ∇ᵤTᵘᵛ = 0"
+  },
+  {
+   "slug": "efe",
+   "name": {
+    "id": "Persamaan medan Einstein",
+    "en": ""
+   },
+   "year_label": "25 November 1915",
+   "pillar": "gr",
+   "map_col": 6,
+   "map_row": 3,
+   "who": "Albert Einstein (juga David Hilbert, lewat prinsip aksi)",
+   "branch": "relativitas-umum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Kelengkungan ruang-waktu ditentukan oleh energi dan momentum materi.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mencari padanan relativistik dari persamaan Poisson.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Ruang-waktu memberi tahu materi cara bergerak; materi memberi tahu ruang-waktu cara melengkung (rumusan John Wheeler).",
+    "en": ""
+   },
+   "gap": {
+    "id": "Belum menyatu dengan mekanika kuantum.",
+    "en": ""
+   },
+   "equation_text": "Gμν + Λgμν = (8πG/c⁴) Tμν"
+  },
+  {
+   "slug": "pembelokan",
+   "name": {
+    "id": "Pembelokan cahaya",
+    "en": ""
+   },
+   "year_label": "1915",
+   "pillar": "gr",
+   "map_col": 7,
+   "map_row": 0,
+   "who": "Albert Einstein",
+   "branch": "relativitas-umum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Cahaya membelok di dekat massa, dua kali lipat nilai yang dihitung dengan gagasan Newton.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Bagaimana cahaya bergerak di ruang-waktu lengkung?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Kelengkungan ruang menyumbang separuh pembelokan; separuh lainnya dari kelengkungan waktu.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Menjadi dasar lensa gravitasi dalam astronomi modern.",
+    "en": ""
+   },
+   "equation_text": "δ = 4GM/(c²b) ≈ 1,75″ di tepi Matahari"
+  },
+  {
+   "slug": "newtonlim",
+   "name": {
+    "id": "Batas Newton",
+    "en": ""
+   },
+   "year_label": "1915",
+   "pillar": "gr",
+   "map_col": 7,
+   "map_row": 1,
+   "who": "Albert Einstein",
+   "branch": "relativitas-umum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Untuk medan lemah dan kecepatan kecil, persamaan Einstein kembali menjadi gravitasi Newton.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Memastikan relativitas umum mewarisi semua keberhasilan Newton.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Komponen waktu metrik membawa potensial Newton, dan persamaan Poisson muncul kembali.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Menjelaskan mengapa Newton tetap dipakai untuk roket dan jembatan.",
+    "en": ""
+   },
+   "equation_text": "g₀₀ ≈ −(1 + 2Φ/c²)"
+  },
+  {
+   "slug": "schwarz",
+   "name": {
+    "id": "Solusi Schwarzschild",
+    "en": ""
+   },
+   "year_label": "1916",
+   "pillar": "gr",
+   "map_col": 7,
+   "map_row": 2,
+   "who": "Karl Schwarzschild",
+   "branch": "relativitas-umum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Solusi eksak pertama: ruang-waktu di sekitar massa bulat yang tidak berputar.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menghitung medan gravitasi sebuah bintang atau planet.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Muncul jari-jari kritis rₛ = 2GM/c².",
+    "en": ""
+   },
+   "gap": {
+    "id": "Makna fisis rₛ baru dipahami puluhan tahun kemudian.",
+    "en": ""
+   },
+   "equation_text": "ds² = −(1−rₛ/r)c²dt² + dr²/(1−rₛ/r) + r²dΩ²"
+  },
+  {
+   "slug": "dilatasi",
+   "name": {
+    "id": "Dilatasi waktu gravitasi",
+    "en": ""
+   },
+   "year_label": "1907–1915",
+   "pillar": "gr",
+   "map_col": 7,
+   "map_row": 3,
+   "who": "Albert Einstein",
+   "branch": "relativitas-umum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Jam di medan gravitasi lebih kuat berdetak lebih lambat; cahaya bergeser merah saat naik.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Apa akibat prinsip ekuivalensi bagi waktu?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Waktu itu sendiri ikut melengkung, dan inilah efek gravitasi yang paling dominan dalam kehidupan sehari-hari.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Sekarang menjadi bagian rutin teknologi navigasi.",
+    "en": ""
+   },
+   "equation_text": "Δt ≈ Δt₀ (1 + ΔΦ/c²)"
+  },
+  {
+   "slug": "kosmologi",
+   "name": {
+    "id": "Kosmologi relativistik",
+    "en": ""
+   },
+   "year_label": "1917–1927",
+   "pillar": "gr",
+   "map_col": 7,
+   "map_row": 4,
+   "who": "Einstein; Alexander Friedmann; Georges Lemaître",
+   "branch": "kosmologi-astrofisika",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Relativitas umum diterapkan pada alam semesta secara keseluruhan.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Bagaimana bentuk dan nasib alam semesta?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Einstein menambahkan Λ demi alam semesta statis (1917); Friedmann dan Lemaître menemukan solusi yang mengembang.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Hakikat energi gelap dan materi gelap belum dipahami.",
+    "en": ""
+   },
+   "equation_text": "(ȧ/a)² = (8πG/3)ρ − kc²/a² + Λc²/3"
+  },
+  {
+   "slug": "gelombang",
+   "name": {
+    "id": "Gelombang gravitasi",
+    "en": ""
+   },
+   "year_label": "1916",
+   "pillar": "gr",
+   "map_col": 7,
+   "map_row": 5,
+   "who": "Albert Einstein",
+   "branch": "relativitas-umum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Riak ruang-waktu yang merambat dengan kecepatan cahaya.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Apakah perubahan gravitasi merambat, atau seketika seperti pada Newton?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Massa yang dipercepat memancarkan gelombang yang meregang dan memampatkan ruang secara bergantian.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Einstein sendiri ragu apakah efek sekecil ini bisa dideteksi.",
+    "en": ""
+   },
+   "equation_text": "□hμν = 0 (medan lemah, ruang hampa)"
+  },
+  {
+   "slug": "lubanghitam",
+   "name": {
+    "id": "Lubang hitam",
+    "en": ""
+   },
+   "year_label": "1939–1965",
+   "pillar": "gr",
+   "map_col": 8,
+   "map_row": 2,
+   "who": "Oppenheimer & Snyder; David Finkelstein; Roger Penrose",
+   "branch": "relativitas-umum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Daerah tempat cahaya pun tak bisa lolos, dibatasi cakrawala peristiwa.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Apa yang terjadi bila bintang runtuh melewati rₛ?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Cakrawala peristiwa adalah batas satu arah; Penrose (1965) menunjukkan keruntuhan semacam itu berujung pada singularitas.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Singularitas menandai batas berlakunya relativitas umum.",
+    "en": ""
+   },
+   "equation_text": "rₛ = 2GM/c²"
+  },
+  {
+   "slug": "aljabar",
+   "name": {
+    "id": "Aljabar linear",
+    "en": ""
+   },
+   "year_label": "1844–1904",
+   "pillar": "qm",
+   "map_col": 0,
+   "map_row": 9,
+   "who": "Hermann Grassmann; Arthur Cayley; David Hilbert",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Vektor, matriks, transformasi linear, serta nilai dan vektor eigen.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mengolah banyak besaran sekaligus secara sistematis.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Perkalian matriks umumnya tidak komutatif: AB ≠ BA. Ternyata ini persis sifat besaran kuantum.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Perlu diperluas ke ruang berdimensi tak hingga.",
+    "en": ""
+   },
+   "equation_text": "A v = λ v"
+  },
+  {
+   "slug": "optik",
+   "name": {
+    "id": "Optik gelombang",
+    "en": ""
+   },
+   "year_label": "1801–1818",
+   "pillar": "qm",
+   "map_col": 0,
+   "map_row": 13,
+   "who": "Thomas Young; Augustin-Jean Fresnel",
+   "branch": "elektromagnetik-optik",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Cahaya adalah gelombang: berinterferensi dan berdifraksi.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menjelaskan pola terang-gelap pada celah ganda.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Gelombang dari dua celah saling menguatkan atau melemahkan.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Tidak bisa menjelaskan mengapa cahaya melepaskan elektron dalam keping-keping energi.",
+    "en": ""
+   },
+   "equation_text": "d sin θ = m λ"
+  },
+  {
+   "slug": "fourier",
+   "name": {
+    "id": "Analisis Fourier",
+    "en": ""
+   },
+   "year_label": "1807–1822",
+   "pillar": "qm",
+   "map_col": 1,
+   "map_row": 8,
+   "who": "Joseph Fourier",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Fungsi apa pun bisa diuraikan menjadi jumlah gelombang sinus.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menyelesaikan persamaan panas.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Sebuah pulsa sempit tersusun dari banyak sekali frekuensi; pulsa lebar dari sedikit frekuensi.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Hubungan \"sempit di satu sisi, lebar di sisi lain\" kelak menjadi prinsip ketidakpastian.",
+    "en": ""
+   },
+   "equation_text": "f(x) = ∫ F(k) e^{ikx} dk"
+  },
+  {
+   "slug": "hamilton",
+   "name": {
+    "id": "Mekanika Hamilton",
+    "en": ""
+   },
+   "year_label": "1833–1834",
+   "pillar": "qm",
+   "map_col": 1,
+   "map_row": 11,
+   "who": "William Rowan Hamilton; Carl Jacobi",
+   "branch": "mekanika-klasik",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Mekanika dirumuskan ulang lewat energi total (Hamiltonian) dan pasangan posisi–momentum.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Merumuskan mekanika secara lebih umum dan elegan.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Gerak ditentukan oleh fungsi energi H(x, p); x dan p menjadi pasangan kanonik.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Hamilton sudah melihat analogi optik–mekanika yang baru dipahami penuh pada 1926.",
+    "en": ""
+   },
+   "equation_text": "dx/dt = ∂H/∂p,  dp/dt = −∂H/∂x"
+  },
+  {
+   "slug": "statfis",
+   "name": {
+    "id": "Fisika statistik",
+    "en": ""
+   },
+   "year_label": "1860–1877",
+   "pillar": "qm",
+   "map_col": 1,
+   "map_row": 12,
+   "who": "James Clerk Maxwell; Ludwig Boltzmann",
+   "branch": "termodinamika-statistik",
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Sifat gas dan panas dijelaskan dari perilaku rata-rata triliunan partikel.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menjembatani mekanika partikel dan termodinamika.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Energi terbagi rata ke setiap derajat kebebasan (ekuipartisi); entropi menghitung jumlah keadaan.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Ekuipartisi meramalkan energi tak hingga untuk radiasi benda hitam.",
+    "en": ""
+   },
+   "equation_text": "S = k ln W"
+  },
+  {
+   "slug": "hilbert",
+   "name": {
+    "id": "Ruang Hilbert",
+    "en": ""
+   },
+   "year_label": "1904–1932",
+   "pillar": "qm",
+   "map_col": 2,
+   "map_row": 8,
+   "who": "David Hilbert; John von Neumann",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Ruang vektor berdimensi tak hingga yang punya hasil kali dalam.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Membuat aljabar linear berlaku untuk fungsi.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Fungsi gelombang adalah sebuah vektor; besaran fisika adalah operator yang bekerja padanya.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Menjadi panggung matematika resmi mekanika kuantum sejak von Neumann (1932).",
+    "en": ""
+   },
+   "equation_text": "⟨φ|ψ⟩ = ∫ φ*(x) ψ(x) dx"
+  },
+  {
+   "slug": "peluang",
+   "name": {
+    "id": "Teori peluang",
+    "en": ""
+   },
+   "year_label": "1812; 1933",
+   "pillar": "qm",
+   "map_col": 2,
+   "map_row": 9,
+   "who": "Pierre-Simon Laplace; Andrei Kolmogorov",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Matematika ketidakpastian: peluang, distribusi, dan nilai harapan.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Bernalar secara kuantitatif saat hasil tidak pasti.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Peluang dari banyak percobaan membentuk distribusi yang bisa diprediksi.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Dalam fisika klasik peluang hanya tanda ketidaktahuan; dalam kuantum ia tampak mendasar.",
+    "en": ""
+   },
+   "equation_text": "⟨A⟩ = Σ aᵢ P(aᵢ)"
+  },
+  {
+   "slug": "grup",
+   "name": {
+    "id": "Teori grup",
+    "en": ""
+   },
+   "year_label": "1830–1931",
+   "pillar": "qm",
+   "map_col": 2,
+   "map_row": 10,
+   "who": "Évariste Galois; Sophus Lie; Hermann Weyl; Eugene Wigner",
+   "branch": "matematika-penopang",
+   "category": "math",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Matematika simetri.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mengklasifikasikan simetri dan akibatnya.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Setiap simetri berkaitan dengan besaran yang kekal; representasi grup menentukan jenis keadaan yang mungkin.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Weyl dan Wigner membawanya ke kuantum (1927–1931); kelak menjadi tulang punggung Model Standar.",
+    "en": ""
+   },
+   "equation_text": "SU(2), SO(3), U(1)"
+  },
+  {
+   "slug": "planck",
+   "name": {
+    "id": "Kuantum Planck",
+    "en": ""
+   },
+   "year_label": "1900",
+   "pillar": "qm",
+   "map_col": 3,
+   "map_row": 12,
+   "who": "Max Planck",
+   "branch": "mekanika-kuantum",
+   "category": "old_quantum",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Energi osilator dalam rongga hanya boleh kelipatan bulat dari hν.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menjelaskan spektrum benda hitam.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Planck menganggapnya trik matematis \"putus asa\", tetapi rumusnya cocok sempurna dengan data.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Belum jelas apakah cahaya itu sendiri terkuantisasi.",
+    "en": ""
+   },
+   "equation_text": "E = n·h·ν,  h ≈ 6,626×10⁻³⁴ J·s"
+  },
+  {
+   "slug": "foton",
+   "name": {
+    "id": "Foton Einstein",
+    "en": ""
+   },
+   "year_label": "1905",
+   "pillar": "qm",
+   "map_col": 3,
+   "map_row": 13,
+   "who": "Albert Einstein",
+   "branch": "mekanika-kuantum",
+   "category": "old_quantum",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Cahaya sendiri terdiri dari kuanta energi (kelak disebut foton).",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menjelaskan efek fotolistrik.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Satu foton melepaskan satu elektron; energi elektron = hν dikurangi energi ikat. Diuji teliti oleh Millikan (1916). Nobel 1921.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Cahaya kini gelombang sekaligus partikel. Bagaimana mungkin?",
+    "en": ""
+   },
+   "equation_text": "E_k = hν − φ"
+  },
+  {
+   "slug": "debroglie",
+   "name": {
+    "id": "Gelombang de Broglie",
+    "en": ""
+   },
+   "year_label": "1924",
+   "pillar": "qm",
+   "map_col": 4,
+   "map_row": 12,
+   "who": "Louis de Broglie",
+   "branch": "mekanika-kuantum",
+   "category": "old_quantum",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Partikel seperti elektron juga punya panjang gelombang.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Jika cahaya bisa berperilaku seperti partikel, apakah partikel bisa seperti gelombang?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Orbit Bohr yang diizinkan adalah orbit tempat gelombang elektron pas melingkar.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Belum ada persamaan yang mengatur gelombang materi ini.",
+    "en": ""
+   },
+   "equation_text": "λ = h / p"
+  },
+  {
+   "slug": "bohr",
+   "name": {
+    "id": "Model atom Bohr",
+    "en": ""
+   },
+   "year_label": "1913",
+   "pillar": "qm",
+   "map_col": 4,
+   "map_row": 14,
+   "who": "Niels Bohr",
+   "branch": "mekanika-kuantum",
+   "category": "old_quantum",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Elektron hanya boleh berada di orbit tertentu dan memancar saat melompat antarorbit.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menjelaskan kestabilan atom dan garis spektrum hidrogen.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Momentum sudut terkuantisasi; energi foton = selisih tingkat energi.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Hanya berhasil untuk hidrogen; aturannya ditambal, bukan diturunkan.",
+    "en": ""
+   },
+   "equation_text": "Eₙ = −13,6 eV / n²"
+  },
+  {
+   "slug": "spin",
+   "name": {
+    "id": "Spin & prinsip Pauli",
+    "en": ""
+   },
+   "year_label": "1925",
+   "pillar": "qm",
+   "map_col": 5,
+   "map_row": 10,
+   "who": "George Uhlenbeck & Samuel Goudsmit; Wolfgang Pauli",
+   "branch": "mekanika-kuantum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Elektron punya momentum sudut intrinsik (spin ½); dua elektron tak boleh menempati keadaan yang sama.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menjelaskan Stern–Gerlach, struktur halus spektrum, dan susunan tabel periodik.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Spin bukan putaran sungguhan, melainkan sifat kuantum yang hanya punya dua nilai (atas/bawah).",
+    "en": ""
+   },
+   "gap": {
+    "id": "Spin baru muncul secara alami dalam persamaan Dirac (1928).",
+    "en": ""
+   },
+   "equation_text": "Sz = ±ħ/2"
+  },
+  {
+   "slug": "matriks",
+   "name": {
+    "id": "Mekanika matriks",
+    "en": ""
+   },
+   "year_label": "1925",
+   "pillar": "qm",
+   "map_col": 5,
+   "map_row": 11,
+   "who": "Werner Heisenberg; Max Born; Pascual Jordan",
+   "branch": "mekanika-kuantum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Besaran fisika diwakili matriks yang tidak saling komutatif.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Membangun teori hanya dari besaran yang bisa diamati (frekuensi dan intensitas garis spektrum).",
+    "en": ""
+   },
+   "idea": {
+    "id": "Posisi dan momentum menjadi matriks; urutan perkalian mengubah hasil.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Abstrak dan sulit dibayangkan.",
+    "en": ""
+   },
+   "equation_text": "x p − p x = iħ"
+  },
+  {
+   "slug": "schrodinger",
+   "name": {
+    "id": "Persamaan Schrödinger",
+    "en": ""
+   },
+   "year_label": "1926",
+   "pillar": "qm",
+   "map_col": 5,
+   "map_row": 12,
+   "who": "Erwin Schrödinger",
+   "branch": "mekanika-kuantum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Persamaan yang mengatur evolusi fungsi gelombang ψ.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mencari persamaan untuk gelombang materi de Broglie.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Hamiltonian klasik dijadikan operator; solusinya otomatis memberi tingkat energi diskret.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Apa sebenarnya ψ itu? Schrödinger sendiri salah menafsirkannya.",
+    "en": ""
+   },
+   "equation_text": "iħ ∂ψ/∂t = Ĥ ψ"
+  },
+  {
+   "slug": "born",
+   "name": {
+    "id": "Aturan Born",
+    "en": ""
+   },
+   "year_label": "1926",
+   "pillar": "qm",
+   "map_col": 5,
+   "map_row": 13,
+   "who": "Max Born",
+   "branch": "mekanika-kuantum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Kuadrat besar fungsi gelombang adalah peluang menemukan partikel.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Memberi arti fisis pada ψ.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Kuantum hanya meramalkan peluang hasil pengukuran, bukan hasil pastinya. Nobel 1954.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Mengapa alam bersifat peluang? Einstein menolak: \"Tuhan tidak bermain dadu.\"",
+    "en": ""
+   },
+   "equation_text": "P(x) = |ψ(x)|²"
+  },
+  {
+   "slug": "ketidakpastian",
+   "name": {
+    "id": "Prinsip ketidakpastian",
+    "en": ""
+   },
+   "year_label": "1927",
+   "pillar": "qm",
+   "map_col": 5,
+   "map_row": 14,
+   "who": "Werner Heisenberg; Earle Kennard",
+   "branch": "mekanika-kuantum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Posisi dan momentum tidak bisa sama-sama tajam.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Batas apa yang bisa diketahui tentang sebuah partikel?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Ini bukan keterbatasan alat, melainkan sifat gelombang: paket gelombang yang sempit butuh banyak panjang gelombang.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Memicu perdebatan panjang tentang makna pengukuran.",
+    "en": ""
+   },
+   "equation_text": "Δx · Δp ≥ ħ/2"
+  },
+  {
+   "slug": "statistik",
+   "name": {
+    "id": "Statistik kuantum",
+    "en": ""
+   },
+   "year_label": "1924–1926",
+   "pillar": "qm",
+   "map_col": 6,
+   "map_row": 9,
+   "who": "Satyendra Nath Bose; Einstein; Enrico Fermi; Paul Dirac",
+   "branch": "mekanika-kuantum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Partikel identik terbagi dua jenis: boson (boleh menumpuk) dan fermion (saling menolak menempati keadaan sama).",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menghitung keadaan partikel yang tak bisa dibedakan.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Foton adalah boson; elektron adalah fermion.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Menjadi dasar laser, superkonduktor, logam, dan semikonduktor.",
+    "en": ""
+   },
+   "equation_text": "n = 1/(e^{(E−μ)/kT} ∓ 1)"
+  },
+  {
+   "slug": "formalisme",
+   "name": {
+    "id": "Formalisme kuantum",
+    "en": ""
+   },
+   "year_label": "1926–1932",
+   "pillar": "qm",
+   "map_col": 6,
+   "map_row": 11,
+   "who": "Paul Dirac; John von Neumann",
+   "branch": "mekanika-kuantum",
+   "category": "core",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Mekanika matriks dan gelombang terbukti setara, lalu disatukan dalam bahasa ruang Hilbert.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menyatukan dua teori yang tampak berbeda.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Keadaan = vektor; besaran = operator; hasil ukur = nilai eigen; superposisi keadaan selalu diizinkan.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Postulat pengukuran (runtuhnya fungsi gelombang) masih menjadi teka-teki.",
+    "en": ""
+   },
+   "equation_text": "Â|aᵢ⟩ = aᵢ|aᵢ⟩"
+  },
+  {
+   "slug": "dirac",
+   "name": {
+    "id": "Persamaan Dirac",
+    "en": ""
+   },
+   "year_label": "1928",
+   "pillar": "qm",
+   "map_col": 7,
+   "map_row": 9,
+   "who": "Paul Dirac",
+   "branch": "medan-kuantum-model-standar",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Persamaan kuantum untuk elektron yang sesuai relativitas khusus.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menggabungkan kuantum dengan relativitas khusus.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Spin muncul dengan sendirinya, dan persamaan meramalkan solusi berenergi negatif: antimateri.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Solusi energi negatif baru masuk akal dalam teori medan kuantum.",
+    "en": ""
+   },
+   "equation_text": "(iħγᵘ∂ᵤ − mc) ψ = 0"
+  },
+  {
+   "slug": "keterbelitan",
+   "name": {
+    "id": "Keterbelitan & EPR",
+    "en": ""
+   },
+   "year_label": "1935",
+   "pillar": "qm",
+   "map_col": 7,
+   "map_row": 11,
+   "who": "Einstein, Podolsky & Rosen; Erwin Schrödinger",
+   "branch": "mekanika-kuantum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Dua partikel bisa berbagi satu keadaan kuantum sehingga hasil ukurnya berkorelasi, sejauh apa pun jaraknya.",
+    "en": ""
+   },
+   "problem": {
+    "id": "EPR berargumen bahwa mekanika kuantum belum lengkap.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Schrödinger menamainya keterbelitan dan menyebutnya ciri paling khas kuantum.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Apakah ada \"variabel tersembunyi\"? Pertanyaan ini lama dianggap filsafat.",
+    "en": ""
+   },
+   "equation_text": "|ψ⟩ = (|↑↓⟩ − |↓↑⟩)/√2"
+  },
+  {
+   "slug": "hidrogen",
+   "name": {
+    "id": "Atom & tabel periodik",
+    "en": ""
+   },
+   "year_label": "1926–1930",
+   "pillar": "qm",
+   "map_col": 7,
+   "map_row": 12,
+   "who": "Schrödinger; Pauli; Douglas Hartree; Linus Pauling",
+   "branch": "mekanika-kuantum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Solusi atom hidrogen beserta orbital dan bilangan kuantumnya; prinsip Pauli menjelaskan tabel periodik dan ikatan kimia.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menurunkan kimia dari fisika.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Bilangan kuantum n, l, m, dan spin muncul dari persamaan, bukan dari tambalan.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Atom berelektron banyak harus diselesaikan secara pendekatan.",
+    "en": ""
+   },
+   "equation_text": "Eₙ = −13,6 eV / n²"
+  },
+  {
+   "slug": "terowongan",
+   "name": {
+    "id": "Efek terowongan",
+    "en": ""
+   },
+   "year_label": "1928",
+   "pillar": "qm",
+   "map_col": 7,
+   "map_row": 13,
+   "who": "George Gamow; Ronald Gurney & Edward Condon",
+   "branch": "mekanika-kuantum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Partikel bisa menembus penghalang energi yang secara klasik mustahil dilewati.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menjelaskan peluruhan alfa.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Fungsi gelombang meluruh di dalam penghalang tetapi tidak nol di sisi seberang.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Dimanfaatkan dalam memori flash, dioda, dan mikroskop terowongan.",
+    "en": ""
+   },
+   "equation_text": "T ≈ e^{−2κL}"
+  },
+  {
+   "slug": "tafsir",
+   "name": {
+    "id": "Tafsir mekanika kuantum",
+    "en": ""
+   },
+   "year_label": "1927–1957",
+   "pillar": "qm",
+   "map_col": 7,
+   "map_row": 14,
+   "who": "Niels Bohr (Kopenhagen); David Bohm (1952); Hugh Everett (1957)",
+   "branch": "mekanika-kuantum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Apa yang sebenarnya terjadi saat pengukuran?",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mendamaikan evolusi Schrödinger yang mulus dengan hasil ukur yang tunggal.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Kopenhagen: fungsi gelombang runtuh saat diukur. Bohm: partikel punya posisi pasti yang dipandu gelombang. Everett: semua hasil terjadi di cabang-cabang dunia.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Semua tafsir memberi ramalan eksperimen yang sama; perdebatan masih berlangsung.",
+    "en": ""
+   },
+   "equation_text": ""
+  },
+  {
+   "slug": "qed",
+   "name": {
+    "id": "Elektrodinamika kuantum",
+    "en": ""
+   },
+   "year_label": "1946–1949",
+   "pillar": "qm",
+   "map_col": 8,
+   "map_row": 8,
+   "who": "Shin'ichirō Tomonaga; Julian Schwinger; Richard Feynman",
+   "branch": "medan-kuantum-model-standar",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Teori medan kuantum untuk cahaya dan elektron.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menghilangkan hasil tak hingga dalam perhitungan kuantum elektromagnetik.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Renormalisasi; diagram Feynman sebagai alat hitung. Nobel 1965.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Menjadi contoh bagi teori medan kuantum lainnya.",
+    "en": ""
+   },
+   "equation_text": ""
+  },
+  {
+   "slug": "bell",
+   "name": {
+    "id": "Teorema Bell",
+    "en": ""
+   },
+   "year_label": "1964",
+   "pillar": "qm",
+   "map_col": 8,
+   "map_row": 11,
+   "who": "John Stewart Bell",
+   "branch": "mekanika-kuantum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Tidak ada teori variabel tersembunyi lokal yang bisa meniru semua ramalan kuantum.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mengubah perdebatan EPR menjadi pertanyaan yang bisa diuji.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Korelasi kuantum melanggar sebuah ketidaksamaan yang wajib dipatuhi teori lokal mana pun.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Tinggal diuji di laboratorium.",
+    "en": ""
+   },
+   "equation_text": "|S| ≤ 2 (lokal),  kuantum hingga 2√2"
+  },
+  {
+   "slug": "dekoherensi",
+   "name": {
+    "id": "Dekoherensi",
+    "en": ""
+   },
+   "year_label": "1970–1990an",
+   "pillar": "qm",
+   "map_col": 8,
+   "map_row": 14,
+   "who": "H. Dieter Zeh; Wojciech Zurek",
+   "branch": "mekanika-kuantum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Interaksi dengan lingkungan menghapus tanda-tanda superposisi dengan sangat cepat.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mengapa dunia sehari-hari tampak klasik?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Sistem terbelit dengan lingkungan sehingga interferensinya tak lagi teramati.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Menjelaskan mengapa kita tak melihat kucing setengah hidup, tetapi tidak sepenuhnya menyelesaikan masalah pengukuran.",
+    "en": ""
+   },
+   "equation_text": ""
+  },
+  {
+   "slug": "standar",
+   "name": {
+    "id": "Model Standar",
+    "en": ""
+   },
+   "year_label": "1961–1973",
+   "pillar": "qm",
+   "map_col": 9,
+   "map_row": 9,
+   "who": "Glashow; Weinberg; Salam; Gell-Mann; dan lainnya",
+   "branch": "medan-kuantum-model-standar",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Teori medan kuantum untuk tiga dari empat gaya dasar dan semua partikel yang dikenal.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Menyatukan elektromagnetik, gaya lemah, dan gaya kuat.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Simetri gauge menentukan interaksi; boson Higgs memberi massa (ditemukan 2012).",
+    "en": ""
+   },
+   "gap": {
+    "id": "Gravitasi, materi gelap, dan massa neutrino belum tercakup penuh.",
+    "en": ""
+   },
+   "equation_text": "SU(3) × SU(2) × U(1)"
+  },
+  {
+   "slug": "komputasi",
+   "name": {
+    "id": "Komputasi kuantum",
+    "en": ""
+   },
+   "year_label": "1982–kini",
+   "pillar": "qm",
+   "map_col": 9,
+   "map_row": 12,
+   "who": "Richard Feynman; David Deutsch; Peter Shor",
+   "branch": "mekanika-kuantum",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Memakai superposisi dan keterbelitan sebagai sumber daya hitung.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Mensimulasikan sistem kuantum yang mustahil dihitung komputer biasa.",
+    "en": ""
+   },
+   "idea": {
+    "id": "Qubit bisa berada dalam superposisi; algoritma Shor (1994) memfaktorkan bilangan besar secara efisien.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Koreksi galat dan dekoherensi masih menjadi tantangan besar.",
+    "en": ""
+   },
+   "equation_text": "|ψ⟩ = α|0⟩ + β|1⟩"
+  },
+  {
+   "slug": "hawking",
+   "name": {
+    "id": "Radiasi Hawking",
+    "en": ""
+   },
+   "year_label": "1974",
+   "pillar": "shared",
+   "map_col": 9,
+   "map_row": 7,
+   "who": "Stephen Hawking",
+   "branch": "medan-kuantum-model-standar",
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "summary": {
+    "id": "Lubang hitam memancarkan radiasi termal akibat efek kuantum di dekat cakrawala peristiwa.",
+    "en": ""
+   },
+   "problem": {
+    "id": "Apa yang terjadi bila teori medan kuantum diterapkan di ruang-waktu lengkung?",
+    "en": ""
+   },
+   "idea": {
+    "id": "Lubang hitam punya suhu dan entropi, sehingga perlahan menguap. Inilah titik temu pertama relativitas umum, kuantum, dan termodinamika.",
+    "en": ""
+   },
+   "gap": {
+    "id": "Paradoks informasi: ke mana informasi benda yang jatuh ke lubang hitam? Belum teramati langsung.",
+    "en": ""
+   },
+   "equation_text": "T = ħc³ / (8πGMk_B)"
+  }
+ ],
+ "experiments": [
+  {
+   "slug": "mm",
+   "name": {
+    "id": "Michelson–Morley",
+    "en": ""
+   },
+   "year_label": "1887",
+   "pillar": "gr",
+   "map_col": 2,
+   "map_row": 5,
+   "who": "Albert Michelson; Edward Morley",
+   "summary": {
+    "id": "Interferometer gagal mendeteksi gerak bumi terhadap \"eter\".",
+    "en": ""
+   },
+   "result": {
+    "id": "Kecepatan cahaya ternyata sama ke segala arah.",
+    "en": ""
+   },
+   "note": {
+    "id": "Memaksa revisi konsep ruang dan waktu.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "gerhana",
+   "name": {
+    "id": "Gerhana 1919",
+    "en": ""
+   },
+   "year_label": "1919",
+   "pillar": "gr",
+   "map_col": 8,
+   "map_row": 0,
+   "who": "Arthur Eddington; Frank Dyson",
+   "summary": {
+    "id": "Posisi bintang di dekat Matahari saat gerhana total (Sobral dan Príncipe) cocok dengan prediksi relativitas umum.",
+    "en": ""
+   },
+   "result": {
+    "id": "Hasilnya membuat Einstein terkenal di seluruh dunia; pengukuran modern jauh lebih teliti.",
+    "en": ""
+   },
+   "note": {
+    "id": "Ketelitian 1919 masih kasar; konfirmasi kuat datang dari radio-astronomi kemudian.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "merkurius",
+   "name": {
+    "id": "Perihelion Merkurius",
+    "en": ""
+   },
+   "year_label": "1859; 1915",
+   "pillar": "gr",
+   "map_col": 8,
+   "map_row": 1,
+   "who": "Urbain Le Verrier; Albert Einstein",
+   "summary": {
+    "id": "Relativitas umum menjelaskan sisa presesi orbit Merkurius sekitar 43″ per abad yang tak terjelaskan Newton.",
+    "en": ""
+   },
+   "result": {
+    "id": "Einstein menghitungnya pada November 1915 dan hasilnya cocok tanpa parameter tambahan.",
+    "en": ""
+   },
+   "note": {
+    "id": "Bukti pertama, dan sangat meyakinkan bagi Einstein sendiri.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "poundrebka",
+   "name": {
+    "id": "Pound–Rebka",
+    "en": ""
+   },
+   "year_label": "1959",
+   "pillar": "gr",
+   "map_col": 8,
+   "map_row": 3,
+   "who": "Robert Pound; Glen Rebka",
+   "summary": {
+    "id": "Pergeseran frekuensi sinar gamma di menara setinggi 22,5 m di Harvard sesuai prediksi.",
+    "en": ""
+   },
+   "result": {
+    "id": "Efek waktu gravitasi terukur bahkan pada beda tinggi beberapa lantai.",
+    "en": ""
+   },
+   "note": {
+    "id": "Kini jam atom bisa mendeteksi beda tinggi beberapa sentimeter.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "hubble",
+   "name": {
+    "id": "Alam semesta mengembang",
+    "en": ""
+   },
+   "year_label": "1927–1929",
+   "pillar": "gr",
+   "map_col": 8,
+   "map_row": 4,
+   "who": "Georges Lemaître; Edwin Hubble",
+   "summary": {
+    "id": "Galaksi menjauh dengan kecepatan sebanding jaraknya.",
+    "en": ""
+   },
+   "result": {
+    "id": "Mendukung solusi Friedmann–Lemaître; Einstein kemudian membuang Λ (yang kembali lagi pada 1998).",
+    "en": ""
+   },
+   "note": {
+    "id": "Nilai H₀ yang tepat masih diperdebatkan.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "hulse",
+   "name": {
+    "id": "Pulsar biner",
+    "en": ""
+   },
+   "year_label": "1974",
+   "pillar": "gr",
+   "map_col": 8,
+   "map_row": 5,
+   "who": "Russell Hulse; Joseph Taylor",
+   "summary": {
+    "id": "Orbit pulsar biner menyusut tepat sesuai energi yang terpancar sebagai gelombang gravitasi (Nobel 1993).",
+    "en": ""
+   },
+   "result": {
+    "id": "Pengamatan puluhan tahun cocok dengan kurva prediksi.",
+    "en": ""
+   },
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "shapiro",
+   "name": {
+    "id": "Tunda waktu Shapiro",
+    "en": ""
+   },
+   "year_label": "1964–1968",
+   "pillar": "gr",
+   "map_col": 9,
+   "map_row": 1,
+   "who": "Irwin Shapiro",
+   "summary": {
+    "id": "Sinyal radar yang melintas dekat Matahari tiba sedikit terlambat.",
+    "en": ""
+   },
+   "result": {
+    "id": "Cahaya menempuh ruang-waktu yang lengkung, jadi perjalanannya lebih lama.",
+    "en": ""
+   },
+   "note": {
+    "id": "Diukur sangat teliti oleh wahana Cassini (2003).",
+    "en": ""
+   }
+  },
+  {
+   "slug": "eht",
+   "name": {
+    "id": "Foto lubang hitam",
+    "en": ""
+   },
+   "year_label": "2019",
+   "pillar": "gr",
+   "map_col": 9,
+   "map_row": 2,
+   "who": "Event Horizon Telescope",
+   "summary": {
+    "id": "Bayangan lubang hitam M87* berhasil dicitrakan; Sagittarius A* menyusul pada 2022.",
+    "en": ""
+   },
+   "result": {
+    "id": "Ukuran bayangan cocok dengan prediksi relativitas umum.",
+    "en": ""
+   },
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "gps",
+   "name": {
+    "id": "Koreksi jam GPS",
+    "en": ""
+   },
+   "year_label": "1978–kini",
+   "pillar": "gr",
+   "map_col": 9,
+   "map_row": 3,
+   "who": "Sistem GPS",
+   "summary": {
+    "id": "Jam satelit maju sekitar 45 µs/hari karena gravitasi lebih lemah dan mundur sekitar 7 µs/hari karena kecepatan; selisih bersih sekitar 38 µs/hari harus dikoreksi.",
+    "en": ""
+   },
+   "result": {
+    "id": "Tanpa koreksi, kesalahan posisi akan bertambah sekitar 10 km per hari.",
+    "en": ""
+   },
+   "note": {
+    "id": "Menggabungkan relativitas umum dan relativitas khusus.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "ligo",
+   "name": {
+    "id": "LIGO GW150914",
+    "en": ""
+   },
+   "year_label": "2015",
+   "pillar": "gr",
+   "map_col": 9,
+   "map_row": 5,
+   "who": "Kolaborasi LIGO dan Virgo",
+   "summary": {
+    "id": "Deteksi langsung pertama gelombang gravitasi dari tabrakan dua lubang hitam (diumumkan 2016, Nobel 2017).",
+    "en": ""
+   },
+   "result": {
+    "id": "Detektor mengukur perubahan panjang jauh lebih kecil dari ukuran proton.",
+    "en": ""
+   },
+   "note": {
+    "id": "Membuka astronomi gelombang gravitasi.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "bendahitam",
+   "name": {
+    "id": "Radiasi benda hitam",
+    "en": ""
+   },
+   "year_label": "1859–1900",
+   "pillar": "qm",
+   "map_col": 2,
+   "map_row": 12,
+   "who": "Gustav Kirchhoff; Wilhelm Wien; Lord Rayleigh; James Jeans",
+   "summary": {
+    "id": "Spektrum cahaya dari benda panas yang menyerap sempurna.",
+    "en": ""
+   },
+   "result": {
+    "id": "Data menunjukkan spektrum memuncak lalu turun, bertentangan dengan ramalan klasik.",
+    "en": ""
+   },
+   "note": {
+    "id": "Krisis pertama yang memaksa lahirnya ide kuantum.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "fotolistrik",
+   "name": {
+    "id": "Efek fotolistrik",
+    "en": ""
+   },
+   "year_label": "1887–1902",
+   "pillar": "qm",
+   "map_col": 2,
+   "map_row": 13,
+   "who": "Heinrich Hertz; Philipp Lenard",
+   "summary": {
+    "id": "Cahaya melepaskan elektron dari permukaan logam.",
+    "en": ""
+   },
+   "result": {
+    "id": "Ternyata energi elektron bergantung pada frekuensi cahaya, bukan kecerahannya; di bawah frekuensi ambang tak ada elektron sama sekali.",
+    "en": ""
+   },
+   "note": {
+    "id": "Butuh gagasan bahwa cahaya datang dalam paket energi.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "spektrum",
+   "name": {
+    "id": "Garis spektrum atom",
+    "en": ""
+   },
+   "year_label": "1885–1888",
+   "pillar": "qm",
+   "map_col": 2,
+   "map_row": 14,
+   "who": "Johann Balmer; Johannes Rydberg",
+   "summary": {
+    "id": "Atom memancarkan cahaya hanya pada panjang gelombang tertentu.",
+    "en": ""
+   },
+   "result": {
+    "id": "Rydberg menemukan rumus empiris yang cocok, tanpa tahu sebabnya.",
+    "en": ""
+   },
+   "note": {
+    "id": "Rumus tanpa penjelasan, menunggu model atom.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "rutherford",
+   "name": {
+    "id": "Inti atom Rutherford",
+    "en": ""
+   },
+   "year_label": "1909–1911",
+   "pillar": "qm",
+   "map_col": 3,
+   "map_row": 11,
+   "who": "Ernest Rutherford; Hans Geiger; Ernest Marsden",
+   "summary": {
+    "id": "Hamburan partikel alfa menunjukkan muatan positif terpusat di inti yang sangat kecil.",
+    "en": ""
+   },
+   "result": {
+    "id": "Sesekali partikel alfa terpental balik, jadi pasti ada inti yang padat.",
+    "en": ""
+   },
+   "note": {
+    "id": "Model planet ini tidak stabil menurut elektromagnetik Maxwell.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "sterngerlach",
+   "name": {
+    "id": "Stern–Gerlach",
+    "en": ""
+   },
+   "year_label": "1922",
+   "pillar": "qm",
+   "map_col": 4,
+   "map_row": 10,
+   "who": "Otto Stern; Walther Gerlach",
+   "summary": {
+    "id": "Berkas atom perak dalam medan magnet tak seragam terbelah menjadi dua, bukan menyebar.",
+    "en": ""
+   },
+   "result": {
+    "id": "Ada sifat magnetik yang hanya punya dua nilai, kelak dikenali sebagai spin.",
+    "en": ""
+   },
+   "note": {
+    "id": "Hasilnya baru dipahami penuh setelah konsep spin muncul.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "compton",
+   "name": {
+    "id": "Efek Compton",
+    "en": ""
+   },
+   "year_label": "1923",
+   "pillar": "qm",
+   "map_col": 4,
+   "map_row": 13,
+   "who": "Arthur Compton",
+   "summary": {
+    "id": "Sinar-X yang dihamburkan elektron bertambah panjang gelombangnya.",
+    "en": ""
+   },
+   "result": {
+    "id": "Tumbukan foton–elektron mematuhi kekekalan energi dan momentum seperti bola biliar.",
+    "en": ""
+   },
+   "note": {
+    "id": "Meyakinkan fisikawan yang masih ragu pada foton.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "davisson",
+   "name": {
+    "id": "Difraksi elektron",
+    "en": ""
+   },
+   "year_label": "1927",
+   "pillar": "qm",
+   "map_col": 6,
+   "map_row": 13,
+   "who": "Clinton Davisson & Lester Germer; George Paget Thomson",
+   "summary": {
+    "id": "Elektron yang ditembakkan ke kristal membentuk pola difraksi.",
+    "en": ""
+   },
+   "result": {
+    "id": "Panjang gelombang terukur cocok dengan λ = h/p.",
+    "en": ""
+   },
+   "note": {
+    "id": "Kini dimanfaatkan dalam mikroskop elektron.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "positron",
+   "name": {
+    "id": "Penemuan positron",
+    "en": ""
+   },
+   "year_label": "1932",
+   "pillar": "qm",
+   "map_col": 8,
+   "map_row": 9,
+   "who": "Carl Anderson",
+   "summary": {
+    "id": "Partikel bermassa elektron tetapi bermuatan positif terdeteksi di kamar kabut.",
+    "en": ""
+   },
+   "result": {
+    "id": "Antimateri benar-benar ada.",
+    "en": ""
+   },
+   "note": {
+    "id": "Kini dipakai dalam pemindaian PET di rumah sakit.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "laser",
+   "name": {
+    "id": "Laser",
+    "en": ""
+   },
+   "year_label": "1917; 1960",
+   "pillar": "qm",
+   "map_col": 8,
+   "map_row": 12,
+   "who": "Albert Einstein; Theodore Maiman",
+   "summary": {
+    "id": "Cahaya koheren hasil emisi terstimulasi.",
+    "en": ""
+   },
+   "result": {
+    "id": "Foton memicu atom tereksitasi memancarkan foton kembar; foton sebagai boson suka menumpuk.",
+    "en": ""
+   },
+   "note": {
+    "id": "Dipakai di serat optik, operasi mata, dan pemutar cakram.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "semikonduktor",
+   "name": {
+    "id": "Semikonduktor & transistor",
+    "en": ""
+   },
+   "year_label": "1928; 1947",
+   "pillar": "qm",
+   "map_col": 8,
+   "map_row": 13,
+   "who": "Felix Bloch; John Bardeen, Walter Brattain & William Shockley",
+   "summary": {
+    "id": "Teori pita energi menjelaskan konduktor, isolator, dan semikonduktor; lahirlah transistor.",
+    "en": ""
+   },
+   "result": {
+    "id": "Elektron dalam kristal menempati pita energi; celah pita menentukan sifat listriknya.",
+    "en": ""
+   },
+   "note": {
+    "id": "Fondasi seluruh elektronika dan komputer modern.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "lamb",
+   "name": {
+    "id": "Pergeseran Lamb & g−2",
+    "en": ""
+   },
+   "year_label": "1947–kini",
+   "pillar": "qm",
+   "map_col": 9,
+   "map_row": 8,
+   "who": "Willis Lamb; Polykarp Kusch; banyak tim",
+   "summary": {
+    "id": "Penyimpangan kecil tingkat energi hidrogen dan momen magnet elektron.",
+    "en": ""
+   },
+   "result": {
+    "id": "Ramalan QED cocok dengan pengukuran sampai ketelitian luar biasa, termasuk yang paling teliti dalam sains.",
+    "en": ""
+   },
+   "note": {
+    "id": "Momen magnet muon masih diteliti apakah ada penyimpangan.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "aspect",
+   "name": {
+    "id": "Uji ketidaksamaan Bell",
+    "en": ""
+   },
+   "year_label": "1972–2015",
+   "pillar": "qm",
+   "map_col": 9,
+   "map_row": 11,
+   "who": "John Clauser; Alain Aspect; Anton Zeilinger; tim Delft, Wina, NIST",
+   "summary": {
+    "id": "Eksperimen berulang kali melanggar ketidaksamaan Bell; uji tanpa celah tercapai pada 2015.",
+    "en": ""
+   },
+   "result": {
+    "id": "Alam tidak bisa dijelaskan oleh variabel tersembunyi lokal. Nobel 2022.",
+    "en": ""
+   },
+   "note": {
+    "id": "Membuka jalan bagi kriptografi kuantum.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "stm",
+   "name": {
+    "id": "Mikroskop terowongan",
+    "en": ""
+   },
+   "year_label": "1981",
+   "pillar": "qm",
+   "map_col": 9,
+   "map_row": 13,
+   "who": "Gerd Binnig; Heinrich Rohrer",
+   "summary": {
+    "id": "Arus terowongan antara jarum tajam dan permukaan memetakan atom satu per satu.",
+    "en": ""
+   },
+   "result": {
+    "id": "Arus sangat peka terhadap jarak sehingga resolusinya mencapai skala atom. Nobel 1986.",
+    "en": ""
+   },
+   "note": {
+    "id": "Membuka nanoteknologi.",
+    "en": ""
+   }
+  }
+ ],
+ "open_problems": [
+  {
+   "slug": "qg",
+   "name": {
+    "id": "Gravitasi kuantum",
+    "en": ""
+   },
+   "year_label": "terbuka",
+   "pillar": "shared",
+   "map_col": 9,
+   "map_row": 6,
+   "who": "—",
+   "description": {
+    "id": "Titik temu kedua peta: relativitas umum dan mekanika kuantum belum menyatu. Kandidat seperti teori dawai dan gravitasi kuantum loop belum ada yang lolos uji eksperimen; radiasi Hawking dan entropi lubang hitam menjadi petunjuk utama.",
+    "en": ""
+   },
+   "severity": "high"
+  },
+  {
+   "slug": "open",
+   "name": {
+    "id": "Masalah pengukuran",
+    "en": ""
+   },
+   "year_label": "terbuka",
+   "pillar": "qm",
+   "map_col": 9,
+   "map_row": 14,
+   "who": "—",
+   "description": {
+    "id": "Bagaimana superposisi berubah menjadi satu hasil ukur yang pasti masih diperdebatkan. Dekoherensi menjelaskan mengapa interferensi hilang, tetapi tidak memilih hasil mana yang terjadi; tiap tafsir menjawab berbeda.",
+    "en": ""
+   },
+   "severity": "high"
+  }
+ ],
+ "people_raw": [],
+ "variables": [
+  {
+   "slug": "c",
+   "symbol": "c",
+   "name": {
+    "id": "Kecepatan cahaya",
+    "en": ""
+   },
+   "unit": "m/s",
+   "dimension": "L T⁻¹",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "299 792 458 m/s (tepat)",
+   "evolution": {
+    "id": "Dalam Maxwell ia sifat gelombang EM. Relativitas khusus menjadikannya batas kecepatan universal dan pengubah waktu menjadi jarak (x⁰ = ct). Di relativitas umum ia ikut menentukan kopling 8πG/c⁴.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "G",
+   "symbol": "G",
+   "name": {
+    "id": "Konstanta gravitasi",
+    "en": ""
+   },
+   "unit": "m³ kg⁻¹ s⁻²",
+   "dimension": "M⁻¹ L³ T⁻²",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "≈ 6,674×10⁻¹¹ m³ kg⁻¹ s⁻²",
+   "evolution": {
+    "id": "Newton: kekuatan gaya tarik. Relativitas umum: seberapa mudah energi melengkungkan ruang-waktu. Paling lemah dan paling kurang teliti terukur di antara konstanta dasar.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "h",
+   "symbol": "h",
+   "name": {
+    "id": "Konstanta Planck",
+    "en": ""
+   },
+   "unit": "J·s",
+   "dimension": "M L² T⁻¹",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "6,626 070 15×10⁻³⁴ J·s (tepat)",
+   "evolution": {
+    "id": "Lahir sebagai trik hitung Planck (1900), lalu menjadi ukuran \"butiran\" alam: energi foton dan panjang gelombang materi.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "hbar",
+   "symbol": "ħ",
+   "name": {
+    "id": "Konstanta Planck tereduksi",
+    "en": ""
+   },
+   "unit": "J·s",
+   "dimension": "M L² T⁻¹",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "h/2π ≈ 1,055×10⁻³⁴ J·s",
+   "evolution": {
+    "id": "Satuan alami momentum sudut dan aksi. Bila aksi sebuah sistem jauh lebih besar dari ħ, fisika klasik cukup; bila sebanding, kuantum wajib dipakai.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "kB",
+   "symbol": "k_B",
+   "name": {
+    "id": "Konstanta Boltzmann",
+    "en": ""
+   },
+   "unit": "J/K",
+   "dimension": "M L² T⁻² Θ⁻¹",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "1,380 649×10⁻²³ J/K (tepat)",
+   "evolution": {
+    "id": "Penerjemah suhu menjadi energi. Muncul lagi secara mengejutkan dalam suhu dan entropi lubang hitam.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "e",
+   "symbol": "e",
+   "name": {
+    "id": "Muatan elementer",
+    "en": ""
+   },
+   "unit": "C",
+   "dimension": "I T",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "1,602 176 634×10⁻¹⁹ C (tepat)",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "me",
+   "symbol": "mₑ",
+   "name": {
+    "id": "Massa elektron",
+    "en": ""
+   },
+   "unit": "kg",
+   "dimension": "M",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "≈ 9,109×10⁻³¹ kg",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "eps0",
+   "symbol": "ε₀",
+   "name": {
+    "id": "Permitivitas vakum",
+    "en": ""
+   },
+   "unit": "F/m",
+   "dimension": "M⁻¹ L⁻³ T⁴ I²",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "≈ 8,854×10⁻¹² F/m",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "mu0",
+   "symbol": "μ₀",
+   "name": {
+    "id": "Permeabilitas vakum",
+    "en": ""
+   },
+   "unit": "H/m",
+   "dimension": "M L T⁻² I⁻²",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "≈ 1,257×10⁻⁶ H/m",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Lam",
+   "symbol": "Λ",
+   "name": {
+    "id": "Konstanta kosmologi",
+    "en": ""
+   },
+   "unit": "m⁻²",
+   "dimension": "L⁻²",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "≈ 1,1×10⁻⁵² m⁻²",
+   "evolution": {
+    "id": "Ditambahkan Einstein (1917) demi alam semesta statis, dibuang setelah Hubble, lalu kembali (1998) sebagai energi gelap.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Ryd",
+   "symbol": "R∞",
+   "name": {
+    "id": "Konstanta Rydberg",
+    "en": ""
+   },
+   "unit": "m⁻¹",
+   "dimension": "L⁻¹",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "≈ 1,097×10⁷ m⁻¹",
+   "evolution": {
+    "id": "Awalnya angka empiris (1888). Bohr menurunkannya dari mₑ, e, h, ε₀, dan c, dan itulah kemenangan besar model Bohr.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "alpha",
+   "symbol": "α",
+   "name": {
+    "id": "Konstanta struktur halus",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "≈ 1/137,036",
+   "evolution": {
+    "id": "Gabungan e, ħ, c, ε₀: kekuatan interaksi elektromagnetik. Tak berdimensi, jadi nilainya sama di sistem satuan mana pun.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "H0",
+   "symbol": "H₀",
+   "name": {
+    "id": "Konstanta Hubble",
+    "en": ""
+   },
+   "unit": "s⁻¹ (lazim: km/s/Mpc)",
+   "dimension": "T⁻¹",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "≈ 67–73 km/s/Mpc (masih diperdebatkan)",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "lP",
+   "symbol": "ℓ_P",
+   "name": {
+    "id": "Panjang Planck",
+    "en": ""
+   },
+   "unit": "m",
+   "dimension": "L",
+   "kind": "constant",
+   "is_generic": false,
+   "value": "√(ħG/c³) ≈ 1,616×10⁻³⁵ m",
+   "evolution": {
+    "id": "Satu-satunya panjang yang bisa dibentuk dari ħ, G, dan c. Diduga skala tempat ruang-waktu sendiri berperilaku kuantum.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "t",
+   "symbol": "t",
+   "name": {
+    "id": "Waktu",
+    "en": ""
+   },
+   "unit": "s",
+   "dimension": "T",
+   "kind": "quantity",
+   "is_generic": true,
+   "value": null,
+   "evolution": {
+    "id": "Newton: mutlak, sama untuk semua. Relativitas khusus: bergantung pengamat. Relativitas umum: satu koordinat ruang-waktu yang ikut melengkung. Mekanika kuantum: parameter evolusi, bukan operator. Perbedaan perlakuan waktu ini salah satu sumber ketegangan kedua teori.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "tau",
+   "symbol": "τ",
+   "name": {
+    "id": "Waktu proper",
+    "en": ""
+   },
+   "unit": "s",
+   "dimension": "T",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Waktu yang benar-benar dialami jam yang ikut bergerak; nilainya disepakati semua pengamat.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "x",
+   "symbol": "x",
+   "name": {
+    "id": "Posisi / koordinat",
+    "en": ""
+   },
+   "unit": "m",
+   "dimension": "L",
+   "kind": "quantity",
+   "is_generic": true,
+   "value": null,
+   "evolution": {
+    "id": "Euclid–Newton: bilangan pasti. Relativitas: komponen vektor-4 xᵘ = (ct, x, y, z), dan di relativitas umum koordinat hanyalah label. Mekanika kuantum: operator x̂ yang tidak komutatif dengan p̂.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "v",
+   "symbol": "v",
+   "name": {
+    "id": "Kecepatan",
+    "en": ""
+   },
+   "unit": "m/s",
+   "dimension": "L T⁻¹",
+   "kind": "quantity",
+   "is_generic": true,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "a",
+   "symbol": "a",
+   "name": {
+    "id": "Percepatan",
+    "en": ""
+   },
+   "unit": "m/s²",
+   "dimension": "L T⁻²",
+   "kind": "quantity",
+   "is_generic": true,
+   "value": null,
+   "evolution": {
+    "id": "Prinsip ekuivalensi: percepatan lokal tak bisa dibedakan dari gravitasi.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "m",
+   "symbol": "m",
+   "name": {
+    "id": "Massa",
+    "en": ""
+   },
+   "unit": "kg",
+   "dimension": "M",
+   "kind": "quantity",
+   "is_generic": true,
+   "value": null,
+   "evolution": {
+    "id": "Newton: dua massa (inersia dan gravitasi) yang kebetulan sama. Einstein 1905: setara energi. Relativitas umum: bagian dari Tᵘᵛ. Model Standar: diberikan oleh medan Higgs.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "F",
+   "symbol": "F",
+   "name": {
+    "id": "Gaya",
+    "en": ""
+   },
+   "unit": "N",
+   "dimension": "M L T⁻²",
+   "kind": "quantity",
+   "is_generic": true,
+   "value": null,
+   "evolution": {
+    "id": "Pusat mekanika Newton. Di relativitas umum gravitasi bukan lagi gaya; di mekanika kuantum yang utama adalah energi (Hamiltonian), bukan gaya.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "p",
+   "symbol": "p",
+   "name": {
+    "id": "Momentum",
+    "en": ""
+   },
+   "unit": "kg·m/s",
+   "dimension": "M L T⁻¹",
+   "kind": "quantity",
+   "is_generic": true,
+   "value": null,
+   "evolution": {
+    "id": "Newton: mv. Relativitas: γmv, bagian dari vektor-4 energi-momentum. Mekanika kuantum: operator −iħ∂/∂x, dan lewat de Broglie berbanding terbalik dengan panjang gelombang.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "E",
+   "symbol": "E",
+   "name": {
+    "id": "Energi",
+    "en": ""
+   },
+   "unit": "J (sering eV)",
+   "dimension": "M L² T⁻²",
+   "kind": "quantity",
+   "is_generic": true,
+   "value": null,
+   "evolution": {
+    "id": "Klasik: kontinu. Planck–Einstein: berkeping hν. Relativitas: setara massa dan menjadi sumber gravitasi. Mekanika kuantum: nilai eigen operator Hamiltonian.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Ek",
+   "symbol": "E_k",
+   "name": {
+    "id": "Energi kinetik",
+    "en": ""
+   },
+   "unit": "J (sering eV)",
+   "dimension": "M L² T⁻²",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "L",
+   "symbol": "L",
+   "name": {
+    "id": "Lagrangian",
+    "en": ""
+   },
+   "unit": "J",
+   "dimension": "M L² T⁻²",
+   "kind": "operator",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Energi kinetik dikurangi energi potensial; dari sini persamaan gerak diturunkan.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "S",
+   "symbol": "S",
+   "name": {
+    "id": "Aksi",
+    "en": ""
+   },
+   "unit": "J·s",
+   "dimension": "M L² T⁻¹",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Dimensinya sama dengan ħ, dan itu bukan kebetulan. Prinsip aksi menjembatani mekanika klasik, relativitas umum (aksi Einstein–Hilbert), dan kuantum (integral lintasan Feynman).",
+    "en": ""
+   }
+  },
+  {
+   "slug": "H",
+   "symbol": "H",
+   "name": {
+    "id": "Hamiltonian",
+    "en": ""
+   },
+   "unit": "J",
+   "dimension": "M L² T⁻²",
+   "kind": "operator",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Hamilton: energi total sebagai fungsi x dan p. Mekanika kuantum: operator Ĥ yang menggerakkan fungsi gelombang.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Phi",
+   "symbol": "Φ",
+   "name": {
+    "id": "Potensial gravitasi",
+    "en": ""
+   },
+   "unit": "J/kg (= m²/s²)",
+   "dimension": "L² T⁻²",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Newton–Poisson: medan skalar tunggal. Relativitas umum: menjadi koreksi kecil pada komponen metrik g₀₀ ≈ −(1 + 2Φ/c²), sekaligus pengatur laju jam.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "rho",
+   "symbol": "ρ",
+   "name": {
+    "id": "Kerapatan massa",
+    "en": ""
+   },
+   "unit": "kg/m³",
+   "dimension": "M L⁻³",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Sumber gravitasi Newton; dalam relativitas umum menjadi T⁰⁰/c², satu dari sepuluh komponen sumber.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "r",
+   "symbol": "r",
+   "name": {
+    "id": "Jarak radial",
+    "en": ""
+   },
+   "unit": "m",
+   "dimension": "L",
+   "kind": "quantity",
+   "is_generic": true,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "theta",
+   "symbol": "θ",
+   "name": {
+    "id": "Sudut",
+    "en": ""
+   },
+   "unit": "rad (atau ″)",
+   "dimension": "1",
+   "kind": "quantity",
+   "is_generic": true,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "lambda",
+   "symbol": "λ",
+   "name": {
+    "id": "Panjang gelombang",
+    "en": ""
+   },
+   "unit": "m",
+   "dimension": "L",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Optik: ciri gelombang cahaya. De Broglie: juga milik partikel, λ = h/p.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "nu",
+   "symbol": "ν",
+   "name": {
+    "id": "Frekuensi",
+    "en": ""
+   },
+   "unit": "Hz",
+   "dimension": "T⁻¹",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Planck–Einstein: menentukan energi kuantum (E = hν). Relativitas umum: bergeser oleh gravitasi.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "k",
+   "symbol": "k",
+   "name": {
+    "id": "Bilangan gelombang",
+    "en": ""
+   },
+   "unit": "rad/m",
+   "dimension": "L⁻¹",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Pasangan Fourier dari posisi; di kuantum p = ħk.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "omega",
+   "symbol": "ω",
+   "name": {
+    "id": "Frekuensi sudut",
+    "en": ""
+   },
+   "unit": "rad/s",
+   "dimension": "T⁻¹",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Pasangan Fourier dari waktu; di kuantum E = ħω.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "T",
+   "symbol": "T",
+   "name": {
+    "id": "Suhu",
+    "en": ""
+   },
+   "unit": "K",
+   "dimension": "Θ",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Fisika statistik: ukuran energi rata-rata partikel. Hawking: lubang hitam pun punya suhu.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Sent",
+   "symbol": "S",
+   "name": {
+    "id": "Entropi",
+    "en": ""
+   },
+   "unit": "J/K",
+   "dimension": "M L² T⁻² Θ⁻¹",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Boltzmann: hitungan keadaan mikro. Bekenstein–Hawking: sebanding luas cakrawala lubang hitam, bukan volumenya. Ini petunjuk penting bagi gravitasi kuantum.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "W",
+   "symbol": "W",
+   "name": {
+    "id": "Jumlah keadaan mikro",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "gam",
+   "symbol": "γ",
+   "name": {
+    "id": "Faktor Lorentz",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": "1/√(1 − v²/c²)",
+   "evolution": {
+    "id": "Ukuran seberapa \"relativistik\" sebuah gerak; γ ≈ 1 berarti Newton sudah cukup.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "ds",
+   "symbol": "ds",
+   "name": {
+    "id": "Unsur garis / interval",
+    "en": ""
+   },
+   "unit": "m",
+   "dimension": "L",
+   "kind": "tensor",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Euclid: Pythagoras. Gauss–Riemann: ditimbang metrik. Minkowski: waktu masuk dengan tanda minus. Relativitas umum: metriknya ditentukan materi.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "g",
+   "symbol": "g_μν",
+   "name": {
+    "id": "Tensor metrik",
+    "en": ""
+   },
+   "unit": "tanpa satuan (komponen bergantung koordinat)",
+   "dimension": "1",
+   "kind": "tensor",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Riemann: alat ukur jarak di ruang lengkung. Minkowski: ημν yang datar. Relativitas umum: \"potensial\" gravitasi itu sendiri, sepuluh komponen pengganti satu Φ milik Newton.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Gam",
+   "symbol": "Γ",
+   "name": {
+    "id": "Simbol Christoffel",
+    "en": ""
+   },
+   "unit": "m⁻¹",
+   "dimension": "L⁻¹",
+   "kind": "tensor",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Koreksi turunan di ruang lengkung. Dalam persamaan geodesik ia memegang peran yang dulu dimainkan \"gaya gravitasi\".",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Riem",
+   "symbol": "Rᵖσμν",
+   "name": {
+    "id": "Tensor kelengkungan Riemann",
+    "en": ""
+   },
+   "unit": "m⁻²",
+   "dimension": "L⁻²",
+   "kind": "tensor",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Ric",
+   "symbol": "R_μν",
+   "name": {
+    "id": "Tensor Ricci",
+    "en": ""
+   },
+   "unit": "m⁻²",
+   "dimension": "L⁻²",
+   "kind": "tensor",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Rs",
+   "symbol": "R",
+   "name": {
+    "id": "Skalar Ricci",
+    "en": ""
+   },
+   "unit": "m⁻²",
+   "dimension": "L⁻²",
+   "kind": "tensor",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Gmn",
+   "symbol": "G_μν",
+   "name": {
+    "id": "Tensor Einstein",
+    "en": ""
+   },
+   "unit": "m⁻²",
+   "dimension": "L⁻²",
+   "kind": "tensor",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Kombinasi kelengkungan yang divergensinya nol (identitas Bianchi); ruas kiri persamaan medan.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Tmn",
+   "symbol": "T_μν",
+   "name": {
+    "id": "Tensor energi-momentum",
+    "en": ""
+   },
+   "unit": "J/m³ (= Pa)",
+   "dimension": "M L⁻¹ T⁻²",
+   "kind": "tensor",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Sumber gravitasi relativistik: energi, momentum, tekanan, dan tegangan sekaligus. Penerus ρ milik Poisson.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "K",
+   "symbol": "K",
+   "name": {
+    "id": "Kelengkungan Gauss",
+    "en": ""
+   },
+   "unit": "m⁻²",
+   "dimension": "L⁻²",
+   "kind": "tensor",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "rs",
+   "symbol": "r_s",
+   "name": {
+    "id": "Jari-jari Schwarzschild",
+    "en": ""
+   },
+   "unit": "m",
+   "dimension": "L",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": "2GM/c² (Matahari ≈ 3 km)",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "asc",
+   "symbol": "a(t)",
+   "name": {
+    "id": "Faktor skala kosmik",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "hgw",
+   "symbol": "h",
+   "name": {
+    "id": "Regangan gelombang gravitasi",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": "≈ 10⁻²¹ di Bumi",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "delta",
+   "symbol": "δ",
+   "name": {
+    "id": "Sudut pembelokan cahaya",
+    "en": ""
+   },
+   "unit": "rad (lazim ″)",
+   "dimension": "1",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "z",
+   "symbol": "z",
+   "name": {
+    "id": "Pergeseran merah",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Satu besaran, tiga penyebab: efek Doppler, gravitasi, dan pengembangan alam semesta.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "A",
+   "symbol": "A",
+   "name": {
+    "id": "Luas cakrawala",
+    "en": ""
+   },
+   "unit": "m²",
+   "dimension": "L²",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Eel",
+   "symbol": "E",
+   "name": {
+    "id": "Medan listrik",
+    "en": ""
+   },
+   "unit": "V/m",
+   "dimension": "M L T⁻³ I⁻¹",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "B",
+   "symbol": "B",
+   "name": {
+    "id": "Medan magnet",
+    "en": ""
+   },
+   "unit": "T (tesla)",
+   "dimension": "M T⁻² I⁻¹",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "q",
+   "symbol": "q",
+   "name": {
+    "id": "Muatan listrik",
+    "en": ""
+   },
+   "unit": "C",
+   "dimension": "I T",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "I",
+   "symbol": "I",
+   "name": {
+    "id": "Intensitas",
+    "en": ""
+   },
+   "unit": "W/m²",
+   "dimension": "M T⁻³",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "d",
+   "symbol": "d",
+   "name": {
+    "id": "Jarak celah / kisi",
+    "en": ""
+   },
+   "unit": "m",
+   "dimension": "L",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "phiw",
+   "symbol": "φ",
+   "name": {
+    "id": "Fungsi kerja",
+    "en": ""
+   },
+   "unit": "J (sering eV)",
+   "dimension": "M L² T⁻²",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "psi",
+   "symbol": "ψ",
+   "name": {
+    "id": "Fungsi gelombang / vektor keadaan",
+    "en": ""
+   },
+   "unit": "m⁻³ᐟ² (satu partikel, 3D)",
+   "dimension": "L⁻³ᐟ²",
+   "kind": "operator",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Schrödinger mengira ψ semacam awan muatan; Born menafsirkannya sebagai amplitudo peluang; Dirac menjadikannya spinor; formalisme menjadikannya vektor |ψ⟩; teori medan menjadikannya operator medan.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "P",
+   "symbol": "P",
+   "name": {
+    "id": "Peluang / rapat peluang",
+    "en": ""
+   },
+   "unit": "tanpa satuan (rapat: m⁻³)",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Klasik: tanda ketidaktahuan. Kuantum: tampak mendasar, P = |ψ|².",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Ahat",
+   "symbol": "Â",
+   "name": {
+    "id": "Operator besaran teramati",
+    "en": ""
+   },
+   "unit": "sesuai besarannya",
+   "dimension": "—",
+   "kind": "operator",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "Setiap besaran fisika menjadi operator; hasil ukur yang mungkin adalah nilai eigennya.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "comm",
+   "symbol": "[x̂,p̂]",
+   "name": {
+    "id": "Komutator",
+    "en": ""
+   },
+   "unit": "J·s",
+   "dimension": "M L² T⁻¹",
+   "kind": "operator",
+   "is_generic": false,
+   "value": "= iħ",
+   "evolution": {
+    "id": "Inti perbedaan klasik–kuantum: urutan pengukuran memengaruhi hasil.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Dx",
+   "symbol": "Δx",
+   "name": {
+    "id": "Ketidakpastian posisi",
+    "en": ""
+   },
+   "unit": "m",
+   "dimension": "L",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Dp",
+   "symbol": "Δp",
+   "name": {
+    "id": "Ketidakpastian momentum",
+    "en": ""
+   },
+   "unit": "kg·m/s",
+   "dimension": "M L T⁻¹",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "n",
+   "symbol": "n",
+   "name": {
+    "id": "Bilangan kuantum utama",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": "1, 2, 3, …",
+   "evolution": {
+    "id": "Bohr: ditempel sebagai aturan. Schrödinger: muncul sendiri dari syarat batas fungsi gelombang.",
+    "en": ""
+   }
+  },
+  {
+   "slug": "l",
+   "symbol": "l",
+   "name": {
+    "id": "Bilangan kuantum orbital",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": "0 … n−1",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "ml",
+   "symbol": "mₗ",
+   "name": {
+    "id": "Bilangan kuantum magnetik",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": "−l … +l",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "spin",
+   "symbol": "s, S_z",
+   "name": {
+    "id": "Spin",
+    "en": ""
+   },
+   "unit": "J·s (dalam satuan ħ)",
+   "dimension": "M L² T⁻¹",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": "elektron: s = ½, S_z = ±ħ/2",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "gfac",
+   "symbol": "g",
+   "name": {
+    "id": "Faktor-g",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": "elektron ≈ 2,002 319",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "gD",
+   "symbol": "γᵘ",
+   "name": {
+    "id": "Matriks Dirac",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "operator",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "mu",
+   "symbol": "μ",
+   "name": {
+    "id": "Potensial kimia / tingkat Fermi",
+    "en": ""
+   },
+   "unit": "J (sering eV)",
+   "dimension": "M L² T⁻²",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "focc",
+   "symbol": "n̄",
+   "name": {
+    "id": "Bilangan okupasi rata-rata",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Egap",
+   "symbol": "E_g",
+   "name": {
+    "id": "Celah pita energi",
+    "en": ""
+   },
+   "unit": "J (sering eV)",
+   "dimension": "M L² T⁻²",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": "silikon ≈ 1,1 eV",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "kap",
+   "symbol": "κ",
+   "name": {
+    "id": "Konstanta peluruhan dalam penghalang",
+    "en": ""
+   },
+   "unit": "m⁻¹",
+   "dimension": "L⁻¹",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Ttun",
+   "symbol": "T",
+   "name": {
+    "id": "Koefisien transmisi",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": null,
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "Sb",
+   "symbol": "S",
+   "name": {
+    "id": "Parameter CHSH (Bell)",
+    "en": ""
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "kind": "dimensionless",
+   "is_generic": false,
+   "value": "lokal ≤ 2; kuantum ≤ 2√2",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "qb",
+   "symbol": "α, β",
+   "name": {
+    "id": "Amplitudo qubit",
+    "en": ""
+   },
+   "unit": "tanpa satuan (kompleks)",
+   "dimension": "1",
+   "kind": "operator",
+   "is_generic": false,
+   "value": "|α|² + |β|² = 1",
+   "evolution": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "slug": "TH",
+   "symbol": "T_H",
+   "name": {
+    "id": "Suhu Hawking",
+    "en": ""
+   },
+   "unit": "K",
+   "dimension": "Θ",
+   "kind": "quantity",
+   "is_generic": false,
+   "value": "lubang hitam bermassa Matahari ≈ 6×10⁻⁸ K",
+   "evolution": {
+    "id": "Memuat ħ, c, G, dan k_B sekaligus: salah satu rumus yang paling \"menyatukan\" dalam fisika.",
+    "en": ""
+   }
+  }
+ ],
+ "theory_variables": [
+  {
+   "node": "euclid",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "koordinat Kartesius (x, y, z)",
+    "en": ""
+   }
+  },
+  {
+   "node": "euclid",
+   "node_kind": "theory",
+   "variable": "ds",
+   "note": {
+    "id": "jarak dua titik lewat Pythagoras",
+    "en": ""
+   }
+  },
+  {
+   "node": "euclid",
+   "node_kind": "theory",
+   "variable": "theta",
+   "note": {
+    "id": "jumlah sudut segitiga = 180°",
+    "en": ""
+   }
+  },
+  {
+   "node": "kalkulus",
+   "node_kind": "theory",
+   "variable": "t",
+   "note": {
+    "id": "variabel bebas",
+    "en": ""
+   }
+  },
+  {
+   "node": "kalkulus",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "fungsi dari waktu",
+    "en": ""
+   }
+  },
+  {
+   "node": "kalkulus",
+   "node_kind": "theory",
+   "variable": "v",
+   "note": {
+    "id": "turunan pertama dx/dt",
+    "en": ""
+   }
+  },
+  {
+   "node": "kalkulus",
+   "node_kind": "theory",
+   "variable": "a",
+   "note": {
+    "id": "turunan kedua d²x/dt²",
+    "en": ""
+   }
+  },
+  {
+   "node": "gauss",
+   "node_kind": "theory",
+   "variable": "K",
+   "note": {
+    "id": "K = 1/(R₁R₂)",
+    "en": ""
+   }
+  },
+  {
+   "node": "gauss",
+   "node_kind": "theory",
+   "variable": "ds",
+   "note": {
+    "id": "unsur garis dengan koefisien E, F, G",
+    "en": ""
+   }
+  },
+  {
+   "node": "gauss",
+   "node_kind": "theory",
+   "variable": "g",
+   "note": {
+    "id": "versi 2D: bentuk fundamental pertama",
+    "en": ""
+   }
+  },
+  {
+   "node": "gauss",
+   "node_kind": "theory",
+   "variable": "theta",
+   "note": {
+    "id": "jumlah sudut segitiga ≠ 180°",
+    "en": ""
+   }
+  },
+  {
+   "node": "variasi",
+   "node_kind": "theory",
+   "variable": "S",
+   "note": {
+    "id": "S = ∫ L dt",
+    "en": ""
+   }
+  },
+  {
+   "node": "variasi",
+   "node_kind": "theory",
+   "variable": "L",
+   "note": {
+    "id": "energi kinetik − energi potensial",
+    "en": ""
+   }
+  },
+  {
+   "node": "variasi",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "koordinat umum q",
+    "en": ""
+   }
+  },
+  {
+   "node": "variasi",
+   "node_kind": "theory",
+   "variable": "t",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "riemann",
+   "node_kind": "theory",
+   "variable": "g",
+   "note": {
+    "id": "metrik gᵢⱼ di ruang n dimensi",
+    "en": ""
+   }
+  },
+  {
+   "node": "riemann",
+   "node_kind": "theory",
+   "variable": "ds",
+   "note": {
+    "id": "ds² = gᵢⱼ dxⁱ dxʲ",
+    "en": ""
+   }
+  },
+  {
+   "node": "riemann",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "koordinat sembarang xⁱ",
+    "en": ""
+   }
+  },
+  {
+   "node": "tensor",
+   "node_kind": "theory",
+   "variable": "g",
+   "note": {
+    "id": "contoh tensor peringkat 2",
+    "en": ""
+   }
+  },
+  {
+   "node": "tensor",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "transformasi memakai ∂x′/∂x",
+    "en": ""
+   }
+  },
+  {
+   "node": "christoffel",
+   "node_kind": "theory",
+   "variable": "Gam",
+   "note": {
+    "id": "dihitung dari turunan metrik",
+    "en": ""
+   }
+  },
+  {
+   "node": "christoffel",
+   "node_kind": "theory",
+   "variable": "g",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "kelengkungan",
+   "node_kind": "theory",
+   "variable": "Riem",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "kelengkungan",
+   "node_kind": "theory",
+   "variable": "Ric",
+   "note": {
+    "id": "kontraksi tensor Riemann",
+    "en": ""
+   }
+  },
+  {
+   "node": "kelengkungan",
+   "node_kind": "theory",
+   "variable": "Rs",
+   "note": {
+    "id": "R = gᵘᵛRμν",
+    "en": ""
+   }
+  },
+  {
+   "node": "kelengkungan",
+   "node_kind": "theory",
+   "variable": "Gam",
+   "note": {
+    "id": "dibangun dari Γ dan turunannya",
+    "en": ""
+   }
+  },
+  {
+   "node": "bianchi",
+   "node_kind": "theory",
+   "variable": "Gmn",
+   "note": {
+    "id": "Gμν = Rμν − ½R gμν",
+    "en": ""
+   }
+  },
+  {
+   "node": "bianchi",
+   "node_kind": "theory",
+   "variable": "Ric",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "bianchi",
+   "node_kind": "theory",
+   "variable": "Rs",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "galileo",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "x′ = x − vt",
+    "en": ""
+   }
+  },
+  {
+   "node": "galileo",
+   "node_kind": "theory",
+   "variable": "t",
+   "note": {
+    "id": "t′ = t (waktu mutlak)",
+    "en": ""
+   }
+  },
+  {
+   "node": "galileo",
+   "node_kind": "theory",
+   "variable": "v",
+   "note": {
+    "id": "kecepatan relatif antarkerangka",
+    "en": ""
+   }
+  },
+  {
+   "node": "galileo",
+   "node_kind": "theory",
+   "variable": "a",
+   "note": {
+    "id": "sama di semua kerangka inersia",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtonmek",
+   "node_kind": "theory",
+   "variable": "F",
+   "note": {
+    "id": "F = m·a",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtonmek",
+   "node_kind": "theory",
+   "variable": "m",
+   "note": {
+    "id": "massa inersia",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtonmek",
+   "node_kind": "theory",
+   "variable": "a",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtonmek",
+   "node_kind": "theory",
+   "variable": "p",
+   "note": {
+    "id": "p = m·v",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtonmek",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "nilai pasti setiap saat",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtonmek",
+   "node_kind": "theory",
+   "variable": "t",
+   "note": {
+    "id": "mutlak",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtongrav",
+   "node_kind": "theory",
+   "variable": "F",
+   "note": {
+    "id": "F = G m₁m₂/r²",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtongrav",
+   "node_kind": "theory",
+   "variable": "G",
+   "note": {
+    "id": "pertama kali diukur Cavendish (1798)",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtongrav",
+   "node_kind": "theory",
+   "variable": "m",
+   "note": {
+    "id": "massa gravitasi",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtongrav",
+   "node_kind": "theory",
+   "variable": "r",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtongrav",
+   "node_kind": "theory",
+   "variable": "Phi",
+   "note": {
+    "id": "Φ = −GM/r",
+    "en": ""
+   }
+  },
+  {
+   "node": "poisson",
+   "node_kind": "theory",
+   "variable": "Phi",
+   "note": {
+    "id": "∇²Φ = 4πGρ",
+    "en": ""
+   }
+  },
+  {
+   "node": "poisson",
+   "node_kind": "theory",
+   "variable": "rho",
+   "note": {
+    "id": "sumber medan",
+    "en": ""
+   }
+  },
+  {
+   "node": "poisson",
+   "node_kind": "theory",
+   "variable": "G",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "massa",
+   "node_kind": "theory",
+   "variable": "m",
+   "note": {
+    "id": "m(inersia) = m(gravitasi)",
+    "en": ""
+   }
+  },
+  {
+   "node": "massa",
+   "node_kind": "theory",
+   "variable": "a",
+   "note": {
+    "id": "semua benda: percepatan jatuh sama",
+    "en": ""
+   }
+  },
+  {
+   "node": "massa",
+   "node_kind": "theory",
+   "variable": "F",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "mach",
+   "node_kind": "theory",
+   "variable": "m",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "mach",
+   "node_kind": "theory",
+   "variable": "a",
+   "note": {
+    "id": "percepatan relatif terhadap \"bintang tetap\"",
+    "en": ""
+   }
+  },
+  {
+   "node": "maxwell",
+   "node_kind": "theory",
+   "variable": "Eel",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "maxwell",
+   "node_kind": "theory",
+   "variable": "B",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "maxwell",
+   "node_kind": "theory",
+   "variable": "q",
+   "note": {
+    "id": "sumber medan",
+    "en": ""
+   }
+  },
+  {
+   "node": "maxwell",
+   "node_kind": "theory",
+   "variable": "eps0",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "maxwell",
+   "node_kind": "theory",
+   "variable": "mu0",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "maxwell",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "c = 1/√(μ₀ε₀)",
+    "en": ""
+   }
+  },
+  {
+   "node": "maxwell",
+   "node_kind": "theory",
+   "variable": "lambda",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "maxwell",
+   "node_kind": "theory",
+   "variable": "nu",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "mm",
+   "node_kind": "experiment",
+   "variable": "c",
+   "note": {
+    "id": "sama ke segala arah",
+    "en": ""
+   }
+  },
+  {
+   "node": "mm",
+   "node_kind": "experiment",
+   "variable": "lambda",
+   "note": {
+    "id": "pergeseran frinji interferensi",
+    "en": ""
+   }
+  },
+  {
+   "node": "mm",
+   "node_kind": "experiment",
+   "variable": "v",
+   "note": {
+    "id": "kecepatan Bumi ≈ 30 km/s terhadap \"eter\"",
+    "en": ""
+   }
+  },
+  {
+   "node": "lorentz",
+   "node_kind": "theory",
+   "variable": "gam",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "lorentz",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "x′ = γ(x − vt)",
+    "en": ""
+   }
+  },
+  {
+   "node": "lorentz",
+   "node_kind": "theory",
+   "variable": "t",
+   "note": {
+    "id": "\"waktu lokal\" t′ = γ(t − vx/c²)",
+    "en": ""
+   }
+  },
+  {
+   "node": "lorentz",
+   "node_kind": "theory",
+   "variable": "v",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "lorentz",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "rk",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "postulat: tetap",
+    "en": ""
+   }
+  },
+  {
+   "node": "rk",
+   "node_kind": "theory",
+   "variable": "gam",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "rk",
+   "node_kind": "theory",
+   "variable": "t",
+   "note": {
+    "id": "relatif; Δt = γΔt₀",
+    "en": ""
+   }
+  },
+  {
+   "node": "rk",
+   "node_kind": "theory",
+   "variable": "tau",
+   "note": {
+    "id": "waktu yang dialami jam bergerak",
+    "en": ""
+   }
+  },
+  {
+   "node": "rk",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "rk",
+   "node_kind": "theory",
+   "variable": "v",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "minkowski",
+   "node_kind": "theory",
+   "variable": "ds",
+   "note": {
+    "id": "ds² = −c²dt² + dx² + dy² + dz²",
+    "en": ""
+   }
+  },
+  {
+   "node": "minkowski",
+   "node_kind": "theory",
+   "variable": "g",
+   "note": {
+    "id": "metrik datar ημν = diag(−1, 1, 1, 1)",
+    "en": ""
+   }
+  },
+  {
+   "node": "minkowski",
+   "node_kind": "theory",
+   "variable": "tau",
+   "note": {
+    "id": "dτ² = −ds²/c²",
+    "en": ""
+   }
+  },
+  {
+   "node": "minkowski",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "xᵘ = (ct, x, y, z)",
+    "en": ""
+   }
+  },
+  {
+   "node": "minkowski",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "emc2",
+   "node_kind": "theory",
+   "variable": "E",
+   "note": {
+    "id": "E = mc² (diam)",
+    "en": ""
+   }
+  },
+  {
+   "node": "emc2",
+   "node_kind": "theory",
+   "variable": "m",
+   "note": {
+    "id": "massa diam",
+    "en": ""
+   }
+  },
+  {
+   "node": "emc2",
+   "node_kind": "theory",
+   "variable": "p",
+   "note": {
+    "id": "bagian vektor-4 momentum",
+    "en": ""
+   }
+  },
+  {
+   "node": "emc2",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "ekuivalensi",
+   "node_kind": "theory",
+   "variable": "a",
+   "note": {
+    "id": "percepatan kerangka ≈ medan gravitasi",
+    "en": ""
+   }
+  },
+  {
+   "node": "ekuivalensi",
+   "node_kind": "theory",
+   "variable": "m",
+   "note": {
+    "id": "m(inersia) = m(gravitasi) dijadikan prinsip",
+    "en": ""
+   }
+  },
+  {
+   "node": "ekuivalensi",
+   "node_kind": "theory",
+   "variable": "Phi",
+   "note": {
+    "id": "beda potensial → beda laju jam",
+    "en": ""
+   }
+  },
+  {
+   "node": "geodesik",
+   "node_kind": "theory",
+   "variable": "tau",
+   "note": {
+    "id": "parameter lintasan",
+    "en": ""
+   }
+  },
+  {
+   "node": "geodesik",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "garis dunia xᵘ(τ)",
+    "en": ""
+   }
+  },
+  {
+   "node": "geodesik",
+   "node_kind": "theory",
+   "variable": "Gam",
+   "note": {
+    "id": "menggantikan \"gaya\" gravitasi",
+    "en": ""
+   }
+  },
+  {
+   "node": "kovariansi",
+   "node_kind": "theory",
+   "variable": "g",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "kovariansi",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "koordinat sembarang, sekadar label",
+    "en": ""
+   }
+  },
+  {
+   "node": "kovariansi",
+   "node_kind": "theory",
+   "variable": "Tmn",
+   "note": {
+    "id": "hukum ditulis sebagai persamaan tensor",
+    "en": ""
+   }
+  },
+  {
+   "node": "energimomentum",
+   "node_kind": "theory",
+   "variable": "Tmn",
+   "note": {
+    "id": "T⁰⁰ = kerapatan energi",
+    "en": ""
+   }
+  },
+  {
+   "node": "energimomentum",
+   "node_kind": "theory",
+   "variable": "rho",
+   "note": {
+    "id": "T⁰⁰ = ρc² untuk debu",
+    "en": ""
+   }
+  },
+  {
+   "node": "energimomentum",
+   "node_kind": "theory",
+   "variable": "p",
+   "note": {
+    "id": "T⁰ⁱ = aliran momentum",
+    "en": ""
+   }
+  },
+  {
+   "node": "energimomentum",
+   "node_kind": "theory",
+   "variable": "E",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "efe",
+   "node_kind": "theory",
+   "variable": "Gmn",
+   "note": {
+    "id": "ruas kiri: kelengkungan",
+    "en": ""
+   }
+  },
+  {
+   "node": "efe",
+   "node_kind": "theory",
+   "variable": "g",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "efe",
+   "node_kind": "theory",
+   "variable": "Lam",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "efe",
+   "node_kind": "theory",
+   "variable": "G",
+   "note": {
+    "id": "kopling 8πG/c⁴",
+    "en": ""
+   }
+  },
+  {
+   "node": "efe",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "efe",
+   "node_kind": "theory",
+   "variable": "Tmn",
+   "note": {
+    "id": "ruas kanan: sumber",
+    "en": ""
+   }
+  },
+  {
+   "node": "pembelokan",
+   "node_kind": "theory",
+   "variable": "delta",
+   "note": {
+    "id": "δ = 4GM/(c²b)",
+    "en": ""
+   }
+  },
+  {
+   "node": "pembelokan",
+   "node_kind": "theory",
+   "variable": "G",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "pembelokan",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "pembelokan",
+   "node_kind": "theory",
+   "variable": "r",
+   "note": {
+    "id": "parameter dampak b",
+    "en": ""
+   }
+  },
+  {
+   "node": "pembelokan",
+   "node_kind": "theory",
+   "variable": "m",
+   "note": {
+    "id": "massa pembelok M",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtonlim",
+   "node_kind": "theory",
+   "variable": "g",
+   "note": {
+    "id": "g₀₀ ≈ −(1 + 2Φ/c²)",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtonlim",
+   "node_kind": "theory",
+   "variable": "Phi",
+   "note": {
+    "id": "muncul kembali dari metrik",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtonlim",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "c → ∞ secara efektif",
+    "en": ""
+   }
+  },
+  {
+   "node": "newtonlim",
+   "node_kind": "theory",
+   "variable": "rho",
+   "note": {
+    "id": "∇²Φ = 4πGρ kembali",
+    "en": ""
+   }
+  },
+  {
+   "node": "schwarz",
+   "node_kind": "theory",
+   "variable": "rs",
+   "note": {
+    "id": "r_s = 2GM/c²",
+    "en": ""
+   }
+  },
+  {
+   "node": "schwarz",
+   "node_kind": "theory",
+   "variable": "g",
+   "note": {
+    "id": "metrik Schwarzschild",
+    "en": ""
+   }
+  },
+  {
+   "node": "schwarz",
+   "node_kind": "theory",
+   "variable": "r",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "schwarz",
+   "node_kind": "theory",
+   "variable": "G",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "schwarz",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "schwarz",
+   "node_kind": "theory",
+   "variable": "m",
+   "note": {
+    "id": "massa sumber M",
+    "en": ""
+   }
+  },
+  {
+   "node": "dilatasi",
+   "node_kind": "theory",
+   "variable": "tau",
+   "note": {
+    "id": "jam di bawah lebih lambat",
+    "en": ""
+   }
+  },
+  {
+   "node": "dilatasi",
+   "node_kind": "theory",
+   "variable": "Phi",
+   "note": {
+    "id": "beda potensial antarketinggian",
+    "en": ""
+   }
+  },
+  {
+   "node": "dilatasi",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "dilatasi",
+   "node_kind": "theory",
+   "variable": "z",
+   "note": {
+    "id": "pergeseran merah gravitasi",
+    "en": ""
+   }
+  },
+  {
+   "node": "dilatasi",
+   "node_kind": "theory",
+   "variable": "nu",
+   "note": {
+    "id": "frekuensi berubah saat naik",
+    "en": ""
+   }
+  },
+  {
+   "node": "kosmologi",
+   "node_kind": "theory",
+   "variable": "asc",
+   "note": {
+    "id": "a(t) mengatur jarak antargalaksi",
+    "en": ""
+   }
+  },
+  {
+   "node": "kosmologi",
+   "node_kind": "theory",
+   "variable": "H0",
+   "note": {
+    "id": "H = ȧ/a",
+    "en": ""
+   }
+  },
+  {
+   "node": "kosmologi",
+   "node_kind": "theory",
+   "variable": "rho",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "kosmologi",
+   "node_kind": "theory",
+   "variable": "Lam",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "kosmologi",
+   "node_kind": "theory",
+   "variable": "G",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "gelombang",
+   "node_kind": "theory",
+   "variable": "hgw",
+   "note": {
+    "id": "regangan ≈ 10⁻²¹ di Bumi",
+    "en": ""
+   }
+  },
+  {
+   "node": "gelombang",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "kecepatan rambat = c",
+    "en": ""
+   }
+  },
+  {
+   "node": "gelombang",
+   "node_kind": "theory",
+   "variable": "nu",
+   "note": {
+    "id": "puluhan–ratusan Hz untuk LIGO",
+    "en": ""
+   }
+  },
+  {
+   "node": "gerhana",
+   "node_kind": "experiment",
+   "variable": "delta",
+   "note": {
+    "id": "≈ 1,75″ di tepi Matahari",
+    "en": ""
+   }
+  },
+  {
+   "node": "merkurius",
+   "node_kind": "experiment",
+   "variable": "theta",
+   "note": {
+    "id": "presesi ≈ 43″ per abad",
+    "en": ""
+   }
+  },
+  {
+   "node": "lubanghitam",
+   "node_kind": "theory",
+   "variable": "rs",
+   "note": {
+    "id": "batas cakrawala (tanpa rotasi)",
+    "en": ""
+   }
+  },
+  {
+   "node": "lubanghitam",
+   "node_kind": "theory",
+   "variable": "A",
+   "note": {
+    "id": "A = 4πr_s²",
+    "en": ""
+   }
+  },
+  {
+   "node": "lubanghitam",
+   "node_kind": "theory",
+   "variable": "m",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "poundrebka",
+   "node_kind": "experiment",
+   "variable": "nu",
+   "note": {
+    "id": "Δν/ν ≈ gh/c² ≈ 2,5×10⁻¹⁵",
+    "en": ""
+   }
+  },
+  {
+   "node": "poundrebka",
+   "node_kind": "experiment",
+   "variable": "z",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "hubble",
+   "node_kind": "experiment",
+   "variable": "H0",
+   "note": {
+    "id": "v = H₀d",
+    "en": ""
+   }
+  },
+  {
+   "node": "hubble",
+   "node_kind": "experiment",
+   "variable": "z",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "hubble",
+   "node_kind": "experiment",
+   "variable": "r",
+   "note": {
+    "id": "jarak galaksi d",
+    "en": ""
+   }
+  },
+  {
+   "node": "hubble",
+   "node_kind": "experiment",
+   "variable": "v",
+   "note": {
+    "id": "kecepatan menjauh",
+    "en": ""
+   }
+  },
+  {
+   "node": "hulse",
+   "node_kind": "experiment",
+   "variable": "E",
+   "note": {
+    "id": "energi terbawa gelombang gravitasi",
+    "en": ""
+   }
+  },
+  {
+   "node": "hulse",
+   "node_kind": "experiment",
+   "variable": "t",
+   "note": {
+    "id": "periode orbit menyusut ≈ 76 µs per tahun",
+    "en": ""
+   }
+  },
+  {
+   "node": "shapiro",
+   "node_kind": "experiment",
+   "variable": "t",
+   "note": {
+    "id": "tunda sekitar 200 µs pada sinyal radar",
+    "en": ""
+   }
+  },
+  {
+   "node": "shapiro",
+   "node_kind": "experiment",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "eht",
+   "node_kind": "experiment",
+   "variable": "rs",
+   "note": {
+    "id": "diameter bayangan ≈ 5,2 r_s",
+    "en": ""
+   }
+  },
+  {
+   "node": "gps",
+   "node_kind": "experiment",
+   "variable": "tau",
+   "note": {
+    "id": "bersih ≈ +38 µs per hari",
+    "en": ""
+   }
+  },
+  {
+   "node": "gps",
+   "node_kind": "experiment",
+   "variable": "Phi",
+   "note": {
+    "id": "potensial lebih tinggi di orbit",
+    "en": ""
+   }
+  },
+  {
+   "node": "gps",
+   "node_kind": "experiment",
+   "variable": "v",
+   "note": {
+    "id": "≈ 3,9 km/s",
+    "en": ""
+   }
+  },
+  {
+   "node": "ligo",
+   "node_kind": "experiment",
+   "variable": "hgw",
+   "note": {
+    "id": "≈ 10⁻²¹: panjang lengan berubah ≈ 10⁻¹⁸ m",
+    "en": ""
+   }
+  },
+  {
+   "node": "ligo",
+   "node_kind": "experiment",
+   "variable": "lambda",
+   "note": {
+    "id": "laser 1064 nm",
+    "en": ""
+   }
+  },
+  {
+   "node": "qg",
+   "node_kind": "problem",
+   "variable": "lP",
+   "note": {
+    "id": "skala tempat efek kuantum gravitasi menonjol",
+    "en": ""
+   }
+  },
+  {
+   "node": "qg",
+   "node_kind": "problem",
+   "variable": "G",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "qg",
+   "node_kind": "problem",
+   "variable": "hbar",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "qg",
+   "node_kind": "problem",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "aljabar",
+   "node_kind": "theory",
+   "variable": "Ahat",
+   "note": {
+    "id": "matriks / operator linear; Av = λv",
+    "en": ""
+   }
+  },
+  {
+   "node": "fourier",
+   "node_kind": "theory",
+   "variable": "k",
+   "note": {
+    "id": "pasangan Fourier dari x",
+    "en": ""
+   }
+  },
+  {
+   "node": "fourier",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "fourier",
+   "node_kind": "theory",
+   "variable": "omega",
+   "note": {
+    "id": "pasangan Fourier dari t",
+    "en": ""
+   }
+  },
+  {
+   "node": "hamilton",
+   "node_kind": "theory",
+   "variable": "H",
+   "note": {
+    "id": "H(x, p) = energi total",
+    "en": ""
+   }
+  },
+  {
+   "node": "hamilton",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "koordinat kanonik",
+    "en": ""
+   }
+  },
+  {
+   "node": "hamilton",
+   "node_kind": "theory",
+   "variable": "p",
+   "note": {
+    "id": "momentum kanonik",
+    "en": ""
+   }
+  },
+  {
+   "node": "hamilton",
+   "node_kind": "theory",
+   "variable": "S",
+   "note": {
+    "id": "fungsi utama Hamilton (Hamilton–Jacobi)",
+    "en": ""
+   }
+  },
+  {
+   "node": "statfis",
+   "node_kind": "theory",
+   "variable": "T",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "statfis",
+   "node_kind": "theory",
+   "variable": "kB",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "statfis",
+   "node_kind": "theory",
+   "variable": "Sent",
+   "note": {
+    "id": "S = k_B ln W",
+    "en": ""
+   }
+  },
+  {
+   "node": "statfis",
+   "node_kind": "theory",
+   "variable": "W",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "statfis",
+   "node_kind": "theory",
+   "variable": "E",
+   "note": {
+    "id": "ekuipartisi: ½k_BT per derajat kebebasan",
+    "en": ""
+   }
+  },
+  {
+   "node": "optik",
+   "node_kind": "theory",
+   "variable": "lambda",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "optik",
+   "node_kind": "theory",
+   "variable": "d",
+   "note": {
+    "id": "jarak antarcelah",
+    "en": ""
+   }
+  },
+  {
+   "node": "optik",
+   "node_kind": "theory",
+   "variable": "theta",
+   "note": {
+    "id": "d sin θ = mλ",
+    "en": ""
+   }
+  },
+  {
+   "node": "optik",
+   "node_kind": "theory",
+   "variable": "I",
+   "note": {
+    "id": "pola terang-gelap",
+    "en": ""
+   }
+  },
+  {
+   "node": "hilbert",
+   "node_kind": "theory",
+   "variable": "psi",
+   "note": {
+    "id": "vektor keadaan |ψ⟩",
+    "en": ""
+   }
+  },
+  {
+   "node": "hilbert",
+   "node_kind": "theory",
+   "variable": "Ahat",
+   "note": {
+    "id": "operator Hermitian",
+    "en": ""
+   }
+  },
+  {
+   "node": "peluang",
+   "node_kind": "theory",
+   "variable": "P",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "grup",
+   "node_kind": "theory",
+   "variable": "spin",
+   "note": {
+    "id": "SU(2) → spin ½",
+    "en": ""
+   }
+  },
+  {
+   "node": "grup",
+   "node_kind": "theory",
+   "variable": "Ahat",
+   "note": {
+    "id": "generator simetri",
+    "en": ""
+   }
+  },
+  {
+   "node": "bendahitam",
+   "node_kind": "experiment",
+   "variable": "T",
+   "note": {
+    "id": "puncak spektrum bergeser dengan suhu",
+    "en": ""
+   }
+  },
+  {
+   "node": "bendahitam",
+   "node_kind": "experiment",
+   "variable": "nu",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "bendahitam",
+   "node_kind": "experiment",
+   "variable": "I",
+   "note": {
+    "id": "rapat energi spektral u(ν, T)",
+    "en": ""
+   }
+  },
+  {
+   "node": "bendahitam",
+   "node_kind": "experiment",
+   "variable": "kB",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "fotolistrik",
+   "node_kind": "experiment",
+   "variable": "nu",
+   "note": {
+    "id": "ada frekuensi ambang",
+    "en": ""
+   }
+  },
+  {
+   "node": "fotolistrik",
+   "node_kind": "experiment",
+   "variable": "Ek",
+   "note": {
+    "id": "tidak bergantung intensitas",
+    "en": ""
+   }
+  },
+  {
+   "node": "fotolistrik",
+   "node_kind": "experiment",
+   "variable": "I",
+   "note": {
+    "id": "menentukan jumlah elektron, bukan energinya",
+    "en": ""
+   }
+  },
+  {
+   "node": "fotolistrik",
+   "node_kind": "experiment",
+   "variable": "phiw",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "spektrum",
+   "node_kind": "experiment",
+   "variable": "lambda",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "spektrum",
+   "node_kind": "experiment",
+   "variable": "Ryd",
+   "note": {
+    "id": "ditemukan secara empiris",
+    "en": ""
+   }
+  },
+  {
+   "node": "spektrum",
+   "node_kind": "experiment",
+   "variable": "n",
+   "note": {
+    "id": "n₁, n₂ bilangan bulat",
+    "en": ""
+   }
+  },
+  {
+   "node": "rutherford",
+   "node_kind": "experiment",
+   "variable": "theta",
+   "note": {
+    "id": "sudut hambur partikel alfa",
+    "en": ""
+   }
+  },
+  {
+   "node": "rutherford",
+   "node_kind": "experiment",
+   "variable": "r",
+   "note": {
+    "id": "jari-jari inti ≈ 10⁻¹⁵ m",
+    "en": ""
+   }
+  },
+  {
+   "node": "rutherford",
+   "node_kind": "experiment",
+   "variable": "q",
+   "note": {
+    "id": "muatan inti Ze",
+    "en": ""
+   }
+  },
+  {
+   "node": "planck",
+   "node_kind": "theory",
+   "variable": "h",
+   "note": {
+    "id": "pertama kali diperkenalkan",
+    "en": ""
+   }
+  },
+  {
+   "node": "planck",
+   "node_kind": "theory",
+   "variable": "nu",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "planck",
+   "node_kind": "theory",
+   "variable": "E",
+   "note": {
+    "id": "E = nhν",
+    "en": ""
+   }
+  },
+  {
+   "node": "planck",
+   "node_kind": "theory",
+   "variable": "T",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "planck",
+   "node_kind": "theory",
+   "variable": "kB",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "foton",
+   "node_kind": "theory",
+   "variable": "E",
+   "note": {
+    "id": "E = hν per foton",
+    "en": ""
+   }
+  },
+  {
+   "node": "foton",
+   "node_kind": "theory",
+   "variable": "h",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "foton",
+   "node_kind": "theory",
+   "variable": "nu",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "foton",
+   "node_kind": "theory",
+   "variable": "Ek",
+   "note": {
+    "id": "E_k = hν − φ",
+    "en": ""
+   }
+  },
+  {
+   "node": "foton",
+   "node_kind": "theory",
+   "variable": "phiw",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "sterngerlach",
+   "node_kind": "experiment",
+   "variable": "spin",
+   "note": {
+    "id": "S_z hanya ±ħ/2",
+    "en": ""
+   }
+  },
+  {
+   "node": "sterngerlach",
+   "node_kind": "experiment",
+   "variable": "B",
+   "note": {
+    "id": "gradien medan tak seragam",
+    "en": ""
+   }
+  },
+  {
+   "node": "debroglie",
+   "node_kind": "theory",
+   "variable": "lambda",
+   "note": {
+    "id": "λ = h/p",
+    "en": ""
+   }
+  },
+  {
+   "node": "debroglie",
+   "node_kind": "theory",
+   "variable": "p",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "debroglie",
+   "node_kind": "theory",
+   "variable": "h",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "compton",
+   "node_kind": "experiment",
+   "variable": "lambda",
+   "note": {
+    "id": "Δλ = (h/mₑc)(1 − cos θ)",
+    "en": ""
+   }
+  },
+  {
+   "node": "compton",
+   "node_kind": "experiment",
+   "variable": "theta",
+   "note": {
+    "id": "sudut hambur",
+    "en": ""
+   }
+  },
+  {
+   "node": "compton",
+   "node_kind": "experiment",
+   "variable": "me",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "compton",
+   "node_kind": "experiment",
+   "variable": "h",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "compton",
+   "node_kind": "experiment",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "compton",
+   "node_kind": "experiment",
+   "variable": "p",
+   "note": {
+    "id": "foton: p = h/λ",
+    "en": ""
+   }
+  },
+  {
+   "node": "bohr",
+   "node_kind": "theory",
+   "variable": "n",
+   "note": {
+    "id": "ditempel sebagai aturan",
+    "en": ""
+   }
+  },
+  {
+   "node": "bohr",
+   "node_kind": "theory",
+   "variable": "E",
+   "note": {
+    "id": "Eₙ = −13,6 eV/n²",
+    "en": ""
+   }
+  },
+  {
+   "node": "bohr",
+   "node_kind": "theory",
+   "variable": "r",
+   "note": {
+    "id": "jari-jari Bohr a₀ ≈ 0,529×10⁻¹⁰ m",
+    "en": ""
+   }
+  },
+  {
+   "node": "bohr",
+   "node_kind": "theory",
+   "variable": "hbar",
+   "note": {
+    "id": "L = nħ",
+    "en": ""
+   }
+  },
+  {
+   "node": "bohr",
+   "node_kind": "theory",
+   "variable": "me",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "bohr",
+   "node_kind": "theory",
+   "variable": "e",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "bohr",
+   "node_kind": "theory",
+   "variable": "Ryd",
+   "note": {
+    "id": "diturunkan dari konstanta dasar",
+    "en": ""
+   }
+  },
+  {
+   "node": "spin",
+   "node_kind": "theory",
+   "variable": "spin",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "spin",
+   "node_kind": "theory",
+   "variable": "hbar",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "spin",
+   "node_kind": "theory",
+   "variable": "gfac",
+   "note": {
+    "id": "≈ 2 untuk elektron",
+    "en": ""
+   }
+  },
+  {
+   "node": "spin",
+   "node_kind": "theory",
+   "variable": "ml",
+   "note": {
+    "id": "bilangan kuantum keempat mₛ",
+    "en": ""
+   }
+  },
+  {
+   "node": "matriks",
+   "node_kind": "theory",
+   "variable": "x",
+   "note": {
+    "id": "matriks x̂",
+    "en": ""
+   }
+  },
+  {
+   "node": "matriks",
+   "node_kind": "theory",
+   "variable": "p",
+   "note": {
+    "id": "matriks p̂",
+    "en": ""
+   }
+  },
+  {
+   "node": "matriks",
+   "node_kind": "theory",
+   "variable": "comm",
+   "note": {
+    "id": "[x̂, p̂] = iħ",
+    "en": ""
+   }
+  },
+  {
+   "node": "matriks",
+   "node_kind": "theory",
+   "variable": "hbar",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "matriks",
+   "node_kind": "theory",
+   "variable": "H",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "schrodinger",
+   "node_kind": "theory",
+   "variable": "psi",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "schrodinger",
+   "node_kind": "theory",
+   "variable": "H",
+   "note": {
+    "id": "Ĥ = p̂²/2m + V",
+    "en": ""
+   }
+  },
+  {
+   "node": "schrodinger",
+   "node_kind": "theory",
+   "variable": "hbar",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "schrodinger",
+   "node_kind": "theory",
+   "variable": "E",
+   "note": {
+    "id": "nilai eigen = tingkat energi",
+    "en": ""
+   }
+  },
+  {
+   "node": "schrodinger",
+   "node_kind": "theory",
+   "variable": "t",
+   "note": {
+    "id": "parameter, bukan operator",
+    "en": ""
+   }
+  },
+  {
+   "node": "born",
+   "node_kind": "theory",
+   "variable": "psi",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "born",
+   "node_kind": "theory",
+   "variable": "P",
+   "note": {
+    "id": "P = |ψ|²",
+    "en": ""
+   }
+  },
+  {
+   "node": "ketidakpastian",
+   "node_kind": "theory",
+   "variable": "Dx",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "ketidakpastian",
+   "node_kind": "theory",
+   "variable": "Dp",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "ketidakpastian",
+   "node_kind": "theory",
+   "variable": "hbar",
+   "note": {
+    "id": "Δx·Δp ≥ ħ/2",
+    "en": ""
+   }
+  },
+  {
+   "node": "statistik",
+   "node_kind": "theory",
+   "variable": "focc",
+   "note": {
+    "id": "Bose: … − 1; Fermi: … + 1",
+    "en": ""
+   }
+  },
+  {
+   "node": "statistik",
+   "node_kind": "theory",
+   "variable": "mu",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "statistik",
+   "node_kind": "theory",
+   "variable": "T",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "statistik",
+   "node_kind": "theory",
+   "variable": "kB",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "statistik",
+   "node_kind": "theory",
+   "variable": "E",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "formalisme",
+   "node_kind": "theory",
+   "variable": "psi",
+   "note": {
+    "id": "|ψ⟩",
+    "en": ""
+   }
+  },
+  {
+   "node": "formalisme",
+   "node_kind": "theory",
+   "variable": "Ahat",
+   "note": {
+    "id": "hasil ukur = nilai eigen",
+    "en": ""
+   }
+  },
+  {
+   "node": "formalisme",
+   "node_kind": "theory",
+   "variable": "P",
+   "note": {
+    "id": "P = |⟨aᵢ|ψ⟩|²",
+    "en": ""
+   }
+  },
+  {
+   "node": "formalisme",
+   "node_kind": "theory",
+   "variable": "hbar",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "davisson",
+   "node_kind": "experiment",
+   "variable": "lambda",
+   "note": {
+    "id": "≈ 0,167 nm untuk elektron 54 eV",
+    "en": ""
+   }
+  },
+  {
+   "node": "davisson",
+   "node_kind": "experiment",
+   "variable": "d",
+   "note": {
+    "id": "jarak antaratom kristal",
+    "en": ""
+   }
+  },
+  {
+   "node": "davisson",
+   "node_kind": "experiment",
+   "variable": "p",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "dirac",
+   "node_kind": "theory",
+   "variable": "psi",
+   "note": {
+    "id": "spinor empat komponen",
+    "en": ""
+   }
+  },
+  {
+   "node": "dirac",
+   "node_kind": "theory",
+   "variable": "gD",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "dirac",
+   "node_kind": "theory",
+   "variable": "me",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "dirac",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "dirac",
+   "node_kind": "theory",
+   "variable": "hbar",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "dirac",
+   "node_kind": "theory",
+   "variable": "spin",
+   "note": {
+    "id": "muncul alami",
+    "en": ""
+   }
+  },
+  {
+   "node": "keterbelitan",
+   "node_kind": "theory",
+   "variable": "psi",
+   "note": {
+    "id": "keadaan gabungan yang tak bisa difaktorkan",
+    "en": ""
+   }
+  },
+  {
+   "node": "keterbelitan",
+   "node_kind": "theory",
+   "variable": "spin",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "keterbelitan",
+   "node_kind": "theory",
+   "variable": "P",
+   "note": {
+    "id": "korelasi hasil ukur",
+    "en": ""
+   }
+  },
+  {
+   "node": "hidrogen",
+   "node_kind": "theory",
+   "variable": "n",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "hidrogen",
+   "node_kind": "theory",
+   "variable": "l",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "hidrogen",
+   "node_kind": "theory",
+   "variable": "ml",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "hidrogen",
+   "node_kind": "theory",
+   "variable": "spin",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "hidrogen",
+   "node_kind": "theory",
+   "variable": "E",
+   "note": {
+    "id": "Eₙ = −13,6 eV/n²",
+    "en": ""
+   }
+  },
+  {
+   "node": "hidrogen",
+   "node_kind": "theory",
+   "variable": "psi",
+   "note": {
+    "id": "orbital",
+    "en": ""
+   }
+  },
+  {
+   "node": "terowongan",
+   "node_kind": "theory",
+   "variable": "Ttun",
+   "note": {
+    "id": "T ≈ e^(−2κL)",
+    "en": ""
+   }
+  },
+  {
+   "node": "terowongan",
+   "node_kind": "theory",
+   "variable": "kap",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "terowongan",
+   "node_kind": "theory",
+   "variable": "psi",
+   "note": {
+    "id": "meluruh di dalam penghalang",
+    "en": ""
+   }
+  },
+  {
+   "node": "terowongan",
+   "node_kind": "theory",
+   "variable": "E",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "tafsir",
+   "node_kind": "theory",
+   "variable": "psi",
+   "note": {
+    "id": "runtuh, dipandu, atau bercabang",
+    "en": ""
+   }
+  },
+  {
+   "node": "tafsir",
+   "node_kind": "theory",
+   "variable": "P",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "qed",
+   "node_kind": "theory",
+   "variable": "alpha",
+   "note": {
+    "id": "kopling ≈ 1/137",
+    "en": ""
+   }
+  },
+  {
+   "node": "qed",
+   "node_kind": "theory",
+   "variable": "e",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "qed",
+   "node_kind": "theory",
+   "variable": "hbar",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "qed",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "qed",
+   "node_kind": "theory",
+   "variable": "gfac",
+   "note": {
+    "id": "g − 2 sebagai uji",
+    "en": ""
+   }
+  },
+  {
+   "node": "positron",
+   "node_kind": "experiment",
+   "variable": "me",
+   "note": {
+    "id": "massa sama dengan elektron",
+    "en": ""
+   }
+  },
+  {
+   "node": "positron",
+   "node_kind": "experiment",
+   "variable": "e",
+   "note": {
+    "id": "muatan +e",
+    "en": ""
+   }
+  },
+  {
+   "node": "positron",
+   "node_kind": "experiment",
+   "variable": "B",
+   "note": {
+    "id": "lintasan melengkung di medan magnet",
+    "en": ""
+   }
+  },
+  {
+   "node": "bell",
+   "node_kind": "theory",
+   "variable": "Sb",
+   "note": {
+    "id": "|S| ≤ 2 untuk teori lokal",
+    "en": ""
+   }
+  },
+  {
+   "node": "bell",
+   "node_kind": "theory",
+   "variable": "P",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "laser",
+   "node_kind": "experiment",
+   "variable": "nu",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "laser",
+   "node_kind": "experiment",
+   "variable": "E",
+   "note": {
+    "id": "E₂ − E₁ = hν",
+    "en": ""
+   }
+  },
+  {
+   "node": "laser",
+   "node_kind": "experiment",
+   "variable": "lambda",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "semikonduktor",
+   "node_kind": "experiment",
+   "variable": "Egap",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "semikonduktor",
+   "node_kind": "experiment",
+   "variable": "focc",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "semikonduktor",
+   "node_kind": "experiment",
+   "variable": "mu",
+   "note": {
+    "id": "tingkat Fermi",
+    "en": ""
+   }
+  },
+  {
+   "node": "semikonduktor",
+   "node_kind": "experiment",
+   "variable": "T",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "dekoherensi",
+   "node_kind": "theory",
+   "variable": "psi",
+   "note": {
+    "id": "suku silang matriks kerapatan menghilang",
+    "en": ""
+   }
+  },
+  {
+   "node": "dekoherensi",
+   "node_kind": "theory",
+   "variable": "t",
+   "note": {
+    "id": "waktu dekoherensi sangat singkat",
+    "en": ""
+   }
+  },
+  {
+   "node": "lamb",
+   "node_kind": "experiment",
+   "variable": "gfac",
+   "note": {
+    "id": "aₑ = (g − 2)/2 ≈ 0,001 16",
+    "en": ""
+   }
+  },
+  {
+   "node": "lamb",
+   "node_kind": "experiment",
+   "variable": "alpha",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "lamb",
+   "node_kind": "experiment",
+   "variable": "nu",
+   "note": {
+    "id": "pergeseran Lamb ≈ 1057 MHz",
+    "en": ""
+   }
+  },
+  {
+   "node": "standar",
+   "node_kind": "theory",
+   "variable": "alpha",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "standar",
+   "node_kind": "theory",
+   "variable": "hbar",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "standar",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "standar",
+   "node_kind": "theory",
+   "variable": "m",
+   "note": {
+    "id": "massa dari medan Higgs",
+    "en": ""
+   }
+  },
+  {
+   "node": "aspect",
+   "node_kind": "experiment",
+   "variable": "Sb",
+   "note": {
+    "id": "terukur ≈ 2,7 > 2 (Aspect 1982)",
+    "en": ""
+   }
+  },
+  {
+   "node": "komputasi",
+   "node_kind": "theory",
+   "variable": "qb",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "komputasi",
+   "node_kind": "theory",
+   "variable": "psi",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "stm",
+   "node_kind": "experiment",
+   "variable": "Ttun",
+   "note": {
+    "id": "arus turun sekitar 10× per 0,1 nm",
+    "en": ""
+   }
+  },
+  {
+   "node": "stm",
+   "node_kind": "experiment",
+   "variable": "kap",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "stm",
+   "node_kind": "experiment",
+   "variable": "d",
+   "note": {
+    "id": "jarak jarum–permukaan < 1 nm",
+    "en": ""
+   }
+  },
+  {
+   "node": "open",
+   "node_kind": "problem",
+   "variable": "psi",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "open",
+   "node_kind": "problem",
+   "variable": "P",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "hawking",
+   "node_kind": "theory",
+   "variable": "TH",
+   "note": {
+    "id": "T = ħc³/(8πGMk_B)",
+    "en": ""
+   }
+  },
+  {
+   "node": "hawking",
+   "node_kind": "theory",
+   "variable": "Sent",
+   "note": {
+    "id": "S = k_B c³A/(4Għ)",
+    "en": ""
+   }
+  },
+  {
+   "node": "hawking",
+   "node_kind": "theory",
+   "variable": "A",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "hawking",
+   "node_kind": "theory",
+   "variable": "hbar",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "hawking",
+   "node_kind": "theory",
+   "variable": "G",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "hawking",
+   "node_kind": "theory",
+   "variable": "c",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  },
+  {
+   "node": "hawking",
+   "node_kind": "theory",
+   "variable": "kB",
+   "note": {
+    "id": "",
+    "en": ""
+   }
+  }
+ ],
+ "relations": [
+  {
+   "from": "euclid",
+   "to": "gauss",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Geometri jarak dan koordinat",
+    "en": ""
+   }
+  },
+  {
+   "from": "kalkulus",
+   "to": "gauss",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Turunan untuk mengukur kelengkungan",
+    "en": ""
+   }
+  },
+  {
+   "from": "kalkulus",
+   "to": "variasi",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Kalkulus variasi",
+    "en": ""
+   }
+  },
+  {
+   "from": "kalkulus",
+   "to": "newtonmek",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Hukum gerak sebagai persamaan diferensial",
+    "en": ""
+   }
+  },
+  {
+   "from": "gauss",
+   "to": "riemann",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Kelengkungan intrinsik diperumum ke n dimensi",
+    "en": ""
+   }
+  },
+  {
+   "from": "riemann",
+   "to": "tensor",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Metrik sebagai tensor",
+    "en": ""
+   }
+  },
+  {
+   "from": "riemann",
+   "to": "christoffel",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Γ dihitung dari turunan metrik",
+    "en": ""
+   }
+  },
+  {
+   "from": "tensor",
+   "to": "christoffel",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Aturan transformasi tensor",
+    "en": ""
+   }
+  },
+  {
+   "from": "christoffel",
+   "to": "kelengkungan",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Kelengkungan dari turunan kovarian berurutan",
+    "en": ""
+   }
+  },
+  {
+   "from": "kelengkungan",
+   "to": "bianchi",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Identitas pada tensor Riemann",
+    "en": ""
+   }
+  },
+  {
+   "from": "tensor",
+   "to": "kovariansi",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Bahasa hukum yang kovarian",
+    "en": ""
+   }
+  },
+  {
+   "from": "christoffel",
+   "to": "geodesik",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Γ muncul di persamaan geodesik",
+    "en": ""
+   }
+  },
+  {
+   "from": "kelengkungan",
+   "to": "efe",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Rμν dan R di ruas kiri",
+    "en": ""
+   }
+  },
+  {
+   "from": "bianchi",
+   "to": "efe",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Menjamin ruas kiri berdivergensi nol",
+    "en": ""
+   }
+  },
+  {
+   "from": "variasi",
+   "to": "efe",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Aksi Einstein–Hilbert",
+    "en": ""
+   }
+  },
+  {
+   "from": "galileo",
+   "to": "newtonmek",
+   "type": "inherits",
+   "label": {
+    "id": "Inersia dan kerangka inersia",
+    "en": ""
+   }
+  },
+  {
+   "from": "galileo",
+   "to": "massa",
+   "type": "inherits",
+   "label": {
+    "id": "Semua benda jatuh sama cepat",
+    "en": ""
+   }
+  },
+  {
+   "from": "galileo",
+   "to": "rk",
+   "type": "inherits",
+   "label": {
+    "id": "Prinsip relativitas diperluas ke elektromagnetik",
+    "en": ""
+   }
+  },
+  {
+   "from": "newtonmek",
+   "to": "newtongrav",
+   "type": "inherits",
+   "label": {
+    "id": "Gravitasi sebagai gaya dalam F = ma",
+    "en": ""
+   }
+  },
+  {
+   "from": "newtongrav",
+   "to": "poisson",
+   "type": "inherits",
+   "label": {
+    "id": "Dari gaya ke medan potensial",
+    "en": ""
+   }
+  },
+  {
+   "from": "newtongrav",
+   "to": "massa",
+   "type": "inherits",
+   "label": {
+    "id": "Massa muncul di dua tempat berbeda",
+    "en": ""
+   }
+  },
+  {
+   "from": "newtonmek",
+   "to": "mach",
+   "type": "challenges",
+   "label": {
+    "id": "Kritik atas ruang mutlak",
+    "en": ""
+   }
+  },
+  {
+   "from": "massa",
+   "to": "ekuivalensi",
+   "type": "inherits",
+   "label": {
+    "id": "Kebetulan dijadikan prinsip dasar",
+    "en": ""
+   }
+  },
+  {
+   "from": "mach",
+   "to": "kovariansi",
+   "type": "inherits",
+   "label": {
+    "id": "Inspirasi: tidak ada kerangka istimewa",
+    "en": ""
+   }
+  },
+  {
+   "from": "poisson",
+   "to": "efe",
+   "type": "inherits",
+   "label": {
+    "id": "Pola \"operator medan = sumber\"",
+    "en": ""
+   }
+  },
+  {
+   "from": "maxwell",
+   "to": "lorentz",
+   "type": "inherits",
+   "label": {
+    "id": "Simetri tersembunyi persamaan Maxwell",
+    "en": ""
+   }
+  },
+  {
+   "from": "lorentz",
+   "to": "rk",
+   "type": "inherits",
+   "label": {
+    "id": "Transformasi diberi makna baru",
+    "en": ""
+   }
+  },
+  {
+   "from": "rk",
+   "to": "minkowski",
+   "type": "inherits",
+   "label": {
+    "id": "Geometri ruang-waktu datar",
+    "en": ""
+   }
+  },
+  {
+   "from": "rk",
+   "to": "emc2",
+   "type": "inherits",
+   "label": {
+    "id": "Energi dan momentum relativistik",
+    "en": ""
+   }
+  },
+  {
+   "from": "rk",
+   "to": "ekuivalensi",
+   "type": "inherits",
+   "label": {
+    "id": "Relativitas diperluas ke kerangka dipercepat",
+    "en": ""
+   }
+  },
+  {
+   "from": "minkowski",
+   "to": "geodesik",
+   "type": "inherits",
+   "label": {
+    "id": "Garis dunia dan waktu proper",
+    "en": ""
+   }
+  },
+  {
+   "from": "minkowski",
+   "to": "kovariansi",
+   "type": "inherits",
+   "label": {
+    "id": "Ruang-waktu datar siap dilengkungkan",
+    "en": ""
+   }
+  },
+  {
+   "from": "emc2",
+   "to": "energimomentum",
+   "type": "inherits",
+   "label": {
+    "id": "Energi pun menjadi sumber gravitasi",
+    "en": ""
+   }
+  },
+  {
+   "from": "ekuivalensi",
+   "to": "geodesik",
+   "type": "inherits",
+   "label": {
+    "id": "Jatuh bebas adalah gerak alami",
+    "en": ""
+   }
+  },
+  {
+   "from": "ekuivalensi",
+   "to": "kovariansi",
+   "type": "inherits",
+   "label": {
+    "id": "Semua kerangka setara",
+    "en": ""
+   }
+  },
+  {
+   "from": "ekuivalensi",
+   "to": "dilatasi",
+   "type": "inherits",
+   "label": {
+    "id": "Prediksi 1907–1911",
+    "en": ""
+   }
+  },
+  {
+   "from": "kovariansi",
+   "to": "efe",
+   "type": "inherits",
+   "label": {
+    "id": "Persamaan harus berbentuk tensor",
+    "en": ""
+   }
+  },
+  {
+   "from": "energimomentum",
+   "to": "efe",
+   "type": "inherits",
+   "label": {
+    "id": "Ruas kanan: sumber gravitasi",
+    "en": ""
+   }
+  },
+  {
+   "from": "geodesik",
+   "to": "pembelokan",
+   "type": "inherits",
+   "label": {
+    "id": "Lintasan cahaya sebagai geodesik nol",
+    "en": ""
+   }
+  },
+  {
+   "from": "efe",
+   "to": "pembelokan",
+   "type": "inherits",
+   "label": {
+    "id": "Kelengkungan ruang menggandakan nilai pembelokan",
+    "en": ""
+   }
+  },
+  {
+   "from": "efe",
+   "to": "newtonlim",
+   "type": "inherits",
+   "label": {
+    "id": "Pendekatan medan lemah",
+    "en": ""
+   }
+  },
+  {
+   "from": "newtonlim",
+   "to": "newtongrav",
+   "type": "limit_of",
+   "label": {
+    "id": "Newton muncul sebagai kasus khusus",
+    "en": ""
+   }
+  },
+  {
+   "from": "efe",
+   "to": "schwarz",
+   "type": "inherits",
+   "label": {
+    "id": "Solusi eksak pertama",
+    "en": ""
+   }
+  },
+  {
+   "from": "efe",
+   "to": "dilatasi",
+   "type": "inherits",
+   "label": {
+    "id": "Kelengkungan komponen waktu",
+    "en": ""
+   }
+  },
+  {
+   "from": "efe",
+   "to": "kosmologi",
+   "type": "inherits",
+   "label": {
+    "id": "Persamaan diterapkan ke alam semesta",
+    "en": ""
+   }
+  },
+  {
+   "from": "efe",
+   "to": "gelombang",
+   "type": "inherits",
+   "label": {
+    "id": "Solusi linear medan lemah",
+    "en": ""
+   }
+  },
+  {
+   "from": "schwarz",
+   "to": "lubanghitam",
+   "type": "inherits",
+   "label": {
+    "id": "Jari-jari Schwarzschild",
+    "en": ""
+   }
+  },
+  {
+   "from": "kalkulus",
+   "to": "fourier",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Deret dan integral",
+    "en": ""
+   }
+  },
+  {
+   "from": "kalkulus",
+   "to": "hamilton",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Persamaan diferensial gerak",
+    "en": ""
+   }
+  },
+  {
+   "from": "aljabar",
+   "to": "hilbert",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Vektor, matriks, nilai eigen",
+    "en": ""
+   }
+  },
+  {
+   "from": "fourier",
+   "to": "hilbert",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Fungsi sebagai vektor berdimensi tak hingga",
+    "en": ""
+   }
+  },
+  {
+   "from": "fourier",
+   "to": "ketidakpastian",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Paket gelombang: sempit di x berarti lebar di p",
+    "en": ""
+   }
+  },
+  {
+   "from": "aljabar",
+   "to": "matriks",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Perkalian matriks tidak komutatif",
+    "en": ""
+   }
+  },
+  {
+   "from": "hilbert",
+   "to": "formalisme",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Keadaan = vektor, besaran = operator",
+    "en": ""
+   }
+  },
+  {
+   "from": "peluang",
+   "to": "born",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Amplitudo diterjemahkan menjadi peluang",
+    "en": ""
+   }
+  },
+  {
+   "from": "grup",
+   "to": "spin",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Representasi grup SU(2)",
+    "en": ""
+   }
+  },
+  {
+   "from": "grup",
+   "to": "standar",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Simetri gauge",
+    "en": ""
+   }
+  },
+  {
+   "from": "newtonmek",
+   "to": "hamilton",
+   "type": "inherits",
+   "label": {
+    "id": "Mekanika dirumuskan ulang lewat energi",
+    "en": ""
+   }
+  },
+  {
+   "from": "newtonmek",
+   "to": "bohr",
+   "type": "inherits",
+   "label": {
+    "id": "Orbit klasik elektron",
+    "en": ""
+   }
+  },
+  {
+   "from": "hamilton",
+   "to": "matriks",
+   "type": "inherits",
+   "label": {
+    "id": "Pasangan kanonik x dan p",
+    "en": ""
+   }
+  },
+  {
+   "from": "hamilton",
+   "to": "schrodinger",
+   "type": "inherits",
+   "label": {
+    "id": "Hamiltonian menjadi operator energi",
+    "en": ""
+   }
+  },
+  {
+   "from": "optik",
+   "to": "debroglie",
+   "type": "inherits",
+   "label": {
+    "id": "Analogi optik–mekanika",
+    "en": ""
+   }
+  },
+  {
+   "from": "optik",
+   "to": "schrodinger",
+   "type": "inherits",
+   "label": {
+    "id": "Bentuk persamaan gelombang",
+    "en": ""
+   }
+  },
+  {
+   "from": "statfis",
+   "to": "statistik",
+   "type": "inherits",
+   "label": {
+    "id": "Cara menghitung keadaan partikel",
+    "en": ""
+   }
+  },
+  {
+   "from": "maxwell",
+   "to": "bohr",
+   "type": "challenges",
+   "label": {
+    "id": "Elektron mengorbit seharusnya memancar dan jatuh",
+    "en": ""
+   }
+  },
+  {
+   "from": "maxwell",
+   "to": "qed",
+   "type": "inherits",
+   "label": {
+    "id": "Medan elektromagnetik dikuantisasi",
+    "en": ""
+   }
+  },
+  {
+   "from": "planck",
+   "to": "foton",
+   "type": "inherits",
+   "label": {
+    "id": "Kuantum diterapkan pada cahaya itu sendiri",
+    "en": ""
+   }
+  },
+  {
+   "from": "planck",
+   "to": "bohr",
+   "type": "inherits",
+   "label": {
+    "id": "Energi orbit terkuantisasi",
+    "en": ""
+   }
+  },
+  {
+   "from": "foton",
+   "to": "debroglie",
+   "type": "inherits",
+   "label": {
+    "id": "Jika gelombang bisa partikel, partikel bisa gelombang",
+    "en": ""
+   }
+  },
+  {
+   "from": "foton",
+   "to": "statistik",
+   "type": "inherits",
+   "label": {
+    "id": "Statistik Bose untuk foton",
+    "en": ""
+   }
+  },
+  {
+   "from": "bohr",
+   "to": "matriks",
+   "type": "inherits",
+   "label": {
+    "id": "Frekuensi transisi sebagai besaran teramati",
+    "en": ""
+   }
+  },
+  {
+   "from": "hidrogen",
+   "to": "bohr",
+   "type": "limit_of",
+   "label": {
+    "id": "Tingkat energi Bohr direproduksi sebagai kasus khusus",
+    "en": ""
+   }
+  },
+  {
+   "from": "debroglie",
+   "to": "schrodinger",
+   "type": "inherits",
+   "label": {
+    "id": "Persamaan untuk gelombang materi",
+    "en": ""
+   }
+  },
+  {
+   "from": "matriks",
+   "to": "formalisme",
+   "type": "inherits",
+   "label": {
+    "id": "Disatukan oleh Dirac dan von Neumann",
+    "en": ""
+   }
+  },
+  {
+   "from": "schrodinger",
+   "to": "formalisme",
+   "type": "inherits",
+   "label": {
+    "id": "Terbukti setara dengan mekanika matriks",
+    "en": ""
+   }
+  },
+  {
+   "from": "schrodinger",
+   "to": "born",
+   "type": "inherits",
+   "label": {
+    "id": "Apa arti ψ?",
+    "en": ""
+   }
+  },
+  {
+   "from": "schrodinger",
+   "to": "hidrogen",
+   "type": "inherits",
+   "label": {
+    "id": "Solusi atom hidrogen",
+    "en": ""
+   }
+  },
+  {
+   "from": "schrodinger",
+   "to": "terowongan",
+   "type": "inherits",
+   "label": {
+    "id": "ψ menembus penghalang",
+    "en": ""
+   }
+  },
+  {
+   "from": "schrodinger",
+   "to": "dirac",
+   "type": "inherits",
+   "label": {
+    "id": "Diperluas secara relativistik",
+    "en": ""
+   }
+  },
+  {
+   "from": "matriks",
+   "to": "ketidakpastian",
+   "type": "inherits",
+   "label": {
+    "id": "x dan p tidak komutatif",
+    "en": ""
+   }
+  },
+  {
+   "from": "spin",
+   "to": "hidrogen",
+   "type": "inherits",
+   "label": {
+    "id": "Prinsip Pauli mengisi kulit elektron",
+    "en": ""
+   }
+  },
+  {
+   "from": "spin",
+   "to": "dirac",
+   "type": "inherits",
+   "label": {
+    "id": "Spin muncul secara alami",
+    "en": ""
+   }
+  },
+  {
+   "from": "spin",
+   "to": "statistik",
+   "type": "inherits",
+   "label": {
+    "id": "Fermion mematuhi prinsip eksklusi",
+    "en": ""
+   }
+  },
+  {
+   "from": "born",
+   "to": "tafsir",
+   "type": "inherits",
+   "label": {
+    "id": "Peluang dan pengukuran",
+    "en": ""
+   }
+  },
+  {
+   "from": "ketidakpastian",
+   "to": "tafsir",
+   "type": "inherits",
+   "label": {
+    "id": "Komplementaritas Bohr",
+    "en": ""
+   }
+  },
+  {
+   "from": "formalisme",
+   "to": "keterbelitan",
+   "type": "inherits",
+   "label": {
+    "id": "Superposisi keadaan gabungan",
+    "en": ""
+   }
+  },
+  {
+   "from": "formalisme",
+   "to": "tafsir",
+   "type": "inherits",
+   "label": {
+    "id": "Postulat runtuhnya fungsi gelombang",
+    "en": ""
+   }
+  },
+  {
+   "from": "formalisme",
+   "to": "komputasi",
+   "type": "inherits",
+   "label": {
+    "id": "Qubit sebagai vektor di ruang Hilbert",
+    "en": ""
+   }
+  },
+  {
+   "from": "dirac",
+   "to": "qed",
+   "type": "inherits",
+   "label": {
+    "id": "Dasar elektrodinamika kuantum",
+    "en": ""
+   }
+  },
+  {
+   "from": "qed",
+   "to": "standar",
+   "type": "inherits",
+   "label": {
+    "id": "Pola teori medan kuantum gauge",
+    "en": ""
+   }
+  },
+  {
+   "from": "keterbelitan",
+   "to": "bell",
+   "type": "inherits",
+   "label": {
+    "id": "Bisakah variabel tersembunyi lokal menjelaskannya?",
+    "en": ""
+   }
+  },
+  {
+   "from": "keterbelitan",
+   "to": "komputasi",
+   "type": "inherits",
+   "label": {
+    "id": "Keterbelitan sebagai sumber daya",
+    "en": ""
+   }
+  },
+  {
+   "from": "keterbelitan",
+   "to": "dekoherensi",
+   "type": "inherits",
+   "label": {
+    "id": "Keterbelitan dengan lingkungan",
+    "en": ""
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "dekoherensi",
+   "type": "inherits",
+   "label": {
+    "id": "Mengapa dunia tampak klasik",
+    "en": ""
+   }
+  },
+  {
+   "from": "variasi",
+   "to": "hamilton",
+   "type": "math_prerequisite",
+   "label": {
+    "id": "Mekanika analitik Lagrange–Hamilton",
+    "en": ""
+   }
+  },
+  {
+   "from": "rk",
+   "to": "dirac",
+   "type": "inherits",
+   "label": {
+    "id": "Persamaan harus sesuai relativitas khusus",
+    "en": ""
+   }
+  },
+  {
+   "from": "lubanghitam",
+   "to": "hawking",
+   "type": "inherits",
+   "label": {
+    "id": "Cakrawala peristiwa",
+    "en": ""
+   }
+  },
+  {
+   "from": "qed",
+   "to": "hawking",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan kuantum di ruang-waktu lengkung",
+    "en": ""
+   }
+  },
+  {
+   "from": "statfis",
+   "to": "hawking",
+   "type": "inherits",
+   "label": {
+    "id": "Suhu dan entropi lubang hitam",
+    "en": ""
+   }
+  }
+ ],
+ "experiment_theory": [
+  {
+   "experiment": "mm",
+   "theory": "maxwell",
+   "outcome": "tests",
+   "label": {
+    "id": "Kalau cahaya gelombang, apa mediumnya?",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "mm",
+   "theory": "lorentz",
+   "outcome": "motivates",
+   "label": {
+    "id": "Hasil nol harus dijelaskan",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "mm",
+   "theory": "rk",
+   "outcome": "motivates",
+   "label": {
+    "id": "Tidak ada eter; c sama ke segala arah",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "merkurius",
+   "theory": "schwarz",
+   "outcome": "tests",
+   "label": {
+    "id": "Presesi 43″ per abad",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "shapiro",
+   "theory": "schwarz",
+   "outcome": "tests",
+   "label": {
+    "id": "Cahaya terlambat di dekat massa",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "gerhana",
+   "theory": "pembelokan",
+   "outcome": "tests",
+   "label": {
+    "id": "Diuji saat gerhana",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "eht",
+   "theory": "lubanghitam",
+   "outcome": "tests",
+   "label": {
+    "id": "Bayangan cakrawala",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "ligo",
+   "theory": "lubanghitam",
+   "outcome": "tests",
+   "label": {
+    "id": "Sumber: tabrakan lubang hitam",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "poundrebka",
+   "theory": "dilatasi",
+   "outcome": "tests",
+   "label": {
+    "id": "Pergeseran merah di laboratorium",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "gps",
+   "theory": "dilatasi",
+   "outcome": "tests",
+   "label": {
+    "id": "Koreksi sekitar 45 µs/hari",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "hubble",
+   "theory": "kosmologi",
+   "outcome": "tests",
+   "label": {
+    "id": "Galaksi menjauh",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "hulse",
+   "theory": "gelombang",
+   "outcome": "tests",
+   "label": {
+    "id": "Orbit menyusut",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "ligo",
+   "theory": "gelombang",
+   "outcome": "tests",
+   "label": {
+    "id": "Deteksi langsung",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "fotolistrik",
+   "theory": "optik",
+   "outcome": "tests",
+   "label": {
+    "id": "Teori gelombang gagal menjelaskan",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "bendahitam",
+   "theory": "statfis",
+   "outcome": "tests",
+   "label": {
+    "id": "Ekuipartisi meramalkan katastrofe ultraviolet",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "bendahitam",
+   "theory": "maxwell",
+   "outcome": "tests",
+   "label": {
+    "id": "Cahaya sebagai gelombang EM di dalam rongga",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "bendahitam",
+   "theory": "planck",
+   "outcome": "motivates",
+   "label": {
+    "id": "Energi harus berkeping-keping",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "fotolistrik",
+   "theory": "foton",
+   "outcome": "motivates",
+   "label": {
+    "id": "Energi elektron bergantung frekuensi",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "spektrum",
+   "theory": "bohr",
+   "outcome": "motivates",
+   "label": {
+    "id": "Rumus Rydberg harus dijelaskan",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "rutherford",
+   "theory": "bohr",
+   "outcome": "motivates",
+   "label": {
+    "id": "Atom berinti kecil dan padat",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "compton",
+   "theory": "foton",
+   "outcome": "tests",
+   "label": {
+    "id": "Foton membawa momentum",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "laser",
+   "theory": "foton",
+   "outcome": "tests",
+   "label": {
+    "id": "Emisi terstimulasi (Einstein 1917)",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "sterngerlach",
+   "theory": "spin",
+   "outcome": "motivates",
+   "label": {
+    "id": "Berkas atom terbelah dua",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "davisson",
+   "theory": "debroglie",
+   "outcome": "tests",
+   "label": {
+    "id": "Diuji dengan difraksi elektron",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "positron",
+   "theory": "dirac",
+   "outcome": "tests",
+   "label": {
+    "id": "Antimateri diramalkan",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "lamb",
+   "theory": "qed",
+   "outcome": "tests",
+   "label": {
+    "id": "Koreksi kecil terukur sangat teliti",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "aspect",
+   "theory": "bell",
+   "outcome": "tests",
+   "label": {
+    "id": "Ketidaksamaan Bell dilanggar",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "stm",
+   "theory": "terowongan",
+   "outcome": "tests",
+   "label": {
+    "id": "Arus terowongan memetakan atom",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "semikonduktor",
+   "theory": "statistik",
+   "outcome": "tests",
+   "label": {
+    "id": "Elektron sebagai fermion dalam logam",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "semikonduktor",
+   "theory": "hidrogen",
+   "outcome": "tests",
+   "label": {
+    "id": "Teori pita energi (Bloch 1928)",
+    "en": ""
+   }
+  },
+  {
+   "experiment": "laser",
+   "theory": "hidrogen",
+   "outcome": "tests",
+   "label": {
+    "id": "Tingkat energi diskret",
+    "en": ""
+   }
+  }
+ ],
+ "problem_theory": [
+  {
+   "problem": "qg",
+   "theory": "efe",
+   "role": "involves",
+   "label": {
+    "id": "Belum menyatu dengan kuantum",
+    "en": ""
+   }
+  },
+  {
+   "problem": "open",
+   "theory": "dekoherensi",
+   "role": "involves",
+   "label": {
+    "id": "Masalah pengukuran belum tuntas",
+    "en": ""
+   }
+  },
+  {
+   "problem": "qg",
+   "theory": "hawking",
+   "role": "involves",
+   "label": {
+    "id": "Paradoks informasi",
+    "en": ""
+   }
+  },
+  {
+   "problem": "qg",
+   "theory": "standar",
+   "role": "involves",
+   "label": {
+    "id": "Gravitasi belum termasuk",
+    "en": ""
+   }
+  }
+ ],
+ "skipped_edges": [
+  {
+   "from": "laser",
+   "to": "ligo",
+   "label": "Interferometer laser presisi",
+   "reason": "experiment->experiment tidak punya tabel relasi"
+  },
+  {
+   "from": "open",
+   "to": "qg",
+   "label": "Mungkin saling terkait",
+   "reason": "problem->problem tidak punya tabel relasi"
+  }
+ ]
+}

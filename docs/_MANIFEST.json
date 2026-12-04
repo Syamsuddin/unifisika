@@ -1,0 +1,2162 @@
+{
+  "app": {
+    "name": "UNIFISIKA",
+    "description": "Sistem informasi teori fisika berbasis web: graf pengetahuan teori, tokoh, variabel, eksperimen dengan banyak view dan alat analisis gap menuju Theory of Everything.",
+    "type": "greenfield",
+    "tagline": {
+      "id": "Atlas teori fisika dan ukuran jaraknya menuju Theory of Everything.",
+      "en": "An atlas of physics theories and their distance to a Theory of Everything."
+    },
+    "previous_names": [
+      "TOEVIEW"
+    ]
+  },
+  "confirmed_at": "2026-12-04T16:48:00+08:00",
+  "requirements": {
+    "goal": "Memetakan seluruh teori fisika sebagai satu graf pengetahuan bersumber, dengan relativitas umum dan mekanika kuantum sebagai dua pilar head to head, untuk melacak dan menganalisis gap menuju ToE.",
+    "success_metric": "Persentase klaim berstatus verified dan bersumber (target fase 1: 100% dari 87 konsep awal untuk locale id).",
+    "features": [
+      {
+        "id": "F-01",
+        "name": "Data graf inti dan kartu teori",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-02",
+        "name": "Peta relasi",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-03",
+        "name": "Garis waktu",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-04",
+        "name": "Jelajah tokoh dan foto",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-05",
+        "name": "Panel admin",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-06",
+        "name": "Head to head",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-07",
+        "name": "Variabel dan matriks",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-08",
+        "name": "Kubus konstanta",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-09",
+        "name": "Pohon penyatuan",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-10",
+        "name": "Peta rezim",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-11",
+        "name": "Papan frontier",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-12",
+        "name": "Pemeriksa konflik",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-13",
+        "name": "Kartu skor kandidat",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-14",
+        "name": "Pelacak jalur",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-15",
+        "name": "Pengisian AI lewat API",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-16",
+        "name": "Impor dan ekspor JSON",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-17",
+        "name": "Usulan pengguna dan tinjauan",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-18",
+        "name": "Tanya graf",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-19",
+        "name": "Akun dan login",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-20",
+        "name": "Dwibahasa",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-21",
+        "name": "Asal-usul, sumber, riwayat",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-22",
+        "name": "Indeks ToE",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-23",
+        "name": "API baca publik v1",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-24",
+        "name": "Server MCP (alat untuk asisten AI)",
+        "priority": "mvp"
+      },
+      {
+        "id": "F-25",
+        "name": "Graf 3D",
+        "priority": "mvp"
+      }
+    ],
+    "out_of_scope": [
+      "Aplikasi mobile native",
+      "Perhitungan atau simulasi fisika numerik",
+      "Forum diskusi atau komentar publik",
+      "Bahasa ketiga selain id dan en",
+      "Penilaian kebenaran kandidat ToE oleh sistem (sistem hanya mencatat skor bersumber)",
+      "Database graf terpisah (Neo4j dan sejenisnya)",
+      "Penyimpanan berkas di cloud object storage",
+      "API tulis, kunci API, dan akun mesin (API v1 hanya baca, tanpa kunci)",
+      "Pencarian semantik atau embedding; jawaban prosa buatan AI dari API"
+    ],
+    "roles": [
+      {
+        "name": "pengunjung",
+        "can": [
+          "melihat semua view publik dan kartu",
+          "memakai pelacak jalur dan tanya graf"
+        ],
+        "cannot": [
+          "mengusulkan",
+          "mengubah data"
+        ]
+      },
+      {
+        "name": "pengguna",
+        "can": [
+          "semua hak pengunjung",
+          "mengusulkan koreksi, teori, kandidat",
+          "mengelola profil"
+        ],
+        "cannot": [
+          "mengesahkan",
+          "mengubah data langsung"
+        ]
+      },
+      {
+        "name": "kurator",
+        "can": [
+          "semua hak pengguna",
+          "meninjau, mengesahkan, menolak usulan"
+        ],
+        "cannot": [
+          "mengelola pengguna",
+          "menjalankan batch AI",
+          "impor/ekspor"
+        ]
+      },
+      {
+        "name": "admin",
+        "can": [
+          "semua hak kurator",
+          "CRUD semua entitas",
+          "menjalankan batch AI",
+          "impor/ekspor",
+          "mengubah peran",
+          "mengembalikan revisi"
+        ],
+        "cannot": []
+      }
+    ],
+    "processes": [
+      {
+        "name": "Jelajah",
+        "happy_path": "Buka view -> klik simpul -> modal kartu teori -> lompat ke relasi/variabel/tokoh",
+        "failure": "graf.json gagal dimuat -> state gagal dengan tombol coba lagi"
+      },
+      {
+        "name": "Kurasi",
+        "happy_path": "Batch AI / impor JSON / usulan pengguna -> proposals(pending) -> kurator membandingkan -> sahkan -> data terbit + claims + revisions",
+        "failure": "Usulan tanpa sumber tidak bisa disahkan sebagai verified; payload tidak valid ditolak saat pratinjau"
+      },
+      {
+        "name": "Analisis",
+        "happy_path": "Pilih alat (rezim, konflik, kandidat, jalur, tanya) -> hasil + simpul tersorot",
+        "failure": "Tidak ada jalur / pertanyaan tidak terpetakan -> pesan kosong yang jelas, tanpa jawaban karangan"
+      }
+    ],
+    "entities": [
+      {
+        "name": "users",
+        "key_attrs": [
+          "name, email, password, role, locale"
+        ],
+        "relations": [
+          "—"
+        ]
+      },
+      {
+        "name": "social_accounts",
+        "key_attrs": [
+          "provider, provider_id"
+        ],
+        "relations": [
+          "users"
+        ]
+      },
+      {
+        "name": "branches",
+        "key_attrs": [
+          "slug, name{id,en}, order, weight"
+        ],
+        "relations": [
+          "—"
+        ]
+      },
+      {
+        "name": "theories",
+        "key_attrs": [
+          "slug, name{}, summary{}, problem{}, idea{}, gap{}, year_label, year_sort, evidence_status, is_candidate, is_framework_root"
+        ],
+        "relations": [
+          "branches"
+        ]
+      },
+      {
+        "name": "relations",
+        "key_attrs": [
+          "type, label{}, basis"
+        ],
+        "relations": [
+          "theories (from, to)"
+        ]
+      },
+      {
+        "name": "people",
+        "key_attrs": [
+          "slug, name, born, died, country, bio{}"
+        ],
+        "relations": [
+          "media (foto)"
+        ]
+      },
+      {
+        "name": "theory_person",
+        "key_attrs": [
+          "role"
+        ],
+        "relations": [
+          "theories, people"
+        ]
+      },
+      {
+        "name": "media",
+        "key_attrs": [
+          "path, license, attribution, source_url"
+        ],
+        "relations": [
+          "—"
+        ]
+      },
+      {
+        "name": "equations",
+        "key_attrs": [
+          "name{}, latex, note{}"
+        ],
+        "relations": [
+          "theories"
+        ]
+      },
+      {
+        "name": "variables",
+        "key_attrs": [
+          "slug, symbol, name{}, unit, dimension, value, kind, is_generic, evolution{}"
+        ],
+        "relations": [
+          "—"
+        ]
+      },
+      {
+        "name": "theory_variable",
+        "key_attrs": [
+          "note{}"
+        ],
+        "relations": [
+          "theories, variables"
+        ]
+      },
+      {
+        "name": "experiments",
+        "key_attrs": [
+          "slug, name{}, year, result{}, precision"
+        ],
+        "relations": [
+          "—"
+        ]
+      },
+      {
+        "name": "experiment_theory",
+        "key_attrs": [
+          "outcome (menguji / membantah)"
+        ],
+        "relations": [
+          "experiments, theories"
+        ]
+      },
+      {
+        "name": "regimes",
+        "key_attrs": [
+          "axis, min_exp, max_exp, tested"
+        ],
+        "relations": [
+          "theories"
+        ]
+      },
+      {
+        "name": "open_problems",
+        "key_attrs": [
+          "slug, name{}, description{}, severity"
+        ],
+        "relations": [
+          "—"
+        ]
+      },
+      {
+        "name": "problem_theory",
+        "key_attrs": [
+          "—"
+        ],
+        "relations": [
+          "open_problems, theories"
+        ]
+      },
+      {
+        "name": "criteria",
+        "key_attrs": [
+          "code, name{}, layer, scale, order"
+        ],
+        "relations": [
+          "open_problems"
+        ]
+      },
+      {
+        "name": "candidate_scores",
+        "key_attrs": [
+          "achievement (0–1), basis (klaim penulis / dikonfirmasi pihak lain / dikonfirmasi eksperimen)"
+        ],
+        "relations": [
+          "theories, criteria, sources"
+        ]
+      },
+      {
+        "name": "sources",
+        "key_attrs": [
+          "title, authors, year, url"
+        ],
+        "relations": [
+          "—"
+        ]
+      },
+      {
+        "name": "claims",
+        "key_attrs": [
+          "entitas, kolom, locale, origin (ai / web / admin / user), confidence, review_status"
+        ],
+        "relations": [
+          "sources, users"
+        ]
+      },
+      {
+        "name": "revisions",
+        "key_attrs": [
+          "entitas, before, after"
+        ],
+        "relations": [
+          "users"
+        ]
+      },
+      {
+        "name": "proposals",
+        "key_attrs": [
+          "entitas, payload, status, note"
+        ],
+        "relations": [
+          "users, intake_batches"
+        ]
+      },
+      {
+        "name": "intake_batches",
+        "key_attrs": [
+          "type (ai / json), provider, model, status, stats"
+        ],
+        "relations": [
+          "users"
+        ]
+      }
+    ],
+    "sensitive_data": [
+      "users.email",
+      "users.password (hash)",
+      "social_accounts.provider_id",
+      "LLM_API_KEY dan GOOGLE_CLIENT_SECRET di .env",
+      "media.license dan media.attribution wajib"
+    ],
+    "stack": {
+      "backend": "Laravel",
+      "frontend": "Vue 3 + Inertia",
+      "db": "MySQL 8",
+      "versions": {
+        "php": ">=8.3",
+        "laravel": "stabil terbaru saat inisialisasi [ASUMSI]",
+        "vue": "3.x",
+        "mysql": "8.x",
+        "node": ">=20",
+        "3d-force-graph": "stabil terbaru saat dipasang; kunci di lock"
+      },
+      "forbidden": [
+        "jQuery",
+        "database graf terpisah",
+        "pustaka komponen UI (Bootstrap, Vuetify, shadcn, dll.)",
+        "SPA terpisah; API tulis publik (API publik hanya baca)",
+        "penyimpanan terjemahan di tabel terpisah"
+      ],
+      "framework": {
+        "backend": "laravel",
+        "frontend": "vue-inertia"
+      }
+    },
+    "ui": {
+      "enabled": true,
+      "anchor": "Gaya peta fisika yang sudah ada (Peta Fisika Modern): kertas terang, Newsreader + Inter, warna per kategori, terang dan gelap"
+    },
+    "split": {
+      "enabled": false,
+      "role": "",
+      "contract_path": "",
+      "contract_version": ""
+    },
+    "architecture": {
+      "pattern": "Monolit modular Laravel + Inertia; controller tipis, logika di Service/Action; graf dikirim sekali sebagai JSON ber-cache",
+      "integrations": [
+        "API model bahasa via antarmuka LlmClient (driver dari .env, awal: Claude API)",
+        "Google OAuth (Laravel Socialite)",
+        "Penelusuran web oleh agen AI [TERBUKA: layanan]",
+        "Server MCP (paket mcp/, berjalan di sisi pemakai) memanggil API baca v1"
+      ]
+    },
+    "environment": {
+      "os": "Ubuntu LTS",
+      "services": [
+        "Nginx",
+        "PHP-FPM",
+        "MySQL 8",
+        "queue worker (driver database)"
+      ],
+      "commands": {}
+    },
+    "testing": "Feature test alur kurasi, hak akses, impor; unit test layanan graf dan analisis",
+    "security": [
+      "validasi semua input via FormRequest",
+      "otorisasi per peran via Policy/Gate",
+      "rahasia hanya di .env",
+      "rate limit pada usulan, tanya graf, login"
+    ],
+    "acceptance": "Kriteria terima per fitur di 23 + tes hijau",
+    "definition_of_done": "Kriteria terima terpenuhi, tes hijau, tanpa regresi, teks dua bahasa, tidak melampaui Peta Rancangan",
+    "change_policy": {
+      "git": "branch per fitur, dilarang commit langsung ke main",
+      "irreversible_ops": [
+        "migrasi destruktif",
+        "hapus data",
+        "impor yang menimpa",
+        "mengembalikan revisi",
+        "rilis"
+      ],
+      "release_steps": [
+        "tes hijau",
+        "backup DB",
+        "migrasi",
+        "build aset",
+        "deploy",
+        "smoke test"
+      ]
+    },
+    "blueprint_map": {
+      "budget": {
+        "Menu": 9,
+        "Submenu": 29,
+        "Halaman": 47,
+        "Rute": 111,
+        "Tabel": 23,
+        "Peran": 4,
+        "Baris tanpa asal": 0
+      },
+      "features": {
+        "F-01": "Data graf inti dan kartu teori",
+        "F-02": "Peta relasi",
+        "F-03": "Garis waktu",
+        "F-04": "Jelajah tokoh dan foto",
+        "F-05": "Panel admin",
+        "F-06": "Head to head",
+        "F-07": "Variabel dan matriks",
+        "F-08": "Kubus konstanta",
+        "F-09": "Pohon penyatuan",
+        "F-10": "Peta rezim",
+        "F-11": "Papan frontier",
+        "F-12": "Pemeriksa konflik",
+        "F-13": "Kartu skor kandidat",
+        "F-14": "Pelacak jalur",
+        "F-15": "Pengisian AI lewat API",
+        "F-16": "Impor dan ekspor JSON",
+        "F-17": "Usulan pengguna dan tinjauan",
+        "F-18": "Tanya graf",
+        "F-19": "Akun dan login",
+        "F-20": "Dwibahasa",
+        "F-21": "Asal-usul, sumber, riwayat",
+        "F-22": "Indeks ToE",
+        "F-23": "API baca publik v1",
+        "F-24": "Server MCP (alat untuk asisten AI)",
+        "F-25": "Graf 3D"
+      },
+      "menus": [
+        [
+          "Publik",
+          "Beranda (Head to head)",
+          "",
+          "F-06"
+        ],
+        [
+          "Publik",
+          "Jelajah",
+          "Peta relasi",
+          "F-02"
+        ],
+        [
+          "Publik",
+          "Jelajah",
+          "Graf 3D",
+          "F-25"
+        ],
+        [
+          "Publik",
+          "Jelajah",
+          "Garis waktu",
+          "F-03"
+        ],
+        [
+          "Publik",
+          "Jelajah",
+          "Pohon penyatuan",
+          "F-09"
+        ],
+        [
+          "Publik",
+          "Jelajah",
+          "Tokoh",
+          "F-04"
+        ],
+        [
+          "Publik",
+          "Variabel",
+          "Matriks variabel",
+          "F-07"
+        ],
+        [
+          "Publik",
+          "Variabel",
+          "Kubus konstanta",
+          "F-08"
+        ],
+        [
+          "Publik",
+          "Analisis",
+          "Peta rezim",
+          "F-10"
+        ],
+        [
+          "Publik",
+          "Analisis",
+          "Frontier",
+          "F-11"
+        ],
+        [
+          "Publik",
+          "Analisis",
+          "Konflik",
+          "F-12"
+        ],
+        [
+          "Publik",
+          "Analisis",
+          "Kandidat ToE",
+          "F-13"
+        ],
+        [
+          "Publik",
+          "Analisis",
+          "Pelacak jalur",
+          "F-14"
+        ],
+        [
+          "Publik",
+          "Analisis",
+          "Tanya graf",
+          "F-18"
+        ],
+        [
+          "Publik",
+          "Pengalih bahasa ID / EN",
+          "",
+          "F-20"
+        ],
+        [
+          "Publik",
+          "Masuk / Daftar",
+          "",
+          "F-19"
+        ],
+        [
+          "Pengguna",
+          "Akun",
+          "Usulan saya",
+          "F-17"
+        ],
+        [
+          "Pengguna",
+          "Akun",
+          "Profil",
+          "F-19"
+        ],
+        [
+          "Kurator",
+          "Kurasi",
+          "Tinjauan",
+          "F-17"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Dasbor",
+          "F-05"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Teori",
+          "F-05"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Tokoh",
+          "F-05"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Variabel",
+          "F-05"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Eksperimen",
+          "F-05"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Masalah terbuka",
+          "F-11"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Kandidat",
+          "F-13"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Sumber",
+          "F-21"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Media",
+          "F-04"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Pengisian AI",
+          "F-15"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Impor / Ekspor",
+          "F-16"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Pengguna",
+          "F-05"
+        ],
+        [
+          "Admin",
+          "Admin",
+          "Riwayat",
+          "F-21"
+        ]
+      ],
+      "pages": [
+        [
+          "Head to head",
+          "dasbor",
+          "Beranda",
+          "F-06"
+        ],
+        [
+          "Peta relasi",
+          "dasbor",
+          "Jelajah",
+          "F-02"
+        ],
+        [
+          "Graf 3D",
+          "dasbor",
+          "Jelajah",
+          "F-25"
+        ],
+        [
+          "Garis waktu",
+          "dasbor",
+          "Jelajah",
+          "F-03"
+        ],
+        [
+          "Pohon penyatuan",
+          "dasbor",
+          "Jelajah",
+          "F-09"
+        ],
+        [
+          "Tokoh: daftar",
+          "daftar",
+          "Jelajah",
+          "F-04"
+        ],
+        [
+          "Tokoh: detail",
+          "detail",
+          "Jelajah",
+          "F-04"
+        ],
+        [
+          "Teori: detail (kartu penuh; juga tampil sebagai modal)",
+          "detail",
+          "semua view",
+          "F-01"
+        ],
+        [
+          "Matriks variabel",
+          "dasbor",
+          "Variabel",
+          "F-07"
+        ],
+        [
+          "Variabel: detail",
+          "detail",
+          "Variabel",
+          "F-07"
+        ],
+        [
+          "Kubus konstanta",
+          "dasbor",
+          "Variabel",
+          "F-08"
+        ],
+        [
+          "Peta rezim",
+          "dasbor",
+          "Analisis",
+          "F-10"
+        ],
+        [
+          "Frontier: daftar",
+          "daftar",
+          "Analisis",
+          "F-11"
+        ],
+        [
+          "Masalah terbuka: detail",
+          "detail",
+          "Analisis",
+          "F-11"
+        ],
+        [
+          "Konflik",
+          "daftar",
+          "Analisis",
+          "F-12"
+        ],
+        [
+          "Kandidat: perbandingan",
+          "daftar",
+          "Analisis",
+          "F-13"
+        ],
+        [
+          "Kandidat: detail skor",
+          "detail",
+          "Analisis",
+          "F-13"
+        ],
+        [
+          "Pelacak jalur",
+          "dasbor",
+          "Analisis",
+          "F-14"
+        ],
+        [
+          "Tanya graf",
+          "formulir",
+          "Analisis",
+          "F-18"
+        ],
+        [
+          "Masuk",
+          "autentikasi",
+          "Masuk / Daftar",
+          "F-19"
+        ],
+        [
+          "Daftar",
+          "autentikasi",
+          "Masuk / Daftar",
+          "F-19"
+        ],
+        [
+          "Lupa dan reset sandi",
+          "autentikasi",
+          "Masuk / Daftar",
+          "F-19"
+        ],
+        [
+          "Verifikasi email",
+          "autentikasi",
+          "Masuk / Daftar",
+          "F-19"
+        ],
+        [
+          "Usulan saya",
+          "daftar",
+          "Akun",
+          "F-17"
+        ],
+        [
+          "Form usulan",
+          "formulir",
+          "Akun",
+          "F-17"
+        ],
+        [
+          "Profil",
+          "formulir",
+          "Akun",
+          "F-19"
+        ],
+        [
+          "Tinjauan: antrean",
+          "daftar",
+          "Kurasi",
+          "F-17"
+        ],
+        [
+          "Tinjauan: detail (banding, sahkan, tolak)",
+          "detail",
+          "Kurasi",
+          "F-17"
+        ],
+        [
+          "Admin: dasbor",
+          "dasbor",
+          "Admin",
+          "F-05"
+        ],
+        [
+          "Admin teori: daftar",
+          "daftar",
+          "Admin",
+          "F-05"
+        ],
+        [
+          "Admin teori: form (tab relasi, variabel, persamaan, rezim, tokoh)",
+          "formulir",
+          "Admin",
+          "F-05"
+        ],
+        [
+          "Admin tokoh: daftar",
+          "daftar",
+          "Admin",
+          "F-05"
+        ],
+        [
+          "Admin tokoh: form",
+          "formulir",
+          "Admin",
+          "F-05"
+        ],
+        [
+          "Admin variabel: daftar",
+          "daftar",
+          "Admin",
+          "F-05"
+        ],
+        [
+          "Admin variabel: form",
+          "formulir",
+          "Admin",
+          "F-05"
+        ],
+        [
+          "Admin eksperimen: daftar",
+          "daftar",
+          "Admin",
+          "F-05"
+        ],
+        [
+          "Admin eksperimen: form",
+          "formulir",
+          "Admin",
+          "F-05"
+        ],
+        [
+          "Admin masalah terbuka: daftar",
+          "daftar",
+          "Admin",
+          "F-11"
+        ],
+        [
+          "Admin masalah terbuka: form",
+          "formulir",
+          "Admin",
+          "F-11"
+        ],
+        [
+          "Admin kandidat: daftar",
+          "daftar",
+          "Admin",
+          "F-13"
+        ],
+        [
+          "Admin kandidat: form skor",
+          "formulir",
+          "Admin",
+          "F-13"
+        ],
+        [
+          "Admin sumber (daftar + dialog)",
+          "daftar",
+          "Admin",
+          "F-21"
+        ],
+        [
+          "Admin media (unggah, lisensi)",
+          "daftar",
+          "Admin",
+          "F-04"
+        ],
+        [
+          "Pengisian AI (jalankan, riwayat batch)",
+          "daftar",
+          "Admin",
+          "F-15"
+        ],
+        [
+          "Impor / Ekspor (pratinjau, konfirmasi)",
+          "formulir",
+          "Admin",
+          "F-16"
+        ],
+        [
+          "Admin pengguna (ubah peran)",
+          "daftar",
+          "Admin",
+          "F-05"
+        ],
+        [
+          "Riwayat perubahan",
+          "daftar",
+          "Admin",
+          "F-21"
+        ]
+      ],
+      "routes": [
+        [
+          "GET",
+          "/",
+          "Head to head",
+          "publik",
+          "F-06"
+        ],
+        [
+          "GET",
+          "/peta",
+          "Peta relasi",
+          "publik",
+          "F-02"
+        ],
+        [
+          "GET",
+          "/graf-3d",
+          "Graf 3D",
+          "publik",
+          "F-25"
+        ],
+        [
+          "GET",
+          "/waktu",
+          "Garis waktu",
+          "publik",
+          "F-03"
+        ],
+        [
+          "GET",
+          "/penyatuan",
+          "Pohon penyatuan",
+          "publik",
+          "F-09"
+        ],
+        [
+          "GET",
+          "/tokoh",
+          "Tokoh: daftar",
+          "publik",
+          "F-04"
+        ],
+        [
+          "GET",
+          "/tokoh/{slug}",
+          "Tokoh: detail",
+          "publik",
+          "F-04"
+        ],
+        [
+          "GET",
+          "/teori/{slug}",
+          "Teori: detail",
+          "publik",
+          "F-01"
+        ],
+        [
+          "GET",
+          "/variabel",
+          "Matriks variabel",
+          "publik",
+          "F-07"
+        ],
+        [
+          "GET",
+          "/variabel/{slug}",
+          "Variabel: detail",
+          "publik",
+          "F-07"
+        ],
+        [
+          "GET",
+          "/konstanta",
+          "Kubus konstanta",
+          "publik",
+          "F-08"
+        ],
+        [
+          "GET",
+          "/rezim",
+          "Peta rezim",
+          "publik",
+          "F-10"
+        ],
+        [
+          "GET",
+          "/frontier",
+          "Frontier: daftar",
+          "publik",
+          "F-11"
+        ],
+        [
+          "GET",
+          "/frontier/{slug}",
+          "Masalah terbuka: detail",
+          "publik",
+          "F-11"
+        ],
+        [
+          "GET",
+          "/konflik",
+          "Konflik",
+          "publik",
+          "F-12"
+        ],
+        [
+          "GET",
+          "/kandidat",
+          "Kandidat: perbandingan",
+          "publik",
+          "F-13"
+        ],
+        [
+          "GET",
+          "/kandidat/{slug}",
+          "Kandidat: detail skor",
+          "publik",
+          "F-13"
+        ],
+        [
+          "GET",
+          "/jalur",
+          "Pelacak jalur",
+          "publik",
+          "F-14"
+        ],
+        [
+          "GET",
+          "/tanya",
+          "Tanya graf",
+          "publik",
+          "F-18"
+        ],
+        [
+          "GET",
+          "/graf.json",
+          "Data graf untuk semua view",
+          "publik",
+          "F-01"
+        ],
+        [
+          "POST",
+          "/jalur",
+          "Hitung jalur antara dua teori atau jalur variabel",
+          "publik",
+          "F-14"
+        ],
+        [
+          "POST",
+          "/tanya",
+          "Kirim pertanyaan ke tanya graf",
+          "publik (dibatasi laju)",
+          "F-18"
+        ],
+        [
+          "POST",
+          "/bahasa",
+          "Ganti bahasa antarmuka",
+          "publik",
+          "F-20"
+        ],
+        [
+          "GET",
+          "/api/v1/rumpun",
+          "API: daftar rumpun + jumlah teori",
+          "publik (dibatasi laju)",
+          "F-23"
+        ],
+        [
+          "GET",
+          "/api/v1/teori",
+          "API: daftar teori (saring rumpun, status, pilar, kategori, q)",
+          "publik (dibatasi laju)",
+          "F-23"
+        ],
+        [
+          "GET",
+          "/api/v1/teori/{slug}",
+          "API: satu teori lengkap + klaim + sumber",
+          "publik (dibatasi laju)",
+          "F-23"
+        ],
+        [
+          "GET",
+          "/api/v1/teori/{slug}/relasi",
+          "API: relasi satu teori",
+          "publik (dibatasi laju)",
+          "F-23"
+        ],
+        [
+          "GET",
+          "/api/v1/variabel/{slug}",
+          "API: satu variabel + teori pemakai",
+          "publik (dibatasi laju)",
+          "F-23"
+        ],
+        [
+          "GET",
+          "/api/v1/masalah",
+          "API: masalah terbuka + teori terkait",
+          "publik (dibatasi laju)",
+          "F-23"
+        ],
+        [
+          "GET",
+          "/api/v1/jalur",
+          "API: jalur antara dua teori",
+          "publik (dibatasi laju)",
+          "F-23"
+        ],
+        [
+          "GET",
+          "/api/v1/indeks",
+          "API: Indeks ToE (himpunan, profil; tanpa himpunan = garis dasar)",
+          "publik (dibatasi laju)",
+          "F-23"
+        ],
+        [
+          "GET",
+          "/masuk",
+          "Masuk",
+          "publik",
+          "F-19"
+        ],
+        [
+          "POST",
+          "/masuk",
+          "Proses masuk",
+          "publik",
+          "F-19"
+        ],
+        [
+          "GET",
+          "/daftar",
+          "Daftar",
+          "publik",
+          "F-19"
+        ],
+        [
+          "POST",
+          "/daftar",
+          "Proses daftar",
+          "publik",
+          "F-19"
+        ],
+        [
+          "POST",
+          "/keluar",
+          "Keluar",
+          "pengguna",
+          "F-19"
+        ],
+        [
+          "GET",
+          "/masuk/google",
+          "Alihkan ke Google",
+          "publik",
+          "F-19"
+        ],
+        [
+          "GET",
+          "/masuk/google/callback",
+          "Kembali dari Google",
+          "publik",
+          "F-19"
+        ],
+        [
+          "GET",
+          "/sandi/lupa",
+          "Lupa sandi",
+          "publik",
+          "F-19"
+        ],
+        [
+          "POST",
+          "/sandi/lupa",
+          "Kirim tautan reset",
+          "publik",
+          "F-19"
+        ],
+        [
+          "GET",
+          "/sandi/reset/{token}",
+          "Form reset",
+          "publik",
+          "F-19"
+        ],
+        [
+          "POST",
+          "/sandi/reset",
+          "Simpan sandi baru",
+          "publik",
+          "F-19"
+        ],
+        [
+          "GET",
+          "/email/verifikasi",
+          "Verifikasi email",
+          "pengguna",
+          "F-19"
+        ],
+        [
+          "GET",
+          "/email/verifikasi/{id}/{hash}",
+          "Konfirmasi email",
+          "pengguna",
+          "F-19"
+        ],
+        [
+          "POST",
+          "/email/verifikasi/kirim",
+          "Kirim ulang verifikasi",
+          "pengguna",
+          "F-19"
+        ],
+        [
+          "GET",
+          "/akun/usulan",
+          "Usulan saya",
+          "pengguna",
+          "F-17"
+        ],
+        [
+          "GET",
+          "/akun/usulan/buat",
+          "Form usulan",
+          "pengguna",
+          "F-17"
+        ],
+        [
+          "POST",
+          "/akun/usulan",
+          "Simpan usulan",
+          "pengguna",
+          "F-17"
+        ],
+        [
+          "GET",
+          "/akun/profil",
+          "Profil",
+          "pengguna",
+          "F-19"
+        ],
+        [
+          "PATCH",
+          "/akun/profil",
+          "Simpan profil",
+          "pengguna",
+          "F-19"
+        ],
+        [
+          "GET",
+          "/kurasi/tinjauan",
+          "Tinjauan: antrean",
+          "kurator, admin",
+          "F-17"
+        ],
+        [
+          "GET",
+          "/kurasi/tinjauan/{id}",
+          "Tinjauan: detail",
+          "kurator, admin",
+          "F-17"
+        ],
+        [
+          "POST",
+          "/kurasi/tinjauan/{id}/sahkan",
+          "Sahkan",
+          "kurator, admin",
+          "F-17"
+        ],
+        [
+          "POST",
+          "/kurasi/tinjauan/{id}/tolak",
+          "Tolak",
+          "kurator, admin",
+          "F-17"
+        ],
+        [
+          "GET",
+          "/admin",
+          "Admin: dasbor",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/teori",
+          "Admin teori: daftar",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/teori/buat",
+          "Admin teori: form baru",
+          "admin",
+          "F-05"
+        ],
+        [
+          "POST",
+          "/admin/teori",
+          "Admin teori: simpan",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/teori/{id}/ubah",
+          "Admin teori: form ubah",
+          "admin",
+          "F-05"
+        ],
+        [
+          "PUT",
+          "/admin/teori/{id}",
+          "Admin teori: perbarui",
+          "admin",
+          "F-05"
+        ],
+        [
+          "DELETE",
+          "/admin/teori/{id}",
+          "Admin teori: hapus",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/tokoh",
+          "Admin tokoh: daftar",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/tokoh/buat",
+          "Admin tokoh: form baru",
+          "admin",
+          "F-05"
+        ],
+        [
+          "POST",
+          "/admin/tokoh",
+          "Admin tokoh: simpan",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/tokoh/{id}/ubah",
+          "Admin tokoh: form ubah",
+          "admin",
+          "F-05"
+        ],
+        [
+          "PUT",
+          "/admin/tokoh/{id}",
+          "Admin tokoh: perbarui",
+          "admin",
+          "F-05"
+        ],
+        [
+          "DELETE",
+          "/admin/tokoh/{id}",
+          "Admin tokoh: hapus",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/variabel",
+          "Admin variabel: daftar",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/variabel/buat",
+          "Admin variabel: form baru",
+          "admin",
+          "F-05"
+        ],
+        [
+          "POST",
+          "/admin/variabel",
+          "Admin variabel: simpan",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/variabel/{id}/ubah",
+          "Admin variabel: form ubah",
+          "admin",
+          "F-05"
+        ],
+        [
+          "PUT",
+          "/admin/variabel/{id}",
+          "Admin variabel: perbarui",
+          "admin",
+          "F-05"
+        ],
+        [
+          "DELETE",
+          "/admin/variabel/{id}",
+          "Admin variabel: hapus",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/eksperimen",
+          "Admin eksperimen: daftar",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/eksperimen/buat",
+          "Admin eksperimen: form baru",
+          "admin",
+          "F-05"
+        ],
+        [
+          "POST",
+          "/admin/eksperimen",
+          "Admin eksperimen: simpan",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/eksperimen/{id}/ubah",
+          "Admin eksperimen: form ubah",
+          "admin",
+          "F-05"
+        ],
+        [
+          "PUT",
+          "/admin/eksperimen/{id}",
+          "Admin eksperimen: perbarui",
+          "admin",
+          "F-05"
+        ],
+        [
+          "DELETE",
+          "/admin/eksperimen/{id}",
+          "Admin eksperimen: hapus",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/masalah",
+          "Admin masalah terbuka: daftar",
+          "admin",
+          "F-11"
+        ],
+        [
+          "GET",
+          "/admin/masalah/buat",
+          "Admin masalah terbuka: form baru",
+          "admin",
+          "F-11"
+        ],
+        [
+          "POST",
+          "/admin/masalah",
+          "Admin masalah terbuka: simpan",
+          "admin",
+          "F-11"
+        ],
+        [
+          "GET",
+          "/admin/masalah/{id}/ubah",
+          "Admin masalah terbuka: form ubah",
+          "admin",
+          "F-11"
+        ],
+        [
+          "PUT",
+          "/admin/masalah/{id}",
+          "Admin masalah terbuka: perbarui",
+          "admin",
+          "F-11"
+        ],
+        [
+          "DELETE",
+          "/admin/masalah/{id}",
+          "Admin masalah terbuka: hapus",
+          "admin",
+          "F-11"
+        ],
+        [
+          "GET",
+          "/admin/kandidat",
+          "Admin kandidat: daftar",
+          "admin",
+          "F-13"
+        ],
+        [
+          "GET",
+          "/admin/kandidat/buat",
+          "Admin kandidat: form baru",
+          "admin",
+          "F-13"
+        ],
+        [
+          "POST",
+          "/admin/kandidat",
+          "Admin kandidat: simpan",
+          "admin",
+          "F-13"
+        ],
+        [
+          "GET",
+          "/admin/kandidat/{id}/ubah",
+          "Admin kandidat: form ubah",
+          "admin",
+          "F-13"
+        ],
+        [
+          "PUT",
+          "/admin/kandidat/{id}",
+          "Admin kandidat: perbarui",
+          "admin",
+          "F-13"
+        ],
+        [
+          "DELETE",
+          "/admin/kandidat/{id}",
+          "Admin kandidat: hapus",
+          "admin",
+          "F-13"
+        ],
+        [
+          "POST",
+          "/admin/teori/{id}/relasi",
+          "Tambah relasi",
+          "admin",
+          "F-02"
+        ],
+        [
+          "DELETE",
+          "/admin/relasi/{id}",
+          "Hapus relasi",
+          "admin",
+          "F-02"
+        ],
+        [
+          "GET",
+          "/admin/sumber",
+          "Admin sumber",
+          "admin",
+          "F-21"
+        ],
+        [
+          "POST",
+          "/admin/sumber",
+          "Simpan sumber",
+          "admin",
+          "F-21"
+        ],
+        [
+          "PUT",
+          "/admin/sumber/{id}",
+          "Perbarui sumber",
+          "admin",
+          "F-21"
+        ],
+        [
+          "DELETE",
+          "/admin/sumber/{id}",
+          "Hapus sumber",
+          "admin",
+          "F-21"
+        ],
+        [
+          "GET",
+          "/admin/media",
+          "Admin media",
+          "admin",
+          "F-04"
+        ],
+        [
+          "POST",
+          "/admin/media",
+          "Unggah media",
+          "admin",
+          "F-04"
+        ],
+        [
+          "DELETE",
+          "/admin/media/{id}",
+          "Hapus media",
+          "admin",
+          "F-04"
+        ],
+        [
+          "GET",
+          "/admin/ai",
+          "Pengisian AI",
+          "admin",
+          "F-15"
+        ],
+        [
+          "POST",
+          "/admin/ai",
+          "Jalankan batch AI",
+          "admin",
+          "F-15"
+        ],
+        [
+          "GET",
+          "/admin/ai/{id}",
+          "Status batch",
+          "admin",
+          "F-15"
+        ],
+        [
+          "GET",
+          "/admin/impor",
+          "Impor / Ekspor",
+          "admin",
+          "F-16"
+        ],
+        [
+          "POST",
+          "/admin/impor/pratinjau",
+          "Pratinjau berkas JSON",
+          "admin",
+          "F-16"
+        ],
+        [
+          "POST",
+          "/admin/impor/konfirmasi",
+          "Masukkan ke antrean tinjauan",
+          "admin",
+          "F-16"
+        ],
+        [
+          "GET",
+          "/admin/ekspor",
+          "Unduh JSON",
+          "admin",
+          "F-16"
+        ],
+        [
+          "GET",
+          "/admin/pengguna",
+          "Admin pengguna",
+          "admin",
+          "F-05"
+        ],
+        [
+          "PATCH",
+          "/admin/pengguna/{id}/peran",
+          "Ubah peran",
+          "admin",
+          "F-05"
+        ],
+        [
+          "GET",
+          "/admin/riwayat",
+          "Riwayat perubahan",
+          "admin",
+          "F-21"
+        ],
+        [
+          "POST",
+          "/admin/riwayat/{id}/kembalikan",
+          "Kembalikan perubahan",
+          "admin",
+          "F-21"
+        ]
+      ],
+      "tables": [
+        [
+          "users",
+          "name, email, password, role, locale",
+          "—",
+          "F-19"
+        ],
+        [
+          "social_accounts",
+          "provider, provider_id",
+          "users",
+          "F-19"
+        ],
+        [
+          "branches",
+          "slug, name{id,en}, order, weight",
+          "—",
+          "F-01"
+        ],
+        [
+          "theories",
+          "slug, name{}, summary{}, problem{}, idea{}, gap{}, year_label, year_sort, evidence_status, is_candidate, is_framework_root",
+          "branches",
+          "F-01"
+        ],
+        [
+          "relations",
+          "type, label{}, basis",
+          "theories (from, to)",
+          "F-02"
+        ],
+        [
+          "people",
+          "slug, name, born, died, country, bio{}",
+          "media (foto)",
+          "F-04"
+        ],
+        [
+          "theory_person",
+          "role",
+          "theories, people",
+          "F-04"
+        ],
+        [
+          "media",
+          "path, license, attribution, source_url",
+          "—",
+          "F-04"
+        ],
+        [
+          "equations",
+          "name{}, latex, note{}",
+          "theories",
+          "F-01"
+        ],
+        [
+          "variables",
+          "slug, symbol, name{}, unit, dimension, value, kind, is_generic, evolution{}",
+          "—",
+          "F-07"
+        ],
+        [
+          "theory_variable",
+          "note{}",
+          "theories, variables",
+          "F-07"
+        ],
+        [
+          "experiments",
+          "slug, name{}, year, result{}, precision",
+          "—",
+          "F-01"
+        ],
+        [
+          "experiment_theory",
+          "outcome (menguji / membantah)",
+          "experiments, theories",
+          "F-01"
+        ],
+        [
+          "regimes",
+          "axis, min_exp, max_exp, tested",
+          "theories",
+          "F-10"
+        ],
+        [
+          "open_problems",
+          "slug, name{}, description{}, severity",
+          "—",
+          "F-11"
+        ],
+        [
+          "problem_theory",
+          "—",
+          "open_problems, theories",
+          "F-11"
+        ],
+        [
+          "criteria",
+          "code, name{}, layer, scale, order",
+          "open_problems",
+          "F-13"
+        ],
+        [
+          "candidate_scores",
+          "achievement (0–1), basis (klaim penulis / dikonfirmasi pihak lain / dikonfirmasi eksperimen)",
+          "theories, criteria, sources",
+          "F-13"
+        ],
+        [
+          "sources",
+          "title, authors, year, url",
+          "—",
+          "F-21"
+        ],
+        [
+          "claims",
+          "entitas, kolom, locale, origin (ai / web / admin / user), confidence, review_status",
+          "sources, users",
+          "F-21"
+        ],
+        [
+          "revisions",
+          "entitas, before, after",
+          "users",
+          "F-21"
+        ],
+        [
+          "proposals",
+          "entitas, payload, status, note",
+          "users, intake_batches",
+          "F-17"
+        ],
+        [
+          "intake_batches",
+          "type (ai / json), provider, model, status, stats",
+          "users",
+          "F-15"
+        ]
+      ],
+      "roles": [
+        [
+          "Pengunjung",
+          "Beranda, Jelajah, Variabel, Analisis, Masuk / Daftar"
+        ],
+        [
+          "Pengguna terdaftar",
+          "Semua menu publik + Akun"
+        ],
+        [
+          "Kurator",
+          "Semua menu pengguna + Kurasi"
+        ],
+        [
+          "Admin",
+          "Semua menu + Admin"
+        ]
+      ]
+    },
+    "toe_index": {
+      "formula": "I(S)=G*U*(alpha*R+(1-alpha)*P)",
+      "owner_doc": "06",
+      "config": "config/toe_index.php",
+      "alpha": 0.5,
+      "unity_exponent": 0.5,
+      "evidence_R": {
+        "author_claim": 0.25,
+        "independent": 1,
+        "experimental": 1
+      },
+      "evidence_P": {
+        "author_claim": 0.25,
+        "independent": 0.5,
+        "experimental": 1
+      },
+      "profiles": {
+        "inti": "S01-S04 bobot 1, lainnya 0 (jangkar, tidak diubah)",
+        "ketat": "inti + S08-S12 bobot 1"
+      },
+      "modes": [
+        "satu teori",
+        "himpunan pilihan",
+        "fisika mapan (garis dasar)"
+      ],
+      "completeness_thresholds": {
+        "connectivity": 0.9,
+        "branch_coverage": 0.8
+      }
+    },
+    "api": {
+      "version": "v1",
+      "prefix": "/api/v1",
+      "auth": "none",
+      "methods": [
+        "GET"
+      ],
+      "rate_limit": "60/menit per IP",
+      "owner_doc": "08",
+      "mcp": {
+        "location": "mcp/",
+        "runs": "sisi pemakai",
+        "writes": false
+      }
+    }
+  },
+  "canonical_owners": {
+    "product_value": "00/01",
+    "features": "01",
+    "scope": "02",
+    "roadmap": "03",
+    "domain_terms": "04",
+    "roles": "05",
+    "business_process": "06",
+    "schema": "07",
+    "architecture": "08",
+    "stack": "09",
+    "dev_env": "10",
+    "commands": "11",
+    "project_structure": "12",
+    "testing": "13",
+    "error_handling": "14",
+    "observability": "15",
+    "landmines": "16",
+    "repair_rules": "18",
+    "guardrails": "20",
+    "security": "21",
+    "change_policy": "22",
+    "definition_of_done": "24",
+    "ui": "26"
+  },
+  "referenced_by": {
+    "01": [
+      "02",
+      "03",
+      "23"
+    ],
+    "02": [
+      "03",
+      "17",
+      "22",
+      "23",
+      "CLAUDE"
+    ],
+    "03": [],
+    "04": [
+      "06",
+      "07"
+    ],
+    "05": [
+      "06",
+      "21",
+      "23",
+      "26"
+    ],
+    "06": [
+      "23"
+    ],
+    "07": [
+      "06",
+      "16",
+      "18",
+      "21",
+      "23"
+    ],
+    "08": [],
+    "09": [
+      "08",
+      "10",
+      "CLAUDE"
+    ],
+    "10": [],
+    "11": [
+      "10",
+      "13",
+      "16",
+      "23",
+      "25",
+      "CLAUDE"
+    ],
+    "12": [
+      "CLAUDE",
+      "26"
+    ],
+    "13": [
+      "23",
+      "24"
+    ],
+    "14": [
+      "16"
+    ],
+    "15": [
+      "16"
+    ],
+    "16": [
+      "18"
+    ],
+    "18": [
+      "17"
+    ],
+    "20": [
+      "24",
+      "CLAUDE"
+    ],
+    "21": [
+      "06",
+      "20",
+      "22",
+      "23"
+    ],
+    "22": [
+      "25",
+      "CLAUDE"
+    ],
+    "24": [
+      "23",
+      "25"
+    ],
+    "26": [
+      "23",
+      "CLAUDE"
+    ]
+  },
+  "collapsed": [
+    "17",
+    "19"
+  ],
+  "landmines": [],
+  "assumptions": [
+    "Versi Laravel dan PHP: stabil terbaru saat inisialisasi",
+    "Isi awal 87 konsep, 136 relasi, 80 variabel diimpor dari JSON peta gabungan dengan status unverified",
+    "Terjemahan en boleh dibuat AI dan berstatus unverified sampai ditinjau",
+    "Impor JSON melewati antrean tinjauan yang sama dengan batch AI",
+    "Admin pertama dibuat lewat seeder",
+    "Peta Rancangan disetujui apa adanya (46 halaman, 102 rute, 23 tabel) tanpa tiga pangkasan opsional",
+    "Ambang kelengkapan kurasi untuk garis dasar: keterhubungan >= 0,9 dan cakupan rumpun >= 0,8",
+    "Profil 'ketat' adalah contoh: inti + S08-S12 berbobot 1",
+    "Bobot rumpun 0 untuk matematika-penopang, kandidat-penyatuan, teori-terbantah; 1 untuk sepuluh rumpun lain",
+    "API v1 terbuka tanpa kunci, dibatasi 60 permintaan/menit per IP (keputusan akses mengikuti rekomendasi; belum dijawab eksplisit)",
+    "Server MCP masuk blueprint sekarang sebagai paket Node di folder mcp/ yang berjalan di mesin pemakai (mengikuti rekomendasi)",
+    "Graf 3D: mode sumbu tegak bawaan = Indeks ToE; pustaka 3d-force-graph (API fx/fy/fz, onNodeClick, cameraPosition diperiksa ke dokumentasi pada 2026-12-04; versi belum dikunci)"
+  ],
+  "open_questions": [
+    "Nama domain dan penyedia VPS",
+    "Layanan penelusuran web untuk agen AI",
+    "Lisensi isi basis data untuk publik — WAJIB diputuskan sebelum API publik dirilis",
+    "Pilihan SDK dan transport server MCP (periksa dokumentasi MCP terbaru saat slice dikerjakan)",
+    "Ketersediaan domain dan kemungkinan bentrok merek untuk nama UNIFISIKA (belum diperiksa)"
+  ],
+  "updated_at": "2026-12-05T01:57:00+08:00",
+  "archive_pattern": "23-*.md"
+}

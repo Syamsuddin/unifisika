@@ -1,0 +1,28 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@vitejs/plugin-vue": "^6.1.1",
+        "concurrently": "^10.0.3",
+        "eslint": "^10.16.0",
+        "eslint-plugin-vue": "^10.13.0",
+        "globals": "^17.15.0",
+        "laravel-vite-plugin": "^3.1",
+        "prettier": "^3.10.2",
+        "vite": "^8.0.0"
+    },
+    "optionalDependencies": {
+        "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "@inertiajs/vue3": "^3.11.0",
+        "vue": "^3.5.47",
+        "vue-i18n": "^11.4.25"
+    }
+}
