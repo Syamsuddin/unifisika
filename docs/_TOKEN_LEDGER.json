@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "created": "2026-12-04T16:49:14+08:00",
+    "unit": "token",
+    "cpt_default": 3.5
+  },
+  "est_entries": [
+    {
+      "ts": "2026-12-04T16:49:14+08:00",
+      "type": "genesis",
+      "task": "paket lahir (scaffold)",
+      "route": "-",
+      "files": 29,
+      "chars": 11045,
+      "cpt": 3.5,
+      "est_tokens": 3156
+    },
+    {
+      "ts": "2026-12-05T02:26:08+08:00",
+      "type": "task",
+      "task": "F-19+F-20 auth+locale",
+      "route": "Fitur baru (vertical slice)",
+      "files": 8,
+      "chars": 46785,
+      "cpt": 3.5,
+      "est_tokens": 13367
+    }
+  ],
+  "measured_sessions": {
+    "67163513-6698-4340-9258-77d1df802db3": {
+      "input": 408,
+      "output": 233190,
+      "cache_create": 676991,
+      "cache_read": 34323783,
+      "msgs": 199,
+      "first_ts": "2026-12-04T18:01:54.233Z",
+      "last_ts": "2026-12-04T18:26:13.780Z",
+      "file": "/Users/syams/.claude/projects/-Users-syams-Proyek-UNIFISIKA/67163513-6698-4340-9258-77d1df802db3.jsonl",
+      "synced_at": "2026-12-05T02:27:15+08:00"
+    }
+  }
+}

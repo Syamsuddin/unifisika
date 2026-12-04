@@ -1,0 +1,35 @@
+# 09 — STACK
+
+| Lapisan | Teknologi | Versi |
+|---|---|---|
+| Bahasa | PHP | ≥ 8.3 |
+| Framework | Laravel | stabil terbaru saat inisialisasi [ASUMSI]; kunci di `composer.lock` |
+| Database | MySQL | 8.x |
+| Jembatan UI | Inertia.js (adapter Laravel + Vue 3) | stabil terbaru; kunci di lock |
+| UI | Vue 3 (Composition API, `<script setup>`) | 3.x |
+| Build | Vite | bawaan Laravel |
+| State klien | Pinia | 2.x+ |
+| Graf | Cytoscape.js | 3.x |
+| Graf 3D | 3d-force-graph (di atas three.js, WebGL) | stabil terbaru saat dipasang; kunci di lock |
+| Garis waktu, rezim, pohon | D3 | 7.x |
+| Rumus | KaTeX | 0.16+ |
+| Auth sosial | Laravel Socialite | stabil |
+| i18n antarmuka | vue-i18n + berkas `lang/` | stabil |
+| Antrean | driver `database` | — |
+| Tes | Pest (di atas PHPUnit) | stabil |
+| Format kode | Laravel Pint; ESLint + Prettier | stabil |
+| Server MCP (paket `mcp/`) | Node.js + SDK MCP | [TERBUKA] pilihan SDK dan versi; kunci di `mcp/package-lock.json` |
+| Node | Node.js | ≥ 20 |
+
+## Terlarang
+| Teknologi | Alasan |
+|---|---|
+| jQuery | Vue sudah menangani DOM |
+| Database graf (Neo4j dll.) | skala tidak membutuhkan; docs/08_ARCHITECTURE.md |
+| Pustaka komponen UI (Bootstrap, Vuetify, shadcn, Tailwind UI kit) | token dan komponen dikunci di docs/26_UI_CONVENTIONS.md |
+| Tailwind CSS | gaya memakai CSS custom properties dari token 26 |
+| SPA terpisah; API tulis publik | antarmuka manusia tetap satu deployable (Inertia); API publik hanya baca (docs/08_ARCHITECTURE.md) |
+| Paket terjemahan berbasis tabel | kolom JSON adalah keputusan sengaja |
+| Paket peran/izin pihak ketiga | tiga peran cukup dengan enum + Gate |
+
+Menambah dependensi baru: docs/22_CHANGE_POLICY.md.

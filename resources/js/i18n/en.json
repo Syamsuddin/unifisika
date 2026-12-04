@@ -1,0 +1,84 @@
+{
+    "app": {
+        "name": "UNIFISIKA",
+        "tagline": "An atlas of physics theories and their distance to a Theory of Everything."
+    },
+    "nav": {
+        "main": "Main navigation",
+        "login": "Sign in",
+        "register": "Register",
+        "account": "Account",
+        "profile": "Profile",
+        "logout": "Sign out"
+    },
+    "locale": {
+        "label": "Language",
+        "id": "ID",
+        "en": "EN",
+        "id_full": "Bahasa Indonesia",
+        "en_full": "English"
+    },
+    "field": {
+        "name": "Name",
+        "email": "Email",
+        "password": "Password",
+        "password_confirmation": "Repeat password",
+        "locale": "Interface language",
+        "remember": "Remember me"
+    },
+    "auth": {
+        "login": {
+            "title": "Sign in",
+            "submit": "Sign in",
+            "forgot": "Forgot password?",
+            "no_account": "No account yet?",
+            "google": "Sign in with Google",
+            "or": "or"
+        },
+        "register": {
+            "title": "Register",
+            "submit": "Register",
+            "has_account": "Already have an account?",
+            "password_hint": "At least 8 characters."
+        },
+        "forgot": {
+            "title": "Forgot password",
+            "intro": "Enter your account email. We will send you a link to create a new password.",
+            "submit": "Send reset link",
+            "back": "Back to sign in"
+        },
+        "reset": {
+            "title": "Reset password",
+            "submit": "Save new password"
+        },
+        "verify": {
+            "title": "Verify email",
+            "intro": "We have sent a verification link to your email. Open it to start proposing.",
+            "resend": "Resend verification link"
+        }
+    },
+    "account": {
+        "profile": {
+            "title": "Profile",
+            "verified": "Email verified"
+        }
+    },
+    "content": {
+        "untranslated": "not yet translated"
+    },
+    "action": {
+        "save": "Save",
+        "cancel": "Cancel",
+        "retry": "Retry",
+        "close": "Close"
+    },
+    "state": {
+        "loading": "Loading",
+        "empty": "No data yet.",
+        "error": "Failed to load data."
+    },
+    "toast": {
+        "success": "Success",
+        "error": "Failed"
+    }
+}
