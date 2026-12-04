@@ -4,6 +4,10 @@ Semua perubahan penting pada UNIFISIKA dicatat di sini. Format mengikuti [Keep a
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-05
+
+Fase 1 berlanjut: graf inti bisa dijelajahi publik lewat kartu teori dan peta relasi (F-01, F-02), dan admin bisa mengelola teori langsung dari panel (F-05 bagian 1). Slice berikutnya: sisa panel admin (tokoh, variabel, eksperimen, sumber, riwayat).
+
 ### Ditambahkan
 - **F-01 (bagian 1) Skema inti + seed import**: 13 tabel docs/07 (`branches`, `theories`, `equations`, `experiments`, `experiment_theory`, `open_problems`, `problem_theory`, `variables`, `theory_variable`, `relations`, `sources`, `claims`, `revisions`) beserta modelnya; CHECK `from≠to` pada `relations`.
 - Perintah `unifisika:seed-import <berkas>`: memuat isi awal ke basis data graf kosong dan menolak bila tidak kosong (docs/22); tiap entitas ditulis bersama satu klaim `origin=ai`, `unverified` dan satu revisi pembuatan. Hasil seed: 62 teori, 23 eksperimen, 2 masalah terbuka, 80 variabel, 99 relasi, 31 + 4 tepi pivot, 243 pemakaian variabel pada teori, 56 rumus.
@@ -15,11 +19,32 @@ Semua perubahan penting pada UNIFISIKA dicatat di sini. Format mengikuti [Keep a
 - **F-21 (butir 1)**: lencana status tinjauan per isian di kartu dan `review_status` per simpul, tepi relasi, dan variabel di graf; seed tampil `unverified`.
 - Dependensi `pinia` 3 dan `katex` 0.19 (docs/09; disetujui pemilik). KaTeX 0.19 dipilih karena 0.16–0.18.1 terkena GHSA-238p-pmpm-9mq7.
 - 13 tes baru (`GraphTest`, `ClaimTest`); suite 96 hijau.
+- **F-02 Peta relasi** (`/peta`): kanvas Cytoscape dengan posisi preset `map_col`/`map_row`, gaya garis per tipe relasi dan pivot sesuai docs/26 (pola garis, bukan warna saja), sorot tetangga saat simpul diklik sekaligus membuka kartu teori, panel tepi berisi label dan variabel bersama, saringan rumpun/status bukti/pilar (OR dalam grup, AND antar grup), serta daftar simpul sebagai padanan aksesibel kanvas. Menu Jelajah › Peta relasi.
+- Komponen `GraphCanvas` dan `FilterBar`; adaptor gambar `views/cytoscape.js`; dependensi `cytoscape` 3.35 (docs/09). F-01 butir 3–4 (klik simpul dari view, lencana di view) tuntas.
+- **F-05 Panel admin (bagian 1)**: area `/admin` dengan sidebar; dasbor metrik docs/15 (simpul per rumpun, sebaran status tinjauan klaim per bahasa, indikator kelengkapan kurasi Indeks ToE; usulan pending, batch AI terakhir, dan syarat tercatat tampil "belum tersedia" sampai F-17/F-15/F-13).
+- Admin teori: daftar dengan cari, saring rumpun, dan halaman; buat, ubah, dan hapus lunak; form bertab Isi, Relasi, Variabel, Persamaan, Rezim, Tokoh; tambah dan hapus relasi lewat rute sendiri. Admin pengguna: ubah peran lewat dialog konfirmasi.
+- `ReviewService` sebagai satu titik tulis entitas graf: setiap tulis admin memperbarui klaim seluruh baris (`origin=admin`) dan menambah satu revisi berisi isi sebelum/sesudah termasuk isi tab, siap dipakai "kembalikan revisi" (F-21) dan jalur sahkan usulan (F-17).
+- Tabel `people`, `theory_person`, `media`, `regimes` (docs/07) beserta modelnya, dibuat lebih awal untuk tab Tokoh dan Rezim (keputusan pemilik); unggah media tetap F-04, view rezim F-10.
+- `ToeIndexService::completeness()` (empat indikator kelengkapan kurasi docs/06 P5) dan `GraphService::stats()`.
+- Komponen `DataTable` (cari, saring, halaman; kartu bertumpuk di bawah 600 px), `ConfirmDialog`; `FormField` kini punya varian textarea dan dwibahasa (kolom ID/EN berdampingan).
+- **F-21 (butir 2)**: klaim `verified` tanpa sumber ditolak 422, ditegakkan di FormRequest dan di `ReviewService`.
+- Tes `AdminCrudTest` (akses per peran × rute, CRUD teori dan tab, aturan relasi, peran) dan tambahan `ClaimTest`; suite 155 hijau.
 
 ### Diubah
+- docs/26: gaya tepi `involves`/`addresses` dan `enabled_by` ditetapkan (keputusan pemilik).
+- docs/23: kriteria F-01 dan F-02 diarsipkan ke `docs/_archive/`; butir F-05 dan F-21 yang tuntas dicentang.
 - docs/07: `variables.slug` memakai kolasi `utf8mb4_bin` (peka huruf besar-kecil) karena seed memakai 10 pasang slug seperti `G`/`g` untuk variabel yang berbeda.
 - Lisensi di `composer.json` diganti dari `MIT` (bawaan Laravel) ke `GPL-3.0-only`, sesuai berkas `LICENSE`.
 - `docs/_TOKEN_LEDGER.json` tidak lagi di-track git karena memuat path absolut mesin lokal (metering token per mesin); `.gitignore` diperluas untuk berkas macOS, Windows/Linux, editor, dan alat lokal (`graphify-out/`, `.claude/settings.local.json`).
+
+### Keamanan
+- Middleware `EnsureRole` (alias `role`) menegakkan peran di server untuk seluruh grup `/admin` (`auth` + `verified` + `role:admin`); kurator dan pengguna mendapat 403, tamu diarahkan ke halaman masuk.
+- Admin tidak bisa mengubah perannya sendiri; perubahan peran dicatat ke log (`role_changed`, tanpa email) sesuai docs/15.
+- Aturan integritas docs/07 #1–#3, #6, #7 ditegakkan di lapis Service, bukan hanya di validasi form.
+
+### Catatan
+- Migrasi `2026_12_05_200001_create_people_media_regimes_tables` perlu dijalankan di basis data yang sudah ada (`php artisan migrate`).
+- Belum ada: CRUD tokoh, variabel, eksperimen; admin sumber; riwayat dan kembalikan revisi (F-05 bagian 2, F-21 butir 3).
 
 ## [0.1.0] - 2026-12-05
 
@@ -48,5 +73,6 @@ Slice pertama Fase 1: akun dan dwibahasa (F-19, F-20). Belum ada isi graf; slice
 - Masuk dengan Google baru diuji dengan Socialite tiruan; kredensial Google belum dipasang.
 - Belum ada rilis produksi; docs/25_RELEASE_CHECKLIST.md berlaku saat deploy pertama.
 
-[Unreleased]: https://github.com/Syamsuddin/unifisika/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Syamsuddin/unifisika/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Syamsuddin/unifisika/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Syamsuddin/unifisika/releases/tag/v0.1.0

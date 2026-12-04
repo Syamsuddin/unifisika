@@ -6,6 +6,8 @@ use App\Models\SocialAccount;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 
 /**
@@ -62,6 +64,25 @@ class AccountService
     public function updateLocale(User $user, string $locale): void
     {
         $user->update(['locale' => $locale]);
+    }
+
+    /**
+     * Ubah peran oleh admin (docs/05). Admin tidak mengubah perannya sendiri agar tidak ada panel
+     * admin yang kehilangan admin terakhirnya lewat salah klik. Dicatat ke log tanpa email (docs/15).
+     */
+    public function changeRole(User $target, string $role, User $actor): User
+    {
+        if ($target->is($actor)) {
+            throw ValidationException::withMessages(['role' => __('admin.role_self')]);
+        }
+
+        $from = $target->role;
+        $target->role = $role;
+        $target->save();
+
+        Log::info('role_changed', ['user_id' => $target->id, 'actor_id' => $actor->id, 'from' => $from, 'to' => $role]);
+
+        return $target;
     }
 
     private function markVerified(User $user): User

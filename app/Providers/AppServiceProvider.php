@@ -7,6 +7,7 @@ use App\Models\Claim;
 use App\Models\Equation;
 use App\Models\Experiment;
 use App\Models\OpenProblem;
+use App\Models\Person;
 use App\Models\Relation;
 use App\Models\Theory;
 use App\Models\Variable;
@@ -29,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
             'theory' => Theory::class,
             'experiment' => Experiment::class,
             'open_problem' => OpenProblem::class,
+            'person' => Person::class,
             'variable' => Variable::class,
             'relation' => Relation::class,
         ]);

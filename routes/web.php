@@ -1,6 +1,10 @@
 <?php
 
 use App\Http\Controllers\Account\ProfileController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\RelationController;
+use App\Http\Controllers\Admin\TheoryController as AdminTheoryController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
@@ -53,4 +57,22 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/akun/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/akun/profil', [ProfileController::class, 'update'])->name('profile.update');
+});
+
+// F-05 (+ rute relasi F-02) — admin (auth + verified + role:admin)
+Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [DashboardController::class, 'show'])->name('index');
+
+    Route::get('/teori', [AdminTheoryController::class, 'index'])->name('teori.index');
+    Route::get('/teori/buat', [AdminTheoryController::class, 'create'])->name('teori.create');
+    Route::post('/teori', [AdminTheoryController::class, 'store'])->name('teori.store');
+    Route::get('/teori/{theory}/ubah', [AdminTheoryController::class, 'edit'])->name('teori.edit');
+    Route::put('/teori/{theory}', [AdminTheoryController::class, 'update'])->name('teori.update');
+    Route::delete('/teori/{theory}', [AdminTheoryController::class, 'destroy'])->name('teori.destroy');
+
+    Route::post('/teori/{theory}/relasi', [RelationController::class, 'store'])->name('teori.relasi.store');
+    Route::delete('/relasi/{relation}', [RelationController::class, 'destroy'])->name('relasi.destroy');
+
+    Route::get('/pengguna', [UserController::class, 'index'])->name('pengguna.index');
+    Route::patch('/pengguna/{user}/peran', [UserController::class, 'updateRole'])->name('pengguna.peran');
 });

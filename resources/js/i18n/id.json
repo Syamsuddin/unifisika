@@ -11,7 +11,8 @@
         "profile": "Profil",
         "logout": "Keluar",
         "explore": "Jelajah",
-        "map": "Peta relasi"
+        "map": "Peta relasi",
+        "admin": "Admin"
     },
     "locale": {
         "label": "Bahasa",
@@ -72,7 +73,8 @@
         "save": "Simpan",
         "cancel": "Batal",
         "retry": "Coba lagi",
-        "close": "Tutup"
+        "close": "Tutup",
+        "delete": "Hapus"
     },
     "state": {
         "loading": "Memuat",
@@ -209,6 +211,149 @@
         "node": {
             "open_card": "Buka kartu",
             "neighbors": "{n} tepi terhubung"
+        }
+    },
+    "admin": {
+        "menu": {
+            "dashboard": "Dasbor",
+            "theories": "Teori",
+            "users": "Pengguna"
+        },
+        "table": {
+            "search": "Cari",
+            "search_action": "Cari",
+            "actions": "Aksi",
+            "pages": "Halaman",
+            "prev": "Sebelumnya",
+            "next": "Berikutnya",
+            "page_of": "Halaman {page} dari {last} · {total} baris",
+            "all": "Semua",
+            "filtered_empty": "Tidak ada baris yang cocok dengan pencarian atau saringan."
+        },
+        "action": {
+            "edit": "Ubah"
+        },
+        "form": {
+            "choose": "Pilih…",
+            "none": "—",
+            "slug": "Slug",
+            "source": "Sumber",
+            "source_hint": "Wajib bila status terverifikasi.",
+            "sort_order": "Urutan",
+            "remove_row": "Hapus baris",
+            "has_error": "(ada galat)",
+            "check_errors": "Periksa isian yang ditandai."
+        },
+        "dashboard": {
+            "title": "Dasbor admin",
+            "empty": "Belum ada data graf. Jalankan impor isi awal lebih dulu.",
+            "nodes": "Simpul per rumpun",
+            "theories": "Teori",
+            "other_nodes": "Di luar rumpun: {experiments} eksperimen, {problems} masalah terbuka.",
+            "claims": "Status tinjauan klaim per bahasa",
+            "claims_empty": "Belum ada klaim tercatat.",
+            "total": "Jumlah klaim",
+            "locale_all": "Semua bahasa",
+            "completeness": "Kelengkapan kurasi Indeks ToE",
+            "indicator": {
+                "branch_coverage": "Cakupan rumpun",
+                "connectedness": "Keterhubungan",
+                "verification": "Verifikasi (id)",
+                "criteria_recorded": "Syarat tercatat"
+            },
+            "intake": "Jalur masuk isi",
+            "pending": "Usulan menunggu tinjauan",
+            "last_batch": "Batch AI terakhir",
+            "unavailable": "Belum tersedia"
+        },
+        "theory": {
+            "list_title": "Teori",
+            "new": "Teori baru",
+            "edit_title": "Ubah teori",
+            "back": "← Kembali ke daftar teori",
+            "empty": "Belum ada teori.",
+            "category": "Kategori",
+            "review_status": "Status tinjauan",
+            "delete_title": "Hapus teori?",
+            "delete_message": "\"{name}\" akan disembunyikan dari graf. Relasi dan isinya tetap tersimpan dan tercatat di riwayat.",
+            "no_branches": "Belum ada rumpun. Jalankan seeder rumpun lebih dulu.",
+            "tabs": "Bagian form teori",
+            "tab": {
+                "content": "Isi",
+                "relations": "Relasi",
+                "variables": "Variabel",
+                "equations": "Persamaan",
+                "regimes": "Rezim",
+                "people": "Tokoh"
+            },
+            "year_sort": "Tahun urut",
+            "year_sort_hint": "Kosongkan untuk diturunkan dari tahun tampil; negatif = SM.",
+            "map_col": "Kolom peta",
+            "map_row": "Baris peta",
+            "is_candidate": "Kandidat ToE (wajib spekulatif)",
+            "is_framework_root": "Kerangka mandiri yang disengaja",
+            "variables_empty": "Belum ada variabel dipasang.",
+            "variable": "Variabel",
+            "variable_note": "Peran di teori ini",
+            "add_variable": "Tambah variabel",
+            "latex": "LaTeX",
+            "equation_name": "Nama persamaan",
+            "equation_note": "Catatan persamaan",
+            "add_equation": "Tambah persamaan",
+            "axis": "Sumbu",
+            "min_exp": "Batas bawah (log10)",
+            "max_exp": "Batas atas (log10)",
+            "tested": "Teruji (bukan ekstrapolasi)",
+            "fuzzy": "Batas kabur",
+            "regime_note": "Catatan wilayah",
+            "add_regime": "Tambah wilayah berlaku",
+            "people_none": "Belum ada tokoh di basis data. Tokoh dikelola di menu Admin › Tokoh.",
+            "person": "Tokoh",
+            "person_role": "Peran",
+            "add_person": "Tambah tokoh"
+        },
+        "relation": {
+            "save_first": "Simpan teori lebih dulu, lalu tambahkan relasinya.",
+            "empty": "Belum ada relasi keluar dari teori ini.",
+            "add": "Tambah relasi",
+            "target": "Teori tujuan",
+            "type": "Tipe relasi",
+            "basis": "Dasar bukti limit",
+            "label": "Label (apa yang diwariskan)",
+            "target_deleted": "teori tujuan terhapus",
+            "delete_title": "Hapus relasi?",
+            "delete_message": "Relasi \"{type}\" ke \"{name}\" dihapus dan tercatat di riwayat."
+        },
+        "axis": {
+            "length_m": "Panjang (m)",
+            "energy_ev": "Energi (eV)",
+            "speed_c": "Kecepatan (c)",
+            "gravity_phi": "Potensial gravitasi"
+        },
+        "person_role": {
+            "founder": "Pendiri",
+            "contributor": "Kontributor",
+            "tester": "Penguji",
+            "critic": "Pengkritik"
+        },
+        "role": {
+            "user": "Pengguna",
+            "curator": "Kurator",
+            "admin": "Admin"
+        },
+        "user": {
+            "title": "Pengguna",
+            "empty": "Belum ada pengguna.",
+            "verified": "Email",
+            "is_verified": "Terverifikasi",
+            "not_verified": "Belum terverifikasi",
+            "role": "Peran",
+            "role_for": "Peran {name}",
+            "self": "akun Anda",
+            "confirm_title": "Ubah peran?",
+            "confirm_message": "Peran {name} diubah menjadi {role}.",
+            "confirm_admin": "{name} akan menjadi admin dan dapat mengubah semua data serta peran pengguna lain.",
+            "confirm_action": "Ubah peran"
         }
     }
 }
