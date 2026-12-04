@@ -11,7 +11,8 @@
         "profile": "Profile",
         "logout": "Sign out",
         "explore": "Explore",
-        "map": "Relation map"
+        "map": "Relation map",
+        "admin": "Admin"
     },
     "locale": {
         "label": "Language",
@@ -72,7 +73,8 @@
         "save": "Save",
         "cancel": "Cancel",
         "retry": "Retry",
-        "close": "Close"
+        "close": "Close",
+        "delete": "Delete"
     },
     "state": {
         "loading": "Loading",
@@ -209,6 +211,149 @@
         "node": {
             "open_card": "Open card",
             "neighbors": "{n} connected edges"
+        }
+    },
+    "admin": {
+        "menu": {
+            "dashboard": "Dashboard",
+            "theories": "Theories",
+            "users": "Users"
+        },
+        "table": {
+            "search": "Search",
+            "search_action": "Search",
+            "actions": "Actions",
+            "pages": "Pages",
+            "prev": "Previous",
+            "next": "Next",
+            "page_of": "Page {page} of {last} · {total} rows",
+            "all": "All",
+            "filtered_empty": "No rows match the search or filter."
+        },
+        "action": {
+            "edit": "Edit"
+        },
+        "form": {
+            "choose": "Choose…",
+            "none": "—",
+            "slug": "Slug",
+            "source": "Source",
+            "source_hint": "Required when status is verified.",
+            "sort_order": "Order",
+            "remove_row": "Remove row",
+            "has_error": "(has errors)",
+            "check_errors": "Check the highlighted fields."
+        },
+        "dashboard": {
+            "title": "Admin dashboard",
+            "empty": "No graph data yet. Run the initial content import first.",
+            "nodes": "Nodes per branch",
+            "theories": "Theories",
+            "other_nodes": "Outside branches: {experiments} experiments, {problems} open problems.",
+            "claims": "Claim review status per language",
+            "claims_empty": "No claims recorded yet.",
+            "total": "Claims",
+            "locale_all": "All languages",
+            "completeness": "ToE Index curation completeness",
+            "indicator": {
+                "branch_coverage": "Branch coverage",
+                "connectedness": "Connectedness",
+                "verification": "Verification (id)",
+                "criteria_recorded": "Criteria recorded"
+            },
+            "intake": "Content intake",
+            "pending": "Proposals awaiting review",
+            "last_batch": "Latest AI batch",
+            "unavailable": "Not available yet"
+        },
+        "theory": {
+            "list_title": "Theories",
+            "new": "New theory",
+            "edit_title": "Edit theory",
+            "back": "← Back to theory list",
+            "empty": "No theories yet.",
+            "category": "Category",
+            "review_status": "Review status",
+            "delete_title": "Delete theory?",
+            "delete_message": "\"{name}\" will be hidden from the graph. Its relations and content stay stored and recorded in history.",
+            "no_branches": "No branches yet. Run the branch seeder first.",
+            "tabs": "Theory form sections",
+            "tab": {
+                "content": "Content",
+                "relations": "Relations",
+                "variables": "Variables",
+                "equations": "Equations",
+                "regimes": "Regimes",
+                "people": "People"
+            },
+            "year_sort": "Sort year",
+            "year_sort_hint": "Leave empty to derive it from the display year; negative = BCE.",
+            "map_col": "Map column",
+            "map_row": "Map row",
+            "is_candidate": "ToE candidate (must be speculative)",
+            "is_framework_root": "Deliberate standalone framework",
+            "variables_empty": "No variables attached yet.",
+            "variable": "Variable",
+            "variable_note": "Role in this theory",
+            "add_variable": "Add variable",
+            "latex": "LaTeX",
+            "equation_name": "Equation name",
+            "equation_note": "Equation note",
+            "add_equation": "Add equation",
+            "axis": "Axis",
+            "min_exp": "Lower bound (log10)",
+            "max_exp": "Upper bound (log10)",
+            "tested": "Tested (not extrapolated)",
+            "fuzzy": "Fuzzy bounds",
+            "regime_note": "Regime note",
+            "add_regime": "Add regime",
+            "people_none": "No people in the database yet. People are managed under Admin › People.",
+            "person": "Person",
+            "person_role": "Role",
+            "add_person": "Add person"
+        },
+        "relation": {
+            "save_first": "Save the theory first, then add its relations.",
+            "empty": "No outgoing relations from this theory yet.",
+            "add": "Add relation",
+            "target": "Target theory",
+            "type": "Relation type",
+            "basis": "Limit evidence basis",
+            "label": "Label (what is inherited)",
+            "target_deleted": "target theory deleted",
+            "delete_title": "Delete relation?",
+            "delete_message": "The \"{type}\" relation to \"{name}\" will be deleted and recorded in history."
+        },
+        "axis": {
+            "length_m": "Length (m)",
+            "energy_ev": "Energy (eV)",
+            "speed_c": "Speed (c)",
+            "gravity_phi": "Gravitational potential"
+        },
+        "person_role": {
+            "founder": "Founder",
+            "contributor": "Contributor",
+            "tester": "Tester",
+            "critic": "Critic"
+        },
+        "role": {
+            "user": "User",
+            "curator": "Curator",
+            "admin": "Admin"
+        },
+        "user": {
+            "title": "Users",
+            "empty": "No users yet.",
+            "verified": "Email",
+            "is_verified": "Verified",
+            "not_verified": "Not verified",
+            "role": "Role",
+            "role_for": "Role of {name}",
+            "self": "your account",
+            "confirm_title": "Change role?",
+            "confirm_message": "{name}'s role will change to {role}.",
+            "confirm_admin": "{name} will become an admin and can change all data and other users' roles.",
+            "confirm_action": "Change role"
         }
     }
 }

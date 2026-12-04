@@ -98,6 +98,42 @@ class GraphService
     }
 
     /**
+     * Metrik dasbor admin yang dihitung dari DB (docs/15): simpul per rumpun dan sebaran status
+     * tinjauan klaim per locale (`null` = klaim tak-terjemah atau seluruh baris).
+     *
+     * @return array{branches: list<array>, experiments: int, problems: int, claims: list<array>}
+     */
+    public function stats(?string $locale = null): array
+    {
+        $locale ??= App::getLocale();
+        $counts = Theory::query()->selectRaw('branch_id, count(*) as total')->groupBy('branch_id')->pluck('total', 'branch_id');
+
+        $claims = Claim::query()->selectRaw('locale, review_status, count(*) as total')
+            ->groupBy('locale', 'review_status')->get()->groupBy(fn ($row) => $row->locale ?? '');
+
+        return [
+            'branches' => Branch::orderBy('sort_order')->orderBy('id')->get()->map(fn (Branch $b) => [
+                'slug' => $b->slug,
+                'name' => $b->t('name', $locale),
+                'theories' => (int) ($counts[$b->id] ?? 0),
+            ])->all(),
+            'experiments' => Experiment::count(),
+            'problems' => OpenProblem::count(),
+            'claims' => $claims->map(function ($rows, $key) {
+                $total = $rows->sum('total');
+
+                return [
+                    'locale' => $key === '' ? null : $key,
+                    'total' => (int) $total,
+                    'statuses' => collect(Claim::REVIEW_STATUSES)->mapWithKeys(fn ($status) => [
+                        $status => round((int) ($rows->firstWhere('review_status', $status)->total ?? 0) / $total, 4),
+                    ])->all(),
+                ];
+            })->values()->all(),
+        ];
+    }
+
+    /**
      * Bagian berat kartu teori: isi panjang, persamaan, status tinjauan per isian, dan sumber.
      */
     public function theoryDetail(Theory $theory, ?string $locale = null): array

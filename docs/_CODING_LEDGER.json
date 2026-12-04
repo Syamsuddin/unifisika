@@ -37,14 +37,21 @@
       "step": 3,
       "detik": 98,
       "tok_est": 31733
+    },
+    {
+      "mulai": "2026-12-05T06:50:42+08:00",
+      "selesai": null,
+      "step": 7,
+      "detik": 1339,
+      "tok_est": 76410
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "15b3ca02d8916f14",
+    "sidik": "c20eba99c5532cd4",
     "dokumen": 27,
-    "disegel": "2026-12-05T04:01:15+08:00",
+    "disegel": "2026-12-05T06:50:42+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -60,9 +67,14 @@
         "dari": "32d80da4bb2d6ad1",
         "ke": "15b3ca02d8916f14",
         "pada": "2026-12-05T04:01:15+08:00"
+      },
+      {
+        "dari": "15b3ca02d8916f14",
+        "ke": "c20eba99c5532cd4",
+        "pada": "2026-12-05T06:50:42+08:00"
       }
     ],
-    "sidik_sebelumnya": "32d80da4bb2d6ad1"
+    "sidik_sebelumnya": "15b3ca02d8916f14"
   },
   "riwayat_fitur": [
     {
@@ -725,13 +737,223 @@
         "Menu Jelajah baru berisi Peta relasi; submenu lain ditambah per slice"
       ],
       "selesai": "2026-12-05T04:19:58+08:00"
+    },
+    {
+      "fitur": "F-05 5a fondasi admin (+F-21 butir 2)",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-05T06:56:45+08:00",
+      "rencana": [
+        "database/migrations/2026_12_05_200001_create_people_media_regimes_tables.php",
+        "app/Models/Person.php",
+        "app/Models/Media.php",
+        "app/Models/Regime.php",
+        "app/Models/Theory.php",
+        "app/Models/User.php",
+        "app/Providers/AppServiceProvider.php",
+        "app/Http/Middleware/EnsureRole.php",
+        "bootstrap/app.php",
+        "app/Services/ReviewService.php",
+        "app/Services/ToeIndexService.php",
+        "app/Services/GraphService.php",
+        "app/Services/AccountService.php",
+        "app/Http/Controllers/Admin/DashboardController.php",
+        "app/Http/Controllers/Admin/TheoryController.php",
+        "app/Http/Controllers/Admin/RelationController.php",
+        "app/Http/Controllers/Admin/UserController.php",
+        "app/Http/Requests/TheoryStoreRequest.php",
+        "app/Http/Requests/TheoryUpdateRequest.php",
+        "app/Http/Requests/RelationStoreRequest.php",
+        "app/Http/Requests/UserRoleRequest.php",
+        "routes/web.php",
+        "resources/js/Pages/Admin/Dashboard.vue",
+        "resources/js/Pages/Admin/Theories.vue",
+        "resources/js/Pages/Admin/TheoryForm.vue",
+        "resources/js/Pages/Admin/Users.vue",
+        "resources/js/Components/DataTable.vue",
+        "resources/js/Components/ConfirmDialog.vue",
+        "resources/js/Components/FormField.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "lang/id/admin.php",
+        "lang/en/admin.php",
+        "tests/Feature/AdminCrudTest.php",
+        "tests/Feature/ClaimTest.php",
+        "database/factories/UserFactory.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Skema/migrasi",
+          "mulai": "2026-12-05T06:56:45+08:00",
+          "selesai": "2026-12-05T06:57:20+08:00",
+          "detik": 35,
+          "tok_est": 5481,
+          "muat": [
+            "docs/07_DATA_MODEL.md",
+            "docs/22_CHANGE_POLICY.md",
+            "database/migrations/2026_12_05_200001_create_people_media_regimes_tables.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Model/akses data",
+          "mulai": "2026-12-05T06:57:20+08:00",
+          "selesai": "2026-12-05T06:57:41+08:00",
+          "detik": 21,
+          "tok_est": 2839,
+          "muat": [
+            "app/Models/Person.php",
+            "app/Models/Media.php",
+            "app/Models/Regime.php",
+            "app/Models/Theory.php",
+            "app/Models/User.php",
+            "app/Providers/AppServiceProvider.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Service/logika domain",
+          "mulai": "2026-12-05T06:57:41+08:00",
+          "selesai": "2026-12-05T06:59:12+08:00",
+          "detik": 91,
+          "tok_est": 11090,
+          "muat": [
+            "docs/06_BUSINESS_PROCESS.md",
+            "docs/15_OBSERVABILITY.md",
+            "app/Services/ReviewService.php",
+            "app/Services/ToeIndexService.php",
+            "app/Services/GraphService.php",
+            "app/Services/AccountService.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Endpoint/controller/rute",
+          "mulai": "2026-12-05T06:59:12+08:00",
+          "selesai": "2026-12-05T07:01:04+08:00",
+          "detik": 112,
+          "tok_est": 11987,
+          "muat": [
+            "docs/08_ARCHITECTURE.md",
+            "docs/21_SECURITY_RULES.md",
+            "docs/05_USER_ROLE.md",
+            "app/Http/Middleware/EnsureRole.php",
+            "bootstrap/app.php",
+            "app/Http/Requests/TheoryStoreRequest.php",
+            "app/Http/Requests/TheoryUpdateRequest.php",
+            "app/Http/Requests/RelationStoreRequest.php",
+            "app/Http/Requests/UserRoleRequest.php",
+            "app/Http/Controllers/Admin/DashboardController.php",
+            "app/Http/Controllers/Admin/TheoryController.php",
+            "app/Http/Controllers/Admin/RelationController.php",
+            "app/Http/Controllers/Admin/UserController.php",
+            "routes/web.php",
+            "lang/id/admin.php",
+            "lang/en/admin.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-05T07:01:44+08:00",
+          "selesai": "2026-12-05T07:05:57+08:00",
+          "detik": 253,
+          "tok_est": 29668,
+          "muat": [
+            "docs/26_UI_CONVENTIONS.md",
+            "resources/js/Components/FormField.vue",
+            "resources/js/Components/ConfirmDialog.vue",
+            "resources/js/Components/DataTable.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/Pages/Admin/Dashboard.vue",
+            "resources/js/Pages/Admin/Theories.vue",
+            "resources/js/Pages/Admin/TheoryForm.vue",
+            "resources/js/Pages/Admin/Users.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Tes",
+          "mulai": "2026-12-05T07:05:57+08:00",
+          "selesai": "2026-12-05T07:09:27+08:00",
+          "detik": 211,
+          "tok_est": 8227,
+          "muat": [
+            "docs/13_TESTING.md",
+            "tests/Feature/AdminCrudTest.php",
+            "tests/Feature/ClaimTest.php",
+            "app/Models/Theory.php",
+            "app/Models/Person.php"
+          ]
+        },
+        {
+          "no": 7,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-05T07:09:28+08:00",
+          "selesai": "2026-12-05T07:19:43+08:00",
+          "detik": 616,
+          "tok_est": 7118,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "resources/js/Pages/Admin/Dashboard.vue",
+            "resources/js/Pages/Admin/Users.vue",
+            "resources/js/Components/DataTable.vue"
+          ]
+        }
+      ],
+      "detik": 1339,
+      "tok_est": 76410,
+      "deviasi": [
+        "app/Services/ToeIndexService.php — dibuat lebih awal (docs/12 menamainya) hanya berisi completeness() untuk dasbor; rumus I(S) tetap F-22",
+        "Migrasi people/theory_person/media/regimes dibuat di F-05, bukan F-04/F-10 (keputusan pemilik 2026-12-05)",
+        "EnsureRole middleware baru — docs/22 mewajibkan tinjauan pemilik atas middleware role saat merge"
+      ],
+      "warn_dilewati": [
+        "S1: nama slice tak sama dengan heading 23; butir terbukti lewat AdminCrudTest 53/53 + ClaimTest 7/7",
+        "S6: ditinjau manual; Admin\\TheoryController::index ±15 baris (sedikit di atas ±10) karena query daftar + pemetaan baris",
+        "S8: AppShell/ConfirmDialog/FormField bukan halaman berdata; Theories/Users mendapat empat state dari DataTable"
+      ],
+      "asumsi": [
+        "Indikator verifikasi (locale id) menghitung klaim ber-locale NULL (kolom tak-terjemah dan seluruh baris) sebagai berlaku untuk id",
+        "Simpul per rumpun = jumlah teori per rumpun; eksperimen dan masalah terbuka (tanpa rumpun) dihitung terpisah",
+        "Tulis admin memperbarui satu klaim seluruh baris (field='*', locale NULL) menjadi origin=admin, reviewed_by=admin; belum per kolom",
+        "Admin tidak boleh mengubah perannya sendiri (cegah panel tanpa admin)",
+        "Persamaan dan rezim teori diganti seluruhnya setiap simpan (tak dirujuk dari luar teorinya)",
+        "Hapus relasi ikut menghapus klaim relasi itu; isi dan klaimnya tersimpan di revisi penghapusan",
+        "Pilihan sumber di form hanya dari tabel sources yang sudah ada; admin sumber di 5b",
+        "Semua perubahan peran dikonfirmasi lewat ConfirmDialog, bukan hanya ke admin",
+        "Verifikasi peramban memakai DB unifisika_test (seed + akun admin tes), bukan DB dev"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-21 butir 2, F-05 butir 3 dicentang; catatan 5a/5b)",
+        "docs/_MANIFEST.json (updated_at)"
+      ],
+      "landmine_tersentuh": [
+        ".env LOG_STACK=single, sedangkan docs/15 meminta berkas harian laravel-YYYY-MM-DD.log simpan 14 hari",
+        "Pivot theory_person wajib disebut eksplisit di belongsToMany (default Laravel: person_theory)",
+        "Revisi teori menyimpan snapshot tab (variables/people/equations/regimes) + claim; restore F-21 harus memakai bentuk ini"
+      ],
+      "ditunda": [
+        "Slice 5b: CRUD tokoh, variabel, eksperimen; admin sumber (F-21); riwayat + kembalikan revisi (F-21 butir 3); 403 untuk rute 5b",
+        "Kartu teori bagian Tokoh dan Wilayah berlaku belum membaca theory_person/regimes — F-04/F-10",
+        "Migrasi baru belum dijalankan di DB dev lokal (gerbang manusia: php artisan migrate)"
+      ],
+      "selesai": "2026-12-05T07:20:01+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 2106,
-    "tok_est": 156048,
+    "detik": 3445,
+    "tok_est": 232458,
     "tok_terukur": 0,
-    "step": 21,
-    "fitur": 4
+    "step": 28,
+    "fitur": 5
   }
 }

@@ -10,14 +10,14 @@ Arsip: fitur yang sudah diterima dipindah ke `docs/_archive/23-<kode>.md`.
 
 ### F-21 — Asal-usul, sumber, riwayat
 - [x] Setiap isian di kartu menampilkan lencana status tinjauan; seed tampil `unverified` (slice graf.json+kartu; `ClaimTest`)
-- [ ] Menyimpan klaim `verified` tanpa sumber → 422
+- [x] Menyimpan klaim `verified` tanpa sumber → 422 (slice admin 5a; `ClaimTest`)
 - [ ] Setiap tulis entitas menambah satu baris `revisions`; kembalikan revisi memulihkan nilai dan menambah revisi baru
 - Verifikasi: `php artisan test --filter=ClaimTest`
 
 ### F-05 — Panel admin
-- [ ] Admin bisa buat/ubah/hapus teori, tokoh, variabel, eksperimen; form teori memuat tab relasi, variabel, persamaan, rezim, tokoh
-- [ ] Kurator dan pengguna mendapat 403 di semua rute `/admin`
-- [ ] Dasbor menampilkan metrik docs/15
+- [ ] Admin bisa buat/ubah/hapus teori, tokoh, variabel, eksperimen; form teori memuat tab relasi, variabel, persamaan, rezim, tokoh (teori + kelima tab: slice 5a; tokoh, variabel, eksperimen: slice 5b)
+- [ ] Kurator dan pengguna mendapat 403 di semua rute `/admin` (rute 5a teruji; rute 5b menyusul)
+- [x] Dasbor menampilkan metrik docs/15 (usulan pending, batch terakhir, syarat tercatat tampil "belum tersedia" sampai F-17/F-15/F-13 — keputusan pemilik 2026-12-05)
 - Verifikasi: `php artisan test --filter=AdminCrudTest`
 
 ### F-03 — Garis waktu

@@ -11,6 +11,18 @@ import Toast from './Toast.vue';
 const page = usePage();
 const { t, locale } = useI18n();
 const user = computed(() => page.props.auth?.user);
+const isAdmin = computed(() => user.value?.role === 'admin');
+// Sidebar area Admin (docs/26 inventaris AppShell); butir ditambah saat halamannya dibangun.
+const inAdmin = computed(() => page.url === '/admin' || page.url.startsWith('/admin/') || page.url.startsWith('/admin?'));
+const adminMenu = [
+    { href: '/admin', key: 'dashboard', exact: true },
+    { href: '/admin/teori', key: 'theories' },
+    { href: '/admin/pengguna', key: 'users' },
+];
+function isCurrent(item) {
+    const path = page.url.split('?')[0];
+    return item.exact ? path === item.href : path === item.href || path.startsWith(`${item.href}/`);
+}
 const graph = useGraphStore();
 // Dimuat malas: KaTeX dan kartu hanya diunduh saat modal pertama kali dibuka.
 const TheoryCard = defineAsyncComponent(() => import('./TheoryCard.vue'));
@@ -55,6 +67,7 @@ function logout() {
                 </details>
                 <LocaleSwitch />
                 <template v-if="user">
+                    <Link v-if="isAdmin" href="/admin" class="topbar__link">{{ t('nav.admin') }}</Link>
                     <Link href="/akun/profil" class="topbar__link">{{ t('nav.profile') }}</Link>
                     <button type="button" class="topbar__link topbar__button" @click="logout">{{ t('nav.logout') }}</button>
                 </template>
@@ -64,7 +77,23 @@ function logout() {
                 </template>
             </nav>
         </header>
-        <main class="shell__main">
+        <div v-if="inAdmin && isAdmin" class="shell__admin">
+            <nav class="sidebar" :aria-label="t('nav.admin')">
+                <Link
+                    v-for="item in adminMenu"
+                    :key="item.href"
+                    :href="item.href"
+                    class="sidebar__link"
+                    :aria-current="isCurrent(item) ? 'page' : undefined"
+                >
+                    {{ t(`admin.menu.${item.key}`) }}
+                </Link>
+            </nav>
+            <main class="shell__main shell__main--admin">
+                <slot />
+            </main>
+        </div>
+        <main v-else class="shell__main">
             <slot />
         </main>
         <!-- Kartu teori sebagai modal: view mana pun memanggil graph.openCard(slug) (docs/06 P1.3). -->
@@ -145,6 +174,56 @@ function logout() {
     max-width: var(--content-max);
     margin: 0 auto;
     padding: var(--sp-6) var(--sp-4);
+}
+.shell__admin {
+    display: grid;
+    grid-template-columns: var(--node-w) minmax(0, 1fr);
+    max-width: var(--content-max);
+    margin: 0 auto;
+}
+.shell__main--admin {
+    width: 100%;
+    margin: 0;
+    min-width: 0;
+}
+.sidebar {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-1);
+    padding: var(--sp-6) var(--sp-3);
+    border-right: var(--bw);
+}
+.sidebar__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--hit);
+    padding: 0 var(--sp-3);
+    border-radius: var(--r-control);
+    color: var(--ink);
+    font-size: var(--fs-2);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+}
+.sidebar__link:hover {
+    color: var(--acc);
+}
+.sidebar__link[aria-current='page'] {
+    color: var(--acc);
+    background: var(--card);
+    border: var(--bw);
+}
+/* docs/26 §Perangkat: di bawah 980 px panel samping pindah ke atas isi. */
+@media (max-width: 980px) {
+    .shell__admin {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .sidebar {
+        display: flex;
+        flex-wrap: wrap;
+        padding: var(--sp-3) var(--sp-4) 0;
+        border-right: 0;
+        border-bottom: var(--bw);
+    }
 }
 @media (max-width: 600px) {
     .topbar {

@@ -51,6 +51,16 @@ class Theory extends Model
         return $this->hasMany(Equation::class)->orderBy('sort_order');
     }
 
+    public function regimes(): HasMany
+    {
+        return $this->hasMany(Regime::class)->orderBy('id');
+    }
+
+    public function people(): BelongsToMany
+    {
+        return $this->belongsToMany(Person::class, 'theory_person')->withPivot(['role', 'sort_order'])->orderByPivot('sort_order');
+    }
+
     public function variables(): BelongsToMany
     {
         return $this->belongsToMany(Variable::class)->withPivot(['note', 'sort_order'])->orderByPivot('sort_order');
