@@ -7,7 +7,7 @@
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint && npm run lint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter=LocaleTest"
+    "test_satu": "php artisan test --filter='SeedImportTest|ImportValidatorTest'"
   },
   "sesi": [
     {
@@ -16,6 +16,13 @@
       "step": 7,
       "detik": 935,
       "tok_est": 51606
+    },
+    {
+      "mulai": "2026-12-05T02:43:21+08:00",
+      "selesai": null,
+      "step": 6,
+      "detik": 473,
+      "tok_est": 26690
     }
   ],
   "step_berjalan": null,
@@ -23,7 +30,7 @@
     "sidik_awal": "ec6503009d8b5c48",
     "sidik": "8c7149d9a4b9f66b",
     "dokumen": 27,
-    "disegel": "2026-12-05T02:30:06+08:00",
+    "disegel": "2026-12-05T02:43:16+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -290,13 +297,160 @@
         "EnsureRole middleware (docs/12) — dibuat saat rute kurator/admin pertama (F-05/F-17)"
       ],
       "selesai": "2026-12-05T02:26:08+08:00"
+    },
+    {
+      "fitur": "F-01",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-05T02:50:31+08:00",
+      "rencana": [
+        "database/migrations/2026_12_05_100001_create_graph_core_tables.php",
+        "database/migrations/2026_12_05_100002_create_provenance_tables.php",
+        "app/Models/Branch.php",
+        "app/Models/Theory.php",
+        "app/Models/Equation.php",
+        "app/Models/Experiment.php",
+        "app/Models/OpenProblem.php",
+        "app/Models/Variable.php",
+        "app/Models/Relation.php",
+        "app/Models/Source.php",
+        "app/Models/Claim.php",
+        "app/Models/Revision.php",
+        "app/Providers/AppServiceProvider.php",
+        "app/Support/ImportValidator.php",
+        "app/Services/IntakeService.php",
+        "app/Console/Commands/SeedImportCommand.php",
+        "database/seeders/BranchSeeder.php",
+        "database/seeders/DatabaseSeeder.php",
+        "tests/Feature/SeedImportTest.php",
+        "tests/Unit/ImportValidatorTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "CHANGELOG.md"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Skema/migrasi",
+          "mulai": "2026-12-05T02:50:31+08:00",
+          "selesai": "2026-12-05T02:51:53+08:00",
+          "detik": 83,
+          "tok_est": 6743,
+          "muat": [
+            "docs/07_DATA_MODEL.md",
+            "database/migrations/2026_12_05_100001_create_graph_core_tables.php",
+            "database/migrations/2026_12_05_100002_create_provenance_tables.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Model/akses data",
+          "mulai": "2026-12-05T02:52:12+08:00",
+          "selesai": "2026-12-05T02:53:06+08:00",
+          "detik": 54,
+          "tok_est": 3682,
+          "muat": [
+            "app/Models/Branch.php",
+            "app/Models/Theory.php",
+            "app/Models/Equation.php",
+            "app/Models/Experiment.php",
+            "app/Models/OpenProblem.php",
+            "app/Models/Variable.php",
+            "app/Models/Relation.php",
+            "app/Models/Source.php",
+            "app/Models/Claim.php",
+            "app/Models/Revision.php",
+            "app/Providers/AppServiceProvider.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Service/logika domain",
+          "mulai": "2026-12-05T02:53:47+08:00",
+          "selesai": "2026-12-05T02:55:18+08:00",
+          "detik": 92,
+          "tok_est": 7327,
+          "muat": [
+            "app/Support/ImportValidator.php",
+            "app/Services/IntakeService.php",
+            "database/seeders/BranchSeeder.php",
+            "database/seeders/DatabaseSeeder.php",
+            "app/Services/AccountService.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Perintah konsol (tanpa rute web)",
+          "mulai": "2026-12-05T02:55:18+08:00",
+          "selesai": "2026-12-05T02:55:43+08:00",
+          "detik": 26,
+          "tok_est": 508,
+          "muat": [
+            "app/Console/Commands/SeedImportCommand.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Tes",
+          "mulai": "2026-12-05T02:55:43+08:00",
+          "selesai": "2026-12-05T02:58:15+08:00",
+          "detik": 152,
+          "tok_est": 4685,
+          "muat": [
+            "tests/Unit/ImportValidatorTest.php",
+            "tests/Feature/SeedImportTest.php",
+            "docs/13_TESTING.md"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-05T02:58:21+08:00",
+          "selesai": "2026-12-05T02:59:26+08:00",
+          "detik": 66,
+          "tok_est": 3745,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "CHANGELOG.md"
+          ]
+        }
+      ],
+      "detik": 473,
+      "tok_est": 26690,
+      "deviasi": [
+        "docs/07_DATA_MODEL.md — variables.slug collation utf8mb4_bin (di luar rencana slice; seed punya 10 pasang slug beda huruf besar-kecil)",
+        "revisions.proposal_id tanpa FK — tabel proposals milik F-17; FK ditambahkan di migrasi F-17"
+      ],
+      "warn_dilewati": [
+        "S1: F-01 hanya butir 1 terpenuhi; butir 2-4 milik slice graf.json+kartu, F-01 sengaja belum diarsipkan",
+        "S6: diperiksa manual, sesuai docs/12"
+      ],
+      "asumsi": [
+        "branches.name id diturunkan dari slug (keputusan pemilik 2026-12-05)",
+        "equation_text seed disimpan apa adanya ke equations.latex (keputusan pemilik)",
+        "year_sort = tahun 3-4 digit pertama di year_label, SM negatif, tanpa angka NULL (keputusan pemilik)",
+        "Kunci seed tanpa kolom (who, experiments.note, open_problems.pillar/year_label) dilewati (keputusan pemilik)",
+        "Seed: satu klaim field='*' per entitas, bukan per kolom; pivot dan equations tanpa klaim sendiri",
+        "JSON nullable dengan id dan en kosong disimpan NULL"
+      ],
+      "dokumen_diperbarui": [
+        "docs/07_DATA_MODEL.md (variables.slug collation)",
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-01 butir 1 dicentang)"
+      ],
+      "ditunda": [
+        "F-01 butir 2-4: /graf.json + cache, kartu teori modal + /teori/{slug}, lencana belum diterjemahkan — slice berikutnya",
+        "FK revisions.proposal_id — F-17",
+        "Migrasi dan seed-import pada DB dev lokal belum dijalankan (gerbang manusia)"
+      ],
+      "selesai": "2026-12-05T02:59:27+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 935,
-    "tok_est": 51606,
+    "detik": 1408,
+    "tok_est": 78296,
     "tok_terukur": 0,
-    "step": 7,
-    "fitur": 1
+    "step": 13,
+    "fitur": 2
   }
 }

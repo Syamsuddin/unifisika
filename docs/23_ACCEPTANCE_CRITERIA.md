@@ -9,7 +9,7 @@ Arsip: fitur yang sudah diterima dipindah ke `docs/_archive/23-<kode>.md`.
 ## Fase 1
 
 ### F-01 — Data graf inti dan kartu teori
-- [ ] Setelah setup awal: 62 teori, 23 eksperimen, 2 masalah terbuka, 80 variabel, 99 relasi, 31 experiment_theory, 4 problem_theory
+- [x] Setelah setup awal: 62 teori, 23 eksperimen, 2 masalah terbuka, 80 variabel, 99 relasi, 31 experiment_theory, 4 problem_theory (slice skema inti + seed import; `SeedImportTest`)
 - [ ] `GET /graf.json` memuat semua simpul berprefiks `t:`/`e:`/`p:` dan semua tepi; respons kedua dilayani dari cache
 - [ ] Klik simpul di view mana pun membuka modal kartu dengan tujuh bagian docs/26; `/teori/{slug}` menampilkan isi yang sama
 - [ ] Isi tanpa `en` tampil `id` dengan lencana "belum diterjemahkan" di kartu dan view (pindahan dari F-20; mekanisme server sudah teruji, docs/_archive/23-F-20.md)

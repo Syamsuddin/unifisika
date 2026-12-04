@@ -1,0 +1,306 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\Experiment;
+use App\Models\OpenProblem;
+use App\Models\Relation;
+use App\Models\Theory;
+use App\Models\Variable;
+use InvalidArgumentException;
+
+/**
+ * Validator payload `unifisika.import.v1` (docs/07) yang dipakai semua jalur masuk (docs/06 P2 #1).
+ * Menghasilkan daftar galat per baris berbentuk "tabel[indeks].kolom: pesan"; daftar kosong = sah.
+ *
+ * Kunci baris yang tidak punya kolom di docs/07 (mis. `who`, `experiments.note`) diabaikan,
+ * bukan ditolak: isinya tetap utuh di berkas sumber dan dipecah lewat kurasi (docs/16 #6).
+ */
+class ImportValidator
+{
+    public const SCHEMA = 'unifisika.import.v1';
+
+    /** Tabel yang ditulis jalur impor ini, berurutan sesuai ketergantungan rujukannya. */
+    public const TABLES = [
+        'theories', 'experiments', 'open_problems', 'variables',
+        'relations', 'experiment_theory', 'problem_theory', 'theory_variables',
+    ];
+
+    /** Kunci format yang belum punya jalur tulis; isinya ditolak agar tidak hilang diam-diam. */
+    public const UNSUPPORTED = ['people', 'sources'];
+
+    public const NODE_KINDS = ['theory', 'experiment', 'problem'];
+
+    /**
+     * Spesifikasi kolom per tabel: [jenis, wajib, parameter]. Jenis: slug|str (parameter = panjang
+     * maksimum), text, tr (dwibahasa), enum (parameter = nilai sah), ref (parameter = tabel rujukan),
+     * int, bool.
+     */
+    private const SPECS = [
+        'theories' => [
+            'slug' => ['slug', true, 120],
+            'branch' => ['ref', true, 'branches'],
+            'name' => ['tr', true],
+            'summary' => ['tr', true],
+            'problem' => ['tr', false],
+            'idea' => ['tr', false],
+            'postulates' => ['tr', false],
+            'gap' => ['tr', false],
+            'year_label' => ['str', false, 60],
+            'category' => ['enum', true, Theory::CATEGORIES],
+            'pillar' => ['enum', false, Theory::PILLARS],
+            'evidence_status' => ['enum', false, Theory::EVIDENCE_STATUSES],
+            'is_candidate' => ['bool', false],
+            'is_framework_root' => ['bool', false],
+            'map_col' => ['int', false],
+            'map_row' => ['int', false],
+            'equation_text' => ['text', false],
+        ],
+        'experiments' => [
+            'slug' => ['slug', true, 120],
+            'name' => ['tr', true],
+            'summary' => ['tr', false],
+            'result' => ['tr', false],
+            'precision' => ['str', false, 120],
+            'year_label' => ['str', false, 60],
+            'pillar' => ['enum', false, Theory::PILLARS],
+            'map_col' => ['int', false],
+            'map_row' => ['int', false],
+        ],
+        'open_problems' => [
+            'slug' => ['slug', true, 120],
+            'name' => ['tr', true],
+            'description' => ['tr', true],
+            'severity' => ['enum', false, OpenProblem::SEVERITIES],
+            'status' => ['enum', false, ['open', 'partly_resolved', 'resolved']],
+            'map_col' => ['int', false],
+            'map_row' => ['int', false],
+        ],
+        'variables' => [
+            'slug' => ['slug', true, 60],
+            'symbol' => ['str', true, 40],
+            'name' => ['tr', true],
+            'unit' => ['str', true, 80],
+            'dimension' => ['str', true, 60],
+            'value' => ['str', false, 120],
+            'kind' => ['enum', true, Variable::KINDS],
+            'is_generic' => ['bool', false],
+            'evolution' => ['tr', false],
+        ],
+        'relations' => [
+            'from' => ['ref', true, 'theories'],
+            'to' => ['ref', true, 'theories'],
+            'type' => ['enum', true, Relation::TYPES],
+            'label' => ['tr', false],
+            'basis' => ['enum', false, Relation::BASES],
+        ],
+        'experiment_theory' => [
+            'experiment' => ['ref', true, 'experiments'],
+            'theory' => ['ref', true, 'theories'],
+            'outcome' => ['enum', true, Experiment::OUTCOMES],
+            'label' => ['tr', false],
+        ],
+        'problem_theory' => [
+            'problem' => ['ref', true, 'open_problems'],
+            'theory' => ['ref', true, 'theories'],
+            'role' => ['enum', false, OpenProblem::ROLES],
+            'label' => ['tr', false],
+        ],
+        'theory_variables' => [
+            'node' => ['str', true, 120],
+            'node_kind' => ['enum', true, self::NODE_KINDS],
+            'variable' => ['ref', true, 'variables'],
+            'note' => ['tr', false],
+            'sort_order' => ['int', false],
+        ],
+    ];
+
+    /** @var list<string> */
+    private array $errors = [];
+
+    /** @var array<string, array<string, true>> */
+    private array $slugs = [];
+
+    /**
+     * @param  list<string>  $branchSlugs  rumpun yang sudah ada di basis data
+     * @return list<string>
+     */
+    public function validate(mixed $payload, array $branchSlugs): array
+    {
+        $this->errors = [];
+        $this->slugs = ['branches' => array_fill_keys($branchSlugs, true)];
+
+        if (! is_array($payload) || ($payload['schema'] ?? null) !== self::SCHEMA) {
+            return ['schema: harus "'.self::SCHEMA.'".'];
+        }
+
+        foreach (self::UNSUPPORTED as $key) {
+            if (! empty($payload[$key])) {
+                $this->errors[] = "{$key}: belum didukung jalur impor ini; kosongkan atau impor lewat kurasi.";
+            }
+        }
+
+        foreach (self::TABLES as $table) {
+            if (isset($payload[$table]) && ! array_is_list($payload[$table])) {
+                $this->errors[] = "{$table}: harus berupa daftar.";
+            }
+        }
+
+        // Slug entitas dikumpulkan lebih dulu agar rujukan antarbaris tidak bergantung urutan tabel.
+        foreach (['theories', 'experiments', 'open_problems', 'variables'] as $table) {
+            $this->collectSlugs($table, $this->rows($payload, $table));
+        }
+
+        foreach (self::TABLES as $table) {
+            foreach ($this->rows($payload, $table) as $i => $row) {
+                $this->checkRow($table, $i, $row);
+            }
+        }
+
+        $this->checkCrossRowRules($payload);
+
+        return $this->errors;
+    }
+
+    /**
+     * Isi dwibahasa yang kedua teksnya kosong dianggap tidak ada (NULL), bukan pelanggaran
+     * aturan #4: begitulah berkas seed menandai kolom opsional yang belum terisi.
+     */
+    public static function isBlankTranslation(mixed $value): bool
+    {
+        return is_array($value)
+            && trim((string) ($value['id'] ?? '')) === ''
+            && trim((string) ($value['en'] ?? '')) === '';
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function rows(array $payload, string $table): array
+    {
+        $rows = $payload[$table] ?? [];
+
+        return is_array($rows) && array_is_list($rows) ? $rows : [];
+    }
+
+    private function collectSlugs(string $table, array $rows): void
+    {
+        $this->slugs[$table] = [];
+
+        foreach ($rows as $i => $row) {
+            $slug = is_array($row) ? ($row['slug'] ?? null) : null;
+            if (! is_string($slug)) {
+                continue;
+            }
+            if (isset($this->slugs[$table][$slug])) {
+                $this->errors[] = "{$table}[{$i}].slug: '{$slug}' ganda.";
+            }
+            $this->slugs[$table][$slug] = true;
+        }
+    }
+
+    private function checkRow(string $table, int $i, mixed $row): void
+    {
+        if (! is_array($row)) {
+            $this->errors[] = "{$table}[{$i}]: harus berupa objek.";
+
+            return;
+        }
+
+        foreach (self::SPECS[$table] as $field => [$type, $required]) {
+            $param = self::SPECS[$table][$field][2] ?? null;
+            $value = $row[$field] ?? null;
+            $blank = $value === null || $value === '' || ($type === 'tr' && self::isBlankTranslation($value));
+
+            if ($blank) {
+                if ($required) {
+                    $this->errors[] = "{$table}[{$i}].{$field}: wajib diisi.";
+                }
+
+                continue;
+            }
+
+            $message = $this->checkValue($type, $param, $value);
+            if ($message !== null) {
+                $this->errors[] = "{$table}[{$i}].{$field}: {$message}";
+            }
+        }
+    }
+
+    private function checkValue(string $type, mixed $param, mixed $value): ?string
+    {
+        return match ($type) {
+            'slug' => is_string($value) && preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]*$/', $value) && mb_strlen($value) <= $param
+                ? null : "slug tidak sah atau lebih dari {$param} karakter.",
+            'str' => is_string($value) && mb_strlen($value) <= $param ? null : "harus teks maksimum {$param} karakter.",
+            'text' => is_string($value) ? null : 'harus teks.',
+            'tr' => $this->checkTranslation($value),
+            'enum' => in_array($value, $param, true) ? null : "nilai '".(is_scalar($value) ? $value : '?')."' tidak sah.",
+            'ref' => is_string($value) && isset($this->slugs[$param][$value]) ? null : "rujukan '".(is_scalar($value) ? $value : '?')."' tidak ditemukan di {$param}.",
+            'int' => is_int($value) ? null : 'harus bilangan bulat.',
+            'bool' => is_bool($value) ? null : 'harus true atau false.',
+        };
+    }
+
+    private function checkTranslation(mixed $value): ?string
+    {
+        try {
+            Translatable::normalize($value);
+
+            return null;
+        } catch (InvalidArgumentException $e) {
+            return $e->getMessage();
+        }
+    }
+
+    private function checkCrossRowRules(array $payload): void
+    {
+        foreach ($this->rows($payload, 'theories') as $i => $row) {
+            // docs/07 aturan #3.
+            if (($row['is_candidate'] ?? false) === true && ($row['evidence_status'] ?? 'established') !== 'speculative') {
+                $this->errors[] = "theories[{$i}].evidence_status: teori kandidat wajib 'speculative'.";
+            }
+        }
+
+        $this->checkUnique('relations', ['from', 'to', 'type'], $payload);
+        foreach ($this->rows($payload, 'relations') as $i => $row) {
+            if (isset($row['from'], $row['to']) && $row['from'] === $row['to']) {
+                $this->errors[] = "relations[{$i}]: from dan to tidak boleh sama.";
+            }
+            // docs/07 aturan #7.
+            if (($row['basis'] ?? null) !== null && ($row['type'] ?? null) !== 'limit_of') {
+                $this->errors[] = "relations[{$i}].basis: hanya boleh terisi untuk tipe 'limit_of'.";
+            }
+        }
+
+        $this->checkUnique('experiment_theory', ['experiment', 'theory', 'outcome'], $payload);
+        $this->checkUnique('problem_theory', ['problem', 'theory', 'role'], $payload, ['role' => 'involves']);
+        $this->checkUnique('theory_variables', ['node_kind', 'node', 'variable'], $payload);
+
+        $nodeTables = ['theory' => 'theories', 'experiment' => 'experiments', 'problem' => 'open_problems'];
+        foreach ($this->rows($payload, 'theory_variables') as $i => $row) {
+            $table = $nodeTables[$row['node_kind'] ?? ''] ?? null;
+            $node = $row['node'] ?? null;
+            if ($table !== null && is_string($node) && ! isset($this->slugs[$table][$node])) {
+                $this->errors[] = "theory_variables[{$i}].node: rujukan '{$node}' tidak ditemukan di {$table}.";
+            }
+        }
+    }
+
+    /**
+     * @param  list<string>  $keys
+     * @param  array<string, string>  $defaults  nilai DEFAULT kolom (docs/07) bila baris tidak mengisinya
+     */
+    private function checkUnique(string $table, array $keys, array $payload, array $defaults = []): void
+    {
+        $seen = [];
+        foreach ($this->rows($payload, $table) as $i => $row) {
+            $row = is_array($row) ? $row + $defaults : [];
+            $key = implode('|', array_map(fn (string $k) => is_scalar($row[$k] ?? null) ? $row[$k] : '', $keys));
+            if (isset($seen[$key])) {
+                $this->errors[] = "{$table}[{$i}]: baris ganda untuk (".implode(', ', $keys).').';
+            }
+            $seen[$key] = true;
+        }
+    }
+}
