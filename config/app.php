@@ -78,11 +78,29 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', 'id'),
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'id'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | UNIFISIKA
+    |--------------------------------------------------------------------------
+    |
+    | Kredensial admin pertama hanya dibaca AdminSeeder (docs/10). Lisensi data
+    | dipakai `meta.license` API v1 (docs/08).
+    |
+    */
+
+    'supported_locales' => ['id', 'en'],
+
+    'admin_email' => env('UNIFISIKA_ADMIN_EMAIL'),
+
+    'admin_password' => env('UNIFISIKA_ADMIN_PASSWORD'),
+
+    'data_license' => env('UNIFISIKA_DATA_LICENSE'),
 
     /*
     |--------------------------------------------------------------------------

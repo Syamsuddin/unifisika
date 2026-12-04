@@ -1,0 +1,84 @@
+{
+    "app": {
+        "name": "UNIFISIKA",
+        "tagline": "Atlas teori fisika dan ukuran jaraknya menuju Theory of Everything."
+    },
+    "nav": {
+        "main": "Navigasi utama",
+        "login": "Masuk",
+        "register": "Daftar",
+        "account": "Akun",
+        "profile": "Profil",
+        "logout": "Keluar"
+    },
+    "locale": {
+        "label": "Bahasa",
+        "id": "ID",
+        "en": "EN",
+        "id_full": "Bahasa Indonesia",
+        "en_full": "English"
+    },
+    "field": {
+        "name": "Nama",
+        "email": "Email",
+        "password": "Sandi",
+        "password_confirmation": "Ulangi sandi",
+        "locale": "Bahasa antarmuka",
+        "remember": "Ingat saya"
+    },
+    "auth": {
+        "login": {
+            "title": "Masuk",
+            "submit": "Masuk",
+            "forgot": "Lupa sandi?",
+            "no_account": "Belum punya akun?",
+            "google": "Masuk dengan Google",
+            "or": "atau"
+        },
+        "register": {
+            "title": "Daftar",
+            "submit": "Daftar",
+            "has_account": "Sudah punya akun?",
+            "password_hint": "Minimal 8 karakter."
+        },
+        "forgot": {
+            "title": "Lupa sandi",
+            "intro": "Masukkan email akun Anda. Kami kirimkan tautan untuk membuat sandi baru.",
+            "submit": "Kirim tautan reset",
+            "back": "Kembali ke halaman masuk"
+        },
+        "reset": {
+            "title": "Reset sandi",
+            "submit": "Simpan sandi baru"
+        },
+        "verify": {
+            "title": "Verifikasi email",
+            "intro": "Kami sudah mengirim tautan verifikasi ke email Anda. Buka tautan itu untuk mulai mengusulkan.",
+            "resend": "Kirim ulang tautan verifikasi"
+        }
+    },
+    "account": {
+        "profile": {
+            "title": "Profil",
+            "verified": "Email terverifikasi"
+        }
+    },
+    "content": {
+        "untranslated": "belum diterjemahkan"
+    },
+    "action": {
+        "save": "Simpan",
+        "cancel": "Batal",
+        "retry": "Coba lagi",
+        "close": "Tutup"
+    },
+    "state": {
+        "loading": "Memuat",
+        "empty": "Belum ada data.",
+        "error": "Gagal memuat data."
+    },
+    "toast": {
+        "success": "Berhasil",
+        "error": "Gagal"
+    }
+}

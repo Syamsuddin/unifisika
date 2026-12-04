@@ -1,0 +1,60 @@
+<script setup>
+import { router, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { SUPPORTED_LOCALES } from '../i18n';
+
+const page = usePage();
+const { t } = useI18n();
+const current = computed(() => page.props.locale);
+
+function choose(locale) {
+    if (locale !== current.value) {
+        router.post('/bahasa', { locale }, { preserveScroll: true, preserveState: true });
+    }
+}
+</script>
+
+<template>
+    <div class="locale" role="group" :aria-label="t('locale.label')">
+        <button
+            v-for="locale in SUPPORTED_LOCALES"
+            :key="locale"
+            type="button"
+            class="locale__option"
+            :class="{ 'locale__option--active': locale === current }"
+            :aria-pressed="locale === current"
+            :aria-label="t(`locale.${locale}_full`)"
+            :lang="locale"
+            @click="choose(locale)"
+        >
+            {{ t(`locale.${locale}`) }}
+        </button>
+    </div>
+</template>
+
+<style scoped>
+.locale {
+    display: inline-flex;
+    border: var(--bw);
+    border-radius: var(--r-pill);
+    background: var(--card);
+}
+.locale__option {
+    min-width: var(--hit);
+    min-height: var(--hit);
+    padding: 0 var(--sp-3);
+    border: 0;
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--mut);
+    font: inherit;
+    font-size: var(--fs-1);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+    transition: color var(--t-hover);
+}
+.locale__option--active {
+    color: var(--acc);
+}
+</style>

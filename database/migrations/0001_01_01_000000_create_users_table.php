@@ -13,10 +13,13 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
+            $table->string('name', 120);
+            $table->string('email', 190)->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            // NULL untuk akun yang hanya masuk lewat Google (docs/07).
+            $table->string('password')->nullable();
+            $table->enum('role', ['user', 'curator', 'admin'])->default('user');
+            $table->enum('locale', ['id', 'en'])->default('id');
             $table->rememberToken();
             $table->timestamps();
         });

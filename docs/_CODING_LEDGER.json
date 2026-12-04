@@ -6,18 +6,18 @@
     "run": "php artisan serve + npm run dev",
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint && npm run lint",
-    "build": "npm run build"
+    "build": "npm run build",
+    "test_satu": "php artisan test --filter=LocaleTest"
   },
   "sesi": [
     {
       "mulai": "2026-12-05T02:02:15+08:00",
       "selesai": null,
-      "step": 0,
-      "detik": 0,
-      "tok_est": 0
+      "step": 7,
+      "detik": 935,
+      "tok_est": 51606
     }
   ],
-  "fitur_aktif": null,
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
@@ -25,12 +25,271 @@
     "dokumen": 27,
     "disegel": "2026-12-05T02:02:15+08:00"
   },
-  "riwayat_fitur": [],
+  "riwayat_fitur": [
+    {
+      "fitur": "F-19+F-20 auth+locale",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-05T02:10:37+08:00",
+      "rencana": [
+        "database/migrations/0001_01_01_000000_create_users_table.php",
+        "database/migrations/2026_12_05_000001_create_social_accounts_table.php",
+        "app/Models/User.php",
+        "app/Models/SocialAccount.php",
+        "database/factories/UserFactory.php",
+        "database/seeders/DatabaseSeeder.php",
+        "database/seeders/AdminSeeder.php",
+        "app/Services/AccountService.php",
+        "app/Support/Translatable.php",
+        "app/Support/HasTranslations.php",
+        "app/Http/Controllers/Auth/LoginController.php",
+        "app/Http/Controllers/Auth/RegisterController.php",
+        "app/Http/Controllers/Auth/PasswordController.php",
+        "app/Http/Controllers/Auth/VerificationController.php",
+        "app/Http/Controllers/Auth/GoogleController.php",
+        "app/Http/Controllers/Account/ProfileController.php",
+        "app/Http/Controllers/LocaleController.php",
+        "app/Http/Requests/LoginRequest.php",
+        "app/Http/Requests/RegisterRequest.php",
+        "app/Http/Requests/ForgotPasswordRequest.php",
+        "app/Http/Requests/ResetPasswordRequest.php",
+        "app/Http/Requests/ProfileUpdateRequest.php",
+        "app/Http/Requests/LocaleRequest.php",
+        "app/Http/Middleware/SetLocale.php",
+        "app/Http/Middleware/HandleInertiaRequests.php",
+        "app/Providers/AppServiceProvider.php",
+        "bootstrap/app.php",
+        "routes/web.php",
+        "config/services.php",
+        "config/app.php",
+        ".env.example",
+        "lang/id/auth.php",
+        "lang/id/passwords.php",
+        "lang/id/validation.php",
+        "lang/id/mail.php",
+        "lang/en/auth.php",
+        "lang/en/passwords.php",
+        "lang/en/validation.php",
+        "lang/en/mail.php",
+        "resources/views/app.blade.php",
+        "resources/views/welcome.blade.php",
+        "resources/js/app.js",
+        "resources/js/i18n/index.js",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "resources/css/tokens.css",
+        "resources/css/app.css",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/Components/LocaleSwitch.vue",
+        "resources/js/Components/FormField.vue",
+        "resources/js/Components/Button.vue",
+        "resources/js/Components/Badge.vue",
+        "resources/js/Components/StateBlock.vue",
+        "resources/js/Components/Toast.vue",
+        "resources/js/Pages/Auth/Login.vue",
+        "resources/js/Pages/Auth/Register.vue",
+        "resources/js/Pages/Auth/ForgotPassword.vue",
+        "resources/js/Pages/Auth/ResetPassword.vue",
+        "resources/js/Pages/Auth/VerifyEmail.vue",
+        "resources/js/Pages/Account/Profile.vue",
+        "vite.config.js",
+        "tests/Feature/AuthTest.php",
+        "tests/Feature/LocaleTest.php",
+        "tests/Unit/TranslatableTest.php",
+        "tests/Feature/ExampleTest.php",
+        "tests/Unit/ExampleTest.php",
+        "tests/Pest.php",
+        "phpunit.xml",
+        "eslint.config.js",
+        ".prettierrc",
+        "package.json",
+        "package-lock.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-19.md",
+        "docs/_archive/23-F-20.md",
+        "docs/03_ROADMAP.md",
+        "docs/_MANIFEST.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Skema/migrasi",
+          "mulai": "2026-12-05T02:10:37+08:00",
+          "selesai": "2026-12-05T02:11:00+08:00",
+          "detik": 24,
+          "tok_est": 4760,
+          "muat": [
+            "docs/07_DATA_MODEL.md",
+            "database/migrations/0001_01_01_000000_create_users_table.php",
+            "database/migrations/2026_12_05_000001_create_social_accounts_table.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Model/akses data",
+          "mulai": "2026-12-05T02:11:00+08:00",
+          "selesai": "2026-12-05T02:11:37+08:00",
+          "detik": 38,
+          "tok_est": 2554,
+          "muat": [
+            "app/Models/User.php",
+            "app/Models/SocialAccount.php",
+            "database/factories/UserFactory.php",
+            "database/seeders/AdminSeeder.php",
+            "database/seeders/DatabaseSeeder.php",
+            "config/app.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Service/Support",
+          "mulai": "2026-12-05T02:11:37+08:00",
+          "selesai": "2026-12-05T02:12:06+08:00",
+          "detik": 30,
+          "tok_est": 3817,
+          "muat": [
+            "docs/06_BUSINESS_PROCESS.md",
+            "app/Services/AccountService.php",
+            "app/Support/Translatable.php",
+            "app/Support/HasTranslations.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Endpoint/controller/rute",
+          "mulai": "2026-12-05T02:12:06+08:00",
+          "selesai": "2026-12-05T02:15:04+08:00",
+          "detik": 179,
+          "tok_est": 15879,
+          "muat": [
+            "docs/08_ARCHITECTURE.md",
+            "docs/21_SECURITY_RULES.md",
+            "docs/14_ERROR_HANDLING.md",
+            "routes/web.php",
+            "bootstrap/app.php",
+            "app/Providers/AppServiceProvider.php",
+            "app/Http/Controllers/Auth/LoginController.php",
+            "app/Http/Controllers/Auth/RegisterController.php",
+            "app/Http/Controllers/Auth/PasswordController.php",
+            "app/Http/Controllers/Auth/VerificationController.php",
+            "app/Http/Controllers/Auth/GoogleController.php",
+            "app/Http/Controllers/Account/ProfileController.php",
+            "app/Http/Controllers/LocaleController.php",
+            "app/Http/Middleware/SetLocale.php",
+            "app/Http/Middleware/HandleInertiaRequests.php",
+            "lang/id/validation.php",
+            "lang/en/validation.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-05T02:15:04+08:00",
+          "selesai": "2026-12-05T02:18:52+08:00",
+          "detik": 228,
+          "tok_est": 14451,
+          "muat": [
+            "docs/26_UI_CONVENTIONS.md",
+            "resources/css/tokens.css",
+            "resources/css/app.css",
+            "resources/views/app.blade.php",
+            "resources/js/app.js",
+            "resources/js/i18n/index.js",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/Components/LocaleSwitch.vue",
+            "resources/js/Components/FormField.vue",
+            "resources/js/Components/Button.vue",
+            "resources/js/Components/Badge.vue",
+            "resources/js/Components/StateBlock.vue",
+            "resources/js/Components/Toast.vue",
+            "resources/js/Pages/Auth/Login.vue",
+            "resources/js/Pages/Auth/Register.vue",
+            "resources/js/Pages/Auth/ForgotPassword.vue",
+            "resources/js/Pages/Auth/ResetPassword.vue",
+            "resources/js/Pages/Auth/VerifyEmail.vue",
+            "resources/js/Pages/Account/Profile.vue",
+            "eslint.config.js",
+            "vite.config.js"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Tes",
+          "mulai": "2026-12-05T02:18:52+08:00",
+          "selesai": "2026-12-05T02:24:55+08:00",
+          "detik": 363,
+          "tok_est": 7344,
+          "muat": [
+            "docs/13_TESTING.md",
+            "tests/Feature/AuthTest.php",
+            "tests/Feature/LocaleTest.php",
+            "tests/Unit/TranslatableTest.php",
+            "tests/Pest.php",
+            "phpunit.xml",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/index.js",
+            "resources/js/app.js"
+          ]
+        },
+        {
+          "no": 7,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-05T02:24:55+08:00",
+          "selesai": "2026-12-05T02:26:08+08:00",
+          "detik": 73,
+          "tok_est": 2801,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/24_DEFINITION_OF_DONE.md"
+          ]
+        }
+      ],
+      "detik": 935,
+      "tok_est": 51606,
+      "deviasi": [
+        "app/Services/AccountService.php — Service di luar daftar docs/12; logika tautan Google (docs/06 P4) tak boleh di controller (docs/08)",
+        "eslint.config.js — vue/multi-word-component-names & aturan tata letak Vue dimatikan: nama komponen ditetapkan docs/26, format ditangani Prettier",
+        "routes: /email/verifikasi* dan /keluar memakai 'auth' saja, bukan auth+verified seperti definisi 'pengguna' di docs/08 — harfiahnya membuat verifikasi mustahil",
+        "bootstrap/app.php — rute health /up bawaan Laravel dicabut karena di luar Peta Rute 08",
+        "resources/css/tokens.css — --bw-size, --focus-ring, --t-hover, --fw-*, --node-* adalah penguraian nilai yang tertulis di docs/26, bukan nilai baru"
+      ],
+      "warn_dilewati": [
+        "S8: halaman Auth = formulir tanpa data; komponen bukan halaman; Profil punya state gagal+memuat, kosong tak berlaku",
+        "S1: dua butir 23 belum terbukti penuh (lihat ditunda) — blok F-19/F-20 TIDAK diarsipkan",
+        "S6: diperiksa manual, satu deviasi AccountService"
+      ],
+      "asumsi": [
+        "Tes memakai MySQL unifisika_test (docs/13 membolehkan MySQL atau SQLite)",
+        "Setelah masuk diarahkan ke /akun/profil karena / milik F-06 belum ada",
+        "Throttle 5/menit diterapkan pada POST /masuk, /daftar, /sandi/lupa saja (bukan GET), kunci IP+path",
+        "Pesan lupa sandi sama untuk email terdaftar/tidak (anti-enumerasi)",
+        "Font Newsreader+Inter di-host sendiri lewat fitur fonts laravel-vite-plugin (unduh saat build, tanpa dependensi baru, tanpa CDN runtime)",
+        "Akun Google ditautkan ke akun email yang sudah ada dan menandainya terverifikasi"
+      ],
+      "dokumen_diperbarui": [
+        "(tidak ada — dokumen blueprint tidak diubah)"
+      ],
+      "landmine_tersentuh": [
+        "Google OAuth belum diuji ke Google sungguhan: GOOGLE_CLIENT_ID/SECRET kosong, tes memalsukan Socialite",
+        "Build produksi butuh internet untuk mengunduh font dari Bunny saat build pertama (cache di node_modules/.cache)"
+      ],
+      "ditunda": [
+        "F-19 butir 1: asersi '/akun/usulan/buat menolak sebelum verifikasi' ditulis saat F-17 membuat rutenya; kini gerbang auth+verified dibuktikan lewat /akun/profil",
+        "F-20 butir 2: lencana 'belum diterjemahkan' pada isi — mekanisme server (Translatable, t(), translation().fallback) + kunci i18n siap dan teruji; tampilan pada isi nyata saat F-01 (belum ada entitas isi)",
+        "EnsureRole middleware (docs/12) — dibuat saat rute kurator/admin pertama (F-05/F-17)"
+      ],
+      "selesai": "2026-12-05T02:26:08+08:00"
+    }
+  ],
   "akumulasi": {
-    "detik": 0,
-    "tok_est": 0,
+    "detik": 935,
+    "tok_est": 51606,
     "tok_terukur": 0,
-    "step": 0,
-    "fitur": 0
+    "step": 7,
+    "fitur": 1
   }
 }

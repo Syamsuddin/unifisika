@@ -1,0 +1,133 @@
+/*
+ * Token desain BEKU — satu-satunya rumah nilai visual (docs/26_UI_CONVENTIONS.md §Tabel token).
+ * Mengubah atau menambah nilai di sini = perubahan blueprint (docs/22).
+ * Mode gelap: prefers-color-scheme, dapat ditimpa atribut data-theme pada <html>.
+ */
+:root {
+    --bg: #fbfbf9;
+    --ink: #16181d;
+    --mut: #5d6270;
+    --line: #e4e4df;
+    --card: #ffffff;
+    --grid: #efefea;
+    --acc: #2b2f8f;
+
+    --cat-math: #0f766e;
+    --cat-classical: #5b47c9;
+    --cat-old-quantum: #9a3fa6;
+    --cat-core-gr: #2b2f8f;
+    --cat-core-qm: #8b1e4f;
+    --cat-extension: #1d5fbf;
+    --cat-experiment: #c2410c;
+    --cat-problem: #6b6f7a;
+
+    --band-gr: #f3f2fb;
+    --band-shared: #f6f4ec;
+    --band-qm: #f8f0f3;
+
+    --ok: #1a7f4b;
+    --warn: #a15c00;
+    --danger: #b3261e;
+    --info: #2b2f8f;
+
+    --font-title: Newsreader, Georgia, serif;
+    --font-body: Inter, system-ui, sans-serif;
+    --font-math: 'Cambria Math', 'STIX Two Math', Georgia, serif;
+    --fw-title: 500;
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+
+    --fs-1: 13px;
+    --fs-2: 15px;
+    --fs-3: 16px;
+    --fs-4: 20px;
+    --fs-5: 30px;
+    --fs-6: 40px;
+    --lh-title: 1.1;
+    --lh-body: 1.55;
+
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 24px;
+    --sp-6: 32px;
+
+    --r-control: 10px;
+    --r-card: 14px;
+    --r-pill: 999px;
+
+    /* Garis 1 px; dipecah agar bisa dipakai untuk kisi latar dan cincin fokus 2 px (docs/26 §Aksesibilitas). */
+    --bw-size: 1px;
+    --bw: var(--bw-size) solid var(--line);
+    --focus-ring: 2px solid var(--acc);
+
+    --hit: 44px;
+    --content-max: 1240px;
+
+    --node-w: 190px;
+    --node-h: 54px;
+    --node-r: 9px;
+
+    /* Transisi sorot ≤ 200 ms (docs/26 §Larangan UI). */
+    --t-hover: 200ms;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        --bg: #0e1220;
+        --ink: #e6e8ef;
+        --mut: #9aa1b4;
+        --line: #222a3d;
+        --card: #151b2d;
+        --grid: #161d30;
+        --acc: #9aa6ff;
+        --cat-math: #5fd0c1;
+        --cat-classical: #a99bff;
+        --cat-old-quantum: #e39af0;
+        --cat-core-gr: #7f8cff;
+        --cat-core-qm: #ff8fbf;
+        --cat-extension: #79b0ff;
+        --cat-experiment: #ff9a6b;
+        --cat-problem: #a3a8b5;
+        --band-gr: #161a33;
+        --band-shared: #1b1d24;
+        --band-qm: #211622;
+        --ok: #5fd39a;
+        --warn: #f2b866;
+        --danger: #ff8a80;
+        --info: #9aa6ff;
+    }
+}
+
+:root[data-theme='dark'] {
+    --bg: #0e1220;
+    --ink: #e6e8ef;
+    --mut: #9aa1b4;
+    --line: #222a3d;
+    --card: #151b2d;
+    --grid: #161d30;
+    --acc: #9aa6ff;
+    --cat-math: #5fd0c1;
+    --cat-classical: #a99bff;
+    --cat-old-quantum: #e39af0;
+    --cat-core-gr: #7f8cff;
+    --cat-core-qm: #ff8fbf;
+    --cat-extension: #79b0ff;
+    --cat-experiment: #ff9a6b;
+    --cat-problem: #a3a8b5;
+    --band-gr: #161a33;
+    --band-shared: #1b1d24;
+    --band-qm: #211622;
+    --ok: #5fd39a;
+    --warn: #f2b866;
+    --danger: #ff8a80;
+    --info: #9aa6ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --t-hover: 0ms;
+    }
+}

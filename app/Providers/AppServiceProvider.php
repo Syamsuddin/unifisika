@@ -2,23 +2,33 @@
 
 namespace App\Providers;
 
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        //
-    }
-
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        // docs/21: /masuk, /daftar, /sandi/lupa dibatasi 5/menit per IP, dihitung per rute.
+        RateLimiter::for('auth', fn (Request $request) => Limit::perMinute(5)->by($request->ip().'|'.$request->path()));
+
+        // Surel dikirim dalam locale penerima (User::preferredLocale), teks dari lang/{id,en}/mail.php.
+        VerifyEmail::toMailUsing(fn (object $notifiable, string $url) => (new MailMessage)
+            ->subject(__('mail.verify.subject'))
+            ->line(__('mail.verify.line'))
+            ->action(__('mail.verify.action'), $url)
+            ->line(__('mail.verify.ignore')));
+
+        ResetPassword::toMailUsing(fn (object $notifiable, string $token) => (new MailMessage)
+            ->subject(__('mail.reset.subject'))
+            ->line(__('mail.reset.line'))
+            ->action(__('mail.reset.action'), route('password.reset', ['token' => $token, 'email' => $notifiable->getEmailForPasswordReset()]))
+            ->line(__('mail.reset.expire', ['count' => config('auth.passwords.users.expire')]))
+            ->line(__('mail.reset.ignore')));
     }
 }

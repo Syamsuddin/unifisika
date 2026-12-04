@@ -1,0 +1,97 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: light dark;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--fs-3);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-body);
+    /* Kertas bergaris kisi (docs/26 §Jangkar desain): garis keras, bukan gradien warna. */
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(var(--grid) var(--bw-size), transparent var(--bw-size)),
+        linear-gradient(90deg, var(--grid) var(--bw-size), transparent var(--bw-size));
+    background-size: var(--sp-6) var(--sp-6);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--font-title);
+    font-weight: var(--fw-title);
+    line-height: var(--lh-title);
+}
+
+a {
+    color: var(--acc);
+}
+
+:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--sp-1);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: var(--bw-size);
+    height: var(--bw-size);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Pola "autentikasi" (docs/26 §Peta halaman): satu kartu sempit di tengah. */
+.auth-card {
+    display: grid;
+    gap: var(--sp-5);
+    max-width: calc(var(--content-max) / 3);
+    margin: 0 auto;
+    padding: var(--sp-6) var(--sp-5);
+    border: var(--bw);
+    border-radius: var(--r-card);
+    background: var(--card);
+}
+
+.auth-card__title {
+    font-size: var(--fs-5);
+}
+
+.auth-card__intro,
+.auth-card__status {
+    margin: 0;
+    font-size: var(--fs-2);
+}
+
+.auth-card__intro {
+    color: var(--mut);
+}
+
+.auth-card__status {
+    color: var(--ok);
+}
+
+.auth-form {
+    display: grid;
+    gap: var(--sp-4);
+}
+
+.auth-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    font-size: var(--fs-2);
+}
