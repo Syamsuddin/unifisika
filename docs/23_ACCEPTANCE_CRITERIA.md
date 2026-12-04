@@ -8,21 +8,11 @@ Arsip: fitur yang sudah diterima dipindah ke `docs/_archive/23-<kode>.md`.
 
 ## Fase 1
 
-### F-19 — Akun dan login
-- [ ] Daftar email → email verifikasi terkirim; sebelum verifikasi, `/akun/usulan/buat` menolak
-- [ ] Masuk Google membuat/menautkan akun dan langsung terverifikasi
-- [ ] Reset sandi lewat tautan berfungsi; login salah 6× dalam semenit → 429
-- Verifikasi: `php artisan test --filter=AuthTest`
-
-### F-20 — Dwibahasa
-- [ ] Pengalih bahasa mengubah antarmuka dan isi; pilihan tersimpan (sesi / `users.locale`)
-- [ ] Isi tanpa `en` tampil `id` dengan lencana "belum diterjemahkan"
-- Verifikasi: `php artisan test --filter=LocaleTest`
-
 ### F-01 — Data graf inti dan kartu teori
 - [ ] Setelah setup awal: 62 teori, 23 eksperimen, 2 masalah terbuka, 80 variabel, 99 relasi, 31 experiment_theory, 4 problem_theory
 - [ ] `GET /graf.json` memuat semua simpul berprefiks `t:`/`e:`/`p:` dan semua tepi; respons kedua dilayani dari cache
 - [ ] Klik simpul di view mana pun membuka modal kartu dengan tujuh bagian docs/26; `/teori/{slug}` menampilkan isi yang sama
+- [ ] Isi tanpa `en` tampil `id` dengan lencana "belum diterjemahkan" di kartu dan view (pindahan dari F-20; mekanisme server sudah teruji, docs/_archive/23-F-20.md)
 - Verifikasi: `php artisan test --filter=GraphTest`
 
 ### F-21 — Asal-usul, sumber, riwayat
@@ -140,6 +130,7 @@ Arsip: fitur yang sudah diterima dipindah ke `docs/_archive/23-<kode>.md`.
 - [ ] Usulan pengguna masuk `pending`; kurator melihat banding before/after
 - [ ] Sahkan menulis entitas + claim + revision dan membuang cache graf
 - [ ] Pengusul = peninjau (non-admin) → 403; tolak tanpa catatan → 422
+- [ ] Sebelum email diverifikasi, `/akun/usulan/buat` dan `POST /akun/usulan` menolak (pindahan dari F-19, docs/_archive/23-F-19.md)
 - Verifikasi: `php artisan test --filter=ReviewTest`
 
 ### F-16 — Impor dan ekspor JSON

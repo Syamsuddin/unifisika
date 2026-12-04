@@ -1280,7 +1280,7 @@
           "POST",
           "/keluar",
           "Keluar",
-          "pengguna",
+          "masuk",
           "F-19"
         ],
         [
@@ -1329,21 +1329,21 @@
           "GET",
           "/email/verifikasi",
           "Verifikasi email",
-          "pengguna",
+          "masuk",
           "F-19"
         ],
         [
           "GET",
           "/email/verifikasi/{id}/{hash}",
           "Konfirmasi email",
-          "pengguna",
+          "masuk",
           "F-19"
         ],
         [
           "POST",
           "/email/verifikasi/kirim",
           "Kirim ulang verifikasi",
-          "pengguna",
+          "masuk",
           "F-19"
         ],
         [

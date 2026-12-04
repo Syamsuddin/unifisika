@@ -28,8 +28,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/sandi/reset', [PasswordController::class, 'update'])->name('password.store');
 });
 
-// F-19 — sudah masuk, belum tentu terverifikasi: halaman verifikasi dan keluar
-// harus terjangkau sebelum verifikasi (lihat catatan selisih docs/08 di ledger slice).
+// F-19 — peran `masuk` (docs/08): sesi aktif, belum tentu terverifikasi; halaman
+// verifikasi dan keluar harus terjangkau sebelum verifikasi.
 Route::middleware('auth')->group(function () {
     Route::post('/keluar', [LoginController::class, 'destroy'])->name('logout');
     Route::get('/email/verifikasi', [VerificationController::class, 'notice'])->name('verification.notice');

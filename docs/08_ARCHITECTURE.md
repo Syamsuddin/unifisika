@@ -88,7 +88,7 @@ Paket terpisah di `mcp/`, dijalankan di mesin pemakai, memanggil API v1 lewat HT
 Aturan alat: hanya baca · hasil = JSON API apa adanya, tanpa diringkas atau ditulis ulang · deskripsi tiap alat menyebut bahwa `review_status` dan `sources` harus ikut disampaikan ke pengguna · galat API diteruskan sebagai galat alat.
 
 ## Peta Rute (110)
-Sumber tunggal daftar rute. Peran: docs/05_USER_ROLE.md. Middleware: `publik` = tanpa auth; `publik (dibatasi laju)` = tanpa auth + throttle (docs/21_SECURITY_RULES.md); `pengguna` = `auth`+`verified`; `kurator, admin` = `role:curator,admin`; `admin` = `role:admin`.
+Sumber tunggal daftar rute. Peran: docs/05_USER_ROLE.md. Middleware: `publik` = tanpa auth; `publik (dibatasi laju)` = tanpa auth + throttle (docs/21_SECURITY_RULES.md); `pengguna` = `auth`+`verified`; `masuk` = `auth` saja (sesi aktif, email belum tentu terverifikasi — hanya untuk verifikasi email dan keluar); `kurator, admin` = `role:curator,admin`; `admin` = `role:admin`.
 
 | Metode | Path | Halaman atau aksi | Peran | Asal |
 |---|---|---|---|---|
@@ -127,16 +127,16 @@ Sumber tunggal daftar rute. Peran: docs/05_USER_ROLE.md. Middleware: `publik` = 
 | POST | /masuk | Proses masuk | publik | F-19 |
 | GET | /daftar | Daftar | publik | F-19 |
 | POST | /daftar | Proses daftar | publik | F-19 |
-| POST | /keluar | Keluar | pengguna | F-19 |
+| POST | /keluar | Keluar | masuk | F-19 |
 | GET | /masuk/google | Alihkan ke Google | publik | F-19 |
 | GET | /masuk/google/callback | Kembali dari Google | publik | F-19 |
 | GET | /sandi/lupa | Lupa sandi | publik | F-19 |
 | POST | /sandi/lupa | Kirim tautan reset | publik | F-19 |
 | GET | /sandi/reset/{token} | Form reset | publik | F-19 |
 | POST | /sandi/reset | Simpan sandi baru | publik | F-19 |
-| GET | /email/verifikasi | Verifikasi email | pengguna | F-19 |
-| GET | /email/verifikasi/{id}/{hash} | Konfirmasi email | pengguna | F-19 |
-| POST | /email/verifikasi/kirim | Kirim ulang verifikasi | pengguna | F-19 |
+| GET | /email/verifikasi | Verifikasi email | masuk | F-19 |
+| GET | /email/verifikasi/{id}/{hash} | Konfirmasi email | masuk | F-19 |
+| POST | /email/verifikasi/kirim | Kirim ulang verifikasi | masuk | F-19 |
 | GET | /akun/usulan | Usulan saya | pengguna | F-17 |
 | GET | /akun/usulan/buat | Form usulan | pengguna | F-17 |
 | POST | /akun/usulan | Simpan usulan | pengguna | F-17 |

@@ -21,9 +21,16 @@
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "ec6503009d8b5c48",
+    "sidik": "8c7149d9a4b9f66b",
     "dokumen": 27,
-    "disegel": "2026-12-05T02:02:15+08:00"
+    "disegel": "2026-12-05T02:30:06+08:00",
+    "riwayat": [
+      {
+        "dari": "ec6503009d8b5c48",
+        "ke": "8c7149d9a4b9f66b",
+        "pada": "2026-12-05T02:29:55+08:00"
+      }
+    ]
   },
   "riwayat_fitur": [
     {
