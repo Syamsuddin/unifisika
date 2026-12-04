@@ -3,10 +3,13 @@
 namespace App\Services;
 
 use App\Models\Claim;
+use App\Models\Experiment;
+use App\Models\Person;
 use App\Models\Relation;
 use App\Models\Revision;
 use App\Models\Theory;
 use App\Models\User;
+use App\Models\Variable;
 use App\Support\Translatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
@@ -27,6 +30,15 @@ class ReviewService
     public const THEORY_FIELDS = [
         'branch_id', 'slug', 'name', 'summary', 'problem', 'idea', 'postulates', 'gap', 'year_label', 'year_sort',
         'category', 'pillar', 'evidence_status', 'is_candidate', 'is_framework_root', 'map_col', 'map_row',
+    ];
+
+    /** Kolom isian tokoh, variabel, eksperimen dari form admin (docs/07 people, variables, experiments). */
+    public const PERSON_FIELDS = ['slug', 'name', 'born_year', 'died_year', 'country', 'bio'];
+
+    public const VARIABLE_FIELDS = ['slug', 'symbol', 'name', 'unit', 'dimension', 'value', 'kind', 'is_generic', 'evolution'];
+
+    public const EXPERIMENT_FIELDS = [
+        'slug', 'name', 'summary', 'result', 'precision', 'year_label', 'year_sort', 'pillar', 'map_col', 'map_row',
     ];
 
     public function __construct(private GraphService $graph) {}
@@ -153,6 +165,78 @@ class ReviewService
     }
 
     /**
+     * Tokoh: nama tidak diterjemahkan (docs/07 people.name). Foto (`photo_media_id`) tidak ditulis di sini;
+     * pemilihannya milik admin media (F-04), sehingga nilainya tetap saat tokoh diperbarui.
+     *
+     * @param  array<string, mixed>  $data  kolom PERSON_FIELDS
+     * @param  array{review_status: string, source_id: ?int}  $review
+     */
+    public function savePerson(?Person $person, array $data, array $review, User $actor): Person
+    {
+        $attributes = Arr::only($data, self::PERSON_FIELDS);
+        $attributes['bio'] = $this->optionalTr($attributes['bio'] ?? null);
+
+        return $this->persist($person ?? new Person, $attributes, $review, $actor);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data  kolom VARIABLE_FIELDS
+     * @param  array{review_status: string, source_id: ?int}  $review
+     */
+    public function saveVariable(?Variable $variable, array $data, array $review, User $actor): Variable
+    {
+        $attributes = Arr::only($data, self::VARIABLE_FIELDS);
+        $attributes['evolution'] = $this->optionalTr($attributes['evolution'] ?? null);
+        $attributes['value'] = blank($attributes['value'] ?? null) ? null : $attributes['value'];
+
+        return $this->persist($variable ?? new Variable, $attributes, $review, $actor);
+    }
+
+    /**
+     * Eksperimen beserta tautan teorinya (`experiment_theory`, PK experiment+teori+hasil). Tautan tidak
+     * punya rute sendiri (docs/08), jadi diganti seluruhnya dengan isi form, seperti persamaan teori.
+     *
+     * @param  array<string, mixed>  $data  kolom EXPERIMENT_FIELDS + theories[{theory_id, outcome, label}]
+     * @param  array{review_status: string, source_id: ?int}  $review
+     */
+    public function saveExperiment(?Experiment $experiment, array $data, array $review, User $actor): Experiment
+    {
+        $attributes = Arr::only($data, self::EXPERIMENT_FIELDS);
+        foreach (['summary', 'result'] as $field) {
+            $attributes[$field] = $this->optionalTr($attributes[$field] ?? null);
+        }
+        if (($attributes['year_sort'] ?? null) === null) {
+            $attributes['year_sort'] = IntakeService::yearSortFrom($attributes['year_label'] ?? null);
+        }
+        $links = collect($data['theories'] ?? [])->map(fn ($row) => [
+            'theory_id' => (int) $row['theory_id'], 'outcome' => $row['outcome'], 'label' => $this->pivotTr($row['label'] ?? null),
+        ]);
+        if ($links->unique(fn ($row) => "{$row['theory_id']}|{$row['outcome']}")->count() !== $links->count()) {
+            throw ValidationException::withMessages(['theories' => __('admin.experiment_link_duplicate')]);
+        }
+
+        return $this->persist($experiment ?? new Experiment, $attributes, $review, $actor, function (Experiment $saved) use ($links) {
+            DB::table('experiment_theory')->where('experiment_id', $saved->id)->delete();
+            DB::table('experiment_theory')->insert($links->map(fn ($row) => ['experiment_id' => $saved->id, ...$row])->all());
+        });
+    }
+
+    /**
+     * Hapus fisik tokoh, variabel, atau eksperimen (docs/07 tidak memberi soft delete selain teori). Pivot
+     * ikut terhapus lewat FK CASCADE; isinya tersimpan di snapshot revisi penghapusan, begitu juga klaimnya.
+     */
+    public function deleteEntity(Person|Variable|Experiment $model, User $actor): void
+    {
+        DB::transaction(function () use ($model, $actor) {
+            $before = $this->snapshot($model);
+            $model->claims()->delete();
+            $model->delete();
+            $this->recordRevision($model, $before, null, $actor);
+        });
+        $this->graph->flush();
+    }
+
+    /**
      * Isi revisi: kolom baris (tanpa cap waktu), klaim seluruh barisnya, dan untuk teori isi tab-tabnya,
      * agar "kembalikan revisi" (F-21) bisa memulihkan nilai tanpa sumber lain.
      */
@@ -174,8 +258,53 @@ class ReviewService
             $snapshot['regimes'] = $model->regimes()->get()
                 ->map(fn ($r) => Arr::only($r->attributesToArray(), ['axis', 'min_exp', 'max_exp', 'tested', 'fuzzy', 'note']))->all();
         }
+        // Pivot ke teori ikut disimpan: hapus fisik memutusnya lewat CASCADE, kembalikan revisi (F-21) memulihkannya.
+        if ($model instanceof Person) {
+            $snapshot['theories'] = DB::table('theory_person')->where('person_id', $model->id)->orderBy('theory_id')
+                ->get(['theory_id', 'role', 'sort_order'])->map(fn ($row) => (array) $row)->all();
+        }
+        if ($model instanceof Variable) {
+            $snapshot['theories'] = DB::table('theory_variable')->where('variable_id', $model->id)->orderBy('theory_id')
+                ->get(['theory_id', 'note', 'sort_order'])
+                ->map(fn ($row) => ['theory_id' => $row->theory_id, 'note' => $this->decodePivot($row->note), 'sort_order' => $row->sort_order])->all();
+        }
+        if ($model instanceof Experiment) {
+            $snapshot['theories'] = $this->experimentLinks($model);
+        }
 
         return $snapshot;
+    }
+
+    /** @return list<array{theory_id: int, outcome: string, label: ?array}> */
+    public function experimentLinks(Experiment $experiment): array
+    {
+        return DB::table('experiment_theory')->where('experiment_id', $experiment->id)->orderBy('theory_id')->orderBy('outcome')
+            ->get(['theory_id', 'outcome', 'label'])
+            ->map(fn ($row) => ['theory_id' => $row->theory_id, 'outcome' => $row->outcome, 'label' => $this->decodePivot($row->label)])->all();
+    }
+
+    /**
+     * Inti tulis entitas non-teori: isi kolom, tulis anak (pivot) bila ada, klaim seluruh baris origin=admin,
+     * dan satu revisi sebelum/sesudah — dalam satu transaksi, lalu cache graf dibuang.
+     */
+    private function persist(Model $model, array $attributes, array $review, User $actor, ?\Closure $children = null): Model
+    {
+        $this->guardReview($review);
+
+        $saved = DB::transaction(function () use ($model, $attributes, $review, $actor, $children) {
+            $before = $model->exists ? $this->snapshot($model) : null;
+            $model->fill($attributes)->save();
+            if ($children) {
+                $children($model);
+            }
+            $this->writeClaim($model, $review, $actor);
+            $this->recordRevision($model, $before, $this->snapshot($model->refresh()), $actor);
+
+            return $model;
+        });
+        $this->graph->flush();
+
+        return $saved;
     }
 
     /** docs/07 aturan integritas #1: `verified` wajib bersumber. */

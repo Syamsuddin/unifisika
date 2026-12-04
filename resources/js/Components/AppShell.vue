@@ -17,6 +17,9 @@ const inAdmin = computed(() => page.url === '/admin' || page.url.startsWith('/ad
 const adminMenu = [
     { href: '/admin', key: 'dashboard', exact: true },
     { href: '/admin/teori', key: 'theories' },
+    { href: '/admin/tokoh', key: 'people' },
+    { href: '/admin/variabel', key: 'variables' },
+    { href: '/admin/eksperimen', key: 'experiments' },
     { href: '/admin/pengguna', key: 'users' },
 ];
 function isCurrent(item) {
