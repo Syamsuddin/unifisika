@@ -1,0 +1,143 @@
+<?php
+
+use App\Models\Relation;
+use App\Models\Theory;
+use App\Services\GraphService;
+use Database\Seeders\BranchSeeder;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Inertia\Testing\AssertableInertia as Assert;
+
+// Isi graf diambil dari berkas seed resmi; tes tidak menulis isi fisika sendiri.
+function seedGraph(): void
+{
+    test()->seed(BranchSeeder::class);
+    test()->artisan('unifisika:seed-import', ['path' => 'database/seed/peta-awal.json'])->assertSuccessful();
+}
+
+beforeEach(fn () => seedGraph());
+
+it('memuat semua simpul berprefiks t:/e:/p: dan semua tepi di /graf.json', function () {
+    $graph = $this->getJson('/graf.json')->assertOk()->json();
+
+    $nodes = collect($graph['nodes']);
+    expect($nodes->filter(fn ($n) => str_starts_with($n['id'], 't:'))->count())->toBe(62)
+        ->and($nodes->filter(fn ($n) => str_starts_with($n['id'], 'e:'))->count())->toBe(23)
+        ->and($nodes->filter(fn ($n) => str_starts_with($n['id'], 'p:'))->count())->toBe(2)
+        ->and($nodes->count())->toBe(87)
+        ->and($nodes->pluck('id')->unique()->count())->toBe(87);
+
+    $edges = collect($graph['edges']);
+    expect($edges->where('kind', 'relation')->count())->toBe(99)
+        ->and($edges->where('kind', 'experiment')->count())->toBe(31)
+        ->and($edges->where('kind', 'problem')->count())->toBe(4)
+        ->and($edges->pluck('id')->unique()->count())->toBe(134);
+
+    $ids = $nodes->pluck('id')->flip();
+    expect($edges->every(fn ($e) => isset($ids[$e['source']], $ids[$e['target']])))->toBeTrue();
+
+    expect($graph['variables'])->toHaveCount(80)
+        ->and($graph['usages'])->toHaveCount(DB::table('theory_variable')->count())
+        ->and($graph['branches'])->toHaveCount(13);
+});
+
+it('mengikuti arah relasi dari basis data: source = from, target = to', function () {
+    $relation = Relation::with(['from', 'to'])->orderBy('id')->first();
+    $edge = collect($this->getJson('/graf.json')->json('edges'))->firstWhere('id', "r:{$relation->id}");
+
+    expect($edge['source'])->toBe("t:{$relation->from->slug}")
+        ->and($edge['target'])->toBe("t:{$relation->to->slug}")
+        ->and($edge['type'])->toBe($relation->type);
+});
+
+it('melayani respons kedua dari cache tanpa kueri ke tabel graf', function () {
+    $first = $this->getJson('/graf.json')->assertOk()->json();
+    expect(Cache::has(GraphService::cacheKey('id')))->toBeTrue();
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+    $second = $this->getJson('/graf.json')->assertOk()->json();
+    $graphQueries = collect(DB::getQueryLog())
+        ->filter(fn ($q) => preg_match('/\b(theories|experiments|open_problems|relations|variables|claims)\b/', $q['query']));
+    DB::disableQueryLog();
+
+    expect($graphQueries)->toBeEmpty()
+        ->and($second)->toBe($first);
+});
+
+it('membuang cache setelah tulis ke entitas graf', function () {
+    $this->getJson('/graf.json')->assertOk();
+    $this->withSession(['locale' => 'en'])->getJson('/graf.json')->assertOk();
+    expect(Cache::has('graf:id'))->toBeTrue()->and(Cache::has('graf:en'))->toBeTrue();
+
+    $theory = Theory::orderBy('id')->first();
+    $theory->update(['year_label' => 'label uji']);
+
+    expect(Cache::has('graf:id'))->toBeFalse()->and(Cache::has('graf:en'))->toBeFalse();
+    $node = collect($this->getJson('/graf.json')->json('nodes'))->firstWhere('id', "t:{$theory->slug}");
+    expect($node['year_label'])->toBe('label uji');
+});
+
+it('membuang cache lewat perintah unifisika:graph-flush', function () {
+    $this->getJson('/graf.json')->assertOk();
+
+    $this->artisan('unifisika:graph-flush')->assertSuccessful();
+
+    expect(Cache::has('graf:id'))->toBeFalse();
+});
+
+it('jatuh ke teks id dengan tanda untranslated pada locale en', function () {
+    $theory = Theory::orderBy('id')->first();
+    $theory->update(['name' => ['id' => $theory->name['id'], 'en' => 'English name']]);
+    $other = Theory::orderBy('id')->skip(1)->first();
+
+    $nodes = collect($this->withSession(['locale' => 'en'])->getJson('/graf.json')->assertOk()->json('nodes'));
+
+    $translated = $nodes->firstWhere('id', "t:{$theory->slug}");
+    expect($translated['name'])->toBe('English name')
+        ->and($translated['untranslated'])->not->toContain('name');
+
+    $fallback = $nodes->firstWhere('id', "t:{$other->slug}");
+    expect($fallback['name'])->toBe($other->name['id'])
+        ->and($fallback['untranslated'])->toContain('name', 'summary');
+
+    $idNode = collect($this->withSession(['locale' => 'id'])->getJson('/graf.json')->json('nodes'))
+        ->firstWhere('id', "t:{$other->slug}");
+    expect($idNode['untranslated'])->toBe([]);
+});
+
+it('tidak memuat teori ter-soft-delete beserta tepinya', function () {
+    $theory = Theory::has('outgoingRelations')->orderBy('id')->first();
+    $theory->delete();
+
+    $graph = $this->getJson('/graf.json')->json();
+    $id = "t:{$theory->slug}";
+
+    expect(collect($graph['nodes'])->pluck('id'))->not->toContain($id)
+        ->and(collect($graph['edges'])->filter(fn ($e) => $e['source'] === $id || $e['target'] === $id))->toBeEmpty()
+        ->and(Relation::where('from_theory_id', $theory->id)->exists())->toBeTrue();
+});
+
+it('menampilkan halaman kartu penuh /teori/{slug} dengan isi yang sama seperti JSON modal', function () {
+    $theory = Theory::has('equations')->orderBy('id')->first();
+
+    $response = $this->getJson("/teori/{$theory->slug}")->assertOk();
+    expect($response->headers->get('Vary'))->toContain('Accept');
+    $json = $response->json();
+    expect($json['slug'])->toBe($theory->slug)
+        ->and($json['name'])->toBe($theory->name['id'])
+        ->and($json['content']['idea'])->toBe($theory->idea['id'] ?? null)
+        ->and($json['equations'][0]['latex'])->toBe($theory->equations->first()->latex);
+
+    $this->get("/teori/{$theory->slug}")->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->component('Explore/Theory')
+        ->where('detail', $json));
+});
+
+it('mengembalikan 404 untuk slug teori yang tidak ada atau terhapus', function () {
+    $this->get('/teori/tidak-ada')->assertNotFound();
+
+    $theory = Theory::orderBy('id')->first();
+    $theory->delete();
+    $this->getJson("/teori/{$theory->slug}")->assertNotFound();
+});

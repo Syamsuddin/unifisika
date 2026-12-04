@@ -118,7 +118,7 @@ Tabel bawaan Laravel (`jobs`, `failed_jobs`, `sessions`, `cache`, `password_rese
 | Kolom | Tipe | Constraint | Catatan |
 |---|---|---|---|
 | id | bigint | PK |  |
-| slug | varchar(60) | UNIQUE | identitas variabel |
+| slug | varchar(60) | UNIQUE, collation utf8mb4_bin | identitas variabel; peka huruf besar-kecil (`G` ≠ `g`, 10 pasang di seed) |
 | symbol | varchar(40) | NOT NULL | boleh sama antar variabel |
 | name | json {id,en} | NOT NULL |  |
 | unit | varchar(80) | NOT NULL | satuan SI |

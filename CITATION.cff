@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: >-
+  Bila UNIFISIKA membantu riset, pengajaran, atau tulisan Anda, kutip perangkat
+  lunak ini memakai metadata berikut. If you use UNIFISIKA, please cite it
+  using the metadata below.
+type: software
+title: "UNIFISIKA: Atlas teori fisika dan ukuran jaraknya menuju Theory of Everything"
+abstract: >-
+  UNIFISIKA adalah sistem informasi teori fisika berbasis satu graf pengetahuan
+  bersumber: teori, eksperimen, masalah terbuka, dan variabel fisis beserta
+  relasi bertipe, ditampilkan lewat sepuluh view, lima alat analisis, dan
+  Indeks ToE (0–1). Setiap isian membawa asal-usul, status tinjauan, sumber,
+  dan riwayat revisi. UNIFISIKA memetakan syarat dan gap menuju Theory of
+  Everything; sistem tidak menemukan ToE dan tidak menilai kebenaran teori
+  kandidat. An information system that stores physics theories as one sourced
+  knowledge graph and measures their distance to a Theory of Everything.
+authors:
+  - given-names: Syamsuddin
+version: 0.1.0
+date-released: "2026-12-05"
+license: GPL-3.0-only
+repository-code: "https://github.com/Syamsuddin/unifisika"
+keywords:
+  - physics
+  - theory of everything
+  - knowledge graph
+  - general relativity
+  - quantum mechanics
+  - history of physics
+  - provenance
+  - laravel
+  - vue

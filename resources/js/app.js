@@ -1,4 +1,5 @@
 import { createInertiaApp } from '@inertiajs/vue3';
+import { createPinia } from 'pinia';
 import { createApp, h } from 'vue';
 import { createAppI18n } from './i18n';
 
@@ -14,6 +15,7 @@ createInertiaApp({
 
         createApp({ render: () => h(App, props) })
             .use(plugin)
+            .use(createPinia())
             .use(i18n)
             .mount(el);
     },

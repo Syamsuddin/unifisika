@@ -80,5 +80,97 @@
     "toast": {
         "success": "Success",
         "error": "Failed"
+    },
+    "theory": {
+        "card": {
+            "dialog": "Theory card",
+            "open_page": "Open full page",
+            "candidate": "ToE candidate",
+            "constants": "Constants",
+            "people": "People",
+            "people_empty": "No people recorded for this theory yet.",
+            "content": "Content",
+            "equations_empty": "No equations recorded yet.",
+            "variables": "Variables",
+            "variables_empty": "No variables recorded for this theory yet.",
+            "relations": "Relations",
+            "prerequisites": "Prerequisites",
+            "used_by": "Used by",
+            "limits": "Limits",
+            "conflicts": "Conflicts",
+            "via_variables": "Connected through variables",
+            "reduces_to": "Its limit:",
+            "limit_of": "Limit of:",
+            "more": "and {n} more theories",
+            "none": "None.",
+            "evidence": "Evidence",
+            "experiments": "Experiments",
+            "regimes": "Domain of validity",
+            "regimes_empty": "No domain of validity recorded yet.",
+            "limits_sources": "Limits and sources",
+            "problems": "Open problems",
+            "sources": "Sources",
+            "sources_empty": "No sources recorded yet.",
+            "review": "Review status per field",
+            "not_found": "This theory is not in the graph.",
+            "graph_error": "Failed to load graph data.",
+            "detail_error": "Failed to load card content."
+        },
+        "field": {
+            "name": "Name",
+            "summary": "Summary",
+            "year_label": "Year",
+            "problem": "Problem solved",
+            "idea": "Core idea",
+            "postulates": "Postulates",
+            "gap": "Remaining gap",
+            "equations": "Equations"
+        },
+        "category": {
+            "math": "Mathematics",
+            "classical": "Classical",
+            "old_quantum": "Old quantum",
+            "core": "Core",
+            "extension": "Extension"
+        },
+        "pillar": {
+            "gr": "GR pillar",
+            "qm": "QM pillar",
+            "shared": "Shared pillar"
+        },
+        "evidence": {
+            "established": "Established",
+            "partial": "Partial",
+            "speculative": "Speculative",
+            "refuted": "Refuted"
+        }
+    },
+    "review": {
+        "unverified": "Unverified",
+        "sourced": "Sourced",
+        "verified": "Verified"
+    },
+    "relation": {
+        "inherits": "inherits",
+        "math_prerequisite": "mathematical prerequisite",
+        "challenges": "challenges",
+        "limit_of": "limit",
+        "unifies": "unifies",
+        "conflicts_with": "conflicts with"
+    },
+    "basis": {
+        "author_claim": "author claim",
+        "independent": "independent",
+        "experimental": "experimental"
+    },
+    "outcome": {
+        "tests": "tests",
+        "refutes": "refutes",
+        "motivates": "motivates",
+        "enabled_by": "enabled by"
+    },
+    "problem_role": {
+        "involves": "involves",
+        "addresses": "claims to address"
     }
 }
