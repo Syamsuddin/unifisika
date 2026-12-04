@@ -44,14 +44,21 @@
       "step": 7,
       "detik": 1339,
       "tok_est": 76410
+    },
+    {
+      "mulai": "2026-12-05T07:28:33+08:00",
+      "selesai": null,
+      "step": 6,
+      "detik": 643,
+      "tok_est": 62829
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "c20eba99c5532cd4",
+    "sidik": "4beac0c66b400e87",
     "dokumen": 27,
-    "disegel": "2026-12-05T06:50:42+08:00",
+    "disegel": "2026-12-05T07:28:33+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -72,9 +79,14 @@
         "dari": "15b3ca02d8916f14",
         "ke": "c20eba99c5532cd4",
         "pada": "2026-12-05T06:50:42+08:00"
+      },
+      {
+        "dari": "c20eba99c5532cd4",
+        "ke": "4beac0c66b400e87",
+        "pada": "2026-12-05T07:28:33+08:00"
       }
     ],
-    "sidik_sebelumnya": "15b3ca02d8916f14"
+    "sidik_sebelumnya": "c20eba99c5532cd4"
   },
   "riwayat_fitur": [
     {
@@ -947,13 +959,163 @@
         "Migrasi baru belum dijalankan di DB dev lokal (gerbang manusia: php artisan migrate)"
       ],
       "selesai": "2026-12-05T07:20:01+08:00"
+    },
+    {
+      "fitur": "F-05 5b tokoh+variabel+eksperimen",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-05T07:30:42+08:00",
+      "rencana": [
+        "routes/web.php",
+        "app/Http/Controllers/Admin/PersonController.php",
+        "app/Http/Controllers/Admin/VariableController.php",
+        "app/Http/Controllers/Admin/ExperimentController.php",
+        "app/Http/Requests/PersonStoreRequest.php",
+        "app/Http/Requests/PersonUpdateRequest.php",
+        "app/Http/Requests/VariableStoreRequest.php",
+        "app/Http/Requests/VariableUpdateRequest.php",
+        "app/Http/Requests/ExperimentStoreRequest.php",
+        "app/Http/Requests/ExperimentUpdateRequest.php",
+        "app/Services/ReviewService.php",
+        "resources/js/Pages/Admin/People.vue",
+        "resources/js/Pages/Admin/PersonForm.vue",
+        "resources/js/Pages/Admin/Variables.vue",
+        "resources/js/Pages/Admin/VariableForm.vue",
+        "resources/js/Pages/Admin/Experiments.vue",
+        "resources/js/Pages/Admin/ExperimentForm.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "lang/id/admin.php",
+        "lang/en/admin.php",
+        "tests/Feature/AdminCrudTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-05.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json",
+        "CHANGELOG.md"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Skema/migrasi",
+          "mulai": "2026-12-05T07:30:43+08:00",
+          "selesai": "2026-12-05T07:30:43+08:00",
+          "detik": 0,
+          "tok_est": 4096,
+          "muat": [
+            "docs/07_DATA_MODEL.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Service ReviewService",
+          "mulai": "2026-12-05T07:30:54+08:00",
+          "selesai": "2026-12-05T07:31:31+08:00",
+          "detik": 38,
+          "tok_est": 7679,
+          "muat": [
+            "app/Services/ReviewService.php",
+            "app/Services/IntakeService.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Endpoint/controller/rute",
+          "mulai": "2026-12-05T07:31:31+08:00",
+          "selesai": "2026-12-05T07:33:00+08:00",
+          "detik": 89,
+          "tok_est": 10484,
+          "muat": [
+            "app/Http/Controllers/Admin/PersonController.php",
+            "app/Http/Controllers/Admin/VariableController.php",
+            "app/Http/Controllers/Admin/ExperimentController.php",
+            "app/Http/Requests/PersonStoreRequest.php",
+            "app/Http/Requests/VariableStoreRequest.php",
+            "app/Http/Requests/ExperimentStoreRequest.php",
+            "routes/web.php",
+            "docs/08_ARCHITECTURE.md"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-05T07:33:00+08:00",
+          "selesai": "2026-12-05T07:35:33+08:00",
+          "detik": 154,
+          "tok_est": 24806,
+          "muat": [
+            "resources/js/Pages/Admin/People.vue",
+            "resources/js/Pages/Admin/PersonForm.vue",
+            "resources/js/Pages/Admin/Variables.vue",
+            "resources/js/Pages/Admin/VariableForm.vue",
+            "resources/js/Pages/Admin/Experiments.vue",
+            "resources/js/Pages/Admin/ExperimentForm.vue",
+            "resources/js/Pages/Admin/TheoryForm.vue",
+            "resources/js/Pages/Admin/Theories.vue",
+            "resources/js/i18n/id.json"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Tes",
+          "mulai": "2026-12-05T07:35:33+08:00",
+          "selesai": "2026-12-05T07:38:15+08:00",
+          "detik": 163,
+          "tok_est": 9795,
+          "muat": [
+            "tests/Feature/AdminCrudTest.php"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-05T07:41:26+08:00",
+          "selesai": "2026-12-05T07:44:45+08:00",
+          "detik": 199,
+          "tok_est": 5969,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-05.md",
+            "docs/22_CHANGE_POLICY.md",
+            "CHANGELOG.md"
+          ]
+        }
+      ],
+      "detik": 643,
+      "tok_est": 62829,
+      "deviasi": [
+        "app/Services/ReviewService.php — snapshot revisi kini memuat pivot ke teori (theory_person/theory_variable/experiment_theory) untuk tokoh/variabel/eksperimen; jalur teori/relasi 5a tidak diubah",
+        "ExperimentController — opsi teori memuat teori terhapus yang masih tertaut (ditandai), agar tautan lama tak hilang diam-diam saat simpan ulang"
+      ],
+      "warn_dilewati": [
+        "S6: konvensi 12 diperiksa manual — controller/request/service sesuai daftar docs/12",
+        "S8: daftar mendelegasikan empat state ke DataTable; form memakai StateBlock memuat + galat per isian (pola TheoryForm 5a); AppShell bukan halaman berdata"
+      ],
+      "asumsi": [
+        "Hapus tokoh/variabel/eksperimen = hapus fisik (docs/07 hanya memberi soft delete pada teori); pivot terhapus lewat CASCADE dan klaimnya ikut dihapus, isi tersimpan di revisi",
+        "Tautan experiment_theory disimpan bersama form eksperimen karena tak punya rute sendiri di docs/08; diganti seluruhnya tiap simpan",
+        "Pemakaian variabel per teori dan tokoh per teori tetap diatur dari tab form teori, bukan dari form variabel/tokoh",
+        "Verifikasi peramban memakai DB unifisika_test (seed + akun admin uji admin-uji@example.test), bukan DB dev; lebar 360/768 px diukur lewat iframe"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-05 diarsipkan)",
+        "docs/_archive/23-F-05.md"
+      ],
+      "ditunda": [
+        "Pemilihan foto tokoh (photo_media_id) — admin media F-04",
+        "Admin sumber + riwayat/kembalikan revisi (F-21 butir 3) — slice berikutnya sebelum F-03",
+        "Migrasi DB dev lokal tidak berubah di slice ini (tanpa migrasi baru)"
+      ],
+      "selesai": "2026-12-05T07:44:45+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 3445,
-    "tok_est": 232458,
+    "detik": 4088,
+    "tok_est": 295287,
     "tok_terukur": 0,
-    "step": 28,
-    "fitur": 5
+    "step": 34,
+    "fitur": 6
   }
 }

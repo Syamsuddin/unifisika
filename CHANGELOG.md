@@ -4,6 +4,12 @@ Semua perubahan penting pada UNIFISIKA dicatat di sini. Format mengikuti [Keep a
 
 ## [Unreleased]
 
+### Ditambahkan
+- **F-05 Panel admin (bagian 2, tuntas)**: admin tokoh, variabel, dan eksperimen — daftar dengan cari dan halaman (saringan jenis untuk variabel, pilar untuk eksperimen), buat, ubah, hapus lewat dialog konfirmasi; 18 rute docs/08 dan menu Admin › Tokoh/Variabel/Eksperimen.
+- Form eksperimen memuat tautan teori (`experiment_theory`: teori, hubungan, label dwibahasa) yang disimpan bersama eksperimen; teori terhapus yang masih tertaut tetap terbaca dengan penanda.
+- `ReviewService::savePerson`, `saveVariable`, `saveExperiment`, `deleteEntity`: tiap tulis memperbarui klaim seluruh baris `origin=admin` dan menambah satu revisi; snapshot revisi kini ikut menyimpan pivot ke teori (`theory_person`, `theory_variable`, `experiment_theory`) agar hapus fisik bisa dipulihkan oleh "kembalikan revisi" (F-21).
+- 54 tes baru di `AdminCrudTest` (akses 403 untuk 18 rute baru, CRUD ketiga entitas, `verified` tanpa sumber → 422); suite 227 hijau.
+
 ## [0.2.0] - 2026-12-05
 
 Fase 1 berlanjut: graf inti bisa dijelajahi publik lewat kartu teori dan peta relasi (F-01, F-02), dan admin bisa mengelola teori langsung dari panel (F-05 bagian 1). Slice berikutnya: sisa panel admin (tokoh, variabel, eksperimen, sumber, riwayat).

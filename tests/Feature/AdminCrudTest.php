@@ -2,6 +2,7 @@
 
 use App\Models\Branch;
 use App\Models\Claim;
+use App\Models\Experiment;
 use App\Models\Person;
 use App\Models\Relation;
 use App\Models\Revision;
@@ -10,6 +11,7 @@ use App\Models\Theory;
 use App\Models\User;
 use App\Models\Variable;
 use Database\Seeders\BranchSeeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -62,6 +64,42 @@ function makeVariable(string $slug): Variable
     ]);
 }
 
+function makePerson(string $slug): Person
+{
+    return Person::create(['slug' => $slug, 'name' => "Tokoh {$slug}"]);
+}
+
+function makeExperiment(string $slug): Experiment
+{
+    return Experiment::create(['slug' => $slug, 'name' => ['id' => "Eksperimen {$slug}"]]);
+}
+
+function personPayload(array $overrides = []): array
+{
+    return array_replace([
+        'slug' => 'tokoh-uji', 'name' => 'Tokoh Uji', 'born_year' => 1001, 'died_year' => 1002, 'country' => 'Negeri uji',
+        'bio' => ['id' => 'Bio uji', 'en' => null], 'review_status' => 'unverified', 'source_id' => null,
+    ], $overrides);
+}
+
+function variablePayload(array $overrides = []): array
+{
+    return array_replace([
+        'slug' => 'vu', 'symbol' => 'v', 'name' => ['id' => 'Variabel uji', 'en' => 'Test variable'], 'unit' => 'satuan uji',
+        'dimension' => 'dimensi uji', 'value' => '', 'kind' => 'quantity', 'is_generic' => false, 'evolution' => ['id' => '', 'en' => ''],
+        'review_status' => 'unverified', 'source_id' => null,
+    ], $overrides);
+}
+
+function experimentPayload(array $overrides = []): array
+{
+    return array_replace([
+        'slug' => 'eksperimen-uji', 'name' => ['id' => 'Eksperimen uji', 'en' => null], 'summary' => ['id' => 'Ringkasan uji', 'en' => null],
+        'result' => null, 'precision' => null, 'year_label' => 'abad uji 1500', 'year_sort' => null, 'pillar' => 'gr',
+        'map_col' => null, 'map_row' => null, 'review_status' => 'unverified', 'source_id' => null, 'theories' => [],
+    ], $overrides);
+}
+
 beforeEach(function () {
     $this->seed(BranchSeeder::class);
     $this->admin = User::factory()->role('admin')->create();
@@ -80,6 +118,24 @@ describe('akses /admin (docs/05, docs/13 Feature akses)', function () {
         'relasi: hapus' => ['delete', fn () => '/admin/relasi/'.Relation::create([
             'from_theory_id' => makeTheory('akses-e')->id, 'to_theory_id' => makeTheory('akses-f')->id, 'type' => 'inherits',
         ])->id],
+        'tokoh: daftar' => ['get', fn () => '/admin/tokoh'],
+        'tokoh: form baru' => ['get', fn () => '/admin/tokoh/buat'],
+        'tokoh: simpan' => ['post', fn () => '/admin/tokoh'],
+        'tokoh: form ubah' => ['get', fn () => '/admin/tokoh/'.makePerson('akses-tokoh-a')->id.'/ubah'],
+        'tokoh: perbarui' => ['put', fn () => '/admin/tokoh/'.makePerson('akses-tokoh-b')->id],
+        'tokoh: hapus' => ['delete', fn () => '/admin/tokoh/'.makePerson('akses-tokoh-c')->id],
+        'variabel: daftar' => ['get', fn () => '/admin/variabel'],
+        'variabel: form baru' => ['get', fn () => '/admin/variabel/buat'],
+        'variabel: simpan' => ['post', fn () => '/admin/variabel'],
+        'variabel: form ubah' => ['get', fn () => '/admin/variabel/'.makeVariable('akses-variabel-a')->id.'/ubah'],
+        'variabel: perbarui' => ['put', fn () => '/admin/variabel/'.makeVariable('akses-variabel-b')->id],
+        'variabel: hapus' => ['delete', fn () => '/admin/variabel/'.makeVariable('akses-variabel-c')->id],
+        'eksperimen: daftar' => ['get', fn () => '/admin/eksperimen'],
+        'eksperimen: form baru' => ['get', fn () => '/admin/eksperimen/buat'],
+        'eksperimen: simpan' => ['post', fn () => '/admin/eksperimen'],
+        'eksperimen: form ubah' => ['get', fn () => '/admin/eksperimen/'.makeExperiment('akses-eksperimen-a')->id.'/ubah'],
+        'eksperimen: perbarui' => ['put', fn () => '/admin/eksperimen/'.makeExperiment('akses-eksperimen-b')->id],
+        'eksperimen: hapus' => ['delete', fn () => '/admin/eksperimen/'.makeExperiment('akses-eksperimen-c')->id],
         'pengguna: daftar' => ['get', fn () => '/admin/pengguna'],
         'pengguna: ubah peran' => ['patch', fn () => '/admin/pengguna/'.User::factory()->create()->id.'/peran'],
     ];
@@ -340,5 +396,241 @@ describe('pengguna dan peran', function () {
                 ->component('Admin/Users')
                 ->has('users.data', 1)
                 ->where('users.data.0.is_self', true));
+    });
+});
+
+describe('tokoh, variabel, eksperimen: daftar dan form', function () {
+    it('mendaftar tokoh dengan cari, jumlah teori, dan status tinjauan', function () {
+        $person = makePerson('alfa-tokoh');
+        makePerson('beta-tokoh');
+        makeTheory('teori-a')->people()->attach($person->id, ['role' => 'founder']);
+
+        $this->actingAs($this->admin)->get('/admin/tokoh?cari=alfa')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Admin/People')
+                ->has('people.data', 1)
+                ->where('people.data.0.slug', 'alfa-tokoh')
+                ->where('people.data.0.theories_count', 1)
+                ->where('people.data.0.review_status', 'unverified'));
+    });
+
+    it('mendaftar variabel dengan saringan jenis; slug peka huruf besar-kecil', function () {
+        makeVariable('G');
+        makeVariable('g');
+        Variable::where('slug', 'g')->update(['kind' => 'constant']);
+
+        $this->actingAs($this->admin)->get('/admin/variabel?jenis=constant')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Admin/Variables')
+                ->has('variables.data', 1)
+                ->where('variables.data.0.slug', 'g')
+                ->where('filters.jenis', 'constant'));
+        $this->actingAs($this->admin)->getJson('/admin/variabel?jenis=bukan-jenis')->assertUnprocessable();
+    });
+
+    it('mendaftar eksperimen dengan saringan pilar', function () {
+        makeExperiment('eks-a');
+        Experiment::create(['slug' => 'eks-b', 'name' => ['id' => 'Eksperimen b'], 'pillar' => 'qm']);
+
+        $this->actingAs($this->admin)->get('/admin/eksperimen?pilar=qm')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Admin/Experiments')
+                ->has('experiments.data', 1)
+                ->where('experiments.data.0.slug', 'eks-b'));
+    });
+
+    it('membuka form baru dan form ubah ketiganya', function () {
+        $experiment = makeExperiment('eks-ubah');
+        $theory = makeTheory('teori-tertaut');
+        DB::table('experiment_theory')->insert(['experiment_id' => $experiment->id, 'theory_id' => $theory->id, 'outcome' => 'tests']);
+        $theory->delete();
+
+        $this->actingAs($this->admin)->get('/admin/tokoh/buat')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Admin/PersonForm')->where('person', null)->has('sourceOptions'));
+        $this->actingAs($this->admin)->get('/admin/variabel/'.makeVariable('vx')->id.'/ubah')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Admin/VariableForm')->where('variable.slug', 'vx'));
+        $this->actingAs($this->admin)->get("/admin/eksperimen/{$experiment->id}/ubah")->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Admin/ExperimentForm')
+                ->where('experiment.theories.0.theory_id', $theory->id)
+                ->where('theoryOptions.0.value', $theory->id)
+                ->where('theoryOptions.0.deleted', true));
+    });
+});
+
+describe('tokoh, variabel, eksperimen: tulis lewat ReviewService', function () {
+    it('membuat tokoh: klaim origin=admin dan satu revisi; bio en kosong disimpan', function () {
+        $this->actingAs($this->admin)->post('/admin/tokoh', personPayload())
+            ->assertRedirect()->assertSessionHasNoErrors();
+
+        $person = Person::where('slug', 'tokoh-uji')->sole();
+        expect($person->only(['name', 'born_year', 'died_year', 'country']))
+            ->toBe(['name' => 'Tokoh Uji', 'born_year' => 1001, 'died_year' => 1002, 'country' => 'Negeri uji'])
+            ->and($person->claims()->sole()->only(['field', 'origin', 'review_status', 'reviewed_by']))
+            ->toBe(['field' => '*', 'origin' => 'admin', 'review_status' => 'unverified', 'reviewed_by' => $this->admin->id]);
+        $revision = Revision::where('subject_type', 'person')->where('subject_id', $person->id)->sole();
+        expect($revision->before)->toBeNull()->and($revision->after['slug'])->toBe('tokoh-uji')->and($revision->after['theories'])->toBe([]);
+    });
+
+    it('memperbarui tokoh tanpa menyentuh foto; revisi menyimpan sebelum dan sesudah', function () {
+        $this->actingAs($this->admin)->post('/admin/tokoh', personPayload());
+        $person = Person::where('slug', 'tokoh-uji')->sole();
+        $mediaId = DB::table('media')->insertGetId([
+            'path' => 'uji.png', 'mime' => 'image/png', 'license' => 'lisensi uji', 'attribution' => 'atribusi uji',
+            'source_url' => 'https://example.org/uji.png', 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $person->update(['photo_media_id' => $mediaId]);
+
+        $this->actingAs($this->admin)->put("/admin/tokoh/{$person->id}", personPayload(['name' => 'Tokoh Uji Diubah', 'bio' => null]))
+            ->assertRedirect()->assertSessionHasNoErrors();
+
+        $person->refresh();
+        $revision = Revision::where('subject_type', 'person')->latest('id')->first();
+        expect($person->name)->toBe('Tokoh Uji Diubah')->and($person->bio)->toBeNull()->and($person->photo_media_id)->toBe($mediaId)
+            ->and($revision->before['name'])->toBe('Tokoh Uji')->and($revision->after['name'])->toBe('Tokoh Uji Diubah')
+            ->and($person->claims()->count())->toBe(1);
+    });
+
+    it('menghapus tokoh: pivot teori ikut terhapus, isinya tersimpan di revisi, teori tetap ada', function () {
+        $person = makePerson('hapus-tokoh');
+        $theory = makeTheory('teori-tokoh');
+        $theory->people()->attach($person->id, ['role' => 'critic', 'sort_order' => 2]);
+
+        $this->actingAs($this->admin)->delete("/admin/tokoh/{$person->id}")->assertRedirect('/admin/tokoh');
+
+        $revision = Revision::where('subject_type', 'person')->where('subject_id', $person->id)->sole();
+        expect(Person::find($person->id))->toBeNull()
+            ->and(DB::table('theory_person')->count())->toBe(0)
+            ->and(Theory::find($theory->id))->not->toBeNull()
+            ->and($revision->after)->toBeNull()
+            ->and($revision->before['theories'])->toEqual([['theory_id' => $theory->id, 'role' => 'critic', 'sort_order' => 2]]);
+    });
+
+    it('membuat variabel; nilai kosong jadi NULL; slug beda huruf besar-kecil diterima, slug sama ditolak', function () {
+        makeVariable('G');
+
+        $this->actingAs($this->admin)->post('/admin/variabel', variablePayload(['slug' => 'g']))
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->actingAs($this->admin)->postJson('/admin/variabel', variablePayload(['slug' => 'G']))
+            ->assertUnprocessable()->assertJsonValidationErrors('slug');
+
+        $variable = Variable::where('slug', 'g')->sole();
+        expect($variable->value)->toBeNull()->and($variable->evolution)->toBeNull()
+            ->and($variable->claims()->sole()->origin)->toBe('admin')
+            ->and(Revision::where('subject_type', 'variable')->where('subject_id', $variable->id)->count())->toBe(1);
+    });
+
+    it('memperbarui variabel dan graf ikut berubah', function () {
+        $variable = makeVariable('vu');
+        $theory = makeTheory('teori-var');
+        $theory->variables()->attach($variable->id, ['sort_order' => 0]);
+        $this->getJson('/graf.json')->assertOk();
+
+        $this->actingAs($this->admin)->put("/admin/variabel/{$variable->id}", variablePayload(['symbol' => 'w', 'kind' => 'constant', 'value' => 'nilai uji']))
+            ->assertRedirect()->assertSessionHasNoErrors();
+
+        expect($variable->fresh()->only(['symbol', 'kind', 'value']))->toBe(['symbol' => 'w', 'kind' => 'constant', 'value' => 'nilai uji']);
+        $graphVariable = collect($this->getJson('/graf.json')->json('variables'))->firstWhere('slug', 'vu');
+        expect($graphVariable['symbol'])->toBe('w');
+    });
+
+    it('menghapus variabel: dilepas dari teori, pemakaian tersimpan di revisi', function () {
+        $variable = makeVariable('vh');
+        $theory = makeTheory('teori-vh');
+        $theory->variables()->attach($variable->id, ['note' => json_encode(['id' => 'peran uji']), 'sort_order' => 1]);
+
+        $this->actingAs($this->admin)->delete("/admin/variabel/{$variable->id}")->assertRedirect('/admin/variabel');
+
+        expect(Variable::find($variable->id))->toBeNull()
+            ->and($theory->variables()->count())->toBe(0)
+            ->and(Revision::where('subject_type', 'variable')->sole()->before['theories'])
+            ->toEqual([['theory_id' => $theory->id, 'note' => ['id' => 'peran uji'], 'sort_order' => 1]]);
+    });
+
+    it('membuat eksperimen dengan tautan teori; tahun urut diturunkan; simpul muncul di graf', function () {
+        $theory = makeTheory('teori-eks');
+
+        $this->actingAs($this->admin)->post('/admin/eksperimen', experimentPayload([
+            'theories' => [
+                ['theory_id' => $theory->id, 'outcome' => 'tests', 'label' => ['id' => 'label uji', 'en' => null]],
+                ['theory_id' => $theory->id, 'outcome' => 'motivates', 'label' => null],
+            ],
+        ]))->assertRedirect()->assertSessionHasNoErrors();
+
+        $experiment = Experiment::where('slug', 'eksperimen-uji')->sole();
+        expect($experiment->year_sort)->toBe(1500)
+            ->and($experiment->theories()->pluck('outcome')->sort()->values()->all())->toBe(['motivates', 'tests'])
+            ->and(Revision::where('subject_type', 'experiment')->sole()->after['theories'])->toHaveCount(2);
+        $nodes = collect($this->getJson('/graf.json')->json('nodes'))->pluck('id');
+        expect($nodes)->toContain('e:eksperimen-uji');
+    });
+
+    it('memperbarui eksperimen: tautan diganti isi form', function () {
+        $a = makeTheory('teori-a');
+        $b = makeTheory('teori-b');
+        $this->actingAs($this->admin)->post('/admin/eksperimen', experimentPayload([
+            'theories' => [['theory_id' => $a->id, 'outcome' => 'tests', 'label' => null]],
+        ]));
+        $experiment = Experiment::where('slug', 'eksperimen-uji')->sole();
+
+        $this->actingAs($this->admin)->put("/admin/eksperimen/{$experiment->id}", experimentPayload([
+            'theories' => [['theory_id' => $b->id, 'outcome' => 'refutes', 'label' => null]],
+        ]))->assertRedirect()->assertSessionHasNoErrors();
+
+        $revision = Revision::where('subject_type', 'experiment')->latest('id')->first();
+        expect(DB::table('experiment_theory')->get(['theory_id', 'outcome'])->map(fn ($r) => (array) $r)->all())
+            ->toBe([['theory_id' => $b->id, 'outcome' => 'refutes']])
+            ->and($revision->before['theories'][0]['theory_id'])->toBe($a->id)
+            ->and($revision->after['theories'][0]['theory_id'])->toBe($b->id);
+    });
+
+    it('menolak tautan ganda (teori + hasil sama) tanpa menulis apa pun', function () {
+        $theory = makeTheory('teori-ganda');
+        $link = ['theory_id' => $theory->id, 'outcome' => 'tests', 'label' => null];
+
+        $this->actingAs($this->admin)->postJson('/admin/eksperimen', experimentPayload(['theories' => [$link, $link]]))
+            ->assertUnprocessable()->assertJsonValidationErrors('theories');
+
+        expect(Experiment::count())->toBe(0)->and(Revision::count())->toBe(0);
+    });
+
+    it('menghapus eksperimen: tautan dan klaim terhapus, simpul hilang dari graf', function () {
+        $experiment = makeExperiment('eks-hapus');
+        $theory = makeTheory('teori-eh');
+        DB::table('experiment_theory')->insert(['experiment_id' => $experiment->id, 'theory_id' => $theory->id, 'outcome' => 'tests']);
+        Claim::create(['subject_type' => 'experiment', 'subject_id' => $experiment->id, 'field' => '*', 'origin' => 'web']);
+
+        $this->actingAs($this->admin)->delete("/admin/eksperimen/{$experiment->id}")->assertRedirect('/admin/eksperimen');
+
+        expect(Experiment::count())->toBe(0)
+            ->and(DB::table('experiment_theory')->count())->toBe(0)
+            ->and(Claim::where('subject_type', 'experiment')->count())->toBe(0)
+            ->and(Revision::where('subject_type', 'experiment')->sole()->before['claim']['origin'])->toBe('web');
+        expect(collect($this->getJson('/graf.json')->json('nodes'))->pluck('id'))->not->toContain('e:eks-hapus');
+    });
+
+    it('menolak verified tanpa sumber dan menerima verified bersumber (docs/07 #1)', function (string $uri, Closure $payload, string $type) {
+        $this->actingAs($this->admin)->postJson($uri, $payload(['review_status' => 'verified', 'source_id' => null]))
+            ->assertUnprocessable()->assertJsonValidationErrors('source_id');
+        expect(Revision::count())->toBe(0);
+
+        $source = Source::create(['title' => 'Sumber uji', 'kind' => 'other']);
+        $this->actingAs($this->admin)->post($uri, $payload(['review_status' => 'verified', 'source_id' => $source->id]))
+            ->assertSessionHasNoErrors();
+        expect(Claim::where('subject_type', $type)->sole()->only(['review_status', 'source_id']))
+            ->toBe(['review_status' => 'verified', 'source_id' => $source->id]);
+    })->with([
+        'tokoh' => ['/admin/tokoh', fn (array $o) => personPayload($o), 'person'],
+        'variabel' => ['/admin/variabel', fn (array $o) => variablePayload($o), 'variable'],
+        'eksperimen' => ['/admin/eksperimen', fn (array $o) => experimentPayload($o), 'experiment'],
+    ]);
+
+    it('menolak kolom dwibahasa wajib tanpa teks id dan enum tak dikenal', function () {
+        $this->actingAs($this->admin)->postJson('/admin/variabel', variablePayload(['name' => ['id' => '', 'en' => 'only en'], 'kind' => 'bukan']))
+            ->assertUnprocessable()->assertJsonValidationErrors(['name.id', 'kind']);
+        $this->actingAs($this->admin)->postJson('/admin/eksperimen', experimentPayload(['pillar' => 'bukan', 'theories' => [['theory_id' => 999999, 'outcome' => 'bukan']]]))
+            ->assertUnprocessable()->assertJsonValidationErrors(['pillar', 'theories.0.theory_id', 'theories.0.outcome']);
+        $this->actingAs($this->admin)->postJson('/admin/tokoh', personPayload(['name' => '']))
+            ->assertUnprocessable()->assertJsonValidationErrors('name');
     });
 });

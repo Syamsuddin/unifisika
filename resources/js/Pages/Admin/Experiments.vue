@@ -1,0 +1,142 @@
+<script setup>
+import { Head, Link, router } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import AppShell from '../../Components/AppShell.vue';
+import Badge from '../../Components/Badge.vue';
+import ConfirmDialog from '../../Components/ConfirmDialog.vue';
+import DataTable from '../../Components/DataTable.vue';
+
+const props = defineProps({
+    experiments: { type: Object, default: null },
+    filters: { type: Object, default: () => ({}) },
+});
+
+const { t } = useI18n();
+const PILLARS = ['gr', 'qm', 'shared'];
+const REVIEW_TONE = { verified: 'ok', sourced: 'info', unverified: 'warn' };
+
+const columns = computed(() => [
+    { key: 'name', label: t('admin.experiment.name') },
+    { key: 'year_label', label: t('theory.field.year_label') },
+    { key: 'pillar', label: t('filter.pillar') },
+    { key: 'theories_count', label: t('admin.experiment.theories_count') },
+    { key: 'review_status', label: t('admin.theory.review_status') },
+]);
+const pillarOptions = computed(() => [
+    { value: '', label: t('admin.table.all') },
+    ...PILLARS.map((v) => ({ value: v, label: t(`theory.pillar.${v}`) })),
+]);
+const pillar = ref(props.filters.pilar ?? '');
+
+const target = ref(null);
+const deleting = ref(false);
+function destroy() {
+    deleting.value = true;
+    router.delete(`/admin/eksperimen/${target.value.id}`, {
+        preserveScroll: true,
+        onFinish: () => {
+            deleting.value = false;
+            target.value = null;
+        },
+    });
+}
+</script>
+
+<template>
+    <Head :title="t('admin.experiment.list_title')" />
+    <AppShell>
+        <header class="page-head">
+            <h1>{{ t('admin.experiment.list_title') }}</h1>
+            <Link href="/admin/eksperimen/buat" class="page-head__action">{{ t('admin.experiment.new') }}</Link>
+        </header>
+        <DataTable
+            :page="experiments"
+            :columns="columns"
+            url="/admin/eksperimen"
+            :filters="filters"
+            :label="t('admin.experiment.list_title')"
+            :empty-message="filters.cari || filters.pilar ? t('admin.table.filtered_empty') : t('admin.experiment.empty')"
+        >
+            <template #filters="{ visit }">
+                <label class="filter">
+                    <span class="filter__label">{{ t('filter.pillar') }}</span>
+                    <select v-model="pillar" class="filter__control" @change="visit({ pilar: pillar || undefined, page: undefined })">
+                        <option v-for="o in pillarOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
+                    </select>
+                </label>
+            </template>
+            <template #cell-pillar="{ row }">{{ row.pillar ? t(`theory.pillar.${row.pillar}`) : '' }}</template>
+            <template #cell-review_status="{ row }">
+                <Badge :tone="REVIEW_TONE[row.review_status]">{{ t(`review.${row.review_status}`) }}</Badge>
+            </template>
+            <template #actions="{ row }">
+                <Link :href="`/admin/eksperimen/${row.id}/ubah`" class="row-action">{{ t('admin.action.edit') }}</Link>
+                <button type="button" class="row-action row-action--danger" @click="target = row">{{ t('action.delete') }}</button>
+            </template>
+        </DataTable>
+        <ConfirmDialog
+            :open="target !== null"
+            :title="t('admin.experiment.delete_title')"
+            :message="target ? t('admin.experiment.delete_message', { name: target.name, n: target.theories_count }) : ''"
+            :busy="deleting"
+            @confirm="destroy"
+            @cancel="target = null"
+        />
+    </AppShell>
+</template>
+
+<style scoped>
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-5);
+}
+.page-head__action,
+.row-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hit);
+    padding: 0 var(--sp-3);
+    border: var(--bw);
+    border-radius: var(--r-control);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    cursor: pointer;
+}
+.page-head__action {
+    color: var(--bg);
+    background: var(--acc);
+    border-color: var(--acc);
+}
+.row-action + .row-action {
+    margin-left: var(--sp-2);
+}
+.row-action--danger {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+.filter {
+    display: grid;
+    gap: var(--sp-1);
+}
+.filter__label {
+    font-size: var(--fs-1);
+    color: var(--mut);
+}
+.filter__control {
+    min-height: var(--hit);
+    padding: 0 var(--sp-3);
+    border: var(--bw);
+    border-radius: var(--r-control);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+}
+</style>
