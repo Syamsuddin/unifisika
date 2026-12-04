@@ -6,6 +6,7 @@ Semua perubahan penting pada UNIFISIKA dicatat di sini. Format mengikuti [Keep a
 
 ### Diubah
 - Lisensi di `composer.json` diganti dari `MIT` (bawaan Laravel) ke `GPL-3.0-only`, sesuai berkas `LICENSE`.
+- `docs/_TOKEN_LEDGER.json` tidak lagi di-track git karena memuat path absolut mesin lokal (metering token per mesin); `.gitignore` diperluas untuk berkas macOS, Windows/Linux, editor, dan alat lokal (`graphify-out/`, `.claude/settings.local.json`).
 
 ## [0.1.0] - 2026-12-05
 
