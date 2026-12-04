@@ -10,13 +10,13 @@ Arsip: fitur yang sudah diterima dipindah ke `docs/_archive/23-<kode>.md`.
 
 ### F-01 — Data graf inti dan kartu teori
 - [x] Setelah setup awal: 62 teori, 23 eksperimen, 2 masalah terbuka, 80 variabel, 99 relasi, 31 experiment_theory, 4 problem_theory (slice skema inti + seed import; `SeedImportTest`)
-- [ ] `GET /graf.json` memuat semua simpul berprefiks `t:`/`e:`/`p:` dan semua tepi; respons kedua dilayani dari cache
-- [ ] Klik simpul di view mana pun membuka modal kartu dengan tujuh bagian docs/26; `/teori/{slug}` menampilkan isi yang sama
-- [ ] Isi tanpa `en` tampil `id` dengan lencana "belum diterjemahkan" di kartu dan view (pindahan dari F-20; mekanisme server sudah teruji, docs/_archive/23-F-20.md)
+- [x] `GET /graf.json` memuat semua simpul berprefiks `t:`/`e:`/`p:` dan semua tepi; respons kedua dilayani dari cache (slice graf.json+kartu; `GraphTest`)
+- [ ] Klik simpul di view mana pun membuka modal kartu dengan tujuh bagian docs/26; `/teori/{slug}` menampilkan isi yang sama (modal `graph.openCard` + halaman penuh selesai; bukti klik dari view menunggu slice peta relasi F-02)
+- [ ] Isi tanpa `en` tampil `id` dengan lencana "belum diterjemahkan" di kartu dan view (pindahan dari F-20; mekanisme server sudah teruji, docs/_archive/23-F-20.md; kartu selesai, `untranslated` per simpul/tepi tersedia di graf.json; lencana di view menunggu F-02)
 - Verifikasi: `php artisan test --filter=GraphTest`
 
 ### F-21 — Asal-usul, sumber, riwayat
-- [ ] Setiap isian di kartu menampilkan lencana status tinjauan; seed tampil `unverified`
+- [x] Setiap isian di kartu menampilkan lencana status tinjauan; seed tampil `unverified` (slice graf.json+kartu; `ClaimTest`)
 - [ ] Menyimpan klaim `verified` tanpa sumber → 422
 - [ ] Setiap tulis entitas menambah satu baris `revisions`; kembalikan revisi memulihkan nilai dan menambah revisi baru
 - Verifikasi: `php artisan test --filter=ClaimTest`

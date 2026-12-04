@@ -2,11 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\Branch;
+use App\Models\Claim;
+use App\Models\Equation;
 use App\Models\Experiment;
 use App\Models\OpenProblem;
 use App\Models\Relation;
 use App\Models\Theory;
 use App\Models\Variable;
+use App\Observers\GraphCacheObserver;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -28,6 +32,16 @@ class AppServiceProvider extends ServiceProvider
             'variable' => Variable::class,
             'relation' => Relation::class,
         ]);
+
+        // Entitas yang membentuk /graf.json. Tulis pivot lewat DB::table tidak memicu observer: bila tak ada
+        // model yang ikut tertulis di transaksi yang sama, Service wajib memanggil GraphService::flush().
+        $graphModels = [
+            Branch::class, Theory::class, Equation::class, Experiment::class,
+            OpenProblem::class, Variable::class, Relation::class, Claim::class,
+        ];
+        foreach ($graphModels as $model) {
+            $model::observe(GraphCacheObserver::class);
+        }
 
         // docs/21: /masuk, /daftar, /sandi/lupa dibatasi 5/menit per IP, dihitung per rute.
         RateLimiter::for('auth', fn (Request $request) => Limit::perMinute(5)->by($request->ip().'|'.$request->path()));

@@ -1,0 +1,316 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Branch;
+use App\Models\Claim;
+use App\Models\Experiment;
+use App\Models\OpenProblem;
+use App\Models\Relation;
+use App\Models\Theory;
+use App\Models\Variable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Satu graf, banyak view (docs/08): membangun isi `/graf.json` per locale dan menyimpannya di cache
+ * `graf:{locale}`; cache dibuang utuh setiap ada tulis ke entitas graf (GraphCacheObserver).
+ *
+ * Teks dwibahasa sudah diselesaikan ke locale aktif (jatuh ke `id`); nama kolom yang jatuh ke `id`
+ * dicatat di `untranslated` agar kartu dan view menampilkan lencana "belum diterjemahkan".
+ */
+class GraphService
+{
+    public const LOCALES = ['id', 'en'];
+
+    /** Kolom isi kartu yang diambil dari `/teori/{slug}`, bukan dari graf (docs/06 P1.3). */
+    public const DETAIL_FIELDS = ['problem', 'idea', 'postulates', 'gap'];
+
+    /** Isian kartu yang diberi lencana status tinjauan (docs/26 bagian 7; docs/23 F-21). */
+    public const REVIEWED_FIELDS = ['name', 'summary', 'year_label', 'problem', 'idea', 'postulates', 'gap', 'equations'];
+
+    public static function cacheKey(string $locale): string
+    {
+        return "graf:{$locale}";
+    }
+
+    public function graph(?string $locale = null): array
+    {
+        $locale ??= App::getLocale();
+
+        return Cache::rememberForever(self::cacheKey($locale), fn () => $this->build($locale));
+    }
+
+    public function flush(): void
+    {
+        foreach (self::LOCALES as $locale) {
+            Cache::forget(self::cacheKey($locale));
+        }
+    }
+
+    public function build(string $locale): array
+    {
+        $status = $this->wholeRowStatuses();
+
+        $theories = Theory::with('branch:id,slug')->orderBy('id')->get();
+        $theoryKeys = $theories->mapWithKeys(fn (Theory $t) => [$t->id => "t:{$t->slug}"])->all();
+
+        $experiments = Experiment::orderBy('id')->get();
+        $experimentKeys = $experiments->mapWithKeys(fn (Experiment $e) => [$e->id => "e:{$e->slug}"])->all();
+
+        $problems = OpenProblem::orderBy('id')->get();
+        $problemKeys = $problems->mapWithKeys(fn (OpenProblem $p) => [$p->id => "p:{$p->slug}"])->all();
+
+        $variables = Variable::orderBy('id')->get();
+        $variableSlugs = $variables->pluck('slug', 'id')->all();
+
+        $nodes = [
+            ...$theories->map(fn (Theory $t) => $this->theoryNode($t, $locale, $status['theory'][$t->id] ?? null)),
+            ...$experiments->map(fn (Experiment $e) => $this->experimentNode($e, $locale, $status['experiment'][$e->id] ?? null)),
+            ...$problems->map(fn (OpenProblem $p) => $this->problemNode($p, $locale, $status['open_problem'][$p->id] ?? null)),
+        ];
+
+        return [
+            'locale' => $locale,
+            'branches' => Branch::orderBy('sort_order')->orderBy('id')->get()
+                ->map(fn (Branch $b) => ['slug' => $b->slug, ...$this->texts($b, ['name'], $locale)])->all(),
+            'nodes' => $nodes,
+            'edges' => [
+                ...$this->relationEdges($theoryKeys, $locale, $status['relation'] ?? []),
+                ...$this->pivotEdges('experiment_theory', 'experiment_id', 'outcome', 'experiment', $experimentKeys, $theoryKeys, $locale),
+                ...$this->pivotEdges('problem_theory', 'problem_id', 'role', 'problem', $problemKeys, $theoryKeys, $locale),
+            ],
+            'variables' => $variables->map(fn (Variable $v) => [
+                'slug' => $v->slug,
+                'symbol' => $v->symbol,
+                'unit' => $v->unit,
+                'dimension' => $v->dimension,
+                'value' => $v->value,
+                'kind' => $v->kind,
+                'is_generic' => $v->is_generic,
+                'review_status' => $status['variable'][$v->id] ?? Claim::REVIEW_STATUSES[0],
+                ...$this->texts($v, ['name'], $locale),
+            ])->all(),
+            'usages' => $this->usages($theoryKeys, $variableSlugs, $locale),
+        ];
+    }
+
+    /**
+     * Bagian berat kartu teori: isi panjang, persamaan, status tinjauan per isian, dan sumber.
+     */
+    public function theoryDetail(Theory $theory, ?string $locale = null): array
+    {
+        $locale ??= App::getLocale();
+        $claims = $theory->claims()->with('source')->get();
+        $content = $this->texts($theory, ['name', ...self::DETAIL_FIELDS], $locale);
+
+        return [
+            'slug' => $theory->slug,
+            'name' => $content['name'],
+            'content' => collect(self::DETAIL_FIELDS)->mapWithKeys(fn ($f) => [$f => $content[$f]])->all(),
+            'untranslated' => $content['untranslated'],
+            'equations' => $theory->equations->map(fn ($eq) => [
+                'latex' => $eq->latex,
+                ...$this->texts($eq, ['name', 'note'], $locale),
+            ])->all(),
+            'review' => $this->reviewByField($claims, $locale),
+            'sources' => $claims->pluck('source')->filter()->unique('id')->values()
+                ->map(fn ($s) => $s->only(['title', 'authors', 'year', 'url', 'kind']))->all(),
+        ];
+    }
+
+    private function theoryNode(Theory $t, string $locale, ?string $status): array
+    {
+        return [
+            'id' => "t:{$t->slug}",
+            'kind' => 'theory',
+            'slug' => $t->slug,
+            'branch' => $t->branch?->slug,
+            'year_label' => $t->year_label,
+            'year_sort' => $t->year_sort,
+            'category' => $t->category,
+            'pillar' => $t->pillar,
+            'evidence_status' => $t->evidence_status,
+            'is_candidate' => $t->is_candidate,
+            'is_framework_root' => $t->is_framework_root,
+            'map_col' => $t->map_col,
+            'map_row' => $t->map_row,
+            'review_status' => $status ?? Claim::REVIEW_STATUSES[0],
+            ...$this->texts($t, ['name', 'summary'], $locale),
+        ];
+    }
+
+    private function experimentNode(Experiment $e, string $locale, ?string $status): array
+    {
+        return [
+            'id' => "e:{$e->slug}",
+            'kind' => 'experiment',
+            'slug' => $e->slug,
+            'precision' => $e->precision,
+            'year_label' => $e->year_label,
+            'year_sort' => $e->year_sort,
+            'pillar' => $e->pillar,
+            'map_col' => $e->map_col,
+            'map_row' => $e->map_row,
+            'review_status' => $status ?? Claim::REVIEW_STATUSES[0],
+            ...$this->texts($e, ['name', 'summary', 'result'], $locale),
+        ];
+    }
+
+    private function problemNode(OpenProblem $p, string $locale, ?string $status): array
+    {
+        return [
+            'id' => "p:{$p->slug}",
+            'kind' => 'problem',
+            'slug' => $p->slug,
+            'severity' => $p->severity,
+            'status' => $p->status,
+            'map_col' => $p->map_col,
+            'map_row' => $p->map_row,
+            'review_status' => $status ?? Claim::REVIEW_STATUSES[0],
+            ...$this->texts($p, ['name', 'description'], $locale),
+        ];
+    }
+
+    /**
+     * Tepi relasi hanya di antara teori yang tampil; relasi milik teori ter-soft-delete
+     * tetap ada di DB (docs/07 aturan #6) tetapi tidak masuk graf.
+     */
+    private function relationEdges(array $theoryKeys, string $locale, array $status): array
+    {
+        return Relation::orderBy('id')->get()
+            ->filter(fn (Relation $r) => isset($theoryKeys[$r->from_theory_id], $theoryKeys[$r->to_theory_id]))
+            ->map(fn (Relation $r) => [
+                'id' => "r:{$r->id}",
+                'kind' => 'relation',
+                'source' => $theoryKeys[$r->from_theory_id],
+                'target' => $theoryKeys[$r->to_theory_id],
+                'type' => $r->type,
+                'basis' => $r->basis,
+                'review_status' => $status[$r->id] ?? Claim::REVIEW_STATUSES[0],
+                ...$this->texts($r, ['label'], $locale),
+            ])->values()->all();
+    }
+
+    private function pivotEdges(string $table, string $fromColumn, string $typeColumn, string $kind, array $fromKeys, array $theoryKeys, string $locale): array
+    {
+        return DB::table($table)->orderBy($fromColumn)->orderBy('theory_id')->get()
+            ->filter(fn ($row) => isset($fromKeys[$row->{$fromColumn}], $theoryKeys[$row->theory_id]))
+            ->map(function ($row) use ($fromColumn, $typeColumn, $kind, $fromKeys, $theoryKeys, $locale) {
+                [$label, $fallback] = $this->localize($this->decode($row->label), $locale);
+                $source = $fromKeys[$row->{$fromColumn}];
+                $target = $theoryKeys[$row->theory_id];
+
+                return [
+                    'id' => "{$source}>{$target}:{$row->{$typeColumn}}",
+                    'kind' => $kind,
+                    'source' => $source,
+                    'target' => $target,
+                    'type' => $row->{$typeColumn},
+                    'label' => $label,
+                    'untranslated' => $fallback ? ['label'] : [],
+                ];
+            })->values()->all();
+    }
+
+    private function usages(array $theoryKeys, array $variableSlugs, string $locale): array
+    {
+        return DB::table('theory_variable')->orderBy('theory_id')->orderBy('sort_order')->get()
+            ->filter(fn ($row) => isset($theoryKeys[$row->theory_id], $variableSlugs[$row->variable_id]))
+            ->map(function ($row) use ($theoryKeys, $variableSlugs, $locale) {
+                [$note, $fallback] = $this->localize($this->decode($row->note), $locale);
+
+                return [
+                    'theory' => $theoryKeys[$row->theory_id],
+                    'variable' => $variableSlugs[$row->variable_id],
+                    'note' => $note,
+                    'sort_order' => (int) $row->sort_order,
+                    'untranslated' => $fallback ? ['note'] : [],
+                ];
+            })->values()->all();
+    }
+
+    /**
+     * Status tinjauan seluruh baris (klaim `field='*'`) per jenis subjek; tanpa klaim = unverified.
+     *
+     * @return array<string, array<int, string>>
+     */
+    private function wholeRowStatuses(): array
+    {
+        $map = [];
+        Claim::where('field', Claim::WHOLE_ROW)->whereNull('locale')
+            ->get(['subject_type', 'subject_id', 'review_status'])
+            ->each(function (Claim $c) use (&$map) {
+                $map[$c->subject_type][$c->subject_id] = $c->review_status;
+            });
+
+        return $map;
+    }
+
+    /**
+     * Status per isian: klaim kolom pada locale aktif → klaim kolom tanpa locale → klaim seluruh
+     * baris → unverified. Status `unverified` tidak pernah disembunyikan (docs/20).
+     */
+    private function reviewByField($claims, string $locale): array
+    {
+        $find = fn (string $field, ?string $loc) => $claims
+            ->first(fn (Claim $c) => $c->field === $field && $c->locale === $loc)?->review_status;
+
+        $row = $find(Claim::WHOLE_ROW, null) ?? Claim::REVIEW_STATUSES[0];
+        $review = ['*' => $row];
+        foreach (self::REVIEWED_FIELDS as $field) {
+            $review[$field] = $find($field, $locale) ?? $find($field, null) ?? $row;
+        }
+
+        return $review;
+    }
+
+    /**
+     * @param  list<string>  $fields
+     * @return array<string, mixed>
+     */
+    private function texts(Model $model, array $fields, string $locale): array
+    {
+        $out = [];
+        $untranslated = [];
+        foreach ($fields as $field) {
+            if ($model->getAttribute($field) === null) {
+                $out[$field] = null;
+
+                continue;
+            }
+            ['text' => $text, 'fallback' => $fallback] = $model->translation($field, $locale);
+            $out[$field] = $text;
+            if ($fallback) {
+                $untranslated[] = $field;
+            }
+        }
+        $out['untranslated'] = $untranslated;
+
+        return $out;
+    }
+
+    /**
+     * Aturan sama dengan HasTranslations::translation(), untuk kolom pivot yang dibaca mentah.
+     *
+     * @return array{0: ?string, 1: bool}
+     */
+    private function localize(?array $value, string $locale): array
+    {
+        if ($value === null) {
+            return [null, false];
+        }
+        if ($locale !== 'id' && filled($value[$locale] ?? null)) {
+            return [$value[$locale], false];
+        }
+
+        return [$value['id'] ?? '', $locale !== 'id'];
+    }
+
+    private function decode(?string $json): ?array
+    {
+        return $json === null ? null : json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+    }
+}

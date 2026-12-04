@@ -80,5 +80,97 @@
     "toast": {
         "success": "Berhasil",
         "error": "Gagal"
+    },
+    "theory": {
+        "card": {
+            "dialog": "Kartu teori",
+            "open_page": "Buka halaman penuh",
+            "candidate": "Kandidat ToE",
+            "constants": "Konstanta",
+            "people": "Tokoh",
+            "people_empty": "Belum ada tokoh tercatat untuk teori ini.",
+            "content": "Isi",
+            "equations_empty": "Belum ada persamaan tercatat.",
+            "variables": "Variabel",
+            "variables_empty": "Belum ada variabel tercatat untuk teori ini.",
+            "relations": "Relasi",
+            "prerequisites": "Prasyarat",
+            "used_by": "Dipakai oleh",
+            "limits": "Limit",
+            "conflicts": "Konflik",
+            "via_variables": "Terhubung lewat variabel",
+            "reduces_to": "Limitnya:",
+            "limit_of": "Limit dari:",
+            "more": "dan {n} teori lain",
+            "none": "Tidak ada.",
+            "evidence": "Bukti",
+            "experiments": "Eksperimen",
+            "regimes": "Wilayah berlaku",
+            "regimes_empty": "Belum ada wilayah berlaku tercatat.",
+            "limits_sources": "Batas dan sumber",
+            "problems": "Masalah terbuka",
+            "sources": "Sumber",
+            "sources_empty": "Belum ada sumber tercatat.",
+            "review": "Status tinjauan per isian",
+            "not_found": "Teori ini tidak ada di graf.",
+            "graph_error": "Gagal memuat data graf.",
+            "detail_error": "Gagal memuat isi kartu."
+        },
+        "field": {
+            "name": "Nama",
+            "summary": "Ringkasan",
+            "year_label": "Tahun",
+            "problem": "Masalah yang dipecahkan",
+            "idea": "Ide inti",
+            "postulates": "Postulat",
+            "gap": "Lubang tersisa",
+            "equations": "Persamaan"
+        },
+        "category": {
+            "math": "Matematika",
+            "classical": "Klasik",
+            "old_quantum": "Kuantum lama",
+            "core": "Inti",
+            "extension": "Perluasan"
+        },
+        "pillar": {
+            "gr": "Pilar RU",
+            "qm": "Pilar MK",
+            "shared": "Pilar bersama"
+        },
+        "evidence": {
+            "established": "Mapan",
+            "partial": "Sebagian",
+            "speculative": "Spekulatif",
+            "refuted": "Terbantah"
+        }
+    },
+    "review": {
+        "unverified": "Belum diverifikasi",
+        "sourced": "Bersumber",
+        "verified": "Terverifikasi"
+    },
+    "relation": {
+        "inherits": "mewarisi",
+        "math_prerequisite": "prasyarat matematika",
+        "challenges": "menantang",
+        "limit_of": "limit",
+        "unifies": "menyatukan",
+        "conflicts_with": "bertentangan"
+    },
+    "basis": {
+        "author_claim": "klaim penulis",
+        "independent": "independen",
+        "experimental": "eksperimental"
+    },
+    "outcome": {
+        "tests": "menguji",
+        "refutes": "membantah",
+        "motivates": "memicu",
+        "enabled_by": "dimungkinkan oleh"
+    },
+    "problem_role": {
+        "involves": "terlibat",
+        "addresses": "mengklaim menjawab"
     }
 }

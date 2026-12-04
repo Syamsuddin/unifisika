@@ -1,19 +1,27 @@
 <script setup>
 import { Link, router, usePage } from '@inertiajs/vue3';
-import { computed, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { applyLocale } from '../i18n';
+import { useGraphStore } from '../stores/graph';
 import LocaleSwitch from './LocaleSwitch.vue';
+import Modal from './Modal.vue';
 import Toast from './Toast.vue';
 
 const page = usePage();
 const { t, locale } = useI18n();
 const user = computed(() => page.props.auth?.user);
+const graph = useGraphStore();
+// Dimuat malas: KaTeX dan kartu hanya diunduh saat modal pertama kali dibuka.
+const TheoryCard = defineAsyncComponent(() => import('./TheoryCard.vue'));
 
 // Sumber kebenaran locale adalah server (sesi / users.locale); klien hanya mengikuti props halaman.
 watch(
     () => page.props.locale,
-    (value) => applyLocale(locale, value),
+    (value) => {
+        applyLocale(locale, value);
+        graph.followLocale(value);
+    },
     { immediate: true },
 );
 
@@ -50,6 +58,10 @@ function logout() {
         <main class="shell__main">
             <slot />
         </main>
+        <!-- Kartu teori sebagai modal: view mana pun memanggil graph.openCard(slug) (docs/06 P1.3). -->
+        <Modal :open="graph.openSlug !== null" :label="t('theory.card.dialog')" @close="graph.closeCard()">
+            <TheoryCard v-if="graph.openSlug" :key="graph.openSlug" :slug="graph.openSlug" variant="modal" />
+        </Modal>
         <Toast v-if="toast" :kind="toast.kind" :message="toast.message" @close="toast = null" />
     </div>
 </template>
