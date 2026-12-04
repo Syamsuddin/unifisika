@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\GraphController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\TheoryController;
+use App\Http\Controllers\ViewController;
 use Illuminate\Support\Facades\Route;
 
 // Rute situs — sumber tunggal: docs/08_ARCHITECTURE.md §Peta Rute.
@@ -16,6 +17,9 @@ use Illuminate\Support\Facades\Route;
 // F-01 — publik
 Route::get('/graf.json', [GraphController::class, 'show'])->name('graph');
 Route::get('/teori/{theory:slug}', [TheoryController::class, 'show'])->name('theory.show');
+
+// F-02 — publik
+Route::get('/peta', [ViewController::class, 'relationMap'])->name('map');
 
 // F-20 — publik
 Route::post('/bahasa', [LocaleController::class, 'store'])->name('locale.update');

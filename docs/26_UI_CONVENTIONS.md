@@ -64,6 +64,8 @@ Pemetaan makna → token:
 | Tepi limit_of | titik 1-4 `--cat-classical` |
 | Tepi unifies | garis penuh 2.5 px `--acc` |
 | Tepi conflicts_with | putus 8-3 `--danger` |
+| Tepi problem involves, addresses | putus 3-3 `--cat-problem` (keputusan pemilik 2026-12-05) |
+| Tepi enabled_by | putus 3-3 `--cat-experiment` (keputusan pemilik 2026-12-05) |
 
 Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, tepi disertai pola garis.
 

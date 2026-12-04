@@ -9,7 +9,9 @@
         "register": "Daftar",
         "account": "Akun",
         "profile": "Profil",
-        "logout": "Keluar"
+        "logout": "Keluar",
+        "explore": "Jelajah",
+        "map": "Peta relasi"
     },
     "locale": {
         "label": "Bahasa",
@@ -172,5 +174,41 @@
     "problem_role": {
         "involves": "terlibat",
         "addresses": "mengklaim menjawab"
+    },
+    "filter": {
+        "branch": "Rumpun",
+        "evidence": "Status bukti",
+        "pillar": "Pilar",
+        "reset": "Atur ulang saringan"
+    },
+    "map": {
+        "title": "Peta relasi",
+        "intro": "Teori fisika dan relasinya. Klik simpul untuk menyorot tetangganya dan membuka kartu teori; klik tepi untuk melihat label dan variabel bersama.",
+        "error": "Gagal memuat data graf.",
+        "empty": "Belum ada teori di graf.",
+        "filtered_empty": "Tidak ada teori yang cocok dengan saringan.",
+        "canvas_label": "Peta relasi: {nodes} simpul, {edges} tepi. Daftar simpul di panel samping.",
+        "panel": "Rincian peta",
+        "count": "{theories} teori · {nodes} simpul · {edges} tepi",
+        "unverified_count": "{n} dari {total} simpul belum diverifikasi",
+        "hint": "Pilih simpul atau tepi untuk melihat rinciannya.",
+        "legend_edges": "Tipe tepi",
+        "list": "Daftar simpul",
+        "kind": {
+            "theory": "Teori",
+            "experiment": "Eksperimen",
+            "problem": "Masalah terbuka"
+        },
+        "edge": {
+            "title": "Tepi terpilih",
+            "label": "Label",
+            "label_none": "Tanpa label.",
+            "shared": "Variabel bersama",
+            "shared_none": "Tidak ada variabel bersama."
+        },
+        "node": {
+            "open_card": "Buka kartu",
+            "neighbors": "{n} tepi terhubung"
+        }
     }
 }

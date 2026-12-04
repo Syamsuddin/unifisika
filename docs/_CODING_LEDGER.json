@@ -30,14 +30,21 @@
       "step": 5,
       "detik": 600,
       "tok_est": 46019
+    },
+    {
+      "mulai": "2026-12-05T04:01:15+08:00",
+      "selesai": null,
+      "step": 3,
+      "detik": 98,
+      "tok_est": 31733
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "32d80da4bb2d6ad1",
+    "sidik": "15b3ca02d8916f14",
     "dokumen": 27,
-    "disegel": "2026-12-05T03:07:24+08:00",
+    "disegel": "2026-12-05T04:01:15+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -48,9 +55,14 @@
         "dari": "8c7149d9a4b9f66b",
         "ke": "32d80da4bb2d6ad1",
         "pada": "2026-12-05T03:07:24+08:00"
+      },
+      {
+        "dari": "32d80da4bb2d6ad1",
+        "ke": "15b3ca02d8916f14",
+        "pada": "2026-12-05T04:01:15+08:00"
       }
     ],
-    "sidik_sebelumnya": "8c7149d9a4b9f66b"
+    "sidik_sebelumnya": "32d80da4bb2d6ad1"
   },
   "riwayat_fitur": [
     {
@@ -606,13 +618,120 @@
         "Migrasi dan seed-import pada DB dev lokal masih gerbang manusia"
       ],
       "selesai": "2026-12-05T03:27:11+08:00"
+    },
+    {
+      "fitur": "F-02 peta relasi (+F-01 butir 3-4)",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-05T04:05:14+08:00",
+      "rencana": [
+        "routes/web.php",
+        "app/Http/Controllers/ViewController.php",
+        "resources/js/Pages/Explore/RelationMap.vue",
+        "resources/js/Components/GraphCanvas.vue",
+        "resources/js/Components/FilterBar.vue",
+        "resources/js/views/cytoscape.js",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/GraphTest.php",
+        "package.json",
+        "package-lock.json",
+        "docs/26_UI_CONVENTIONS.md",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-01.md",
+        "docs/03_ROADMAP.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Endpoint/controller/rute",
+          "mulai": "2026-12-05T04:05:21+08:00",
+          "selesai": "2026-12-05T04:05:31+08:00",
+          "detik": 11,
+          "tok_est": 5488,
+          "muat": [
+            "docs/08_ARCHITECTURE.md",
+            "routes/web.php",
+            "app/Http/Controllers/ViewController.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-05T04:16:42+08:00",
+          "selesai": "2026-12-05T04:16:42+08:00",
+          "detik": 0,
+          "tok_est": 23488,
+          "muat": [
+            "docs/26_UI_CONVENTIONS.md",
+            "resources/js/views/cytoscape.js",
+            "resources/js/Components/GraphCanvas.vue",
+            "resources/js/Components/FilterBar.vue",
+            "resources/js/Pages/Explore/RelationMap.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "resources/js/stores/graph.js",
+            "app/Services/GraphService.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Tes",
+          "mulai": "2026-12-05T04:16:42+08:00",
+          "selesai": "2026-12-05T04:18:08+08:00",
+          "detik": 87,
+          "tok_est": 2757,
+          "muat": [
+            "tests/Feature/GraphTest.php",
+            "app/Models/Relation.php"
+          ]
+        }
+      ],
+      "detik": 98,
+      "tok_est": 31733,
+      "deviasi": [
+        "docs/26_UI_CONVENTIONS.md — gaya tepi involves/addresses (putus 3-3 --cat-problem) dan enabled_by (putus 3-3 --cat-experiment) ditambahkan, keputusan pemilik",
+        "views/cytoscape.js — simpul redup memakai --line/--mut, bukan opasitas (token tak punya nilai opasitas); minZoom 0.15/maxZoom 2.5 adalah perilaku, bukan nilai visual",
+        "tinggi kanvas = calc(--node-h * 12), lebar panel = calc(--content-max / 4) — turunan token, bukan nilai baru",
+        "cytoscape 3.35.0 ditambahkan ke package.json sesuai docs/09 (Cytoscape.js 3.x)"
+      ],
+      "warn_dilewati": [
+        "S1: dibuktikan manual di peramban (DB dev), lalu diarsipkan",
+        "S6: diperiksa manual — ViewController di docs/12, logika saring di halaman Vue (docs/08 mengizinkan penyaringan)",
+        "S8: AppShell/FilterBar/GraphCanvas komponen; empat state di halaman RelationMap (memuat, gagal+coba lagi, kosong, kosong-tersaring)"
+      ],
+      "asumsi": [
+        "Simpul eksperimen dan masalah terbuka tampil bila terhubung ke teori yang lolos saringan (keputusan pemilik)",
+        "Klik simpul teori = sorot tetangga + buka modal kartu; eksperimen/masalah hanya sorot + info panel",
+        "Saringan: OR dalam satu grup, AND antar grup; grup kosong = semua",
+        "Variabel bersama tepi = irisan pemakaian kedua ujung, generik di belakang; tepi eksperimen/masalah tak punya variabel bersama",
+        "Lencana belum diterjemahkan di view: daftar simpul, panel simpul, label tepi, variabel bersama; chip rumpun tanpa lencana",
+        "Uji 360 px dibatasi lebar jendela minimum Chrome 491 px; scrollWidth = innerWidth"
+      ],
+      "dokumen_diperbarui": [
+        "docs/26_UI_CONVENTIONS.md (pemetaan tepi involves/addresses/enabled_by)",
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-01 dan F-02 diarsipkan)",
+        "docs/_archive/23-F-01.md",
+        "docs/_archive/23-F-02.md"
+      ],
+      "ditunda": [
+        "Rute admin POST /admin/teori/{id}/relasi dan DELETE /admin/relasi/{id} — slice admin CRUD (F-05)",
+        "docs/03_ROADMAP.md tak punya kolom status; tidak ditambah tanpa Mode Pembaruan",
+        "Menu Jelajah baru berisi Peta relasi; submenu lain ditambah per slice"
+      ],
+      "selesai": "2026-12-05T04:19:58+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 2008,
-    "tok_est": 124315,
+    "detik": 2106,
+    "tok_est": 156048,
     "tok_terukur": 0,
-    "step": 18,
-    "fitur": 3
+    "step": 21,
+    "fitur": 4
   }
 }
