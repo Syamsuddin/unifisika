@@ -9,7 +9,9 @@
         "register": "Register",
         "account": "Account",
         "profile": "Profile",
-        "logout": "Sign out"
+        "logout": "Sign out",
+        "explore": "Explore",
+        "map": "Relation map"
     },
     "locale": {
         "label": "Language",
@@ -172,5 +174,41 @@
     "problem_role": {
         "involves": "involves",
         "addresses": "claims to address"
+    },
+    "filter": {
+        "branch": "Branch",
+        "evidence": "Evidence status",
+        "pillar": "Pillar",
+        "reset": "Reset filters"
+    },
+    "map": {
+        "title": "Relation map",
+        "intro": "Physics theories and their relations. Click a node to highlight its neighbours and open the theory card; click an edge to see its label and shared variables.",
+        "error": "Failed to load graph data.",
+        "empty": "There are no theories in the graph yet.",
+        "filtered_empty": "No theories match the filters.",
+        "canvas_label": "Relation map: {nodes} nodes, {edges} edges. Node list in the side panel.",
+        "panel": "Map details",
+        "count": "{theories} theories · {nodes} nodes · {edges} edges",
+        "unverified_count": "{n} of {total} nodes not yet verified",
+        "hint": "Select a node or an edge to see its details.",
+        "legend_edges": "Edge types",
+        "list": "Node list",
+        "kind": {
+            "theory": "Theory",
+            "experiment": "Experiment",
+            "problem": "Open problem"
+        },
+        "edge": {
+            "title": "Selected edge",
+            "label": "Label",
+            "label_none": "No label.",
+            "shared": "Shared variables",
+            "shared_none": "No shared variables."
+        },
+        "node": {
+            "open_card": "Open card",
+            "neighbors": "{n} connected edges"
+        }
     }
 }

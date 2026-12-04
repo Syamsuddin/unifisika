@@ -44,6 +44,15 @@ function logout() {
         <header class="topbar">
             <span class="topbar__brand">{{ t('app.name') }}</span>
             <nav class="topbar__nav" :aria-label="t('nav.main')">
+                <!-- Menu publik docs/26 §Navigasi; submenu ditambah saat halamannya dibangun. -->
+                <details class="menu">
+                    <summary class="topbar__link menu__toggle">{{ t('nav.explore') }}</summary>
+                    <ul class="menu__list">
+                        <li>
+                            <Link href="/peta" class="topbar__link menu__item">{{ t('nav.map') }}</Link>
+                        </li>
+                    </ul>
+                </details>
                 <LocaleSwitch />
                 <template v-if="user">
                     <Link href="/akun/profil" class="topbar__link">{{ t('nav.profile') }}</Link>
@@ -107,6 +116,30 @@ function logout() {
     background: transparent;
     font-family: inherit;
     cursor: pointer;
+}
+.menu {
+    position: relative;
+}
+.menu__toggle {
+    cursor: pointer;
+}
+.menu__list {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 0;
+    display: grid;
+    min-width: calc(var(--node-w) - var(--sp-5));
+    margin: 0;
+    padding: var(--sp-1) 0;
+    border: var(--bw);
+    border-radius: var(--r-control);
+    background: var(--card);
+    list-style: none;
+}
+.menu__item {
+    display: flex;
+    padding: 0 var(--sp-3);
 }
 .shell__main {
     max-width: var(--content-max);

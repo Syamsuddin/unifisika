@@ -1,7 +1,10 @@
 <?php
 
+use App\Models\Experiment;
+use App\Models\OpenProblem;
 use App\Models\Relation;
 use App\Models\Theory;
+use App\Models\User;
 use App\Services\GraphService;
 use Database\Seeders\BranchSeeder;
 use Illuminate\Support\Facades\Cache;
@@ -140,4 +143,47 @@ it('mengembalikan 404 untuk slug teori yang tidak ada atau terhapus', function (
     $theory = Theory::orderBy('id')->first();
     $theory->delete();
     $this->getJson("/teori/{$theory->slug}")->assertNotFound();
+});
+
+// F-02 — peta relasi: halaman publik, data proyeksinya dari /graf.json.
+it('menampilkan halaman peta relasi /peta untuk tamu dan pengguna', function () {
+    $this->get('/peta')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Explore/RelationMap'));
+
+    $user = User::factory()->create();
+    $this->actingAs($user)->get('/peta')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Explore/RelationMap'));
+});
+
+it('membawa posisi preset map_col/map_row dan kolom saring untuk setiap simpul peta', function () {
+    $nodes = collect($this->getJson('/graf.json')->assertOk()->json('nodes'))->keyBy('id');
+
+    foreach (Theory::with('branch')->get() as $theory) {
+        $node = $nodes["t:{$theory->slug}"];
+        expect($node['map_col'])->toBe($theory->map_col)
+            ->and($node['map_row'])->toBe($theory->map_row)
+            ->and($node['branch'])->toBe($theory->branch?->slug)
+            ->and($node['evidence_status'])->toBe($theory->evidence_status)
+            ->and($node['pillar'])->toBe($theory->pillar)
+            ->and($node['category'])->toBe($theory->category);
+    }
+
+    foreach ([Experiment::class => 'e', OpenProblem::class => 'p'] as $model => $prefix) {
+        foreach ($model::all() as $row) {
+            $node = $nodes["{$prefix}:{$row->slug}"];
+            expect($node['map_col'])->toBe($row->map_col)->and($node['map_row'])->toBe($row->map_row);
+        }
+    }
+});
+
+it('membawa tipe, label, dan basis pada tepi relasi untuk gaya garis dan panel tepi', function () {
+    $edges = collect($this->getJson('/graf.json')->assertOk()->json('edges'));
+    $relations = $edges->where('kind', 'relation');
+
+    expect($relations->pluck('type')->unique()->diff(Relation::TYPES))->toBeEmpty();
+    $relations->each(fn ($e) => expect($e)->toHaveKeys(['type', 'label', 'basis', 'review_status', 'untranslated']));
+
+    $limit = Relation::where('type', 'limit_of')->orderBy('id')->first();
+    expect($relations->firstWhere('id', "r:{$limit->id}")['basis'])->toBe($limit->basis);
+
+    $edges->whereIn('kind', ['experiment', 'problem'])
+        ->each(fn ($e) => expect($e)->toHaveKeys(['type', 'label', 'untranslated']));
 });
