@@ -39,6 +39,9 @@ Route::get('/peta', [ViewController::class, 'relationMap'])->name('map');
 // F-03 — publik
 Route::get('/waktu', [ViewController::class, 'timeline'])->name('timeline');
 
+// F-09 — publik
+Route::get('/penyatuan', [ViewController::class, 'unificationTree'])->name('unification');
+
 // F-04 — publik
 Route::get('/tokoh', [PersonController::class, 'index'])->name('people.index');
 Route::get('/tokoh/{person:slug}', [PersonController::class, 'show'])->name('people.show');

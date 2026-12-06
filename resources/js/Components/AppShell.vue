@@ -76,6 +76,9 @@ function logout() {
                             <Link href="/waktu" class="topbar__link menu__item">{{ t('nav.timeline') }}</Link>
                         </li>
                         <li>
+                            <Link href="/penyatuan" class="topbar__link menu__item">{{ t('nav.tree') }}</Link>
+                        </li>
+                        <li>
                             <Link href="/tokoh" class="topbar__link menu__item">{{ t('nav.people') }}</Link>
                         </li>
                     </ul>

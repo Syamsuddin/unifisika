@@ -18,7 +18,8 @@
         "people": "People",
         "variables": "Variables",
         "matrix": "Variable matrix",
-        "cube": "Constants cube"
+        "cube": "Constants cube",
+        "tree": "Unification tree"
     },
     "locale": {
         "label": "Language",
@@ -233,6 +234,17 @@
         "unverified_count": "{n} of {total} theories not yet verified",
         "undated": "No year",
         "bce": "{year} BCE"
+    },
+    "tree": {
+        "title": "Unification tree",
+        "intro": "Theories unified into other theories, from the unification relations in the graph. A parent is the unifying theory; branches without a shared parent are shown separately. Click a node to open the theory card.",
+        "error": "Failed to load graph data.",
+        "empty": "No unification relations yet",
+        "count": "{trees} trees · {theories} theories · {edges} unification relations",
+        "unverified_count": "{n} of {total} unification relations not yet verified",
+        "branch": "Tree {n}: {name}",
+        "edge_unverified": "Relation not yet verified",
+        "cycle": "Cycle — already above"
     },
     "person": {
         "list_title": "People",

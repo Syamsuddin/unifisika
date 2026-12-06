@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Branch;
 use App\Models\Experiment;
 use App\Models\OpenProblem;
 use App\Models\Relation;
@@ -216,4 +217,70 @@ it('mengirim year_sort null untuk teori tanpa tahun agar tampil di lajur terpisa
 
     $node = collect($this->getJson('/graf.json')->assertOk()->json('nodes'))->firstWhere('id', "t:{$theory->slug}");
     expect($node)->toHaveKey('year_sort')->and($node['year_sort'])->toBeNull();
+});
+
+// F-09 — Pohon penyatuan. Pohon dibangun klien (resources/js/views/tree.js) dari tepi `unifies`
+// di /graf.json; isi uji di bawah sengaja netral (bukan fakta fisika, docs/20).
+
+function treeTheory(string $slug): Theory
+{
+    return Theory::create([
+        'branch_id' => Branch::orderBy('id')->value('id'),
+        'slug' => $slug,
+        'name' => ['id' => "Nama {$slug}", 'en' => "Name {$slug}"],
+        'summary' => ['id' => "Ringkasan {$slug}"],
+        'category' => 'extension',
+    ]);
+}
+
+it('menampilkan halaman pohon penyatuan /penyatuan untuk tamu dan pengguna', function () {
+    $this->get('/penyatuan')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Explore/UnificationTree'));
+
+    $user = User::factory()->create();
+    $this->actingAs($user)->get('/penyatuan')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Explore/UnificationTree'));
+});
+
+it('tepi unifies di /graf.json sama persis dengan relasi unifies di basis data (seed resmi)', function () {
+    $edges = collect($this->getJson('/graf.json')->assertOk()->json('edges'))->where('type', 'unifies');
+
+    // Jumlah diturunkan dari basis data; nol berarti halaman menampilkan pesan kosong.
+    expect($edges->count())->toBe(Relation::where('type', 'unifies')->count());
+});
+
+it('membawa tepi unifies berarah anak → induk dengan label dan status tinjauan untuk dua pohon terpisah', function () {
+    [$a, $b, $parent, $c, $otherParent] = array_map(fn ($s) => treeTheory($s), ['uji-a', 'uji-b', 'uji-induk', 'uji-c', 'uji-induk-lain']);
+
+    $rel = fn (Theory $from, Theory $to, ?string $label = null) => Relation::create([
+        'from_theory_id' => $from->id, 'to_theory_id' => $to->id, 'type' => 'unifies',
+        'label' => $label === null ? null : ['id' => $label],
+    ]);
+    $first = $rel($a, $parent, 'Label penyatuan uji');
+    $rel($b, $parent);
+    $rel($c, $otherParent);
+    app(GraphService::class)->flush();
+
+    $edges = collect($this->getJson('/graf.json')->assertOk()->json('edges'))->where('type', 'unifies')->keyBy('id');
+
+    expect($edges)->toHaveCount(Relation::where('type', 'unifies')->count())
+        ->and($edges["r:{$first->id}"]['source'])->toBe('t:uji-a')
+        ->and($edges["r:{$first->id}"]['target'])->toBe('t:uji-induk')
+        ->and($edges["r:{$first->id}"]['label'])->toBe('Label penyatuan uji');
+    $edges->each(fn ($e) => expect($e)->toHaveKeys(['source', 'target', 'label', 'review_status']));
+
+    // Dua induk tanpa leluhur bersama → dua akar (teori yang tidak disatukan ke teori lain).
+    $children = $edges->pluck('source')->unique();
+    $roots = $edges->pluck('target')->unique()->reject(fn ($id) => $children->contains($id))->sort()->values();
+    expect($roots->all())->toBe(['t:uji-induk', 't:uji-induk-lain']);
+});
+
+it('membuang tepi unifies milik teori ter-soft-delete dari /graf.json', function () {
+    $child = treeTheory('uji-anak');
+    $parent = treeTheory('uji-induk');
+    Relation::create(['from_theory_id' => $child->id, 'to_theory_id' => $parent->id, 'type' => 'unifies']);
+    app(GraphService::class)->flush();
+    expect(collect($this->getJson('/graf.json')->json('edges'))->where('type', 'unifies'))->toHaveCount(1);
+
+    $parent->delete();
+    app(GraphService::class)->flush();
+    expect(collect($this->getJson('/graf.json')->json('edges'))->where('type', 'unifies'))->toHaveCount(0);
 });

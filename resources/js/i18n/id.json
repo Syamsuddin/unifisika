@@ -18,7 +18,8 @@
         "people": "Tokoh",
         "variables": "Variabel",
         "matrix": "Matriks variabel",
-        "cube": "Kubus konstanta"
+        "cube": "Kubus konstanta",
+        "tree": "Pohon penyatuan"
     },
     "locale": {
         "label": "Bahasa",
@@ -233,6 +234,17 @@
         "unverified_count": "{n} dari {total} teori belum diverifikasi",
         "undated": "Tanpa tahun",
         "bce": "{year} SM"
+    },
+    "tree": {
+        "title": "Pohon penyatuan",
+        "intro": "Teori yang disatukan ke teori lain, dari relasi penyatuan di graf. Induk adalah teori yang menyatukan; cabang tanpa induk bersama tampil terpisah. Klik simpul untuk membuka kartu teori.",
+        "error": "Gagal memuat data graf.",
+        "empty": "Belum ada relasi penyatuan",
+        "count": "{trees} pohon · {theories} teori · {edges} relasi penyatuan",
+        "unverified_count": "{n} dari {total} relasi penyatuan belum diverifikasi",
+        "branch": "Pohon {n}: {name}",
+        "edge_unverified": "Relasi belum diverifikasi",
+        "cycle": "Siklus — sudah ada di atasnya"
     },
     "person": {
         "list_title": "Tokoh",

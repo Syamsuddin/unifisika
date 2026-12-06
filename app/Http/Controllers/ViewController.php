@@ -33,4 +33,10 @@ class ViewController extends Controller
     {
         return Inertia::render('Explore/Timeline');
     }
+
+    /** Pohon penyatuan (F-09): pohon dibangun klien dari tepi `unifies` di store graf. */
+    public function unificationTree(): Response
+    {
+        return Inertia::render('Explore/UnificationTree');
+    }
 }
