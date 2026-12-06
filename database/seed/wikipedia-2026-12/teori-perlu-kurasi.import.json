@@ -1,0 +1,465 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "Baris yang belum punya ringkasan bersumber (summary wajib menurut ImportValidator). Isi summary {id,en} dari sumber, lalu pindahkan ke teori.import.json. Teori dari Wikipedia (Outline of physics, Category:Theoretical physics dan subkategori, List of quantum field theories, Timeline of cosmological theories) via MCP kitesurf, 2026-12-06. Tokoh/tahun/nama-id/ringkasan dari Wikidata. Semua klaim harus origin=web, review_status=unverified, sumber = source_url per baris. category dan evidence_status adalah tebakan aturan (lihat curation per baris), wajib ditinjau. Untuk jalur impor F-16 (usulan + tinjauan); jangan dipakai dengan seed-import. Teks id yang kosong di Wikidata diisi draf terjemahan AI dari teks en bersumber (lihat curation.name_id / curation.summary); tidak menambah fakta di luar teks en; wajib ditinjau sebelum disahkan.",
+ "theories": [
+  {
+   "slug": "hertz-s-principle-of-least-curvature",
+   "branch": "mekanika-klasik",
+   "name": {
+    "id": "Prinsip kelengkungan terkecil Hertz",
+    "en": "Hertz's principle of least curvature"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Hertz's_principle_of_least_curvature",
+   "wikidata": "",
+   "found_in": "Category:Classical_mechanics; Category:Hamiltonian_mechanics; Outline_of_physics",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "non-equilibrium-statistical-mechanics",
+   "branch": "termodinamika-statistik",
+   "name": {
+    "id": "Mekanika statistik tak setimbang",
+    "en": "Non-equilibrium statistical mechanics"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Non-equilibrium_statistical_mechanics",
+   "wikidata": "",
+   "found_in": "Category:Statistical_mechanics; Outline_of_physics",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "mode-coupling-theory",
+   "branch": "termodinamika-statistik",
+   "name": {
+    "id": "Teori kopling moda",
+    "en": "Mode-coupling theory"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Mode-coupling_theory",
+   "wikidata": "",
+   "found_in": "Category:Statistical_mechanics; Outline_of_physics",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "bi-scalar-tensor-vector-gravity",
+   "branch": "relativitas-umum",
+   "name": {
+    "id": "Gravitasi bi-skalar–tensor–vektor",
+    "en": "Bi-scalar tensor vector gravity"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Bi-scalar_tensor_vector_gravity",
+   "wikidata": "https://www.wikidata.org/wiki/Q4902352",
+   "found_in": "Category:Theories_of_gravity; Category:General_relativity",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Theories of gravity",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "extended-theories-of-gravity",
+   "branch": "relativitas-umum",
+   "name": {
+    "id": "Teori gravitasi diperluas",
+    "en": "Extended theories of gravity"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Extended_theories_of_gravity",
+   "wikidata": "https://www.wikidata.org/wiki/Q17011505",
+   "found_in": "Category:Theories_of_gravity; Category:General_relativity",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Theories of gravity",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "gauge-vector-tensor-gravity",
+   "branch": "relativitas-umum",
+   "name": {
+    "id": "Gravitasi gauge vektor–tensor",
+    "en": "Gauge vector–tensor gravity"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Gauge_vector–tensor_gravity",
+   "wikidata": "https://www.wikidata.org/wiki/Q17015669",
+   "found_in": "Category:Theories_of_gravity; Category:General_relativity",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Theories of gravity",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "geometrodynamics",
+   "branch": "relativitas-umum",
+   "name": {
+    "id": "Geometrodinamika",
+    "en": "Geometrodynamics"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Geometrodynamics",
+   "wikidata": "https://www.wikidata.org/wiki/Q1542117",
+   "found_in": "Category:Theories_of_gravity; Category:General_relativity",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Theories of gravity",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "yukawa-model",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Model Yukawa",
+    "en": "Yukawa model"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Yukawa_model",
+   "wikidata": "",
+   "found_in": "List_of_quantum_field_theories; Category:Quantum_field_theory; Category:Quantum_chromodynamics; Category:Conformal_field_theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "local-quantum-field-theory",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Teori medan kuantum lokal",
+    "en": "Local quantum field theory"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Local_quantum_field_theory",
+   "wikidata": "",
+   "found_in": "List_of_quantum_field_theories; Category:Quantum_field_theory; Category:Quantum_chromodynamics; Category:Conformal_field_theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "fowler-nordheim-theory",
+   "branch": "zat-mampat",
+   "name": {
+    "id": "Teori Fowler–Nordheim",
+    "en": "Fowler–Nordheim theory"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Fowler–Nordheim_theory",
+   "wikidata": "",
+   "found_in": "Category:Condensed_matter_physics; Category:Superconductivity; Category:Lattice_models",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "lifshitz-theory-of-van-der-waals-force",
+   "branch": "zat-mampat",
+   "name": {
+    "id": "Teori Lifshitz tentang gaya van der Waals",
+    "en": "Lifshitz theory of van der Waals force"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Lifshitz_theory_of_van_der_Waals_force",
+   "wikidata": "https://www.wikidata.org/wiki/Q25325290",
+   "found_in": "Category:Condensed_matter_physics; Category:Superconductivity; Category:Lattice_models",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "matrix-theory-physics",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Teori matriks (fisika)",
+    "en": "Matrix theory (physics)"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Matrix_theory_(physics)",
+   "wikidata": "https://www.wikidata.org/wiki/Q21175464",
+   "found_in": "Category:Quantum_gravity; Category:String_theory; Category:Grand_Unified_Theory; Category:Physics_beyond_the_Standard_Model; Category:Supersymmetry",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: String theory",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "deskripsi Wikidata rusak (\"Jefree Epst\"); dikosongkan, wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "composite-higgs-models",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Model Higgs komposit",
+    "en": "Composite Higgs models"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Composite_Higgs_models",
+   "wikidata": "https://www.wikidata.org/wiki/Q25325234",
+   "found_in": "Category:Quantum_gravity; Category:String_theory; Category:Grand_Unified_Theory; Category:Physics_beyond_the_Standard_Model; Category:Supersymmetry",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Physics beyond the Standard Model",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "noncommutative-standard-model",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Model standar nonkomutatif",
+    "en": "Noncommutative standard model"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Noncommutative_standard_model",
+   "wikidata": "https://www.wikidata.org/wiki/Q17149245",
+   "found_in": "Category:Quantum_gravity; Category:String_theory; Category:Grand_Unified_Theory; Category:Physics_beyond_the_Standard_Model; Category:Supersymmetry",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Physics beyond the Standard Model",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "topcolor",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Topcolor",
+    "en": "Topcolor"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Topcolor",
+   "wikidata": "https://www.wikidata.org/wiki/Q7824787",
+   "found_in": "Category:Quantum_gravity; Category:String_theory; Category:Grand_Unified_Theory; Category:Physics_beyond_the_Standard_Model; Category:Supersymmetry",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Physics beyond the Standard Model",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "plasma-cosmology",
+   "branch": "teori-terbantah",
+   "name": {
+    "id": "Kosmologi plasma",
+    "en": "Plasma cosmology"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "classical",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Plasma_cosmology",
+   "wikidata": "https://www.wikidata.org/wiki/Q2189517",
+   "found_in": "Category:Obsolete_theories_in_physics; Category:Aether_theories; Category:Fringe_physics",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Fringe physics",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  },
+  {
+   "slug": "neutrino-theory-of-light",
+   "branch": "teori-terbantah",
+   "name": {
+    "id": "Teori neutrino cahaya",
+    "en": "Neutrino theory of light"
+   },
+   "summary": {
+    "id": "",
+    "en": ""
+   },
+   "category": "classical",
+   "evidence_status": "refuted",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Neutrino_theory_of_light",
+   "wikidata": "https://www.wikidata.org/wiki/Q16254364",
+   "found_in": "Category:Obsolete_theories_in_physics; Category:Aether_theories; Category:Fringe_physics",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Obsolete theories in physics",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "kosong: wajib diisi kurator"
+   }
+  }
+ ]
+}
