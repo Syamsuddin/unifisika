@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AnalysisService;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -11,6 +12,12 @@ use Inertia\Response;
  */
 class ViewController extends Controller
 {
+    /** Beranda head to head (F-06): tabel aspek dan tiga daftar dihitung AnalysisService dari graf. */
+    public function headToHead(AnalysisService $analysis): Response
+    {
+        return Inertia::render('Home/HeadToHead', ['headToHead' => $analysis->headToHead()]);
+    }
+
     public function relationMap(): Response
     {
         return Inertia::render('Explore/RelationMap');

@@ -7,7 +7,7 @@
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter=VariableTest",
+    "test_satu": "php artisan test --filter=HeadToHeadTest",
     "test_one": "php artisan test --filter=<NamaTes>"
   },
   "sesi": [
@@ -80,14 +80,21 @@
       "step": 5,
       "detik": 966,
       "tok_est": 60965
+    },
+    {
+      "mulai": "2026-12-06T20:26:54+08:00",
+      "selesai": null,
+      "step": 5,
+      "detik": 600,
+      "tok_est": 59280
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "024e0712bd2ffe8e",
+    "sidik": "798e715de3426d08",
     "dokumen": 27,
-    "disegel": "2026-12-06T20:07:35+08:00",
+    "disegel": "2026-12-06T20:26:54+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -133,9 +140,14 @@
         "dari": "463ab63933261ee8",
         "ke": "024e0712bd2ffe8e",
         "pada": "2026-12-06T20:07:35+08:00"
+      },
+      {
+        "dari": "024e0712bd2ffe8e",
+        "ke": "798e715de3426d08",
+        "pada": "2026-12-06T20:26:54+08:00"
       }
     ],
-    "sidik_sebelumnya": "463ab63933261ee8"
+    "sidik_sebelumnya": "024e0712bd2ffe8e"
   },
   "riwayat_fitur": [
     {
@@ -1888,13 +1900,119 @@
         "Span visually-hidden di dalam wadah overflow perlu leluhur berposisi, kalau tidak halaman melebar"
       ],
       "selesai": "2026-12-06T20:25:14+08:00"
+    },
+    {
+      "fitur": "F-06 head to head",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-06T20:37:32+08:00",
+      "rencana": [
+        "app/Services/AnalysisService.php",
+        "app/Http/Controllers/ViewController.php",
+        "routes/web.php",
+        "resources/js/Pages/Home/HeadToHead.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/HeadToHeadTest.php",
+        "docs/06_BUSINESS_PROCESS.md",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-06.md",
+        "docs/_MANIFEST.json",
+        "docs/03_ROADMAP.md"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service layer",
+          "mulai": "2026-12-06T20:37:32+08:00",
+          "selesai": "2026-12-06T20:38:04+08:00",
+          "detik": 32,
+          "tok_est": 8054,
+          "muat": [
+            "app/Services/AnalysisService.php",
+            "app/Services/GraphService.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Endpoint/controller/rute",
+          "mulai": "2026-12-06T20:38:12+08:00",
+          "selesai": "2026-12-06T20:38:18+08:00",
+          "detik": 7,
+          "tok_est": 2592,
+          "muat": [
+            "app/Http/Controllers/ViewController.php",
+            "routes/web.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-06T20:38:18+08:00",
+          "selesai": "2026-12-06T20:39:58+08:00",
+          "detik": 100,
+          "tok_est": 25445,
+          "muat": [
+            "resources/js/Pages/Home/HeadToHead.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "resources/js/Pages/Variables/Matrix.vue"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Tes",
+          "mulai": "2026-12-06T20:39:58+08:00",
+          "selesai": "2026-12-06T20:43:16+08:00",
+          "detik": 199,
+          "tok_est": 5627,
+          "muat": [
+            "tests/Feature/HeadToHeadTest.php",
+            "app/Services/AnalysisService.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Dokumen + gerbang",
+          "mulai": "2026-12-06T20:43:16+08:00",
+          "selesai": "2026-12-06T20:47:37+08:00",
+          "detik": 262,
+          "tok_est": 17562,
+          "muat": [
+            "docs/06_BUSINESS_PROCESS.md",
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_MANIFEST.json"
+          ]
+        }
+      ],
+      "detik": 600,
+      "tok_est": 59280,
+      "warn_dilewati": [
+        "S8: HeadToHead tanpa state memuat — data ikut prop Inertia; state gagal hanya untuk store graf (kartu teori)",
+        "S6: konvensi 12 diperiksa manual — logika di AnalysisService, controller 1 baris"
+      ],
+      "asumsi": [
+        "Leluhur/keturunan head to head = induk/anak langsung lewat inherits (keputusan pemilik)",
+        "Skor kandidat null = belum tersedia sampai F-22 (keputusan pemilik)"
+      ],
+      "dokumen_diperbarui": [
+        "docs/06_BUSINESS_PROCESS.md (P3 definisi leluhur, keluaran kosong)",
+        "docs/23_ACCEPTANCE_CRITERIA.md (butir skor kandidat pindah ke F-22; F-06 diarsipkan)",
+        "docs/_MANIFEST.json (assumptions)"
+      ],
+      "ditunda": [
+        "Skor/Indeks ToE kandidat dan garis dasar di beranda — F-22"
+      ],
+      "selesai": "2026-12-06T20:49:33+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 9688,
-    "tok_est": 642386,
+    "detik": 10288,
+    "tok_est": 701666,
     "tok_terukur": 0,
-    "step": 65,
-    "fitur": 12
+    "step": 70,
+    "fitur": 13
   }
 }

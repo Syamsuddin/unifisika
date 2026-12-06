@@ -5,6 +5,7 @@
     },
     "nav": {
         "main": "Navigasi utama",
+        "home": "Beranda",
         "login": "Masuk",
         "register": "Daftar",
         "account": "Akun",
@@ -582,6 +583,53 @@
             "theories_empty": "Belum ada teori yang memakai variabel ini.",
             "sources": "Sumber",
             "sources_empty": "Belum ada sumber tercatat."
+        }
+    },
+    "home": {
+        "title": "Head to head: Relativitas Umum vs Mekanika Kuantum",
+        "intro": "Dua pilar fisika berdampingan. Setiap baris dihitung dari graf: variabel yang dipakai kedua pilar, relasi bertentangan, akar bersama, jembatan, dan masalah terbuka yang menyentuh keduanya. Klik nama teori untuk membuka kartunya.",
+        "graph_error": "Graf gagal dimuat; kartu teori belum bisa dibuka.",
+        "lane": {
+            "gr": "Relativitas Umum (RU)",
+            "shared": "Titik temu",
+            "qm": "Mekanika Kuantum (MK)"
+        },
+        "aspects": {
+            "title": "Aspek",
+            "hint": "Variabel yang dipakai teori kedua pilar beserta perannya di tiap teori, dan relasi bertentangan lintas pilar.",
+            "empty": "Belum ada variabel bersama atau relasi bertentangan antara kedua pilar."
+        },
+        "shared_roots": {
+            "title": "Akar bersama",
+            "hint": "Teori titik temu yang punya turunan langsung di kedua pilar.",
+            "empty": "Belum ada akar bersama tercatat."
+        },
+        "bridges": {
+            "title": "Jembatan",
+            "hint": "Teori yang punya induk langsung di kedua pilar.",
+            "empty": "Belum ada jembatan tercatat."
+        },
+        "collision_zones": {
+            "title": "Zona tabrakan",
+            "hint": "Masalah terbuka yang terkait teori di kedua pilar.",
+            "empty": "Belum ada masalah terbuka yang menyentuh kedua pilar."
+        },
+        "candidates": {
+            "title": "Kandidat penyatuan",
+            "hint": "Teori kandidat ToE. Skor Indeks ToE ditampilkan setelah alat Indeks ToE tersedia.",
+            "empty": "Belum ada kandidat tercatat.",
+            "score": "Indeks ToE",
+            "score_pending": "belum tersedia"
+        },
+        "severity": {
+            "low": "Keparahan rendah",
+            "medium": "Keparahan sedang",
+            "high": "Keparahan tinggi"
+        },
+        "problem_status": {
+            "open": "Terbuka",
+            "partly_resolved": "Sebagian terjawab",
+            "resolved": "Terjawab"
         }
     }
 }

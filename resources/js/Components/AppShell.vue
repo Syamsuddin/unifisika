@@ -63,6 +63,9 @@ function logout() {
             <span class="topbar__brand">{{ t('app.name') }}</span>
             <nav class="topbar__nav" :aria-label="t('nav.main')">
                 <!-- Menu publik docs/26 §Navigasi; submenu ditambah saat halamannya dibangun. -->
+                <Link href="/" class="topbar__link" :aria-current="page.url.split('?')[0] === '/' ? 'page' : undefined">{{
+                    t('nav.home')
+                }}</Link>
                 <details class="menu">
                     <summary class="topbar__link menu__toggle">{{ t('nav.explore') }}</summary>
                     <ul class="menu__list">

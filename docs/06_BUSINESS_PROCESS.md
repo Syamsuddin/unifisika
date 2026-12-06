@@ -33,7 +33,7 @@ Mode dipilih lewat kontrol di halaman dan tersimpan di query `?sumbu=`. Tampilan
 ## P3 — Analisis
 | Alat | Masukan | Proses (deterministik, di server atau klien dari graf) | Keluaran | Kosong |
 |---|---|---|---|---|
-| Head to head (F-06) | — | Variabel yang dipakai teori pilar gr dan qm + catatan masing-masing; relasi `conflicts_with` lintas pilar; akar bersama = teori `shared` dengan keturunan di dua pilar; jembatan = teori dengan leluhur di dua pilar; zona tabrakan = masalah terbuka yang terkait teori dua pilar | Tabel aspek + tiga daftar + kartu skor | Tidak mungkin kosong pada seed |
+| Head to head (F-06) | — | Variabel yang dipakai teori pilar gr dan qm + catatan masing-masing; relasi `conflicts_with` lintas pilar; akar bersama = teori `shared` dengan keturunan di dua pilar; jembatan = teori dengan leluhur di dua pilar (leluhur/keturunan = induk/anak langsung lewat `inherits`, from = induk; keputusan pemilik 2026-12-06); zona tabrakan = masalah terbuka yang terkait teori dua pilar | Tabel aspek + tiga daftar + kartu skor (skor kandidat = Indeks ToE, tersedia sejak F-22) | Tabel aspek tidak kosong pada seed; tiap daftar punya pesan kosong sendiri |
 | Konflik (F-12) | — | Semua relasi `conflicts_with` + irisan variabel non-umum kedua teori | Daftar konflik | "Belum ada konflik tercatat" |
 | Peta rezim (F-10) | sumbu | Tumpuk `regimes` teori established/partial; gap = selang tanpa cakupan `tested` | Pita per teori + selang kosong | "Belum ada wilayah berlaku" |
 | Kartu skor (F-13) | — | Kandidat × syarat dari `candidate_scores`; sel tanpa baris = tidak diketahui (bernilai 0) | Tabel perbandingan | "Belum ada kandidat" |

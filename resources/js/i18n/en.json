@@ -5,6 +5,7 @@
     },
     "nav": {
         "main": "Main navigation",
+        "home": "Home",
         "login": "Sign in",
         "register": "Register",
         "account": "Account",
@@ -582,6 +583,53 @@
             "theories_empty": "No theory uses this variable yet.",
             "sources": "Sources",
             "sources_empty": "No sources recorded yet."
+        }
+    },
+    "home": {
+        "title": "Head to head: General Relativity vs Quantum Mechanics",
+        "intro": "The two pillars of physics side by side. Every row is computed from the graph: variables used by both pillars, conflicting relations, shared roots, bridges, and open problems that touch both. Click a theory name to open its card.",
+        "graph_error": "The graph failed to load; theory cards cannot be opened yet.",
+        "lane": {
+            "gr": "General Relativity (GR)",
+            "shared": "Meeting point",
+            "qm": "Quantum Mechanics (QM)"
+        },
+        "aspects": {
+            "title": "Aspects",
+            "hint": "Variables used by theories of both pillars with their role in each theory, and conflicting relations across the pillars.",
+            "empty": "No shared variables or conflicting relations between the two pillars yet."
+        },
+        "shared_roots": {
+            "title": "Shared roots",
+            "hint": "Meeting-point theories with direct descendants in both pillars.",
+            "empty": "No shared roots recorded yet."
+        },
+        "bridges": {
+            "title": "Bridges",
+            "hint": "Theories with direct parents in both pillars.",
+            "empty": "No bridges recorded yet."
+        },
+        "collision_zones": {
+            "title": "Collision zones",
+            "hint": "Open problems linked to theories in both pillars.",
+            "empty": "No open problems touching both pillars yet."
+        },
+        "candidates": {
+            "title": "Unification candidates",
+            "hint": "ToE candidate theories. The ToE Index score appears once the ToE Index tool is available.",
+            "empty": "No candidates recorded yet.",
+            "score": "ToE Index",
+            "score_pending": "not yet available"
+        },
+        "severity": {
+            "low": "Low severity",
+            "medium": "Medium severity",
+            "high": "High severity"
+        },
+        "problem_status": {
+            "open": "Open",
+            "partly_resolved": "Partly resolved",
+            "resolved": "Resolved"
         }
     }
 }

@@ -12,11 +12,7 @@ Semua fitur fase 1 sudah diterima dan diarsipkan (`docs/_archive/23-F-*.md`).
 
 ## Fase 2
 
-### F-06 — Head to head
-- [ ] Beranda menampilkan tiga kolom RU | titik temu | MK
-- [ ] Tabel aspek berasal dari variabel bersama dan relasi `conflicts_with` (tanpa teks keras di kode)
-- [ ] Akar bersama, jembatan, zona tabrakan sesuai definisi docs/06; kandidat tampil dengan skor
-- Verifikasi: `php artisan test --filter=HeadToHeadTest`
+F-06 dan F-07 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
 
 ### F-08 — Kubus konstanta
 - [ ] Delapan sudut c/G/ħ menampilkan teori menurut konstanta yang dipakai (`theory_variable` → slug `c`,`G`,`hbar`/`h`)
@@ -56,6 +52,7 @@ Semua fitur fase 1 sudah diterima dan diarsipkan (`docs/_archive/23-F-*.md`).
 - [ ] Setiap angka tampil bersama profil, tanggal, komponen G, U, R, P, dan daftar kerangka mandiri; profil selain `inti` menampilkan dua angka
 - [ ] `?himpunan=` menghitung himpunan pilihan (≤ 12); `?profil=` tak dikenal jatuh ke `inti`
 - [ ] Pada seed, garis dasar bertanda "kurasi belum cukup"
+- [ ] Kandidat di beranda head to head (F-06) menampilkan Indeks ToE-nya, menggantikan tanda "belum tersedia"
 - [ ] Sifat rumus docs/06 P5 lulus uji (ToE lengkap = 1,00; refuted = 0; bobot 0 netral)
 - Verifikasi: `php artisan test --filter=ToeIndexTest`
 

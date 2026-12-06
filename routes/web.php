@@ -30,6 +30,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/graf.json', [GraphController::class, 'show'])->name('graph');
 Route::get('/teori/{theory:slug}', [TheoryController::class, 'show'])->name('theory.show');
 
+// F-06 — publik
+Route::get('/', [ViewController::class, 'headToHead'])->name('home');
+
 // F-02 — publik
 Route::get('/peta', [ViewController::class, 'relationMap'])->name('map');
 
