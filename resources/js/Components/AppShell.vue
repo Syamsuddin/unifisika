@@ -22,6 +22,7 @@ const adminMenu = [
     { href: '/admin/eksperimen', key: 'experiments' },
     { href: '/admin/media', key: 'media' },
     { href: '/admin/pengguna', key: 'users' },
+    { href: '/admin/riwayat', key: 'revisions' },
 ];
 function isCurrent(item) {
     const path = page.url.split('?')[0];

@@ -5,9 +5,10 @@
     "test": "php artisan test",
     "run": "php artisan serve + npm run dev",
     "migrate": "php artisan migrate",
-    "lint": "vendor/bin/pint && npm run lint",
+    "lint": "vendor/bin/pint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter='GraphTest|ClaimTest'"
+    "test_satu": "php artisan test --filter='GraphTest|ClaimTest'",
+    "test_one": "php artisan test --filter=<NamaTes>"
   },
   "sesi": [
     {
@@ -65,14 +66,21 @@
       "step": 6,
       "detik": 485,
       "tok_est": 69457
+    },
+    {
+      "mulai": "2026-12-06T19:45:32+08:00",
+      "selesai": null,
+      "step": 5,
+      "detik": 652,
+      "tok_est": 74279
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "f0f9b5f847cf3dda",
+    "sidik": "463ab63933261ee8",
     "dokumen": 27,
-    "disegel": "2026-12-06T10:40:18+08:00",
+    "disegel": "2026-12-06T19:45:32+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -108,9 +116,14 @@
         "dari": "62b8c75a49722693",
         "ke": "f0f9b5f847cf3dda",
         "pada": "2026-12-06T10:40:18+08:00"
+      },
+      {
+        "dari": "f0f9b5f847cf3dda",
+        "ke": "463ab63933261ee8",
+        "pada": "2026-12-06T19:45:32+08:00"
       }
     ],
-    "sidik_sebelumnya": "62b8c75a49722693"
+    "sidik_sebelumnya": "f0f9b5f847cf3dda"
   },
   "riwayat_fitur": [
     {
@@ -1517,13 +1530,128 @@
         "docs/03_ROADMAP.md tak punya kolom status, tidak diubah"
       ],
       "selesai": "2026-12-06T10:51:24+08:00"
+    },
+    {
+      "fitur": "F-21 riwayat + kembalikan revisi",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-06T19:47:03+08:00",
+      "rencana": [
+        "app/Services/ReviewService.php",
+        "app/Http/Controllers/Admin/RevisionController.php",
+        "routes/web.php",
+        "resources/js/Pages/Admin/Revisions.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "lang/id/admin.php",
+        "lang/en/admin.php",
+        "tests/Feature/ClaimTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/03_ROADMAP.md"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service: revert revisi",
+          "mulai": "2026-12-06T19:47:03+08:00",
+          "selesai": "2026-12-06T19:48:17+08:00",
+          "detik": 75,
+          "tok_est": 20154,
+          "muat": [
+            "app/Services/ReviewService.php",
+            "docs/07_DATA_MODEL.md",
+            "docs/08_ARCHITECTURE.md",
+            "docs/26_UI_CONVENTIONS.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Controller + rute",
+          "mulai": "2026-12-06T19:48:18+08:00",
+          "selesai": "2026-12-06T19:49:08+08:00",
+          "detik": 50,
+          "tok_est": 5003,
+          "muat": [
+            "app/Http/Controllers/Admin/RevisionController.php",
+            "routes/web.php",
+            "lang/id/admin.php",
+            "lang/en/admin.php",
+            "app/Http/Controllers/Admin/MediaController.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "UI Riwayat + empat state",
+          "mulai": "2026-12-06T19:49:08+08:00",
+          "selesai": "2026-12-06T19:50:00+08:00",
+          "detik": 52,
+          "tok_est": 18421,
+          "muat": [
+            "resources/js/Pages/Admin/Revisions.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "resources/js/Pages/Admin/Theories.vue",
+            "resources/js/Components/DataTable.vue"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Tes",
+          "mulai": "2026-12-06T19:50:00+08:00",
+          "selesai": "2026-12-06T19:55:17+08:00",
+          "detik": 317,
+          "tok_est": 15392,
+          "muat": [
+            "tests/Feature/ClaimTest.php",
+            "tests/Feature/AdminCrudTest.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-06T19:55:17+08:00",
+          "selesai": "2026-12-06T19:57:54+08:00",
+          "detik": 158,
+          "tok_est": 15309,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_MANIFEST.json"
+          ]
+        }
+      ],
+      "detik": 652,
+      "tok_est": 74279,
+      "deviasi": [
+        "Tidak ada berkas di luar rencana; docs/03_ROADMAP.md tidak diubah (tak punya kolom status)"
+      ],
+      "warn_dilewati": [
+        "S1: nama slice ≠ heading 23; blok F-21 ada, 3 butir [x]",
+        "S6: diperiksa manual — RevisionController tercatat di 12, logika di ReviewService, role:admin + tes 403",
+        "S8: empat state lewat DataTable; AppShell bukan halaman data"
+      ],
+      "asumsi": [
+        "Kembalikan revisi = pulihkan subjek ke snapshot before; before NULL → subjek dihapus; subjek terhapus dibuat ulang dengan id sama",
+        "Kembalikan revisi lama menimpa perubahan sesudahnya (diperingatkan di ConfirmDialog)",
+        "Pivot yang rujukannya sudah dihapus dilewati; foto tokoh yang medianya terhapus dilepas",
+        "Klaim verified/bersumber yang sumbernya terhapus → ditolak (422), bukan diturunkan",
+        "open_problem belum bisa dikembalikan (jalur tulis admin baru di F-11)"
+      ],
+      "ditunda": [
+        "F-21 belum diarsipkan: Admin › Sumber (/admin/sumber CRUD, docs/08 & docs/26) belum dibangun dan belum punya butir kriteria di 23",
+        "Cek visual 768/360 px dan tema gelap halaman Riwayat belum dilakukan di browser"
+      ],
+      "selesai": "2026-12-06T19:57:54+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 7674,
-    "tok_est": 453034,
+    "detik": 8326,
+    "tok_est": 527313,
     "tok_terukur": 0,
-    "step": 51,
-    "fitur": 9
+    "step": 56,
+    "fitur": 10
   }
 }

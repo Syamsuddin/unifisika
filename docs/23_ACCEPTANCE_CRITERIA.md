@@ -11,7 +11,7 @@ Arsip: fitur yang sudah diterima dipindah ke `docs/_archive/23-<kode>.md`.
 ### F-21 — Asal-usul, sumber, riwayat
 - [x] Setiap isian di kartu menampilkan lencana status tinjauan; seed tampil `unverified` (slice graf.json+kartu; `ClaimTest`)
 - [x] Menyimpan klaim `verified` tanpa sumber → 422 (slice admin 5a; `ClaimTest`)
-- [ ] Setiap tulis entitas menambah satu baris `revisions`; kembalikan revisi memulihkan nilai dan menambah revisi baru
+- [x] Setiap tulis entitas menambah satu baris `revisions`; kembalikan revisi memulihkan nilai dan menambah revisi baru (slice riwayat; `ClaimTest`)
 - Verifikasi: `php artisan test --filter=ClaimTest`
 
 ## Fase 2

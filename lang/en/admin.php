@@ -25,4 +25,10 @@ return [
     'media_type' => 'The file must be a JPEG, PNG, or WebP image.',
     'media_size' => 'The file may not exceed 2 MB.',
     'media_attr' => ['file' => 'file', 'license' => 'license', 'attribution' => 'attribution', 'source_url' => 'source URL'],
+    'revision_reverted' => 'Revision reverted.',
+    'revision_not_revertible' => 'This kind of revision cannot be reverted from the admin panel yet.',
+    'revision_already_absent' => 'This entity no longer exists; there is nothing to revert.',
+    'revision_slug_taken' => 'The slug :slug is already used by another entity.',
+    'revision_relation_taken' => 'A relation with the same source, target, and type already exists.',
+    'revision_source_missing' => 'The claim source in this revision has been deleted.',
 ];

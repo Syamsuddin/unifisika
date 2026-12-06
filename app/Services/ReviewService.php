@@ -8,11 +8,13 @@ use App\Models\Media;
 use App\Models\Person;
 use App\Models\Relation;
 use App\Models\Revision;
+use App\Models\Source;
 use App\Models\Theory;
 use App\Models\User;
 use App\Models\Variable;
 use App\Support\Translatable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation as MorphRelation;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -43,6 +45,9 @@ class ReviewService
     public const EXPERIMENT_FIELDS = [
         'slug', 'name', 'summary', 'result', 'precision', 'year_label', 'year_sort', 'pillar', 'map_col', 'map_row',
     ];
+
+    /** Subjek revisi yang bisa dikembalikan: entitas yang ditulis lewat Service ini (docs/23 F-21 butir 3). */
+    public const REVERTIBLE = ['theory', 'relation', 'person', 'variable', 'experiment'];
 
     public function __construct(private GraphService $graph) {}
 
@@ -297,6 +302,157 @@ class ReviewService
     }
 
     /**
+     * Kembalikan revisi (F-21): subjek dipulihkan ke keadaan `before` revisi itu. `before` NULL (revisi pembuatan)
+     * berarti subjek belum ada, maka subjek dihapus; subjek yang sudah dihapus dibuat ulang dengan id yang sama.
+     * Pemulihan tercatat sebagai revisi baru, jadi bisa dikembalikan lagi. Klaim ikut dipulihkan dengan aturan
+     * yang sama dengan tulis biasa: `verified` tanpa sumber yang masih ada ditolak (docs/07 aturan #1).
+     */
+    public function revert(Revision $revision, User $actor): void
+    {
+        if (! in_array($revision->subject_type, self::REVERTIBLE, true)) {
+            throw ValidationException::withMessages(['revision' => __('admin.revision_not_revertible')]);
+        }
+        /** @var class-string<Model> $class */
+        $class = MorphRelation::getMorphedModel($revision->subject_type);
+        $target = $revision->before;
+
+        DB::transaction(function () use ($class, $revision, $target, $actor) {
+            $model = $class::query()
+                ->when($class === Theory::class, fn ($q) => $q->withTrashed())
+                ->lockForUpdate()->find($revision->subject_id);
+            $live = $model !== null && ! ($model instanceof Theory && $model->trashed());
+
+            if ($target === null) {
+                if (! $live) {
+                    throw ValidationException::withMessages(['revision' => __('admin.revision_already_absent')]);
+                }
+                match (true) {
+                    $model instanceof Theory => $this->deleteTheory($model, $actor),
+                    $model instanceof Relation => $this->deleteRelation($model, $actor),
+                    default => $this->deleteEntity($model, $actor),
+                };
+
+                return;
+            }
+
+            $before = $live ? $this->snapshot($model) : null;
+            if ($model === null) {
+                $model = new $class;
+                $model->setAttribute($model->getKeyName(), $revision->subject_id);
+            }
+            $model->forceFill($this->restorableAttributes($model, $target));
+            if ($model instanceof Theory) {
+                $model->deleted_at = null;
+            }
+            $model->save();
+            $this->restoreChildren($model, $target);
+            $this->restoreClaim($model, $target['claim'] ?? null, $actor);
+            $this->recordRevision($model, $before, $this->snapshot($model->refresh()), $actor);
+        });
+        $this->graph->flush();
+    }
+
+    /**
+     * Kolom baris dari snapshot, setelah diperiksa terhadap keadaan sekarang: slug dan UNIQUE relasi tidak boleh
+     * sudah dipakai baris lain; foto tokoh yang medianya sudah dihapus dilepas (seperti deleteMedia).
+     */
+    private function restorableAttributes(Model $model, array $target): array
+    {
+        $attributes = Arr::except($target, [
+            $model->getKeyName(), 'claim', 'variables', 'people', 'equations', 'regimes', 'theories',
+            'created_at', 'updated_at', 'deleted_at',
+        ]);
+        $others = fn () => $model::query()->when($model instanceof Theory, fn ($q) => $q->withTrashed())
+            ->whereKeyNot($model->getKey());
+
+        if (isset($attributes['slug']) && $others()->where('slug', $attributes['slug'])->exists()) {
+            throw ValidationException::withMessages(['revision' => __('admin.revision_slug_taken', ['slug' => $attributes['slug']])]);
+        }
+        if ($model instanceof Relation && $others()->where(Arr::only($attributes, ['from_theory_id', 'to_theory_id', 'type']))->exists()) {
+            throw ValidationException::withMessages(['revision' => __('admin.revision_relation_taken')]);
+        }
+        if ($model instanceof Person && isset($attributes['photo_media_id']) && ! Media::whereKey($attributes['photo_media_id'])->exists()) {
+            $attributes['photo_media_id'] = null;
+        }
+
+        return $attributes;
+    }
+
+    /** Isi tab teori dan pivot ke teori, persis seperti di snapshot; baris yang rujukannya sudah dihapus dilewati. */
+    private function restoreChildren(Model $model, array $target): void
+    {
+        $theoryIds = fn (array $rows) => Theory::withTrashed()->whereKey(array_column($rows, 'theory_id'))->pluck('id')->all();
+
+        if ($model instanceof Theory) {
+            if (array_key_exists('variables', $target)) {
+                $existing = Variable::whereKey(array_column($target['variables'], 'variable_id'))->pluck('id')->all();
+                $model->variables()->sync(collect($target['variables'])->whereIn('variable_id', $existing)->mapWithKeys(fn ($row) => [
+                    $row['variable_id'] => ['note' => $this->pivotTr($row['note'] ?? null), 'sort_order' => $row['sort_order']],
+                ])->all());
+            }
+            if (array_key_exists('people', $target)) {
+                $existing = Person::whereKey(array_column($target['people'], 'person_id'))->pluck('id')->all();
+                $model->people()->sync(collect($target['people'])->whereIn('person_id', $existing)->mapWithKeys(fn ($row) => [
+                    $row['person_id'] => ['role' => $row['role'], 'sort_order' => $row['sort_order']],
+                ])->all());
+            }
+            if (array_key_exists('equations', $target)) {
+                $model->equations()->delete();
+                foreach ($target['equations'] as $row) {
+                    $model->equations()->create($row);
+                }
+            }
+            if (array_key_exists('regimes', $target)) {
+                $model->regimes()->delete();
+                foreach ($target['regimes'] as $row) {
+                    $model->regimes()->create($row);
+                }
+            }
+
+            return;
+        }
+
+        if (! array_key_exists('theories', $target) || $model instanceof Relation) {
+            return;
+        }
+        [$table, $key] = match (true) {
+            $model instanceof Person => ['theory_person', 'person_id'],
+            $model instanceof Variable => ['theory_variable', 'variable_id'],
+            $model instanceof Experiment => ['experiment_theory', 'experiment_id'],
+        };
+        $existing = $theoryIds($target['theories']);
+        DB::table($table)->where($key, $model->getKey())->delete();
+        DB::table($table)->insert(collect($target['theories'])->whereIn('theory_id', $existing)->map(fn ($row) => [
+            $key => $model->getKey(),
+            ...$row,
+            ...(array_key_exists('note', $row) ? ['note' => $this->pivotTr($row['note'])] : []),
+            ...(array_key_exists('label', $row) ? ['label' => $this->pivotTr($row['label'])] : []),
+        ])->values()->all());
+    }
+
+    /**
+     * Klaim seluruh baris dari snapshot. Snapshot tanpa klaim membiarkan klaim yang ada; subjek yang dibuat ulang
+     * tanpa klaim mendapat klaim admin `unverified`.
+     *
+     * @param  ?array{origin: string, review_status: string, source_id: ?int}  $claim
+     */
+    private function restoreClaim(Model $model, ?array $claim, User $actor): void
+    {
+        if ($claim === null) {
+            if ($this->wholeRowClaim($model) === null) {
+                $this->writeClaim($model, ['review_status' => 'unverified', 'source_id' => null], $actor);
+            }
+
+            return;
+        }
+        $this->guardReview($claim);
+        if ($claim['source_id'] !== null && ! Source::whereKey($claim['source_id'])->exists()) {
+            throw ValidationException::withMessages(['revision' => __('admin.revision_source_missing')]);
+        }
+        $this->writeClaim($model, $claim, $actor, $claim['origin']);
+    }
+
+    /**
      * Isi revisi: kolom baris (tanpa cap waktu), klaim seluruh barisnya, dan untuk teori isi tab-tabnya,
      * agar "kembalikan revisi" (F-21) bisa memulihkan nilai tanpa sumber lain.
      */
@@ -375,7 +531,7 @@ class ReviewService
         }
     }
 
-    private function writeClaim(Model $subject, array $review, User $actor): Claim
+    private function writeClaim(Model $subject, array $review, User $actor, string $origin = 'admin'): Claim
     {
         $claim = $this->wholeRowClaim($subject) ?? new Claim([
             'subject_type' => $subject->getMorphClass(),
@@ -383,7 +539,7 @@ class ReviewService
             'field' => Claim::WHOLE_ROW,
             'locale' => null,
         ]);
-        $claim->fill(['origin' => 'admin', 'source_id' => $review['source_id'] ?? null]);
+        $claim->fill(['origin' => $origin, 'source_id' => $review['source_id'] ?? null]);
         $claim->review_status = $review['review_status'];
         $claim->reviewed_by = $actor->id;
         $claim->reviewed_at = now();

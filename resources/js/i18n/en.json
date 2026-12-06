@@ -258,7 +258,8 @@
             "variables": "Variables",
             "experiments": "Experiments",
             "users": "Users",
-            "media": "Media"
+            "media": "Media",
+            "revisions": "History"
         },
         "table": {
             "search": "Search",
@@ -484,6 +485,36 @@
             "used_by": "Used by people",
             "delete_title": "Delete media?",
             "delete_message": "The file will be permanently deleted. {n} people using it will show initials again; that change is recorded in the history."
+        },
+        "revision": {
+            "title": "Change history",
+            "intro": "Every entity write is recorded here. Reverting a revision restores the state before that change and adds a new revision.",
+            "empty": "No changes recorded yet.",
+            "time": "Time",
+            "user": "By",
+            "system": "Initial import",
+            "subject": "Entity",
+            "type_label": "Kind",
+            "action_label": "Change",
+            "changed": "Changed fields: {fields}",
+            "type": {
+                "theory": "Theory",
+                "person": "Person",
+                "variable": "Variable",
+                "experiment": "Experiment",
+                "relation": "Relation",
+                "open_problem": "Open problem"
+            },
+            "action": {
+                "create": "Created",
+                "update": "Updated",
+                "delete": "Deleted"
+            },
+            "revert": "Revert",
+            "confirm_title": "Revert revision?",
+            "confirm_create": "{name} will be deleted because this revision created it. The revert is recorded as a new revision.",
+            "confirm_update": "{name} will be restored to its content before this change, including its review status. Later changes are overwritten too. The revert is recorded as a new revision.",
+            "confirm_delete": "{name} will be recreated from its content before deletion. The revert is recorded as a new revision."
         }
     }
 }

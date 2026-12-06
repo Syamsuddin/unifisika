@@ -25,4 +25,10 @@ return [
     'media_type' => 'Berkas harus gambar JPEG, PNG, atau WebP.',
     'media_size' => 'Ukuran berkas maksimal 2 MB.',
     'media_attr' => ['file' => 'berkas', 'license' => 'lisensi', 'attribution' => 'atribusi', 'source_url' => 'URL sumber'],
+    'revision_reverted' => 'Revisi dikembalikan.',
+    'revision_not_revertible' => 'Revisi jenis ini belum bisa dikembalikan dari panel admin.',
+    'revision_already_absent' => 'Entitas ini sudah tidak ada; tidak ada yang perlu dikembalikan.',
+    'revision_slug_taken' => 'Slug :slug sudah dipakai entitas lain.',
+    'revision_relation_taken' => 'Relasi dengan asal, tujuan, dan tipe yang sama sudah ada.',
+    'revision_source_missing' => 'Sumber klaim pada revisi ini sudah dihapus.',
 ];

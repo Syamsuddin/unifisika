@@ -258,7 +258,8 @@
             "variables": "Variabel",
             "experiments": "Eksperimen",
             "users": "Pengguna",
-            "media": "Media"
+            "media": "Media",
+            "revisions": "Riwayat"
         },
         "table": {
             "search": "Cari",
@@ -484,6 +485,36 @@
             "used_by": "Dipakai tokoh",
             "delete_title": "Hapus media?",
             "delete_message": "Berkas dihapus permanen. {n} tokoh yang memakainya akan kembali tampil inisial; perubahan itu tercatat di riwayat."
+        },
+        "revision": {
+            "title": "Riwayat perubahan",
+            "intro": "Setiap tulis entitas tercatat di sini. Mengembalikan revisi memulihkan keadaan sebelum perubahan itu dan menambah revisi baru.",
+            "empty": "Belum ada perubahan tercatat.",
+            "time": "Waktu",
+            "user": "Oleh",
+            "system": "Impor awal",
+            "subject": "Entitas",
+            "type_label": "Jenis",
+            "action_label": "Perubahan",
+            "changed": "Kolom berubah: {fields}",
+            "type": {
+                "theory": "Teori",
+                "person": "Tokoh",
+                "variable": "Variabel",
+                "experiment": "Eksperimen",
+                "relation": "Relasi",
+                "open_problem": "Masalah terbuka"
+            },
+            "action": {
+                "create": "Dibuat",
+                "update": "Diubah",
+                "delete": "Dihapus"
+            },
+            "revert": "Kembalikan",
+            "confirm_title": "Kembalikan revisi?",
+            "confirm_create": "{name} akan dihapus karena revisi ini adalah pembuatannya. Pemulihan tercatat sebagai revisi baru.",
+            "confirm_update": "{name} akan dipulihkan ke isi sebelum perubahan ini, termasuk status tinjauannya. Perubahan sesudahnya ikut tertimpa. Pemulihan tercatat sebagai revisi baru.",
+            "confirm_delete": "{name} akan dibuat ulang dari isi sebelum dihapus. Pemulihan tercatat sebagai revisi baru."
         }
     }
 }
