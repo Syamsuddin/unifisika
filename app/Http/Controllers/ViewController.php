@@ -15,4 +15,9 @@ class ViewController extends Controller
     {
         return Inertia::render('Explore/RelationMap');
     }
+
+    public function timeline(): Response
+    {
+        return Inertia::render('Explore/Timeline');
+    }
 }

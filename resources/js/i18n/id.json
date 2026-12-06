@@ -12,7 +12,8 @@
         "logout": "Keluar",
         "explore": "Jelajah",
         "map": "Peta relasi",
-        "admin": "Admin"
+        "admin": "Admin",
+        "timeline": "Garis waktu"
     },
     "locale": {
         "label": "Bahasa",
@@ -181,6 +182,10 @@
         "branch": "Rumpun",
         "evidence": "Status bukti",
         "pillar": "Pilar",
+        "year": "Rentang tahun",
+        "year_from": "Dari",
+        "year_to": "Sampai",
+        "year_hint": "Negatif = SM. Teori tanpa tahun disembunyikan selama rentang aktif.",
         "reset": "Atur ulang saringan"
     },
     "map": {
@@ -212,6 +217,17 @@
             "open_card": "Buka kartu",
             "neighbors": "{n} tepi terhubung"
         }
+    },
+    "timeline": {
+        "title": "Garis waktu",
+        "intro": "Teori fisika menurut tahunnya, dari yang terlama. Klik simpul untuk membuka kartu teori.",
+        "error": "Gagal memuat data graf.",
+        "empty": "Belum ada teori di graf.",
+        "filtered_empty": "Tidak ada teori yang cocok dengan saringan.",
+        "count": "{n} teori · {dated} bertahun · {undated} tanpa tahun",
+        "unverified_count": "{n} dari {total} teori belum diverifikasi",
+        "undated": "Tanpa tahun",
+        "bce": "{year} SM"
     },
     "admin": {
         "menu": {

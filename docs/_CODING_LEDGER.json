@@ -51,14 +51,21 @@
       "step": 6,
       "detik": 643,
       "tok_est": 62829
+    },
+    {
+      "mulai": "2026-12-06T08:07:00+08:00",
+      "selesai": null,
+      "step": 5,
+      "detik": 2592,
+      "tok_est": 39309
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "4beac0c66b400e87",
+    "sidik": "62b8c75a49722693",
     "dokumen": 27,
-    "disegel": "2026-12-05T07:28:33+08:00",
+    "disegel": "2026-12-06T08:07:00+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -84,9 +91,14 @@
         "dari": "c20eba99c5532cd4",
         "ke": "4beac0c66b400e87",
         "pada": "2026-12-05T07:28:33+08:00"
+      },
+      {
+        "dari": "4beac0c66b400e87",
+        "ke": "62b8c75a49722693",
+        "pada": "2026-12-06T08:07:00+08:00"
       }
     ],
-    "sidik_sebelumnya": "c20eba99c5532cd4"
+    "sidik_sebelumnya": "4beac0c66b400e87"
   },
   "riwayat_fitur": [
     {
@@ -1109,13 +1121,121 @@
         "Migrasi DB dev lokal tidak berubah di slice ini (tanpa migrasi baru)"
       ],
       "selesai": "2026-12-05T07:44:45+08:00"
+    },
+    {
+      "fitur": "F-03 garis waktu",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-06T08:08:36+08:00",
+      "rencana": [
+        "routes/web.php",
+        "app/Http/Controllers/ViewController.php",
+        "resources/js/Pages/Explore/Timeline.vue",
+        "resources/js/Components/Timeline.vue",
+        "resources/js/Components/FilterBar.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/GraphTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-03.md"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Rute + controller /waktu",
+          "mulai": "2026-12-06T08:08:46+08:00",
+          "selesai": "2026-12-06T08:08:46+08:00",
+          "detik": 1,
+          "tok_est": 6519,
+          "muat": [
+            "routes/web.php",
+            "app/Http/Controllers/ViewController.php",
+            "docs/08_ARCHITECTURE.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "UI garis waktu + empat state",
+          "mulai": "2026-12-06T08:09:20+08:00",
+          "selesai": "2026-12-06T08:10:56+08:00",
+          "detik": 97,
+          "tok_est": 25292,
+          "muat": [
+            "resources/js/Components/Timeline.vue",
+            "resources/js/Pages/Explore/Timeline.vue",
+            "resources/js/Components/FilterBar.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "resources/js/Pages/Explore/RelationMap.vue",
+            "docs/26_UI_CONVENTIONS.md"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Tes GraphTest F-03",
+          "mulai": "2026-12-06T08:11:03+08:00",
+          "selesai": "2026-12-06T08:11:42+08:00",
+          "detik": 39,
+          "tok_est": 2849,
+          "muat": [
+            "tests/Feature/GraphTest.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Verifikasi: suite penuh + peramban",
+          "mulai": "2026-12-06T08:11:42+08:00",
+          "selesai": "2026-12-06T08:50:43+08:00",
+          "detik": 2342,
+          "tok_est": 2175,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-06T08:50:44+08:00",
+          "selesai": "2026-12-06T08:52:36+08:00",
+          "detik": 113,
+          "tok_est": 2474,
+          "muat": [
+            "docs/_archive/23-F-03.md",
+            "docs/23_ACCEPTANCE_CRITERIA.md"
+          ]
+        }
+      ],
+      "detik": 2592,
+      "tok_est": 39309,
+      "deviasi": [
+        "resources/js/Components/FilterBar.vue — varian rentang tahun opsional (prop range); inventaris docs/26 menyebut FilterBar mencakup tahun, /peta tidak memakai prop ini"
+      ],
+      "warn_dilewati": [
+        "S1: judul blok 23 'F-03 — Garis waktu' tak cocok dengan nama slice; kriteria dibuktikan manual + GraphTest",
+        "S6: diperiksa manual, letak berkas dan lapis sesuai docs/12",
+        "S8: komponen presentasional; empat state ada di Pages/Explore/Timeline.vue"
+      ],
+      "asumsi": [
+        "Garis waktu hanya menampilkan simpul teori (cerita pengguna docs/01 F-03); eksperimen walau punya year_sort tidak ikut",
+        "Saat rentang tahun aktif, lajur tanpa tahun disembunyikan",
+        "Label sumbu = year_sort tanpa pemisah ribuan, negatif ditulis '{n} SM'/'{n} BCE'; simpul menampilkan year_label (docs/26)"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (blok F-03 diarsipkan ke docs/_archive/23-F-03.md)"
+      ],
+      "ditunda": [
+        "Saringan rentang tahun belum tersimpan di query URL — tidak diminta kriteria"
+      ],
+      "selesai": "2026-12-06T08:52:36+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 4088,
-    "tok_est": 295287,
+    "detik": 6680,
+    "tok_est": 334596,
     "tok_terukur": 0,
-    "step": 34,
-    "fitur": 6
+    "step": 39,
+    "fitur": 7
   }
 }

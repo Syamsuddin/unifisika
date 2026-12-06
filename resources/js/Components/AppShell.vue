@@ -66,6 +66,9 @@ function logout() {
                         <li>
                             <Link href="/peta" class="topbar__link menu__item">{{ t('nav.map') }}</Link>
                         </li>
+                        <li>
+                            <Link href="/waktu" class="topbar__link menu__item">{{ t('nav.timeline') }}</Link>
+                        </li>
                     </ul>
                 </details>
                 <LocaleSwitch />

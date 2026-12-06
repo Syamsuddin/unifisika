@@ -14,11 +14,6 @@ Arsip: fitur yang sudah diterima dipindah ke `docs/_archive/23-<kode>.md`.
 - [ ] Setiap tulis entitas menambah satu baris `revisions`; kembalikan revisi memulihkan nilai dan menambah revisi baru
 - Verifikasi: `php artisan test --filter=ClaimTest`
 
-### F-03 — Garis waktu
-- [ ] Simpul tersusun menurut `year_sort`; simpul tanpa tahun di lajur terpisah
-- [ ] Saring rentang tahun berfungsi; klik membuka kartu
-- Verifikasi: manual di peramban (terang, gelap, 768 px) + `php artisan test --filter=GraphTest`
-
 ### F-04 — Jelajah tokoh dan foto
 - [ ] Daftar tokoh bisa dicari; detail menampilkan teori terkait per peran
 - [ ] Foto menampilkan atribusi dan lisensi; tanpa foto → inisial

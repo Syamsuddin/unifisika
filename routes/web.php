@@ -28,6 +28,9 @@ Route::get('/teori/{theory:slug}', [TheoryController::class, 'show'])->name('the
 // F-02 — publik
 Route::get('/peta', [ViewController::class, 'relationMap'])->name('map');
 
+// F-03 — publik
+Route::get('/waktu', [ViewController::class, 'timeline'])->name('timeline');
+
 // F-20 — publik
 Route::post('/bahasa', [LocaleController::class, 'store'])->name('locale.update');
 

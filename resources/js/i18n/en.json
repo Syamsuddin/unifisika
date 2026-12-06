@@ -12,7 +12,8 @@
         "logout": "Sign out",
         "explore": "Explore",
         "map": "Relation map",
-        "admin": "Admin"
+        "admin": "Admin",
+        "timeline": "Timeline"
     },
     "locale": {
         "label": "Language",
@@ -181,6 +182,10 @@
         "branch": "Branch",
         "evidence": "Evidence status",
         "pillar": "Pillar",
+        "year": "Year range",
+        "year_from": "From",
+        "year_to": "To",
+        "year_hint": "Negative = BCE. Theories without a year are hidden while a range is set.",
         "reset": "Reset filters"
     },
     "map": {
@@ -212,6 +217,17 @@
             "open_card": "Open card",
             "neighbors": "{n} connected edges"
         }
+    },
+    "timeline": {
+        "title": "Timeline",
+        "intro": "Physics theories by year, oldest first. Click a node to open its theory card.",
+        "error": "Failed to load graph data.",
+        "empty": "No theories in the graph yet.",
+        "filtered_empty": "No theories match the filters.",
+        "count": "{n} theories · {dated} dated · {undated} without a year",
+        "unverified_count": "{n} of {total} theories not yet verified",
+        "undated": "No year",
+        "bce": "{year} BCE"
     },
     "admin": {
         "menu": {
