@@ -24,6 +24,7 @@ app/
   Console/Commands/            # unifisika:seed-import, unifisika:export, unifisika:graph-flush
 config/toe_index.php           # parameter + profil Indeks ToE (spesifikasi: docs/06)
 database/{migrations,seeders,factories}/ · database/seed/peta-awal.json
+database/seed/wikipedia-2026-12/  # kandidat impor F-16 (unifisika.import.v1) dari Wikipedia/Wikidata; bukan isi awal
 lang/{id,en}/                  # teks antarmuka sisi server (validasi, email)
 resources/js/
   Pages/{Home,Explore,Variables,Analysis,Auth,Account,Curation,Admin}/   # satu berkas per halaman docs/26
