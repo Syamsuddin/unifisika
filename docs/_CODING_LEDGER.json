@@ -5,7 +5,7 @@
     "test": "php artisan test",
     "run": "php artisan serve + npm run dev",
     "migrate": "php artisan migrate",
-    "lint": "vendor/bin/pint",
+    "lint": "vendor/bin/pint · npm run lint",
     "build": "npm run build",
     "test_satu": "php artisan test --filter=HeadToHeadTest",
     "test_one": "php artisan test --filter=<NamaTes>"
@@ -87,14 +87,21 @@
       "step": 5,
       "detik": 600,
       "tok_est": 59280
+    },
+    {
+      "mulai": "2026-12-06T20:51:08+08:00",
+      "selesai": null,
+      "step": 5,
+      "detik": 492,
+      "tok_est": 45256
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "798e715de3426d08",
+    "sidik": "7386cd2e92aa99c3",
     "dokumen": 27,
-    "disegel": "2026-12-06T20:26:54+08:00",
+    "disegel": "2026-12-06T20:51:08+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -145,9 +152,14 @@
         "dari": "024e0712bd2ffe8e",
         "ke": "798e715de3426d08",
         "pada": "2026-12-06T20:26:54+08:00"
+      },
+      {
+        "dari": "798e715de3426d08",
+        "ke": "7386cd2e92aa99c3",
+        "pada": "2026-12-06T20:51:08+08:00"
       }
     ],
-    "sidik_sebelumnya": "024e0712bd2ffe8e"
+    "sidik_sebelumnya": "798e715de3426d08"
   },
   "riwayat_fitur": [
     {
@@ -2006,13 +2018,122 @@
         "Skor/Indeks ToE kandidat dan garis dasar di beranda — F-22"
       ],
       "selesai": "2026-12-06T20:49:33+08:00"
+    },
+    {
+      "fitur": "F-08",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-06T20:52:48+08:00",
+      "rencana": [
+        "app/Services/AnalysisService.php",
+        "app/Http/Controllers/ViewController.php",
+        "routes/web.php",
+        "resources/js/Pages/Variables/ConstantCube.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/ConstantCubeTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-08.md",
+        "docs/03_ROADMAP.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service layer",
+          "mulai": "2026-12-06T20:52:48+08:00",
+          "selesai": "2026-12-06T20:53:15+08:00",
+          "detik": 28,
+          "tok_est": 12218,
+          "muat": [
+            "app/Services/AnalysisService.php",
+            "app/Services/GraphService.php",
+            "tests/Feature/HeadToHeadTest.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Controller + rute",
+          "mulai": "2026-12-06T20:53:15+08:00",
+          "selesai": "2026-12-06T20:53:21+08:00",
+          "detik": 6,
+          "tok_est": 2699,
+          "muat": [
+            "app/Http/Controllers/ViewController.php",
+            "routes/web.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-06T20:53:21+08:00",
+          "selesai": "2026-12-06T20:55:10+08:00",
+          "detik": 109,
+          "tok_est": 25646,
+          "muat": [
+            "resources/js/Pages/Variables/ConstantCube.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "resources/js/Pages/Home/HeadToHead.vue"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Tes",
+          "mulai": "2026-12-06T20:55:10+08:00",
+          "selesai": "2026-12-06T20:58:05+08:00",
+          "detik": 175,
+          "tok_est": 2308,
+          "muat": [
+            "tests/Feature/ConstantCubeTest.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-06T21:00:12+08:00",
+          "selesai": "2026-12-06T21:03:05+08:00",
+          "detik": 174,
+          "tok_est": 2385,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-08.md"
+          ]
+        }
+      ],
+      "detik": 492,
+      "tok_est": 45256,
+      "deviasi": [
+        "Pola garis putus-putus SVG '3 3' literal di ConstantCube.vue — mengikuti preseden pola dash di resources/js/views/cytoscape.js; tokens.css tak punya token pola garis"
+      ],
+      "warn_dilewati": [
+        "S8: ConstantCube.vue 2/3 state — data kubus props server Inertia (tanpa fase memuat di klien, pola sama dengan F-06); memuat kartu teori ditangani TheoryCard",
+        "S8: AppShell.vue 0/3 — komponen kerangka, bukan halaman ber-data",
+        "S2: gerbang.sh menjalankan filter HeadToHeadTest (dari ledger); ConstantCubeTest dijalankan terpisah: 7 lulus",
+        "S6: diperiksa manual — Service/Controller tipis/Pages/Variables sesuai docs/12, tak ada otorisasi dilonggarkan (rute publik per docs/08)"
+      ],
+      "asumsi": [
+        "Teori ditempatkan menurut himpunan TEPAT sumbu c/G/ħ; tanpa konstanta → sudut asal, semua kategori ikut",
+        "Slug hbar dan h = satu sumbu ħ; sumbu menampilkan hbar bila ada",
+        "Kosong = tanpa teori established; teori non-mapan tetap ditampilkan di bawah penanda kosong"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-08 diarsipkan)",
+        "docs/_archive/23-F-08.md",
+        "docs/_MANIFEST.json (updated_at)"
+      ],
+      "selesai": "2026-12-06T21:03:06+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 10288,
-    "tok_est": 701666,
+    "detik": 10780,
+    "tok_est": 746922,
     "tok_terukur": 0,
-    "step": 70,
-    "fitur": 13
+    "step": 75,
+    "fitur": 14
   }
 }

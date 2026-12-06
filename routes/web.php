@@ -47,6 +47,9 @@ Route::get('/tokoh/{person:slug}', [PersonController::class, 'show'])->name('peo
 Route::get('/variabel', [PublicVariableController::class, 'index'])->name('variables.index');
 Route::get('/variabel/{variable:slug}', [PublicVariableController::class, 'show'])->name('variables.show');
 
+// F-08 — publik
+Route::get('/konstanta', [ViewController::class, 'constantCube'])->name('constants');
+
 // F-20 — publik
 Route::post('/bahasa', [LocaleController::class, 'store'])->name('locale.update');
 

@@ -12,12 +12,7 @@ Semua fitur fase 1 sudah diterima dan diarsipkan (`docs/_archive/23-F-*.md`).
 
 ## Fase 2
 
-F-06 dan F-07 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
-
-### F-08 — Kubus konstanta
-- [ ] Delapan sudut c/G/ħ menampilkan teori menurut konstanta yang dipakai (`theory_variable` → slug `c`,`G`,`hbar`/`h`)
-- [ ] Sudut tanpa teori established ditandai kosong
-- Verifikasi: `php artisan test --filter=ConstantCubeTest`
+F-06, F-07, dan F-08 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
 
 ### F-09 — Pohon penyatuan
 - [ ] Pohon dibangun dari relasi `unifies`; cabang tanpa induk bersama tampil terpisah

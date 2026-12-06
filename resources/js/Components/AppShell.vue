@@ -86,6 +86,9 @@ function logout() {
                         <li>
                             <Link href="/variabel" class="topbar__link menu__item">{{ t('nav.matrix') }}</Link>
                         </li>
+                        <li>
+                            <Link href="/konstanta" class="topbar__link menu__item">{{ t('nav.cube') }}</Link>
+                        </li>
                     </ul>
                 </details>
                 <LocaleSwitch />

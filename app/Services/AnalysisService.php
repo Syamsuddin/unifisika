@@ -14,6 +14,9 @@ class AnalysisService
     /** Dua pilar yang dibandingkan; `shared` adalah lajur titik temu (docs/04). */
     public const PILLARS = ['gr', 'qm'];
 
+    /** Sumbu kubus konstanta (docs/23 F-08): kunci sumbu → slug variabel yang dihitung. */
+    public const CUBE_AXES = ['c' => ['c'], 'G' => ['G'], 'hbar' => ['hbar', 'h']];
+
     public function __construct(private readonly GraphService $graph) {}
 
     /**
@@ -46,6 +49,70 @@ class AnalysisService
             'collision_zones' => $this->collisionZones($nodes->where('kind', 'problem'), $edges->where('kind', 'problem'), $theories),
             'candidates' => $theories->where('is_candidate', true)->values()
                 ->map(fn (array $t) => ['theory' => $this->theoryRef($t), 'score' => null])->all(),
+        ];
+    }
+
+    /**
+     * Kubus konstanta (F-08, docs/23): tiap teori ditempatkan di satu dari delapan sudut menurut
+     * himpunan konstanta c, G, ħ yang dipakainya (`theory_variable` → slug `c`, `G`, `hbar`/`h`).
+     * Sudut `empty` = tidak ada teori ber-`evidence_status=established` di sudut itu.
+     *
+     * @return array{axes: list<array>, corners: list<array>, total: int}
+     */
+    public function constantCube(?string $locale = null): array
+    {
+        $graph = $this->graph->graph($locale);
+        $theories = collect($graph['nodes'])->where('kind', 'theory')->values();
+        $variables = collect($graph['variables'])->keyBy('slug');
+
+        $axisOf = [];
+        foreach (self::CUBE_AXES as $axis => $slugs) {
+            foreach ($slugs as $slug) {
+                $axisOf[$slug] = $axis;
+            }
+        }
+        $used = collect($graph['usages'])
+            ->filter(fn (array $u) => isset($axisOf[$u['variable']]))
+            ->groupBy('theory')
+            ->map(fn (Collection $rows) => $rows->map(fn (array $u) => $axisOf[$u['variable']])->unique()->all());
+
+        $corners = collect(range(0, 2 ** count(self::CUBE_AXES) - 1))
+            ->map(fn (int $mask) => collect(array_keys(self::CUBE_AXES))->filter(fn ($axis, int $i) => $mask & (1 << $i))->values()->all())
+            ->sortBy(fn (array $constants) => count($constants))
+            ->values()
+            ->map(function (array $constants) use ($theories, $used) {
+                $members = $theories->filter(function (array $t) use ($constants, $used) {
+                    $have = $used->get($t['id'], []);
+
+                    return count($have) === count($constants) && array_diff($constants, $have) === [];
+                })->values();
+
+                return [
+                    'key' => $constants === [] ? 'none' : implode('+', $constants),
+                    'constants' => $constants,
+                    'established' => $members->where('evidence_status', 'established')->count(),
+                    'empty' => $members->where('evidence_status', 'established')->isEmpty(),
+                    'theories' => $members->map(fn (array $t) => $this->theoryRef($t))->all(),
+                ];
+            })->all();
+
+        return [
+            'axes' => collect(self::CUBE_AXES)->map(function (array $slugs, string $axis) use ($variables) {
+                $variable = collect($slugs)->map(fn (string $s) => $variables->get($s))->filter()->first();
+
+                return [
+                    'key' => $axis,
+                    'slugs' => $slugs,
+                    'variable' => $variable === null ? null : [
+                        'slug' => $variable['slug'],
+                        'symbol' => $variable['symbol'],
+                        'name' => $variable['name'],
+                        'review_status' => $variable['review_status'],
+                    ],
+                ];
+            })->values()->all(),
+            'corners' => $corners,
+            'total' => $theories->count(),
         ];
     }
 

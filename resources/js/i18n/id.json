@@ -17,7 +17,8 @@
         "timeline": "Garis waktu",
         "people": "Tokoh",
         "variables": "Variabel",
-        "matrix": "Matriks variabel"
+        "matrix": "Matriks variabel",
+        "cube": "Kubus konstanta"
     },
     "locale": {
         "label": "Bahasa",
@@ -583,6 +584,27 @@
             "theories_empty": "Belum ada teori yang memakai variabel ini.",
             "sources": "Sumber",
             "sources_empty": "Belum ada sumber tercatat."
+        },
+        "cube": {
+            "title": "Kubus konstanta",
+            "intro": "Teori dikelompokkan menurut konstanta c, G, dan ħ yang dipakainya. Tiap sudut kubus adalah satu gabungan konstanta; pilih sudut untuk melihat teorinya.",
+            "axes": "Sumbu:",
+            "axis": {
+                "c": "c",
+                "G": "G",
+                "hbar": "ħ"
+            },
+            "none": "tanpa c, G, ħ",
+            "corners": "Delapan sudut kubus",
+            "summary": "{theories} teori di delapan sudut; {empty} sudut belum berisi teori mapan.",
+            "theory_count": "{n} teori",
+            "empty_corner": "kosong",
+            "selected": "Sudut {corner}",
+            "established_count": "{n} teori mapan di sudut ini.",
+            "empty_established": "Sudut ini kosong: belum ada teori mapan, hanya teori di bawah.",
+            "empty_corner_hint": "Sudut ini kosong: belum ada teori yang memakai gabungan konstanta ini.",
+            "empty": "Belum ada teori tercatat.",
+            "graph_error": "Graf gagal dimuat; kartu teori belum bisa dibuka."
         }
     },
     "home": {

@@ -17,7 +17,8 @@
         "timeline": "Timeline",
         "people": "People",
         "variables": "Variables",
-        "matrix": "Variable matrix"
+        "matrix": "Variable matrix",
+        "cube": "Constants cube"
     },
     "locale": {
         "label": "Language",
@@ -583,6 +584,27 @@
             "theories_empty": "No theory uses this variable yet.",
             "sources": "Sources",
             "sources_empty": "No sources recorded yet."
+        },
+        "cube": {
+            "title": "Constants cube",
+            "intro": "Theories grouped by the constants c, G, and ħ they use. Each cube corner is one combination of constants; select a corner to see its theories.",
+            "axes": "Axes:",
+            "axis": {
+                "c": "c",
+                "G": "G",
+                "hbar": "ħ"
+            },
+            "none": "no c, G, ħ",
+            "corners": "Eight cube corners",
+            "summary": "Theories: {theories}, across eight corners. Corners without an established theory: {empty}.",
+            "theory_count": "Theories: {n}",
+            "empty_corner": "empty",
+            "selected": "Corner {corner}",
+            "established_count": "Established theories in this corner: {n}.",
+            "empty_established": "This corner is empty: no established theory yet, only the theories below.",
+            "empty_corner_hint": "This corner is empty: no theory uses this combination of constants yet.",
+            "empty": "No theories recorded yet.",
+            "graph_error": "The graph failed to load; theory cards cannot be opened yet."
         }
     },
     "home": {

@@ -18,6 +18,12 @@ class ViewController extends Controller
         return Inertia::render('Home/HeadToHead', ['headToHead' => $analysis->headToHead()]);
     }
 
+    /** Kubus konstanta (F-08): delapan sudut c/G/ħ dihitung AnalysisService dari graf. */
+    public function constantCube(AnalysisService $analysis): Response
+    {
+        return Inertia::render('Variables/ConstantCube', ['cube' => $analysis->constantCube()]);
+    }
+
     public function relationMap(): Response
     {
         return Inertia::render('Explore/RelationMap');
