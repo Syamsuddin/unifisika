@@ -259,7 +259,8 @@
             "experiments": "Eksperimen",
             "users": "Pengguna",
             "media": "Media",
-            "revisions": "Riwayat"
+            "revisions": "Riwayat",
+            "sources": "Sumber"
         },
         "table": {
             "search": "Cari",
@@ -515,6 +516,30 @@
             "confirm_create": "{name} akan dihapus karena revisi ini adalah pembuatannya. Pemulihan tercatat sebagai revisi baru.",
             "confirm_update": "{name} akan dipulihkan ke isi sebelum perubahan ini, termasuk status tinjauannya. Perubahan sesudahnya ikut tertimpa. Pemulihan tercatat sebagai revisi baru.",
             "confirm_delete": "{name} akan dibuat ulang dari isi sebelum dihapus. Pemulihan tercatat sebagai revisi baru."
+        },
+        "source": {
+            "list_title": "Sumber",
+            "new": "Tambah sumber",
+            "create_title": "Tambah sumber",
+            "edit_title": "Ubah sumber",
+            "title": "Judul",
+            "authors": "Penulis",
+            "year": "Tahun",
+            "url": "URL",
+            "url_hint": "Hanya alamat http atau https.",
+            "kind_label": "Jenis",
+            "kind": {
+                "paper": "Makalah",
+                "book": "Buku",
+                "web": "Web",
+                "other": "Lainnya"
+            },
+            "claims_count": "Dirujuk klaim",
+            "empty": "Belum ada sumber.",
+            "open": "Buka",
+            "delete_title": "Hapus sumber?",
+            "delete_message": "{title} akan dihapus permanen.",
+            "delete_blocked": "{title} masih dirujuk {n} klaim dan tidak bisa dihapus sebelum klaim itu diubah."
         }
     }
 }

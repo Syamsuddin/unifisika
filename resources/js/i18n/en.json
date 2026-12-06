@@ -259,7 +259,8 @@
             "experiments": "Experiments",
             "users": "Users",
             "media": "Media",
-            "revisions": "History"
+            "revisions": "History",
+            "sources": "Sources"
         },
         "table": {
             "search": "Search",
@@ -515,6 +516,30 @@
             "confirm_create": "{name} will be deleted because this revision created it. The revert is recorded as a new revision.",
             "confirm_update": "{name} will be restored to its content before this change, including its review status. Later changes are overwritten too. The revert is recorded as a new revision.",
             "confirm_delete": "{name} will be recreated from its content before deletion. The revert is recorded as a new revision."
+        },
+        "source": {
+            "list_title": "Sources",
+            "new": "Add source",
+            "create_title": "Add source",
+            "edit_title": "Edit source",
+            "title": "Title",
+            "authors": "Authors",
+            "year": "Year",
+            "url": "URL",
+            "url_hint": "Only http or https addresses.",
+            "kind_label": "Kind",
+            "kind": {
+                "paper": "Paper",
+                "book": "Book",
+                "web": "Web",
+                "other": "Other"
+            },
+            "claims_count": "Referenced by claims",
+            "empty": "No sources yet.",
+            "open": "Open",
+            "delete_title": "Delete source?",
+            "delete_message": "{title} will be deleted permanently.",
+            "delete_blocked": "{title} is still referenced by {n} claim(s) and cannot be deleted until those claims change."
         }
     }
 }

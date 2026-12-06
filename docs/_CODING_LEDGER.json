@@ -70,9 +70,9 @@
     {
       "mulai": "2026-12-06T19:45:32+08:00",
       "selesai": null,
-      "step": 5,
-      "detik": 652,
-      "tok_est": 74279
+      "step": 9,
+      "detik": 1048,
+      "tok_est": 128387
     }
   ],
   "step_berjalan": null,
@@ -1645,13 +1645,122 @@
         "Cek visual 768/360 px dan tema gelap halaman Riwayat belum dilakukan di browser"
       ],
       "selesai": "2026-12-06T19:57:54+08:00"
+    },
+    {
+      "fitur": "F-21 admin sumber",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-06T19:59:13+08:00",
+      "rencana": [
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "app/Services/ReviewService.php",
+        "app/Http/Controllers/Admin/SourceController.php",
+        "app/Http/Requests/SourceStoreRequest.php",
+        "app/Http/Requests/SourceUpdateRequest.php",
+        "routes/web.php",
+        "resources/js/Pages/Admin/Sources.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "lang/id/admin.php",
+        "lang/en/admin.php",
+        "tests/Feature/SourceTest.php",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_archive/23-F-21.md"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service sumber",
+          "mulai": "2026-12-06T19:59:13+08:00",
+          "selesai": "2026-12-06T19:59:50+08:00",
+          "detik": 37,
+          "tok_est": 15869,
+          "muat": [
+            "app/Services/ReviewService.php",
+            "app/Http/Controllers/Admin/SourceController.php",
+            "app/Http/Requests/SourceStoreRequest.php",
+            "routes/web.php",
+            "docs/07_DATA_MODEL.md",
+            "docs/22_CHANGE_POLICY.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "UI Sumber",
+          "mulai": "2026-12-06T19:59:50+08:00",
+          "selesai": "2026-12-06T20:00:54+08:00",
+          "detik": 64,
+          "tok_est": 20786,
+          "muat": [
+            "resources/js/Pages/Admin/Sources.vue",
+            "resources/js/Pages/Admin/Media.vue",
+            "resources/js/Components/Modal.vue",
+            "resources/js/Components/FormField.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "resources/js/Components/AppShell.vue"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Tes",
+          "mulai": "2026-12-06T20:00:54+08:00",
+          "selesai": "2026-12-06T20:03:07+08:00",
+          "detik": 133,
+          "tok_est": 1440,
+          "muat": [
+            "tests/Feature/SourceTest.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Gerbang + arsip",
+          "mulai": "2026-12-06T20:03:07+08:00",
+          "selesai": "2026-12-06T20:05:48+08:00",
+          "detik": 162,
+          "tok_est": 16013,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-21.md",
+            "docs/_MANIFEST.json"
+          ]
+        }
+      ],
+      "detik": 396,
+      "tok_est": 54108,
+      "deviasi": [
+        "docs/23 F-21 butir 4 ditambahkan atas persetujuan pengguna (2026-12-06); kebijakan tolak-hapus sumber terpakai dipilih agen"
+      ],
+      "warn_dilewati": [
+        "S1: blok F-21 dibuktikan per butir dan diarsipkan",
+        "S6: diperiksa manual — SourceController tercatat di 12, FormRequest per aksi tulis, logika di ReviewService, role:admin + tes 403",
+        "S8: empat state lewat DataTable; AppShell bukan halaman data",
+        "S2 gerbang memakai filter GraphTest",
+        "ClaimTest; ClaimTest",
+        "SourceTest dijalankan terpisah: 29/29"
+      ],
+      "asumsi": [
+        "Sumber bukan entitas graf: tanpa klaim/revisi (seperti media)",
+        "Hapus sumber yang dirujuk klaim apa pun (bukan hanya verified) ditolak 422",
+        "Tahun sumber divalidasi rentang smallint, sama dengan tahun tokoh"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-21 butir 4; F-21 diarsipkan)",
+        "docs/_archive/23-F-21.md"
+      ],
+      "ditunda": [
+        "Cek peramban /admin/sumber dan /admin/riwayat (768/360 px, tema gelap) — butuh akun admin lokal"
+      ],
+      "selesai": "2026-12-06T20:05:48+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 8326,
-    "tok_est": 527313,
+    "detik": 8722,
+    "tok_est": 581421,
     "tok_terukur": 0,
-    "step": 56,
-    "fitur": 10
+    "step": 60,
+    "fitur": 11
   }
 }

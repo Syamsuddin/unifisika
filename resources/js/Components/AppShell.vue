@@ -20,6 +20,7 @@ const adminMenu = [
     { href: '/admin/tokoh', key: 'people' },
     { href: '/admin/variabel', key: 'variables' },
     { href: '/admin/eksperimen', key: 'experiments' },
+    { href: '/admin/sumber', key: 'sources' },
     { href: '/admin/media', key: 'media' },
     { href: '/admin/pengguna', key: 'users' },
     { href: '/admin/riwayat', key: 'revisions' },

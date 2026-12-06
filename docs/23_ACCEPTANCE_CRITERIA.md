@@ -8,11 +8,7 @@ Arsip: fitur yang sudah diterima dipindah ke `docs/_archive/23-<kode>.md`.
 
 ## Fase 1
 
-### F-21 — Asal-usul, sumber, riwayat
-- [x] Setiap isian di kartu menampilkan lencana status tinjauan; seed tampil `unverified` (slice graf.json+kartu; `ClaimTest`)
-- [x] Menyimpan klaim `verified` tanpa sumber → 422 (slice admin 5a; `ClaimTest`)
-- [x] Setiap tulis entitas menambah satu baris `revisions`; kembalikan revisi memulihkan nilai dan menambah revisi baru (slice riwayat; `ClaimTest`)
-- Verifikasi: `php artisan test --filter=ClaimTest`
+Semua fitur fase 1 sudah diterima dan diarsipkan (`docs/_archive/23-F-*.md`).
 
 ## Fase 2
 

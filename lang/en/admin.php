@@ -31,4 +31,8 @@ return [
     'revision_slug_taken' => 'The slug :slug is already used by another entity.',
     'revision_relation_taken' => 'A relation with the same source, target, and type already exists.',
     'revision_source_missing' => 'The claim source in this revision has been deleted.',
+    'source_saved' => 'Source saved.',
+    'source_deleted' => 'Source deleted.',
+    'source_in_use' => 'This source is still referenced by :n claim(s); change those claims before deleting it.',
+    'source_attr' => ['title' => 'title', 'authors' => 'authors', 'year' => 'year', 'url' => 'URL', 'kind' => 'kind'],
 ];

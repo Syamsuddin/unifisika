@@ -31,4 +31,8 @@ return [
     'revision_slug_taken' => 'Slug :slug sudah dipakai entitas lain.',
     'revision_relation_taken' => 'Relasi dengan asal, tujuan, dan tipe yang sama sudah ada.',
     'revision_source_missing' => 'Sumber klaim pada revisi ini sudah dihapus.',
+    'source_saved' => 'Sumber tersimpan.',
+    'source_deleted' => 'Sumber dihapus.',
+    'source_in_use' => 'Sumber ini masih dirujuk :n klaim; ubah klaim itu dulu sebelum menghapus.',
+    'source_attr' => ['title' => 'judul', 'authors' => 'penulis', 'year' => 'tahun', 'url' => 'URL', 'kind' => 'jenis'],
 ];

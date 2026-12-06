@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PersonController as AdminPersonController;
 use App\Http\Controllers\Admin\RelationController;
 use App\Http\Controllers\Admin\RevisionController;
+use App\Http\Controllers\Admin\SourceController;
 use App\Http\Controllers\Admin\TheoryController as AdminTheoryController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VariableController;
@@ -72,7 +73,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/akun/profil', [ProfileController::class, 'update'])->name('profile.update');
 });
 
-// F-05 (+ rute relasi F-02, media F-04, riwayat F-21) — admin (auth + verified + role:admin)
+// F-05 (+ rute relasi F-02, media F-04, sumber + riwayat F-21) — admin (auth + verified + role:admin)
 Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'show'])->name('index');
 
@@ -114,7 +115,12 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/pengguna', [UserController::class, 'index'])->name('pengguna.index');
     Route::patch('/pengguna/{user}/peran', [UserController::class, 'updateRole'])->name('pengguna.peran');
 
-    // F-21 — riwayat perubahan dan kembalikan revisi
+    // F-21 — sumber, riwayat perubahan, dan kembalikan revisi
+    Route::get('/sumber', [SourceController::class, 'index'])->name('sumber.index');
+    Route::post('/sumber', [SourceController::class, 'store'])->name('sumber.store');
+    Route::put('/sumber/{source}', [SourceController::class, 'update'])->name('sumber.update');
+    Route::delete('/sumber/{source}', [SourceController::class, 'destroy'])->name('sumber.destroy');
+
     Route::get('/riwayat', [RevisionController::class, 'index'])->name('riwayat.index');
     Route::post('/riwayat/{revision}/kembalikan', [RevisionController::class, 'revert'])->name('riwayat.kembalikan');
 });

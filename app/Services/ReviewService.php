@@ -302,6 +302,35 @@ class ReviewService
     }
 
     /**
+     * Sumber (F-21) bukan entitas graf (tidak ada di morph `claims`): tanpa klaim dan revisi, seperti media.
+     * Kartu teori membaca sumber langsung (GraphService::theoryDetail, tidak di-cache), jadi tak ada cache dibuang.
+     *
+     * @param  array{title: string, authors: ?string, year: ?int, url: ?string, kind: string}  $data
+     */
+    public function saveSource(?Source $source, array $data): Source
+    {
+        $source ??= new Source;
+        $source->fill(Arr::only($data, ['title', 'authors', 'year', 'url', 'kind']))->save();
+
+        return $source;
+    }
+
+    /**
+     * FK `claims.source_id` SET NULL akan melahirkan klaim `verified` tanpa sumber (docs/20 #3) bila sumber yang
+     * masih dirujuk dihapus; maka hapus ditolak selama ada klaim yang merujuknya (docs/23 F-21).
+     */
+    public function deleteSource(Source $source): void
+    {
+        DB::transaction(function () use ($source) {
+            $used = $source->claims()->lockForUpdate()->count();
+            if ($used > 0) {
+                throw ValidationException::withMessages(['source' => trans_choice('admin.source_in_use', $used, ['n' => $used])]);
+            }
+            $source->delete();
+        });
+    }
+
+    /**
      * Kembalikan revisi (F-21): subjek dipulihkan ke keadaan `before` revisi itu. `before` NULL (revisi pembuatan)
      * berarti subjek belum ada, maka subjek dihapus; subjek yang sudah dihapus dibuat ulang dengan id yang sama.
      * Pemulihan tercatat sebagai revisi baru, jadi bisa dikembalikan lagi. Klaim ikut dipulihkan dengan aturan
