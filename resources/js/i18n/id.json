@@ -13,7 +13,8 @@
         "explore": "Jelajah",
         "map": "Peta relasi",
         "admin": "Admin",
-        "timeline": "Garis waktu"
+        "timeline": "Garis waktu",
+        "people": "Tokoh"
     },
     "locale": {
         "label": "Bahasa",
@@ -228,6 +229,26 @@
         "unverified_count": "{n} dari {total} teori belum diverifikasi",
         "undated": "Tanpa tahun",
         "bce": "{year} SM"
+    },
+    "person": {
+        "list_title": "Tokoh",
+        "intro": "Perumus, penguji, dan pengkritik teori fisika di graf. Buka profil untuk melihat teori terkait per peran.",
+        "name": "Nama",
+        "years": "Masa hidup",
+        "country": "Negara",
+        "theories_count": "Teori",
+        "review_status": "Status tinjauan",
+        "empty": "Belum ada tokoh tercatat.",
+        "filtered_empty": "Tidak ada tokoh yang cocok dengan pencarian.",
+        "open": "Buka profil",
+        "back": "← Kembali ke daftar tokoh",
+        "bio": "Biografi",
+        "bio_empty": "Belum ada biografi.",
+        "theories": "Teori terkait",
+        "theories_empty": "Belum ada teori yang ditautkan ke tokoh ini.",
+        "photo_alt": "Foto {name}",
+        "initials_label": "Inisial {name} (tanpa foto)",
+        "photo_source": "Sumber"
     },
     "admin": {
         "menu": {

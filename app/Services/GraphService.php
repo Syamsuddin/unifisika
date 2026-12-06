@@ -5,14 +5,18 @@ namespace App\Services;
 use App\Models\Branch;
 use App\Models\Claim;
 use App\Models\Experiment;
+use App\Models\Media;
 use App\Models\OpenProblem;
+use App\Models\Person;
 use App\Models\Relation;
 use App\Models\Theory;
 use App\Models\Variable;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Satu graf, banyak view (docs/08): membangun isi `/graf.json` per locale dan menyimpannya di cache
@@ -154,7 +158,83 @@ class GraphService
             'review' => $this->reviewByField($claims, $locale),
             'sources' => $claims->pluck('source')->filter()->unique('id')->values()
                 ->map(fn ($s) => $s->only(['title', 'authors', 'year', 'url', 'kind']))->all(),
+            'people' => $theory->people()->with(['photo', 'claims' => self::wholeRowClaim(...)])->get()
+                ->map(fn (Person $p) => [...$this->personRef($p), 'role' => $p->pivot->role])->all(),
         ];
+    }
+
+    /**
+     * Daftar tokoh publik (docs/08 `/tokoh`): cari menurut nama, 25 per halaman, dengan foto dan
+     * status tinjauan seluruh baris.
+     */
+    public function peoplePage(?string $term): LengthAwarePaginator
+    {
+        return Person::with(['photo', 'claims' => self::wholeRowClaim(...)])->withCount('theories')
+            ->when($term, fn ($q, $term) => $q->where('name', 'like', '%'.addcslashes($term, '%_\\').'%'))
+            ->orderBy('name')->paginate(25)->withQueryString()
+            ->through(fn (Person $p) => ['id' => $p->id, ...$this->personRef($p), 'country' => $p->country, 'theories_count' => $p->theories_count]);
+    }
+
+    /**
+     * Profil tokoh (docs/08 `/tokoh/{slug}`): bio dwibahasa dan teori terkait dikelompokkan per peran
+     * (urutan docs/07 theory_person.role); teori ter-soft-delete tidak ikut.
+     */
+    public function personDetail(Person $person, ?string $locale = null): array
+    {
+        $locale ??= App::getLocale();
+        $person->load(['photo', 'claims' => self::wholeRowClaim(...), 'theories']);
+        $bio = $this->texts($person, ['bio'], $locale);
+
+        $theories = $person->theories
+            ->map(fn (Theory $t) => [
+                'slug' => $t->slug,
+                'year_label' => $t->year_label,
+                'year_sort' => $t->year_sort,
+                'role' => $t->pivot->role,
+                ...$this->texts($t, ['name'], $locale),
+            ])
+            ->sortBy([fn ($a, $b) => ($a['year_sort'] ?? PHP_INT_MAX) <=> ($b['year_sort'] ?? PHP_INT_MAX), ['name', 'asc']]);
+
+        return [
+            ...$this->personRef($person),
+            'country' => $person->country,
+            'bio' => $bio['bio'],
+            'untranslated' => $bio['untranslated'],
+            'roles' => collect(Person::THEORY_ROLES)
+                ->map(fn ($role) => ['role' => $role, 'theories' => $theories->where('role', $role)->values()->all()])
+                ->filter(fn ($group) => $group['theories'] !== [])->values()->all(),
+        ];
+    }
+
+    /** Identitas ringkas tokoh untuk daftar, kartu teori, dan PersonAvatar (docs/26). */
+    private function personRef(Person $p): array
+    {
+        return [
+            'slug' => $p->slug,
+            'name' => $p->name,
+            'born_year' => $p->born_year,
+            'died_year' => $p->died_year,
+            'photo' => $p->photo ? $this->photo($p->photo) : null,
+            'review_status' => $p->claims->first()?->review_status ?? Claim::REVIEW_STATUSES[0],
+        ];
+    }
+
+    /** Foto selalu membawa lisensi, atribusi, dan URL sumber (docs/26: dilarang foto tanpa atribusi). */
+    private function photo(Media $m): array
+    {
+        return [
+            'url' => Storage::disk('public')->url($m->path),
+            'width' => $m->width,
+            'height' => $m->height,
+            'license' => $m->license,
+            'attribution' => $m->attribution,
+            'source_url' => $m->source_url,
+        ];
+    }
+
+    private static function wholeRowClaim($query): void
+    {
+        $query->where('field', Claim::WHOLE_ROW)->whereNull('locale');
     }
 
     private function theoryNode(Theory $t, string $locale, ?string $status): array

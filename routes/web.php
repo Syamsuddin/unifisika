@@ -3,7 +3,7 @@
 use App\Http\Controllers\Account\ProfileController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExperimentController;
-use App\Http\Controllers\Admin\PersonController;
+use App\Http\Controllers\Admin\PersonController as AdminPersonController;
 use App\Http\Controllers\Admin\RelationController;
 use App\Http\Controllers\Admin\TheoryController as AdminTheoryController;
 use App\Http\Controllers\Admin\UserController;
@@ -15,6 +15,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\GraphController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\PersonController;
 use App\Http\Controllers\TheoryController;
 use App\Http\Controllers\ViewController;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,10 @@ Route::get('/peta', [ViewController::class, 'relationMap'])->name('map');
 
 // F-03 — publik
 Route::get('/waktu', [ViewController::class, 'timeline'])->name('timeline');
+
+// F-04 — publik
+Route::get('/tokoh', [PersonController::class, 'index'])->name('people.index');
+Route::get('/tokoh/{person:slug}', [PersonController::class, 'show'])->name('people.show');
 
 // F-20 — publik
 Route::post('/bahasa', [LocaleController::class, 'store'])->name('locale.update');
@@ -76,12 +81,12 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::put('/teori/{theory}', [AdminTheoryController::class, 'update'])->name('teori.update');
     Route::delete('/teori/{theory}', [AdminTheoryController::class, 'destroy'])->name('teori.destroy');
 
-    Route::get('/tokoh', [PersonController::class, 'index'])->name('tokoh.index');
-    Route::get('/tokoh/buat', [PersonController::class, 'create'])->name('tokoh.create');
-    Route::post('/tokoh', [PersonController::class, 'store'])->name('tokoh.store');
-    Route::get('/tokoh/{person}/ubah', [PersonController::class, 'edit'])->name('tokoh.edit');
-    Route::put('/tokoh/{person}', [PersonController::class, 'update'])->name('tokoh.update');
-    Route::delete('/tokoh/{person}', [PersonController::class, 'destroy'])->name('tokoh.destroy');
+    Route::get('/tokoh', [AdminPersonController::class, 'index'])->name('tokoh.index');
+    Route::get('/tokoh/buat', [AdminPersonController::class, 'create'])->name('tokoh.create');
+    Route::post('/tokoh', [AdminPersonController::class, 'store'])->name('tokoh.store');
+    Route::get('/tokoh/{person}/ubah', [AdminPersonController::class, 'edit'])->name('tokoh.edit');
+    Route::put('/tokoh/{person}', [AdminPersonController::class, 'update'])->name('tokoh.update');
+    Route::delete('/tokoh/{person}', [AdminPersonController::class, 'destroy'])->name('tokoh.destroy');
 
     Route::get('/variabel', [VariableController::class, 'index'])->name('variabel.index');
     Route::get('/variabel/buat', [VariableController::class, 'create'])->name('variabel.create');

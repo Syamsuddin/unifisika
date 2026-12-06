@@ -13,7 +13,8 @@
         "explore": "Explore",
         "map": "Relation map",
         "admin": "Admin",
-        "timeline": "Timeline"
+        "timeline": "Timeline",
+        "people": "People"
     },
     "locale": {
         "label": "Language",
@@ -228,6 +229,26 @@
         "unverified_count": "{n} of {total} theories not yet verified",
         "undated": "No year",
         "bce": "{year} BCE"
+    },
+    "person": {
+        "list_title": "People",
+        "intro": "Founders, testers, and critics of physics theories in the graph. Open a profile to see related theories by role.",
+        "name": "Name",
+        "years": "Lifespan",
+        "country": "Country",
+        "theories_count": "Theories",
+        "review_status": "Review status",
+        "empty": "No people recorded yet.",
+        "filtered_empty": "No people match the search.",
+        "open": "Open profile",
+        "back": "← Back to people",
+        "bio": "Biography",
+        "bio_empty": "No biography yet.",
+        "theories": "Related theories",
+        "theories_empty": "No theories linked to this person yet.",
+        "photo_alt": "Photo of {name}",
+        "initials_label": "Initials of {name} (no photo)",
+        "photo_source": "Source"
     },
     "admin": {
         "menu": {

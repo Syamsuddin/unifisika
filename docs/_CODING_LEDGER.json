@@ -55,9 +55,9 @@
     {
       "mulai": "2026-12-06T08:07:00+08:00",
       "selesai": null,
-      "step": 5,
-      "detik": 2592,
-      "tok_est": 39309
+      "step": 11,
+      "detik": 3101,
+      "tok_est": 88290
     }
   ],
   "step_berjalan": null,
@@ -1229,13 +1229,146 @@
         "Saringan rentang tahun belum tersimpan di query URL — tidak diminta kriteria"
       ],
       "selesai": "2026-12-06T08:52:36+08:00"
+    },
+    {
+      "fitur": "F-04a tokoh publik + foto",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-06T09:01:35+08:00",
+      "rencana": [
+        "routes/web.php",
+        "app/Http/Controllers/PersonController.php",
+        "app/Services/GraphService.php",
+        "resources/js/Pages/Explore/People.vue",
+        "resources/js/Pages/Explore/Person.vue",
+        "resources/js/Components/PersonAvatar.vue",
+        "resources/js/Components/TheoryCard.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/MediaTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service: proyeksi tokoh + people di detail teori",
+          "mulai": "2026-12-06T09:01:35+08:00",
+          "selesai": "2026-12-06T09:02:27+08:00",
+          "detik": 53,
+          "tok_est": 9657,
+          "muat": [
+            "app/Services/GraphService.php",
+            "app/Models/Person.php",
+            "app/Models/Media.php",
+            "docs/07_DATA_MODEL.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Rute + PersonController publik",
+          "mulai": "2026-12-06T09:02:28+08:00",
+          "selesai": "2026-12-06T09:02:41+08:00",
+          "detik": 14,
+          "tok_est": 2159,
+          "muat": [
+            "app/Http/Controllers/PersonController.php",
+            "routes/web.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "UI tokoh: PersonAvatar, daftar, detail, kartu",
+          "mulai": "2026-12-06T09:02:41+08:00",
+          "selesai": "2026-12-06T09:04:18+08:00",
+          "detik": 97,
+          "tok_est": 24636,
+          "muat": [
+            "resources/js/Components/PersonAvatar.vue",
+            "resources/js/Pages/Explore/People.vue",
+            "resources/js/Pages/Explore/Person.vue",
+            "resources/js/Components/TheoryCard.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "resources/js/Components/DataTable.vue",
+            "resources/js/Pages/Admin/People.vue"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Tes MediaTest (4a)",
+          "mulai": "2026-12-06T09:04:18+08:00",
+          "selesai": "2026-12-06T09:05:16+08:00",
+          "detik": 58,
+          "tok_est": 2160,
+          "muat": [
+            "tests/Feature/MediaTest.php",
+            "app/Models/Claim.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Verifikasi 4a: suite penuh + peramban",
+          "mulai": "2026-12-06T09:05:16+08:00",
+          "selesai": "2026-12-06T09:08:15+08:00",
+          "detik": 180,
+          "tok_est": 8251,
+          "muat": [
+            "resources/js/Components/PersonAvatar.vue",
+            "resources/js/Pages/Explore/People.vue",
+            "resources/js/Components/TheoryCard.vue"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Gerbang fitur 4a",
+          "mulai": "2026-12-06T09:08:15+08:00",
+          "selesai": "2026-12-06T09:10:01+08:00",
+          "detik": 107,
+          "tok_est": 2118,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md"
+          ]
+        }
+      ],
+      "detik": 509,
+      "tok_est": 48981,
+      "deviasi": [
+        "routes/web.php — Admin\\PersonController di-alias AdminPersonController (pola AdminTheoryController) karena bentrok nama dengan PersonController publik docs/12",
+        "resources/js/Components/PersonAvatar.vue — slot label opsional untuk tata letak sm (nama di samping gambar)"
+      ],
+      "warn_dilewati": [
+        "S1: blok F-04 tetap aktif, butir 3 (unggah → 422) untuk slice 4b",
+        "S6: diperiksa manual",
+        "S8: People.vue memakai empat state DataTable; Person.vue dirender server dengan state kosong bio/teori"
+      ],
+      "asumsi": [
+        "Label peran publik memakai kunci i18n admin.person_role (satu rumah teks)",
+        "Tahun SM tokoh memakai kunci timeline.bce",
+        "Teori di detail tokoh diurut year_sort lalu nama; diklik membuka halaman /teori/{slug}, bukan modal",
+        "Kredit foto (atribusi, lisensi, tautan sumber) selalu tampil di samping foto, juga di varian kecil"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-04 butir 1-2 dicentang)"
+      ],
+      "landmine_tersentuh": [
+        "DB dev lokal 'unifisika' belum punya tabel people/media (migrasi 2026_12_05_200001 belum dijalankan di sana); verifikasi peramban memakai unifisika_test",
+        "public/storage (storage:link) dibuat untuk verifikasi; gitignored"
+      ],
+      "ditunda": [
+        "F-04 butir 3 + admin media + pilih foto di form tokoh → slice 4b"
+      ],
+      "selesai": "2026-12-06T09:10:01+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 6680,
-    "tok_est": 334596,
+    "detik": 7189,
+    "tok_est": 383577,
     "tok_terukur": 0,
-    "step": 39,
-    "fitur": 7
+    "step": 45,
+    "fitur": 8
   }
 }
