@@ -6,11 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\PersonStoreRequest;
 use App\Http\Requests\PersonUpdateRequest;
 use App\Models\Claim;
+use App\Models\Media;
 use App\Models\Person;
 use App\Models\Source;
 use App\Services\ReviewService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -33,7 +35,7 @@ class PersonController extends Controller
 
     public function create(): Response
     {
-        return Inertia::render('Admin/PersonForm', ['person' => null, 'sourceOptions' => $this->sourceOptions()]);
+        return Inertia::render('Admin/PersonForm', ['person' => null, 'sourceOptions' => $this->sourceOptions(), 'mediaOptions' => $this->mediaOptions()]);
     }
 
     public function store(PersonStoreRequest $request, ReviewService $review): RedirectResponse
@@ -45,7 +47,9 @@ class PersonController extends Controller
 
     public function edit(Person $person, ReviewService $review): Response
     {
-        return Inertia::render('Admin/PersonForm', ['person' => $review->snapshot($person), 'sourceOptions' => $this->sourceOptions()]);
+        return Inertia::render('Admin/PersonForm', [
+            'person' => $review->snapshot($person), 'sourceOptions' => $this->sourceOptions(), 'mediaOptions' => $this->mediaOptions(),
+        ]);
     }
 
     public function update(PersonUpdateRequest $request, Person $person, ReviewService $review): RedirectResponse
@@ -60,6 +64,15 @@ class PersonController extends Controller
         $review->deleteEntity($person, $request->user());
 
         return to_route('admin.tokoh.index')->with('success', __('admin.person_deleted'));
+    }
+
+    /** Pilihan foto membawa kredit lengkap agar pratinjau di form tetap menampilkan atribusi (docs/26). */
+    private function mediaOptions(): array
+    {
+        return Media::latest('id')->get()->map(fn (Media $m) => [
+            'value' => $m->id, 'label' => "#{$m->id} · {$m->attribution} · {$m->license}",
+            'photo' => $m->only(['width', 'height', 'license', 'attribution', 'source_url']) + ['url' => Storage::disk('public')->url($m->path)],
+        ])->all();
     }
 
     private function sourceOptions(): array

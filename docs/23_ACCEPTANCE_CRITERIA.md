@@ -14,12 +14,6 @@ Arsip: fitur yang sudah diterima dipindah ke `docs/_archive/23-<kode>.md`.
 - [ ] Setiap tulis entitas menambah satu baris `revisions`; kembalikan revisi memulihkan nilai dan menambah revisi baru
 - Verifikasi: `php artisan test --filter=ClaimTest`
 
-### F-04 — Jelajah tokoh dan foto
-- [x] Daftar tokoh bisa dicari; detail menampilkan teori terkait per peran (slice 4a; `MediaTest`)
-- [x] Foto menampilkan atribusi dan lisensi; tanpa foto → inisial (slice 4a; `MediaTest` + peramban)
-- [ ] Unggah media tanpa lisensi/atribusi/URL sumber → 422
-- Verifikasi: `php artisan test --filter=MediaTest`
-
 ## Fase 2
 
 ### F-07 — Variabel dan matriks

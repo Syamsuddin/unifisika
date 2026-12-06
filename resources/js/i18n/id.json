@@ -257,7 +257,8 @@
             "people": "Tokoh",
             "variables": "Variabel",
             "experiments": "Eksperimen",
-            "users": "Pengguna"
+            "users": "Pengguna",
+            "media": "Media"
         },
         "table": {
             "search": "Cari",
@@ -367,9 +368,11 @@
             "bio": "Biografi",
             "years": "Masa hidup",
             "theories_count": "Teori terkait",
-            "photo_note": "Foto tokoh dikelola lewat menu Admin › Media.",
+            "photo_note": "Unggah foto baru lewat menu Admin › Media.",
             "delete_title": "Hapus tokoh?",
-            "delete_message": "\"{name}\" dihapus permanen beserta tautannya ke {n} teori. Isinya tetap tercatat di riwayat."
+            "delete_message": "\"{name}\" dihapus permanen beserta tautannya ke {n} teori. Isinya tetap tercatat di riwayat.",
+            "photo": "Foto",
+            "photo_none": "Tanpa foto (tampil inisial)"
         },
         "variable": {
             "list_title": "Variabel",
@@ -463,6 +466,24 @@
             "confirm_message": "Peran {name} diubah menjadi {role}.",
             "confirm_admin": "{name} akan menjadi admin dan dapat mengubah semua data serta peran pengguna lain.",
             "confirm_action": "Ubah peran"
+        },
+        "media": {
+            "list_title": "Media",
+            "upload_title": "Unggah foto",
+            "file": "Berkas gambar",
+            "file_hint": "JPEG, PNG, atau WebP; maksimal 2 MB.",
+            "license": "Lisensi",
+            "license_hint": "Hanya lisensi bebas, mis. Public domain atau CC BY-SA 4.0.",
+            "attribution": "Atribusi",
+            "source_url": "URL sumber",
+            "upload": "Unggah",
+            "empty": "Belum ada media.",
+            "preview": "Pratinjau",
+            "preview_alt": "Media #{id}",
+            "dimensions": "Ukuran (px)",
+            "used_by": "Dipakai tokoh",
+            "delete_title": "Hapus media?",
+            "delete_message": "Berkas dihapus permanen. {n} tokoh yang memakainya akan kembali tampil inisial; perubahan itu tercatat di riwayat."
         }
     }
 }

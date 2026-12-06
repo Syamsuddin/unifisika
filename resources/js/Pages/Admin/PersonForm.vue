@@ -6,11 +6,13 @@ import AppShell from '../../Components/AppShell.vue';
 import Badge from '../../Components/Badge.vue';
 import Button from '../../Components/Button.vue';
 import FormField from '../../Components/FormField.vue';
+import PersonAvatar from '../../Components/PersonAvatar.vue';
 import StateBlock from '../../Components/StateBlock.vue';
 
 const props = defineProps({
     person: { type: Object, default: null },
     sourceOptions: { type: Array, default: () => [] },
+    mediaOptions: { type: Array, default: () => [] },
 });
 
 const { t } = useI18n();
@@ -28,6 +30,7 @@ const form = useForm({
     died_year: p.died_year ?? '',
     country: p.country ?? '',
     bio: tr(p.bio),
+    photo_media_id: p.photo_media_id ?? '',
     review_status: p.claim?.review_status ?? 'unverified',
     source_id: p.claim?.source_id ?? '',
 });
@@ -35,7 +38,10 @@ const form = useForm({
 const options = computed(() => ({
     review: REVIEW.map((v) => ({ value: v, label: t(`review.${v}`) })),
     sources: [{ value: '', label: t('admin.form.none') }, ...props.sourceOptions],
+    media: [{ value: '', label: t('admin.person.photo_none') }, ...props.mediaOptions.map(({ value, label }) => ({ value, label }))],
 }));
+// Pratinjau memakai PersonAvatar agar kredit foto ikut tampil, sama seperti di halaman publik.
+const photo = computed(() => props.mediaOptions.find((m) => m.value === form.photo_media_id)?.photo ?? null);
 const err = (key) => form.errors[key] ?? '';
 
 function submit() {
@@ -87,7 +93,17 @@ function submit() {
                 :error="err('bio.id') || err('bio')"
                 :error-en="err('bio.en')"
             />
-            <p class="muted">{{ t('admin.person.photo_note') }}</p>
+            <div class="grid">
+                <FormField
+                    v-model="form.photo_media_id"
+                    as="select"
+                    :label="t('admin.person.photo')"
+                    :options="options.media"
+                    :hint="t('admin.person.photo_note')"
+                    :error="err('photo_media_id')"
+                />
+                <PersonAvatar :name="form.name || '?'" :photo="photo" size="sm">{{ form.name }}</PersonAvatar>
+            </div>
 
             <!-- Status tinjauan klaim seluruh baris: `verified` wajib bersumber (docs/07 #1). -->
             <div class="review grid">
@@ -165,10 +181,6 @@ function submit() {
 .form-error {
     margin: 0;
     color: var(--danger);
-}
-.muted {
-    margin: 0;
-    color: var(--mut);
 }
 .section-title {
     font-size: var(--fs-4);

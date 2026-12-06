@@ -58,14 +58,21 @@
       "step": 11,
       "detik": 3101,
       "tok_est": 88290
+    },
+    {
+      "mulai": "2026-12-06T10:40:18+08:00",
+      "selesai": null,
+      "step": 6,
+      "detik": 485,
+      "tok_est": 69457
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "62b8c75a49722693",
+    "sidik": "f0f9b5f847cf3dda",
     "dokumen": 27,
-    "disegel": "2026-12-06T08:07:00+08:00",
+    "disegel": "2026-12-06T10:40:18+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -96,9 +103,14 @@
         "dari": "4beac0c66b400e87",
         "ke": "62b8c75a49722693",
         "pada": "2026-12-06T08:07:00+08:00"
+      },
+      {
+        "dari": "62b8c75a49722693",
+        "ke": "f0f9b5f847cf3dda",
+        "pada": "2026-12-06T10:40:18+08:00"
       }
     ],
-    "sidik_sebelumnya": "4beac0c66b400e87"
+    "sidik_sebelumnya": "62b8c75a49722693"
   },
   "riwayat_fitur": [
     {
@@ -1362,13 +1374,156 @@
         "F-04 butir 3 + admin media + pilih foto di form tokoh → slice 4b"
       ],
       "selesai": "2026-12-06T09:10:01+08:00"
+    },
+    {
+      "fitur": "F-04b media + foto tokoh",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-06T10:41:56+08:00",
+      "rencana": [
+        "app/Http/Controllers/Admin/MediaController.php",
+        "app/Http/Requests/MediaStoreRequest.php",
+        "app/Services/ReviewService.php",
+        "app/Http/Requests/PersonStoreRequest.php",
+        "app/Http/Controllers/Admin/PersonController.php",
+        "app/Models/Media.php",
+        "routes/web.php",
+        "resources/js/Pages/Admin/Media.vue",
+        "resources/js/Pages/Admin/PersonForm.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "lang/id/admin.php",
+        "lang/en/admin.php",
+        "tests/Feature/MediaTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-04.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json",
+        "CHANGELOG.md"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Skema/migrasi",
+          "mulai": "2026-12-06T10:41:56+08:00",
+          "selesai": "2026-12-06T10:41:56+08:00",
+          "detik": 1,
+          "tok_est": 4096,
+          "muat": [
+            "docs/07_DATA_MODEL.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Model + Service media",
+          "mulai": "2026-12-06T10:42:02+08:00",
+          "selesai": "2026-12-06T10:42:26+08:00",
+          "detik": 25,
+          "tok_est": 11184,
+          "muat": [
+            "app/Models/Media.php",
+            "app/Services/ReviewService.php",
+            "app/Models/Person.php",
+            "app/Services/GraphService.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Request + controller + rute",
+          "mulai": "2026-12-06T10:42:26+08:00",
+          "selesai": "2026-12-06T10:43:11+08:00",
+          "detik": 46,
+          "tok_est": 11356,
+          "muat": [
+            "app/Http/Requests/MediaStoreRequest.php",
+            "app/Http/Controllers/Admin/MediaController.php",
+            "routes/web.php",
+            "app/Http/Requests/PersonStoreRequest.php",
+            "app/Http/Controllers/Admin/PersonController.php",
+            "lang/id/admin.php",
+            "lang/en/admin.php",
+            "app/Http/Controllers/Admin/UserController.php",
+            "docs/21_SECURITY_RULES.md",
+            "docs/22_CHANGE_POLICY.md",
+            "docs/08_ARCHITECTURE.md"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Tes MediaTest F-04b",
+          "mulai": "2026-12-06T10:44:32+08:00",
+          "selesai": "2026-12-06T10:48:11+08:00",
+          "detik": 220,
+          "tok_est": 15422,
+          "muat": [
+            "tests/Feature/MediaTest.php",
+            "tests/Feature/AdminCrudTest.php",
+            "app/Models/Revision.php",
+            "app/Http/Requests/TheoryStoreRequest.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Verifikasi: suite penuh + peramban",
+          "mulai": "2026-12-06T10:48:11+08:00",
+          "selesai": "2026-12-06T10:48:57+08:00",
+          "detik": 46,
+          "tok_est": 8610,
+          "muat": [
+            "public/build/manifest.json"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-06T10:48:57+08:00",
+          "selesai": "2026-12-06T10:51:24+08:00",
+          "detik": 147,
+          "tok_est": 18789,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-04.md",
+            "CHANGELOG.md",
+            "docs/_MANIFEST.json"
+          ]
+        }
+      ],
+      "detik": 485,
+      "tok_est": 69457,
+      "deviasi": [
+        "app/Services/ReviewService.php — storeMedia/deleteMedia ditaruh di ReviewService (docs/12 tak punya MediaService; menjaga daftar Service tetap)",
+        "Pemilihan foto pindah ke form tokoh (catatan lama ReviewService dan teks photo_note menyebut Admin › Media); dirapikan agar sejalan dengan rencana 4a"
+      ],
+      "warn_dilewati": [
+        "S1: blok F-04 dibuktikan MediaTest lalu diarsipkan",
+        "S6: diperiksa manual (controller tipis, validasi di FormRequest, otorisasi role:admin + authorize)",
+        "S8: AppShell kerangka tanpa data; PersonForm form (memuat+galat ada, kosong tak berlaku); Media.vue empat state via DataTable",
+        "Meter: lapis UI dikerjakan tanpa step-mulai, waktu/token UI tak tercatat terpisah",
+        "Peramban: alur admin tak diuji karena tak ada kredensial admin uji; hanya smoke tamu"
+      ],
+      "asumsi": [
+        "Hapus media tidak mengubah klaim tokoh; hanya revisi per tokoh yang terlepas fotonya",
+        "Media bukan entitas graf (tak ada di morph claims), jadi unggah/hapus media tak menulis klaim/revisi media",
+        "URL foto dibangun dari APP_URL (Storage public url)"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-04 diarsipkan)",
+        "docs/_archive/23-F-04.md (baru)"
+      ],
+      "ditunda": [
+        "F-21 butir 3 (kembalikan revisi) — slice berikutnya fase 1",
+        "docs/03_ROADMAP.md tak punya kolom status, tidak diubah"
+      ],
+      "selesai": "2026-12-06T10:51:24+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 7189,
-    "tok_est": 383577,
+    "detik": 7674,
+    "tok_est": 453034,
     "tok_terukur": 0,
-    "step": 45,
-    "fitur": 8
+    "step": 51,
+    "fitur": 9
   }
 }

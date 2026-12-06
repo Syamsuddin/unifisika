@@ -257,7 +257,8 @@
             "people": "People",
             "variables": "Variables",
             "experiments": "Experiments",
-            "users": "Users"
+            "users": "Users",
+            "media": "Media"
         },
         "table": {
             "search": "Search",
@@ -367,9 +368,11 @@
             "bio": "Biography",
             "years": "Lifespan",
             "theories_count": "Related theories",
-            "photo_note": "Photos are managed in Admin › Media.",
+            "photo_note": "Upload new photos in Admin › Media.",
             "delete_title": "Delete person?",
-            "delete_message": "\"{name}\" will be permanently deleted along with its links to {n} theories. Its content stays in the history."
+            "delete_message": "\"{name}\" will be permanently deleted along with its links to {n} theories. Its content stays in the history.",
+            "photo": "Photo",
+            "photo_none": "No photo (show initials)"
         },
         "variable": {
             "list_title": "Variables",
@@ -463,6 +466,24 @@
             "confirm_message": "{name}'s role will change to {role}.",
             "confirm_admin": "{name} will become an admin and can change all data and other users' roles.",
             "confirm_action": "Change role"
+        },
+        "media": {
+            "list_title": "Media",
+            "upload_title": "Upload photo",
+            "file": "Image file",
+            "file_hint": "JPEG, PNG, or WebP; up to 2 MB.",
+            "license": "License",
+            "license_hint": "Free licenses only, e.g. Public domain or CC BY-SA 4.0.",
+            "attribution": "Attribution",
+            "source_url": "Source URL",
+            "upload": "Upload",
+            "empty": "No media yet.",
+            "preview": "Preview",
+            "preview_alt": "Media #{id}",
+            "dimensions": "Size (px)",
+            "used_by": "Used by people",
+            "delete_title": "Delete media?",
+            "delete_message": "The file will be permanently deleted. {n} people using it will show initials again; that change is recorded in the history."
         }
     }
 }

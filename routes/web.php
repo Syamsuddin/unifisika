@@ -3,6 +3,7 @@
 use App\Http\Controllers\Account\ProfileController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExperimentController;
+use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PersonController as AdminPersonController;
 use App\Http\Controllers\Admin\RelationController;
 use App\Http\Controllers\Admin\TheoryController as AdminTheoryController;
@@ -101,6 +102,10 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/eksperimen/{experiment}/ubah', [ExperimentController::class, 'edit'])->name('eksperimen.edit');
     Route::put('/eksperimen/{experiment}', [ExperimentController::class, 'update'])->name('eksperimen.update');
     Route::delete('/eksperimen/{experiment}', [ExperimentController::class, 'destroy'])->name('eksperimen.destroy');
+
+    Route::get('/media', [MediaController::class, 'index'])->name('media.index');
+    Route::post('/media', [MediaController::class, 'store'])->name('media.store');
+    Route::delete('/media/{media}', [MediaController::class, 'destroy'])->name('media.destroy');
 
     Route::post('/teori/{theory}/relasi', [RelationController::class, 'store'])->name('teori.relasi.store');
     Route::delete('/relasi/{relation}', [RelationController::class, 'destroy'])->name('relasi.destroy');

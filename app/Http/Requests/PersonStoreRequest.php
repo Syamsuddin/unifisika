@@ -12,7 +12,7 @@ class PersonStoreRequest extends FormRequest
         return $this->user()?->hasRole('admin') ?? false;
     }
 
-    /** Kolom docs/07 people; foto dipilih di admin media (F-04). */
+    /** Kolom docs/07 people; foto dipilih dari berkas admin media (F-04). */
     public function rules(): array
     {
         return [
@@ -21,6 +21,7 @@ class PersonStoreRequest extends FormRequest
             'born_year' => ['nullable', 'integer', 'between:-32768,32767'],
             'died_year' => ['nullable', 'integer', 'between:-32768,32767'],
             'country' => ['nullable', 'string', 'max:80'],
+            'photo_media_id' => ['nullable', 'integer', 'exists:media,id'],
             ...TheoryStoreRequest::translationRules('bio', false),
             ...TheoryStoreRequest::reviewRules(),
         ];

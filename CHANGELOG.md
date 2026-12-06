@@ -5,6 +5,9 @@ Semua perubahan penting pada UNIFISIKA dicatat di sini. Format mengikuti [Keep a
 ## [Unreleased]
 
 ### Ditambahkan
+- **F-04 Jelajah tokoh dan foto (bagian 2, tuntas)**: halaman Admin › Media (`/admin/media`) untuk mengunggah foto dengan lisensi, atribusi, dan URL sumber wajib (tanpa salah satunya → 422), daftar dengan pratinjau dan jumlah tokoh pemakai, serta hapus lewat dialog yang menyebut jumlah tokoh terdampak (docs/22). Unggahan mengikuti docs/21: hanya admin, jpeg/png/webp dibaca dari isi berkas (SVG tertolak), maks 2 MB, nama berkas acak di disk `public`.
+- Form tokoh memuat pilihan foto dengan pratinjau `PersonAvatar` beserta kreditnya; `photo_media_id` ditulis lewat `ReviewService::savePerson` (klaim + revisi). `ReviewService::storeMedia` dan `deleteMedia`: hapus media melepas foto tokoh dengan satu revisi per tokoh sebelum berkas dibuang.
+- 17 tes baru di `MediaTest`; suite 259 hijau.
 - **F-05 Panel admin (bagian 2, tuntas)**: admin tokoh, variabel, dan eksperimen — daftar dengan cari dan halaman (saringan jenis untuk variabel, pilar untuk eksperimen), buat, ubah, hapus lewat dialog konfirmasi; 18 rute docs/08 dan menu Admin › Tokoh/Variabel/Eksperimen.
 - Form eksperimen memuat tautan teori (`experiment_theory`: teori, hubungan, label dwibahasa) yang disimpan bersama eksperimen; teori terhapus yang masih tertaut tetap terbaca dengan penanda.
 - `ReviewService::savePerson`, `saveVariable`, `saveExperiment`, `deleteEntity`: tiap tulis memperbarui klaim seluruh baris `origin=admin` dan menambah satu revisi; snapshot revisi kini ikut menyimpan pivot ke teori (`theory_person`, `theory_variable`, `experiment_theory`) agar hapus fisik bisa dipulihkan oleh "kembalikan revisi" (F-21).

@@ -20,4 +20,9 @@ return [
     'relation_self' => 'A theory cannot relate to itself.',
     'relation_exists' => 'A relation with this target and type already exists.',
     'role_self' => 'You cannot change your own role.',
+    'media_saved' => 'Media uploaded.',
+    'media_deleted' => '{0} Media deleted.|[1,*] Media deleted; :n people now show initials.',
+    'media_type' => 'The file must be a JPEG, PNG, or WebP image.',
+    'media_size' => 'The file may not exceed 2 MB.',
+    'media_attr' => ['file' => 'file', 'license' => 'license', 'attribution' => 'attribution', 'source_url' => 'source URL'],
 ];

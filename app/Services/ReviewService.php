@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Claim;
 use App\Models\Experiment;
+use App\Models\Media;
 use App\Models\Person;
 use App\Models\Relation;
 use App\Models\Revision;
@@ -12,8 +13,10 @@ use App\Models\User;
 use App\Models\Variable;
 use App\Support\Translatable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -33,7 +36,7 @@ class ReviewService
     ];
 
     /** Kolom isian tokoh, variabel, eksperimen dari form admin (docs/07 people, variables, experiments). */
-    public const PERSON_FIELDS = ['slug', 'name', 'born_year', 'died_year', 'country', 'bio'];
+    public const PERSON_FIELDS = ['slug', 'name', 'born_year', 'died_year', 'country', 'bio', 'photo_media_id'];
 
     public const VARIABLE_FIELDS = ['slug', 'symbol', 'name', 'unit', 'dimension', 'value', 'kind', 'is_generic', 'evolution'];
 
@@ -165,8 +168,8 @@ class ReviewService
     }
 
     /**
-     * Tokoh: nama tidak diterjemahkan (docs/07 people.name). Foto (`photo_media_id`) tidak ditulis di sini;
-     * pemilihannya milik admin media (F-04), sehingga nilainya tetap saat tokoh diperbarui.
+     * Tokoh: nama tidak diterjemahkan (docs/07 people.name). Foto dipilih di form tokoh dari berkas yang sudah
+     * diunggah lewat admin media (F-04); `photo_media_id` yang tidak dikirim membiarkan foto tetap.
      *
      * @param  array<string, mixed>  $data  kolom PERSON_FIELDS
      * @param  array{review_status: string, source_id: ?int}  $review
@@ -234,6 +237,63 @@ class ReviewService
             $this->recordRevision($model, $before, null, $actor);
         });
         $this->graph->flush();
+    }
+
+    /**
+     * Unggah media (docs/21 §Unggah media): berkas disimpan di disk `public` dengan nama acak (`store` memakai
+     * hashName), mime dibaca dari isi berkas, ukuran piksel dicatat agar gambar tidak menggeser tata letak.
+     * Media bukan entitas graf (tidak ada di morph `claims`), jadi tidak menulis klaim atau revisi.
+     *
+     * @param  array{license: string, attribution: string, source_url: string}  $meta
+     */
+    public function storeMedia(UploadedFile $file, array $meta, User $actor): Media
+    {
+        $path = $file->store('media', 'public');
+        [$width, $height] = getimagesize($file->getRealPath()) ?: [null, null];
+
+        try {
+            return Media::create([
+                'path' => $path,
+                'mime' => $file->getMimeType(),
+                'width' => $width,
+                'height' => $height,
+                'license' => $meta['license'],
+                'attribution' => $meta['attribution'],
+                'source_url' => $meta['source_url'],
+                'uploaded_by' => $actor->id,
+            ]);
+        } catch (\Throwable $e) {
+            Storage::disk('public')->delete($path);
+            throw $e;
+        }
+    }
+
+    /**
+     * Hapus media (docs/22: sebut jumlah baris terdampak). FK `SET NULL` akan melepas foto tokoh diam-diam,
+     * maka pelepasan dilakukan di sini lebih dulu dengan satu revisi per tokoh, lalu berkas dihapus dari disk
+     * setelah transaksi berhasil.
+     *
+     * @return int jumlah tokoh yang kembali tampil inisial
+     */
+    public function deleteMedia(Media $media, User $actor): int
+    {
+        $affected = DB::transaction(function () use ($media, $actor) {
+            $people = $media->people()->get();
+            foreach ($people as $person) {
+                $before = $this->snapshot($person);
+                $person->forceFill(['photo_media_id' => null])->save();
+                $this->recordRevision($person, $before, $this->snapshot($person->refresh()), $actor);
+            }
+            $media->delete();
+
+            return $people->count();
+        });
+        Storage::disk('public')->delete($media->path);
+        if ($affected > 0) {
+            $this->graph->flush();
+        }
+
+        return $affected;
     }
 
     /**

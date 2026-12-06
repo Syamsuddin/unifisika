@@ -20,4 +20,9 @@ return [
     'relation_self' => 'Teori tidak bisa berelasi dengan dirinya sendiri.',
     'relation_exists' => 'Relasi dengan tujuan dan tipe ini sudah ada.',
     'role_self' => 'Anda tidak bisa mengubah peran Anda sendiri.',
+    'media_saved' => 'Media terunggah.',
+    'media_deleted' => '{0} Media dihapus.|[1,*] Media dihapus; :n tokoh kembali tampil inisial.',
+    'media_type' => 'Berkas harus gambar JPEG, PNG, atau WebP.',
+    'media_size' => 'Ukuran berkas maksimal 2 MB.',
+    'media_attr' => ['file' => 'berkas', 'license' => 'lisensi', 'attribution' => 'atribusi', 'source_url' => 'URL sumber'],
 ];
