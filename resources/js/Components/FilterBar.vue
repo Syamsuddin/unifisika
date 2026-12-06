@@ -2,10 +2,12 @@
 import { useI18n } from 'vue-i18n';
 
 // Chip saring (docs/26 FilterBar). Tiap grup: pilihan kosong = semua lolos. Nilai disimpan sebagai
-// daftar kode; label sudah diterjemahkan oleh pemanggil.
+// daftar kode; label sudah diterjemahkan oleh pemanggil. Varian rentang tahun opsional menyimpan
+// { from, to } (null = tanpa batas) di bawah `range.key`.
 const props = defineProps({
     groups: { type: Array, required: true }, // [{ key, label, options: [{ value, label }] }]
-    modelValue: { type: Object, required: true }, // { [key]: string[] }
+    modelValue: { type: Object, required: true }, // { [key]: string[] | { from, to } }
+    range: { type: Object, default: null }, // { key, label, min, max, hint }
 });
 const emit = defineEmits(['update:modelValue']);
 
@@ -21,11 +23,27 @@ function toggle(key, value) {
     emit('update:modelValue', { ...props.modelValue, [key]: next });
 }
 
-function reset() {
-    emit('update:modelValue', Object.fromEntries(props.groups.map((g) => [g.key, []])));
+function bound(end) {
+    return props.modelValue[props.range.key]?.[end] ?? null;
 }
 
-const active = () => props.groups.some((g) => (props.modelValue[g.key] ?? []).length > 0);
+function setBound(end, raw) {
+    const value = raw === '' ? null : Number.parseInt(raw, 10);
+    const current = props.modelValue[props.range.key] ?? { from: null, to: null };
+    emit('update:modelValue', { ...props.modelValue, [props.range.key]: { ...current, [end]: Number.isNaN(value) ? null : value } });
+}
+
+function reset() {
+    const next = Object.fromEntries(props.groups.map((g) => [g.key, []]));
+    if (props.range) {
+        next[props.range.key] = { from: null, to: null };
+    }
+    emit('update:modelValue', next);
+}
+
+const active = () =>
+    props.groups.some((g) => (props.modelValue[g.key] ?? []).length > 0) ||
+    (props.range !== null && (bound('from') !== null || bound('to') !== null));
 </script>
 
 <template>
@@ -45,6 +63,38 @@ const active = () => props.groups.some((g) => (props.modelValue[g.key] ?? []).le
                     {{ option.label }}
                 </button>
             </div>
+        </fieldset>
+        <fieldset v-if="range" class="filters__group">
+            <legend class="filters__label">{{ range.label }}</legend>
+            <div class="filters__range">
+                <label class="filters__bound">
+                    <span>{{ t('filter.year_from') }}</span>
+                    <input
+                        type="number"
+                        step="1"
+                        class="filters__input"
+                        :min="range.min"
+                        :max="range.max"
+                        :placeholder="String(range.min ?? '')"
+                        :value="bound('from') ?? ''"
+                        @change="setBound('from', $event.target.value)"
+                    />
+                </label>
+                <label class="filters__bound">
+                    <span>{{ t('filter.year_to') }}</span>
+                    <input
+                        type="number"
+                        step="1"
+                        class="filters__input"
+                        :min="range.min"
+                        :max="range.max"
+                        :placeholder="String(range.max ?? '')"
+                        :value="bound('to') ?? ''"
+                        @change="setBound('to', $event.target.value)"
+                    />
+                </label>
+            </div>
+            <p v-if="range.hint" class="filters__hint">{{ range.hint }}</p>
         </fieldset>
         <button v-if="active()" type="button" class="filters__reset" @click="reset">{{ t('filter.reset') }}</button>
     </div>
@@ -96,6 +146,37 @@ const active = () => props.groups.some((g) => (props.modelValue[g.key] ?? []).le
     border-color: var(--acc);
     color: var(--acc);
     font-weight: var(--fw-semibold);
+}
+.filters__range {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+}
+.filters__bound {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-1);
+    color: var(--mut);
+}
+.filters__input {
+    width: calc(var(--node-w) / 2);
+    min-height: var(--hit);
+    padding: 0 var(--sp-2);
+    border: var(--bw);
+    border-radius: var(--r-control);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-2);
+}
+.filters__input:focus-visible {
+    outline: var(--focus-ring);
+}
+.filters__hint {
+    margin: 0;
+    color: var(--mut);
+    font-size: var(--fs-1);
 }
 .filters__reset {
     justify-self: start;

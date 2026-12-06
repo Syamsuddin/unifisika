@@ -187,3 +187,33 @@ it('membawa tipe, label, dan basis pada tepi relasi untuk gaya garis dan panel t
     $edges->whereIn('kind', ['experiment', 'problem'])
         ->each(fn ($e) => expect($e)->toHaveKeys(['type', 'label', 'untranslated']));
 });
+
+it('menampilkan halaman garis waktu /waktu untuk tamu dan pengguna', function () {
+    $this->get('/waktu')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Explore/Timeline'));
+
+    $user = User::factory()->create();
+    $this->actingAs($user)->get('/waktu')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Explore/Timeline'));
+});
+
+it('membawa year_sort dan year_label setiap teori untuk sumbu garis waktu', function () {
+    $nodes = collect($this->getJson('/graf.json')->assertOk()->json('nodes'))->keyBy('id');
+
+    foreach (Theory::all() as $theory) {
+        $node = $nodes["t:{$theory->slug}"];
+        expect($node)->toHaveKeys(['year_sort', 'year_label'])
+            ->and($node['year_sort'])->toBe($theory->year_sort)
+            ->and($node['year_label'])->toBe($theory->year_label);
+    }
+
+    // Urutan sumbu ditentukan year_sort: seed memuat lebih dari satu tahun berbeda.
+    expect($nodes->where('kind', 'theory')->pluck('year_sort')->filter(fn ($y) => $y !== null)->unique()->count())
+        ->toBeGreaterThan(1);
+});
+
+it('mengirim year_sort null untuk teori tanpa tahun agar tampil di lajur terpisah', function () {
+    $theory = Theory::whereNotNull('year_sort')->orderBy('id')->first();
+    $theory->update(['year_sort' => null]);
+
+    $node = collect($this->getJson('/graf.json')->assertOk()->json('nodes'))->firstWhere('id', "t:{$theory->slug}");
+    expect($node)->toHaveKey('year_sort')->and($node['year_sort'])->toBeNull();
+});
