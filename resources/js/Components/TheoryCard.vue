@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { useGraphStore } from '../stores/graph';
 import Badge from './Badge.vue';
 import Formula from './Formula.vue';
+import PersonAvatar from './PersonAvatar.vue';
 import StateBlock from './StateBlock.vue';
 
 // Kartu teori, tujuh bagian berurutan tetap (docs/26). Data ringan dari store graf; bagian berat
@@ -160,10 +161,21 @@ function untranslated(list, field) {
             }}</Link>
         </header>
 
-        <!-- 2. Tokoh (data F-04) -->
+        <!-- 2. Tokoh (F-04): dari /teori/{slug}, urutan theory_person.sort_order -->
         <section class="card__section">
             <h3 class="card__heading">{{ t('theory.card.people') }}</h3>
-            <p class="card__empty">{{ t('theory.card.people_empty') }}</p>
+            <StateBlock v-if="detailState === 'loading'" kind="loading" />
+            <StateBlock v-else-if="detailState === 'error'" kind="error" :message="t('theory.card.detail_error')" @retry="loadDetail" />
+            <p v-else-if="!info.people?.length" class="card__empty">{{ t('theory.card.people_empty') }}</p>
+            <ul v-else class="list">
+                <li v-for="person in info.people" :key="person.slug" class="list__item list__item--person">
+                    <PersonAvatar :name="person.name" :photo="person.photo" size="sm">
+                        <Link :href="`/tokoh/${person.slug}`" class="link" @click="graph.closeCard()">{{ person.name }}</Link>
+                    </PersonAvatar>
+                    <span class="list__muted">{{ t(`admin.person_role.${person.role}`) }}</span>
+                    <Badge :tone="REVIEW_TONE[person.review_status]">{{ t(`review.${person.review_status}`) }}</Badge>
+                </li>
+            </ul>
         </section>
 
         <!-- 3. Isi -->
@@ -485,6 +497,9 @@ function untranslated(list, field) {
     align-items: center;
     gap: var(--sp-2);
     line-height: var(--lh-body);
+}
+.list__item--person {
+    align-items: flex-start;
 }
 .list__muted {
     color: var(--mut);
