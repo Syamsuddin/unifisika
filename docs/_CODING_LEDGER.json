@@ -7,7 +7,7 @@
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter='GraphTest|ClaimTest'",
+    "test_satu": "php artisan test --filter=VariableTest",
     "test_one": "php artisan test --filter=<NamaTes>"
   },
   "sesi": [
@@ -73,14 +73,21 @@
       "step": 9,
       "detik": 1048,
       "tok_est": 128387
+    },
+    {
+      "mulai": "2026-12-06T20:07:35+08:00",
+      "selesai": null,
+      "step": 5,
+      "detik": 966,
+      "tok_est": 60965
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "463ab63933261ee8",
+    "sidik": "024e0712bd2ffe8e",
     "dokumen": 27,
-    "disegel": "2026-12-06T19:45:32+08:00",
+    "disegel": "2026-12-06T20:07:35+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -121,9 +128,14 @@
         "dari": "f0f9b5f847cf3dda",
         "ke": "463ab63933261ee8",
         "pada": "2026-12-06T19:45:32+08:00"
+      },
+      {
+        "dari": "463ab63933261ee8",
+        "ke": "024e0712bd2ffe8e",
+        "pada": "2026-12-06T20:07:35+08:00"
       }
     ],
-    "sidik_sebelumnya": "f0f9b5f847cf3dda"
+    "sidik_sebelumnya": "463ab63933261ee8"
   },
   "riwayat_fitur": [
     {
@@ -1754,13 +1766,135 @@
         "Cek peramban /admin/sumber dan /admin/riwayat (768/360 px, tema gelap) — butuh akun admin lokal"
       ],
       "selesai": "2026-12-06T20:05:48+08:00"
+    },
+    {
+      "fitur": "F-07 variabel dan matriks",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-06T20:09:05+08:00",
+      "rencana": [
+        "app/Services/GraphService.php",
+        "app/Http/Controllers/VariableController.php",
+        "routes/web.php",
+        "resources/js/views/cytoscape.js",
+        "resources/js/Components/GraphCanvas.vue",
+        "resources/js/Components/VarSymbol.vue",
+        "resources/js/Components/TheoryCard.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/Pages/Variables/Matrix.vue",
+        "resources/js/Pages/Variables/Variable.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/VariableTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-07.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json",
+        "docs/03_ROADMAP.md"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service layer",
+          "mulai": "2026-12-06T20:09:08+08:00",
+          "selesai": "2026-12-06T20:09:27+08:00",
+          "detik": 20,
+          "tok_est": 9773,
+          "muat": [
+            "app/Services/GraphService.php",
+            "docs/07_DATA_MODEL.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Controller + rute",
+          "mulai": "2026-12-06T20:09:28+08:00",
+          "selesai": "2026-12-06T20:09:33+08:00",
+          "detik": 5,
+          "tok_est": 7063,
+          "muat": [
+            "app/Http/Controllers/VariableController.php",
+            "routes/web.php",
+            "docs/08_ARCHITECTURE.md"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-06T20:09:33+08:00",
+          "selesai": "2026-12-06T20:12:31+08:00",
+          "detik": 178,
+          "tok_est": 35706,
+          "muat": [
+            "resources/js/views/cytoscape.js",
+            "resources/js/Components/VarSymbol.vue",
+            "resources/js/Components/TheoryCard.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/Pages/Variables/Matrix.vue",
+            "resources/js/Pages/Variables/Variable.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "docs/26_UI_CONVENTIONS.md"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Tes",
+          "mulai": "2026-12-06T20:12:31+08:00",
+          "selesai": "2026-12-06T20:20:13+08:00",
+          "detik": 462,
+          "tok_est": 6114,
+          "muat": [
+            "tests/Feature/VariableTest.php",
+            "resources/js/Pages/Variables/Matrix.vue"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-06T20:20:13+08:00",
+          "selesai": "2026-12-06T20:25:14+08:00",
+          "detik": 301,
+          "tok_est": 2309,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-07.md"
+          ]
+        }
+      ],
+      "detik": 966,
+      "tok_est": 60965,
+      "deviasi": [
+        "resources/js/views/cytoscape.js — highlight() menerima {nodes:[...]} untuk mode sorot variabel (dalam rencana slice)"
+      ],
+      "warn_dilewati": [
+        "S1: kriteria dibuktikan VariableTest + peramban, lalu diarsipkan",
+        "S6: diperiksa manual — Pages/Variables sesuai docs/12, controller tipis, rute publik hanya-baca",
+        "S8: AppShell & VarSymbol komponen, bukan halaman berdata; Matrix dan Variable punya empat state"
+      ],
+      "asumsi": [
+        "Peran variabel di kartu = theory_variable.note (docs/07: 'peran di teori ini')",
+        "Sorotan 'klik variabel' diwujudkan di /variabel/{slug} (graf relasi antarteori; eksperimen & masalah terbuka disembunyikan), dicapai dari VarSymbol di kartu dan matriks; di matriks, klik nama menyorot kolom teori pemakai",
+        "Matriks menampilkan semua variabel termasuk yang tanpa pemakai; kolom = teori pemakai variabel yang tampil"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-07 diarsipkan)",
+        "docs/_archive/23-F-07.md",
+        "docs/_MANIFEST.json (updated_at)"
+      ],
+      "landmine_tersentuh": [
+        "Kitesurf tak mendukung writing-mode dan tak menggambar simpul Cytoscape — verifikasi visual graf lewat geometri DOM/instans cy",
+        "Span visually-hidden di dalam wadah overflow perlu leluhur berposisi, kalau tidak halaman melebar"
+      ],
+      "selesai": "2026-12-06T20:25:14+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 8722,
-    "tok_est": 581421,
+    "detik": 9688,
+    "tok_est": 642386,
     "tok_terukur": 0,
-    "step": 60,
-    "fitur": 11
+    "step": 65,
+    "fitur": 12
   }
 }

@@ -20,6 +20,7 @@ use App\Http\Controllers\GraphController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\TheoryController;
+use App\Http\Controllers\VariableController as PublicVariableController;
 use App\Http\Controllers\ViewController;
 use Illuminate\Support\Facades\Route;
 
@@ -38,6 +39,10 @@ Route::get('/waktu', [ViewController::class, 'timeline'])->name('timeline');
 // F-04 — publik
 Route::get('/tokoh', [PersonController::class, 'index'])->name('people.index');
 Route::get('/tokoh/{person:slug}', [PersonController::class, 'show'])->name('people.show');
+
+// F-07 — publik
+Route::get('/variabel', [PublicVariableController::class, 'index'])->name('variables.index');
+Route::get('/variabel/{variable:slug}', [PublicVariableController::class, 'show'])->name('variables.show');
 
 // F-20 — publik
 Route::post('/bahasa', [LocaleController::class, 'store'])->name('locale.update');

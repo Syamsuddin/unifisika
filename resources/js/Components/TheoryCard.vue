@@ -7,6 +7,7 @@ import Badge from './Badge.vue';
 import Formula from './Formula.vue';
 import PersonAvatar from './PersonAvatar.vue';
 import StateBlock from './StateBlock.vue';
+import VarSymbol from './VarSymbol.vue';
 
 // Kartu teori, tujuh bagian berurutan tetap (docs/26). Data ringan dari store graf; bagian berat
 // (isi panjang, persamaan, sumber, status tinjauan per isian) dari /teori/{slug} (docs/06 P1.3).
@@ -221,17 +222,36 @@ function untranslated(list, field) {
         <section class="card__section">
             <h3 class="card__heading">{{ t('theory.card.variables') }}</h3>
             <p v-if="!variables.length" class="card__empty">{{ t('theory.card.variables_empty') }}</p>
-            <ul v-else class="list">
-                <li v-for="{ usage, variable } in variables" :key="variable.slug" class="list__item">
-                    <span class="math">{{ variable.symbol }}</span>
-                    <span>{{ variable.name }}</span>
-                    <span class="list__muted">{{ variable.unit }}</span>
-                    <span v-if="usage.note" class="list__muted">— {{ usage.note }}</span>
-                    <Badge v-if="untranslated(variable.untranslated, 'name') || untranslated(usage.untranslated, 'note')" tone="info">
-                        {{ t('content.untranslated') }}
-                    </Badge>
-                </li>
-            </ul>
+            <table v-else class="vars">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ t('variable.symbol') }}</th>
+                        <th scope="col">{{ t('variable.name') }}</th>
+                        <th scope="col">{{ t('variable.unit') }}</th>
+                        <th scope="col">{{ t('variable.role') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="{ usage, variable } in variables" :key="variable.slug">
+                        <td :data-label="t('variable.symbol')"><VarSymbol :variable="variable" /></td>
+                        <td :data-label="t('variable.name')">
+                            {{ variable.name }}
+                            <Badge v-if="variable.is_generic" tone="info">{{ t('variable.generic') }}</Badge>
+                        </td>
+                        <td :data-label="t('variable.unit')" class="list__muted">{{ variable.unit }}</td>
+                        <td :data-label="t('variable.role')">
+                            <span v-if="usage.note">{{ usage.note }}</span>
+                            <span v-else class="list__muted">{{ t('variable.role_empty') }}</span>
+                            <Badge
+                                v-if="untranslated(variable.untranslated, 'name') || untranslated(usage.untranslated, 'note')"
+                                tone="info"
+                            >
+                                {{ t('content.untranslated') }}
+                            </Badge>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </section>
 
         <!-- 5. Relasi -->
@@ -521,6 +541,50 @@ function untranslated(list, field) {
 }
 .review dd {
     margin: 0;
+}
+.vars {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-2);
+}
+.vars th {
+    padding: var(--sp-2);
+    border-bottom: var(--bw);
+    color: var(--mut);
+    font-size: var(--fs-1);
+    font-weight: var(--fw-medium);
+    text-align: left;
+}
+.vars td {
+    padding: var(--sp-1) var(--sp-2);
+    border-bottom: var(--bw);
+    line-height: var(--lh-body);
+    vertical-align: middle;
+}
+@media (max-width: 600px) {
+    .vars thead {
+        display: none;
+    }
+    .vars,
+    .vars tbody,
+    .vars tr,
+    .vars td {
+        display: block;
+        width: 100%;
+    }
+    .vars tr {
+        padding: var(--sp-2) 0;
+        border-bottom: var(--bw);
+    }
+    .vars td {
+        border-bottom: 0;
+    }
+    .vars td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--mut);
+        font-size: var(--fs-1);
+    }
 }
 @media (max-width: 600px) {
     .card--page {

@@ -12,12 +12,6 @@ Semua fitur fase 1 sudah diterima dan diarsipkan (`docs/_archive/23-F-*.md`).
 
 ## Fase 2
 
-### F-07 — Variabel dan matriks
-- [ ] Kartu teori memuat tabel variabel (simbol, nama, satuan, peran)
-- [ ] Klik variabel menyorot semua teori pemakai dan tepi di antaranya
-- [ ] Matriks variabel × teori bisa disaring per jenis; variabel umum ditandai
-- Verifikasi: `php artisan test --filter=VariableTest`
-
 ### F-06 — Head to head
 - [ ] Beranda menampilkan tiga kolom RU | titik temu | MK
 - [ ] Tabel aspek berasal dari variabel bersama dan relasi `conflicts_with` (tanpa teks keras di kode)

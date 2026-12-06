@@ -206,6 +206,52 @@ class GraphService
         ];
     }
 
+    /**
+     * Variabel: detail (docs/08 `/variabel/{slug}`, docs/23 F-07): identitas, perubahan makna,
+     * status tinjauan + sumber, dan teori pemakai beserta perannya (catatan pivot). Teori
+     * ter-soft-delete tidak ikut; urutan menurut tahun lalu nama, sama dengan profil tokoh.
+     */
+    public function variableDetail(Variable $variable, ?string $locale = null): array
+    {
+        $locale ??= App::getLocale();
+        $variable->load(['claims.source', 'theories']);
+        $texts = $this->texts($variable, ['name', 'evolution'], $locale);
+
+        $theories = $variable->theories
+            ->map(function (Theory $t) use ($locale) {
+                [$note, $fallback] = $this->localize($this->decode($t->pivot->note), $locale);
+                $name = $this->texts($t, ['name'], $locale);
+
+                return [
+                    'id' => "t:{$t->slug}",
+                    'slug' => $t->slug,
+                    'year_label' => $t->year_label,
+                    'year_sort' => $t->year_sort,
+                    'name' => $name['name'],
+                    'note' => $note,
+                    'untranslated' => [...$name['untranslated'], ...($fallback ? ['note'] : [])],
+                ];
+            })
+            ->sortBy([fn ($a, $b) => ($a['year_sort'] ?? PHP_INT_MAX) <=> ($b['year_sort'] ?? PHP_INT_MAX), ['name', 'asc']])
+            ->values();
+
+        return [
+            'slug' => $variable->slug,
+            'symbol' => $variable->symbol,
+            'unit' => $variable->unit,
+            'dimension' => $variable->dimension,
+            'value' => $variable->value,
+            'kind' => $variable->kind,
+            'is_generic' => $variable->is_generic,
+            ...$texts,
+            'review_status' => $variable->claims->first(fn (Claim $c) => $c->field === Claim::WHOLE_ROW && $c->locale === null)?->review_status
+                ?? Claim::REVIEW_STATUSES[0],
+            'sources' => $variable->claims->pluck('source')->filter()->unique('id')->values()
+                ->map(fn ($s) => $s->only(['title', 'authors', 'year', 'url', 'kind']))->all(),
+            'theories' => $theories->all(),
+        ];
+    }
+
     /** Identitas ringkas tokoh untuk daftar, kartu teori, dan PersonAvatar (docs/26). */
     private function personRef(Person $p): array
     {

@@ -223,10 +223,21 @@ export function createRelationMap(container, { nodes, edges, onNodeTap, onEdgeTa
             });
             fitVisible();
         },
-        /** @param {{ node?: string, edge?: string } | null} selection */
+        /**
+         * `node`/`edge`: sorot satu elemen + tetangganya. `nodes`: mode sorot variabel (docs/23 F-07) —
+         * sorot himpunan simpul beserta tepi di antara mereka saja.
+         * @param {{ node?: string, edge?: string, nodes?: string[] } | null} selection
+         */
         highlight(selection) {
             cy.batch(() => {
                 cy.elements().removeClass('is-dim is-selected');
+                if (selection?.nodes) {
+                    const group = cy.nodes().filter((n) => selection.nodes.includes(n.id()));
+                    const focus = group.union(group.edgesWith(group));
+                    focus.addClass('is-selected');
+                    cy.elements().not(focus).addClass('is-dim');
+                    return;
+                }
                 const target = selection ? cy.getElementById(selection.node ?? selection.edge) : null;
                 if (!target || target.empty()) {
                     return;

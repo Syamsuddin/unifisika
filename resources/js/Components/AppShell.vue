@@ -77,6 +77,14 @@ function logout() {
                         </li>
                     </ul>
                 </details>
+                <details class="menu">
+                    <summary class="topbar__link menu__toggle">{{ t('nav.variables') }}</summary>
+                    <ul class="menu__list">
+                        <li>
+                            <Link href="/variabel" class="topbar__link menu__item">{{ t('nav.matrix') }}</Link>
+                        </li>
+                    </ul>
+                </details>
                 <LocaleSwitch />
                 <template v-if="user">
                     <Link v-if="isAdmin" href="/admin" class="topbar__link">{{ t('nav.admin') }}</Link>

@@ -14,7 +14,9 @@
         "map": "Relation map",
         "admin": "Admin",
         "timeline": "Timeline",
-        "people": "People"
+        "people": "People",
+        "variables": "Variables",
+        "matrix": "Variable matrix"
     },
     "locale": {
         "label": "Language",
@@ -540,6 +542,46 @@
             "delete_title": "Delete source?",
             "delete_message": "{title} will be deleted permanently.",
             "delete_blocked": "{title} is still referenced by {n} claim(s) and cannot be deleted until those claims change."
+        }
+    },
+    "variable": {
+        "open": "Open variable {name} ({symbol})",
+        "symbol": "Symbol",
+        "name": "Name",
+        "unit": "Unit",
+        "role": "Role",
+        "role_empty": "Role not recorded yet",
+        "kind": "Kind",
+        "dimension": "Dimension",
+        "value": "Value",
+        "generic": "generic",
+        "matrix": {
+            "title": "Variable matrix",
+            "intro": "Variables × the theories that use them. Select a variable name to highlight its theories; click the symbol to see the theories and the edges between them on the graph.",
+            "error": "The graph failed to load.",
+            "empty": "No variables recorded yet.",
+            "filtered_empty": "No variables for the selected kind.",
+            "count": "{variables} variables × {theories} theories",
+            "generic_count": "{n} generic variables",
+            "unverified_count": "{n} not yet verified",
+            "selection": "Selected variable",
+            "selection_count": "Used by {n} theories; their columns are highlighted.",
+            "open_detail": "Highlight on the graph",
+            "scroll_label": "Variable matrix, scrollable",
+            "caption": "Matrix of variables against theories. Rows = variables, columns = theories, mark = variable used by the theory.",
+            "variable_col": "Variable"
+        },
+        "detail": {
+            "back": "← Variable matrix",
+            "evolution": "Change of meaning across theories",
+            "highlight": "Highlight on the graph",
+            "highlight_count": "{theories} using theories and {edges} edges between them are highlighted.",
+            "canvas_label": "Theory relation graph; {theories} theories using {symbol} and {edges} edges between them highlighted",
+            "graph_error": "The graph failed to load.",
+            "theories": "Theories using it",
+            "theories_empty": "No theory uses this variable yet.",
+            "sources": "Sources",
+            "sources_empty": "No sources recorded yet."
         }
     }
 }

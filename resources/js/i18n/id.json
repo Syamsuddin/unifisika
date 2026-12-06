@@ -14,7 +14,9 @@
         "map": "Peta relasi",
         "admin": "Admin",
         "timeline": "Garis waktu",
-        "people": "Tokoh"
+        "people": "Tokoh",
+        "variables": "Variabel",
+        "matrix": "Matriks variabel"
     },
     "locale": {
         "label": "Bahasa",
@@ -540,6 +542,46 @@
             "delete_title": "Hapus sumber?",
             "delete_message": "{title} akan dihapus permanen.",
             "delete_blocked": "{title} masih dirujuk {n} klaim dan tidak bisa dihapus sebelum klaim itu diubah."
+        }
+    },
+    "variable": {
+        "open": "Buka variabel {name} ({symbol})",
+        "symbol": "Simbol",
+        "name": "Nama",
+        "unit": "Satuan",
+        "role": "Peran",
+        "role_empty": "Peran belum dicatat",
+        "kind": "Jenis",
+        "dimension": "Dimensi",
+        "value": "Nilai",
+        "generic": "umum",
+        "matrix": {
+            "title": "Matriks variabel",
+            "intro": "Variabel × teori pemakainya. Pilih nama variabel untuk menyorot teorinya; klik simbol untuk melihat teori dan tepi di antaranya pada graf.",
+            "error": "Graf gagal dimuat.",
+            "empty": "Belum ada variabel tercatat.",
+            "filtered_empty": "Tidak ada variabel untuk jenis terpilih.",
+            "count": "{variables} variabel × {theories} teori",
+            "generic_count": "{n} variabel umum",
+            "unverified_count": "{n} belum diverifikasi",
+            "selection": "Variabel terpilih",
+            "selection_count": "Dipakai {n} teori; kolomnya disorot.",
+            "open_detail": "Sorot di graf",
+            "scroll_label": "Matriks variabel, bisa digulir",
+            "caption": "Matriks variabel terhadap teori. Baris = variabel, kolom = teori, tanda = variabel dipakai teori.",
+            "variable_col": "Variabel"
+        },
+        "detail": {
+            "back": "← Matriks variabel",
+            "evolution": "Perubahan makna antarteori",
+            "highlight": "Sorotan di graf",
+            "highlight_count": "{theories} teori pemakai dan {edges} tepi di antaranya disorot.",
+            "canvas_label": "Graf relasi teori; {theories} teori pemakai {symbol} dan {edges} tepi di antaranya disorot",
+            "graph_error": "Graf gagal dimuat.",
+            "theories": "Teori pemakai",
+            "theories_empty": "Belum ada teori yang memakai variabel ini.",
+            "sources": "Sumber",
+            "sources_empty": "Belum ada sumber tercatat."
         }
     }
 }
