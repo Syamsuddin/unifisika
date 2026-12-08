@@ -16,12 +16,7 @@ Semua fitur fase 2 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
 
 ## Fase 3
 
-F-11 sudah diterima dan diarsipkan (`docs/_archive/23-F-11.md`).
-
-### F-12 — Pemeriksa konflik
-- [ ] Daftar memuat tiap relasi `conflicts_with` + variabel non-umum bersama
-- [ ] Kosong → "Belum ada konflik tercatat"
-- Verifikasi: `php artisan test --filter=ConflictTest`
+F-11 dan F-12 sudah diterima dan diarsipkan (`docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`).
 
 ### F-10 — Peta rezim
 - [ ] Pita per teori pada sumbu terpilih; `tested=false` digambar berbeda; `fuzzy` digambar kabur

@@ -59,6 +59,9 @@ Route::get('/konstanta', [ViewController::class, 'constantCube'])->name('constan
 Route::get('/frontier', [AnalysisController::class, 'frontier'])->name('frontier');
 Route::get('/frontier/{problem:slug}', [AnalysisController::class, 'problem'])->name('frontier.show');
 
+// F-12 — publik
+Route::get('/konflik', [AnalysisController::class, 'conflicts'])->name('conflicts');
+
 // F-20 — publik
 Route::post('/bahasa', [LocaleController::class, 'store'])->name('locale.update');
 

@@ -7,7 +7,7 @@
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint · npm run lint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter=GraphTest",
+    "test_satu": "php artisan test --filter=ConflictTest",
     "test_one": "php artisan test --filter=<NamaTes>"
   },
   "sesi": [
@@ -115,14 +115,21 @@
       "step": 4,
       "detik": 407,
       "tok_est": 69648
+    },
+    {
+      "mulai": "2026-12-08T22:57:27+08:00",
+      "selesai": null,
+      "step": 5,
+      "detik": 1103,
+      "tok_est": 78181
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "9a755954dee8643f",
+    "sidik": "500d47a0c2f7ed3a",
     "dokumen": 27,
-    "disegel": "2026-12-08T22:33:06+08:00",
+    "disegel": "2026-12-08T22:57:27+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -188,9 +195,14 @@
         "dari": "111edb4557985a73",
         "ke": "9a755954dee8643f",
         "pada": "2026-12-08T22:33:06+08:00"
+      },
+      {
+        "dari": "9a755954dee8643f",
+        "ke": "500d47a0c2f7ed3a",
+        "pada": "2026-12-08T22:57:27+08:00"
       }
     ],
-    "sidik_sebelumnya": "111edb4557985a73"
+    "sidik_sebelumnya": "9a755954dee8643f"
   },
   "riwayat_fitur": [
     {
@@ -2417,13 +2429,129 @@
         "Uji peramban halaman admin masalah terbuka — butuh login admin"
       ],
       "selesai": "2026-12-08T22:49:01+08:00"
+    },
+    {
+      "fitur": "F-12 pemeriksa konflik",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-08T22:58:34+08:00",
+      "rencana": [
+        "app/Services/AnalysisService.php",
+        "app/Http/Controllers/AnalysisController.php",
+        "routes/web.php",
+        "resources/js/Pages/Analysis/Conflicts.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/ConflictTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-12.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service layer",
+          "mulai": "2026-12-08T22:58:34+08:00",
+          "selesai": "2026-12-08T22:58:49+08:00",
+          "detik": 16,
+          "tok_est": 14473,
+          "muat": [
+            "app/Services/AnalysisService.php",
+            "app/Services/GraphService.php",
+            "docs/06_BUSINESS_PROCESS.md",
+            "docs/23_ACCEPTANCE_CRITERIA.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Controller + rute",
+          "mulai": "2026-12-08T22:58:49+08:00",
+          "selesai": "2026-12-08T22:59:01+08:00",
+          "detik": 13,
+          "tok_est": 7552,
+          "muat": [
+            "app/Http/Controllers/AnalysisController.php",
+            "routes/web.php",
+            "docs/08_ARCHITECTURE.md"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-08T22:59:01+08:00",
+          "selesai": "2026-12-08T23:03:48+08:00",
+          "detik": 287,
+          "tok_est": 31447,
+          "muat": [
+            "resources/js/Pages/Analysis/Conflicts.vue",
+            "resources/js/Pages/Analysis/Frontier.vue",
+            "resources/js/Pages/Variables/ConstantCube.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "docs/26_UI_CONVENTIONS.md"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Tes",
+          "mulai": "2026-12-08T23:03:48+08:00",
+          "selesai": "2026-12-08T23:07:14+08:00",
+          "detik": 206,
+          "tok_est": 7769,
+          "muat": [
+            "tests/Feature/ConflictTest.php",
+            "tests/Feature/HeadToHeadTest.php",
+            "tests/Feature/ConstantCubeTest.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-08T23:07:14+08:00",
+          "selesai": "2026-12-08T23:16:55+08:00",
+          "detik": 581,
+          "tok_est": 16940,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-12.md",
+            "docs/_archive/23-F-11.md",
+            "docs/_MANIFEST.json",
+            "docs/22_CHANGE_POLICY.md"
+          ]
+        }
+      ],
+      "detik": 1103,
+      "tok_est": 78181,
+      "deviasi": [
+        "Cabang feat/F-12-konflik ditumpuk di atas feat/F-11-frontier karena F-11 belum di-merge ke main"
+      ],
+      "warn_dilewati": [
+        "S8: Conflicts.vue tanpa state memuat — data lewat props Inertia (preseden F-06/F-08); AppShell bukan halaman ber-data",
+        "S6: konvensi 12/20/21 diperiksa manual — controller tipis, logika di AnalysisService, rute publik baca saja, tanpa perubahan otorisasi",
+        "S1: butir 23 dibuktikan ConflictTest + peramban, lalu diarsipkan"
+      ],
+      "asumsi": [
+        "Semua conflicts_with tampil termasuk sepilar/tanpa pilar (docs/06 'semua relasi'), bukan hanya lintas pilar atau antarteori mapan seperti cerita pengguna docs/01",
+        "Variabel bersama diurut menurut sort_order teori from",
+        "Seed resmi belum memuat relasi conflicts_with, jadi uji seed-vs-SQL saat ini hanya membuktikan daftar kosong"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-12 diarsipkan)",
+        "docs/_archive/23-F-12.md",
+        "docs/_MANIFEST.json (updated_at)"
+      ],
+      "selesai": "2026-12-08T23:16:55+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 12432,
-    "tok_est": 870055,
+    "detik": 13535,
+    "tok_est": 948236,
     "tok_terukur": 0,
-    "step": 85,
-    "fitur": 17
+    "step": 90,
+    "fitur": 18
   }
 }

@@ -101,6 +101,9 @@ function logout() {
                         <li>
                             <Link href="/frontier" class="topbar__link menu__item">{{ t('nav.frontier') }}</Link>
                         </li>
+                        <li>
+                            <Link href="/konflik" class="topbar__link menu__item">{{ t('nav.conflicts') }}</Link>
+                        </li>
                     </ul>
                 </details>
                 <LocaleSwitch />

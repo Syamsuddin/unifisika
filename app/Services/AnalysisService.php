@@ -116,6 +116,60 @@ class AnalysisService
         ];
     }
 
+    /**
+     * Pemeriksa konflik (F-12, docs/06 P3): semua relasi `conflicts_with` di graf (arah from → to
+     * dipertahankan, urutan graf) beserta irisan variabel non-umum (`is_generic=false`, docs/04)
+     * yang dipakai kedua teori, lengkap dengan catatan pemakaian tiap sisi.
+     *
+     * @return list<array{relation: array, from: array, to: array, variables: list<array>}>
+     */
+    public function conflicts(?string $locale = null): array
+    {
+        $graph = $this->graph->graph($locale);
+        $theories = collect($graph['nodes'])->where('kind', 'theory')->keyBy('id');
+        $variables = collect($graph['variables'])->where('is_generic', false)->keyBy('slug');
+        $usages = collect($graph['usages'])
+            ->filter(fn (array $u) => $variables->has($u['variable']))
+            ->groupBy('theory')
+            ->map(fn (Collection $rows) => $rows->unique('variable')->keyBy('variable'));
+
+        return collect($graph['edges'])->where('kind', 'relation')->where('type', 'conflicts_with')
+            ->map(function (array $edge) use ($theories, $variables, $usages) {
+                $from = $usages->get($edge['source'], collect());
+                $to = $usages->get($edge['target'], collect());
+
+                return [
+                    'relation' => [
+                        'id' => $edge['id'],
+                        'label' => $edge['label'],
+                        'review_status' => $edge['review_status'],
+                        'untranslated' => $edge['untranslated'],
+                    ],
+                    'from' => $this->theoryRef($theories->get($edge['source'])),
+                    'to' => $this->theoryRef($theories->get($edge['target'])),
+                    'variables' => $from->intersectByKeys($to)
+                        ->map(function (array $use, string $slug) use ($variables, $to) {
+                            $variable = $variables->get($slug);
+
+                            return [
+                                'slug' => $variable['slug'],
+                                'symbol' => $variable['symbol'],
+                                'name' => $variable['name'],
+                                'kind' => $variable['kind'],
+                                'review_status' => $variable['review_status'],
+                                'untranslated' => $this->shown($variable['untranslated']),
+                                'from_note' => $use['note'],
+                                'to_note' => $to->get($slug)['note'],
+                                'untranslated_notes' => array_values(array_filter([
+                                    $use['untranslated'] !== [] ? 'from_note' : null,
+                                    $to->get($slug)['untranslated'] !== [] ? 'to_note' : null,
+                                ])),
+                            ];
+                        })->values()->all(),
+                ];
+            })->values()->all();
+    }
+
     /** Variabel dengan pemakai di kedua pilar; variabel non-umum lebih dulu, urutan graf dipertahankan. */
     private function variableAspects(array $graph, Collection $theories): array
     {

@@ -21,7 +21,8 @@
         "cube": "Constants cube",
         "tree": "Unification tree",
         "analysis": "Analysis",
-        "frontier": "Frontier"
+        "frontier": "Frontier",
+        "conflicts": "Conflicts"
     },
     "locale": {
         "label": "Language",
@@ -708,5 +709,15 @@
             "sources_empty": "No sources recorded for this problem yet.",
             "graph_error": "The graph failed to load, so theory cards cannot be opened yet."
         }
+    },
+    "conflict": {
+        "title": "Conflicts",
+        "intro": "Pairs of theories recorded as conflicting, with the non-generic variables both of them use. Choose a theory name to open its card, or a variable symbol for its details.",
+        "count": "{total} conflicts recorded; {shared} with shared non-generic variables",
+        "empty": "No conflicts recorded yet.",
+        "graph_error": "The graph failed to load, so theory cards cannot be opened yet.",
+        "relation_status": "Relation: {status}",
+        "variables": "Shared non-generic variables",
+        "variables_empty": "The two theories are not yet recorded as using the same non-generic variable."
     }
 }
