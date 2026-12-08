@@ -23,7 +23,8 @@
         "analysis": "Analysis",
         "regimes": "Regime map",
         "frontier": "Frontier",
-        "conflicts": "Conflicts"
+        "conflicts": "Conflicts",
+        "candidates": "ToE candidates"
     },
     "locale": {
         "label": "Language",
@@ -281,7 +282,8 @@
             "media": "Media",
             "revisions": "History",
             "sources": "Sources",
-            "problems": "Open problems"
+            "problems": "Open problems",
+            "candidates": "Candidates"
         },
         "table": {
             "search": "Search",
@@ -583,6 +585,38 @@
             "delete_title": "Delete source?",
             "delete_message": "{title} will be deleted permanently.",
             "delete_blocked": "{title} is still referenced by {n} claim(s) and cannot be deleted until those claims change."
+        },
+        "candidate": {
+            "list_title": "Candidates",
+            "new": "New score card",
+            "edit_title": "Edit score card",
+            "back": "← Back to candidates",
+            "empty": "No candidates or score cards yet.",
+            "name": "Theory",
+            "is_candidate": "Candidate",
+            "evidence_status": "Evidence status",
+            "scores_count": "Criteria recorded",
+            "scores_of": "{n} of {total}",
+            "theory": "Theory",
+            "no_theories": "Every theory already has a score card, or there are no theories yet. Theories are managed under Admin › Theories.",
+            "criteria_none": "No criteria in the database yet. Run the criteria seeder (docs/11).",
+            "recorded": "Recorded",
+            "achievement": "Achievement",
+            "achievement_hint": "Fraction 0–1: the part achieved.",
+            "achieved": {
+                "0": "0 — not achieved",
+                "1": "1 — achieved"
+            },
+            "basis": "Level of evidence",
+            "note": "Note",
+            "scores": "Scores per criterion",
+            "scores_hint": "Tick each criterion whose score is recorded. Unticked criteria have no row and show as unknown. Independent or experimental evidence requires a source.",
+            "reproduction_hint": "Reproducing General Relativity and the Standard Model is not a criterion: record it as a limit relation with a basis of evidence in the theory form, Relations tab.",
+            "not_candidate_hint": "This theory is not a candidate; its scores serve as a comparison.",
+            "edit_theory": "Edit theory",
+            "delete": "Clear",
+            "delete_title": "Clear score card?",
+            "delete_message": "All {n} scores of “{name}” are deleted; the theory stays. Its content remains in the history."
         }
     },
     "variable": {
@@ -720,6 +754,37 @@
         "relation_status": "Relation: {status}",
         "variables": "Shared non-generic variables",
         "variables_empty": "The two theories are not yet recorded as using the same non-generic variable."
+    },
+    "candidate": {
+        "title": "ToE candidates",
+        "intro": "Score card of Theory of Everything candidates on the same criteria. The system does not judge candidates; each cell is a recorded achievement with its level of evidence. An empty cell means unknown.",
+        "count": "{candidates} candidates × {criteria} criteria; {recorded} cells recorded",
+        "empty": "No candidates yet.",
+        "criteria_empty": "No criteria recorded yet.",
+        "legend": "Level of evidence, strongest first: experimental, independent, author claim. The level is always written in each cell; its colour follows that level.",
+        "layer": {
+            "2": "Layer 2 — problems that must be answered",
+            "3": "Layer 3 — debated requirements"
+        },
+        "criterion": "Criterion",
+        "unknown": "unknown",
+        "achievement": "Achievement {value}",
+        "detail_link": "Score details",
+        "open_card": "Open theory card",
+        "graph_error": "The graph failed to load, so theory cards cannot be opened yet.",
+        "not_candidate": "Not a candidate",
+        "candidate_badge": "Candidate",
+        "detail": {
+            "back": "← Back to ToE candidates",
+            "scores": "Scores per criterion",
+            "note": "Note",
+            "source": "Source",
+            "source_none": "No source",
+            "reproductions": "Reproduction of established theories",
+            "reproductions_hint": "Limit relations: established theories recovered as a limit of this theory, with their basis of evidence.",
+            "reproductions_empty": "No reproduction of established theories recorded yet.",
+            "scores_empty": "No scores recorded for this theory yet."
+        }
     },
     "regime": {
         "title": "Regime map",

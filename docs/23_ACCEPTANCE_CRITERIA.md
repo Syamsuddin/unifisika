@@ -16,13 +16,7 @@ Semua fitur fase 2 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
 
 ## Fase 3
 
-F-10, F-11, dan F-12 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`).
-
-### F-13 — Kartu skor kandidat
-- [ ] Tabel kandidat × syarat S01–S13 dikelompokkan per lapis; sel tanpa baris = tidak diketahui
-- [ ] `basis` independent/experimental tanpa sumber → 422; tiga tingkat bukti dibedakan visual dengan teks
-- [ ] Admin mengisi capaian dan tingkat bukti per syarat; reproduksi teori mapan diisi sebagai relasi `limit_of` ber-`basis`
-- Verifikasi: `php artisan test --filter=CandidateScoreTest`
+F-10, F-11, F-12, dan F-13 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`, `docs/_archive/23-F-13.md`).
 
 ### F-22 — Indeks ToE
 - [ ] `/kandidat` menampilkan Indeks ToE tiap kandidat, garis dasar fisika mapan, empat indikator kelengkapan, dan tabel kepekaan per profil

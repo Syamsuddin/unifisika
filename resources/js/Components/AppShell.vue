@@ -21,6 +21,7 @@ const adminMenu = [
     { href: '/admin/variabel', key: 'variables' },
     { href: '/admin/eksperimen', key: 'experiments' },
     { href: '/admin/masalah', key: 'problems' },
+    { href: '/admin/kandidat', key: 'candidates' },
     { href: '/admin/sumber', key: 'sources' },
     { href: '/admin/media', key: 'media' },
     { href: '/admin/pengguna', key: 'users' },
@@ -106,6 +107,9 @@ function logout() {
                         </li>
                         <li>
                             <Link href="/konflik" class="topbar__link menu__item">{{ t('nav.conflicts') }}</Link>
+                        </li>
+                        <li>
+                            <Link href="/kandidat" class="topbar__link menu__item">{{ t('nav.candidates') }}</Link>
                         </li>
                     </ul>
                 </details>

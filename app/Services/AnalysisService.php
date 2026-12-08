@@ -2,7 +2,12 @@
 
 namespace App\Services;
 
+use App\Models\CandidateScore;
+use App\Models\Claim;
+use App\Models\Criterion;
 use App\Models\Regime;
+use App\Models\Theory;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 /**
@@ -214,6 +219,100 @@ class AnalysisService
             'bands' => $bands,
             'gaps' => $domain === null ? [] : $this->regimeGaps($domain, $rows->where('tested', true)),
         ];
+    }
+
+    /**
+     * Kartu skor kandidat (docs/06 P3 F-13): kandidat (`is_candidate`, simpul graf) × syarat S01–S13 dari
+     * `candidate_scores`. Sel tanpa baris = tidak diketahui (bernilai 0 di Indeks ToE); sistem tidak menilai,
+     * hanya menampilkan skor yang dicatat beserta tingkat bukti dan status tinjauannya.
+     *
+     * @return array{criteria: list<array>, candidates: list<array{theory: array, scores: array<string, array>}>}
+     */
+    public function scorecard(?string $locale = null): array
+    {
+        $locale ??= app()->getLocale();
+        $criteria = $this->criteria($locale);
+        $candidates = collect($this->graph->graph($locale)['nodes'])
+            ->where('kind', 'theory')->where('is_candidate', true)
+            ->sortBy(fn (array $t) => mb_strtolower($t['name'] ?? ''))->values();
+
+        $ids = Theory::whereIn('slug', $candidates->pluck('slug'))->pluck('id', 'slug');
+        $scores = $this->scoreRows($ids->values()->all(), $locale)->groupBy('theory_id');
+
+        return [
+            'criteria' => $criteria,
+            'candidates' => $candidates->map(fn (array $t) => [
+                'theory' => $this->theoryRef($t),
+                'scores' => ($scores->get($ids->get($t['slug'])) ?? collect())
+                    ->mapWithKeys(fn (array $row) => [$row['code'] => Arr::except($row, ['theory_id', 'code', 'note', 'untranslated', 'source'])])
+                    ->all(),
+            ])->all(),
+        ];
+    }
+
+    /**
+     * Detail skor satu teori (F-13): tiap syarat beserta skornya (null = tidak diketahui), catatan, dan sumbernya;
+     * ditambah reproduksi teori mapan = relasi `limit_of` dari teori ini (docs/07: bukan baris `criteria`).
+     *
+     * @return array{theory: array, criteria: list<array>, reproductions: list<array>}
+     */
+    public function candidateDetail(Theory $theory, ?string $locale = null): array
+    {
+        $locale ??= app()->getLocale();
+        $graph = $this->graph->graph($locale);
+        $theories = collect($graph['nodes'])->where('kind', 'theory')->keyBy('id');
+        $self = $theories->get("t:{$theory->slug}");
+        $scores = $this->scoreRows([$theory->id], $locale)->keyBy('code');
+
+        return [
+            'theory' => [...$this->theoryRef($self), 'is_candidate' => (bool) $self['is_candidate']],
+            'criteria' => array_map(fn (array $c) => [...$c, 'score' => $scores->has($c['code'])
+                ? Arr::except($scores->get($c['code']), ['theory_id', 'code']) : null], $this->criteria($locale)),
+            'reproductions' => collect($graph['edges'])
+                ->where('kind', 'relation')->where('type', 'limit_of')->where('source', $self['id'])
+                ->filter(fn (array $e) => $theories->has($e['target']))
+                ->map(fn (array $e) => [
+                    'id' => $e['id'],
+                    'theory' => $this->theoryRef($theories->get($e['target'])),
+                    'basis' => $e['basis'] ?? 'author_claim',
+                    'review_status' => $e['review_status'],
+                    'label' => $e['label'],
+                    'untranslated' => array_values(array_intersect($e['untranslated'], ['label'])),
+                ])->values()->all(),
+        ];
+    }
+
+    /** @return list<array{code: string, name: string, layer: int, scale: string, untranslated: list<string>}> */
+    private function criteria(string $locale): array
+    {
+        return Criterion::orderBy('layer')->orderBy('sort_order')->orderBy('code')->get()
+            ->map(function (Criterion $c) use ($locale) {
+                ['text' => $name, 'fallback' => $fallback] = $c->translation('name', $locale);
+
+                return ['code' => $c->code, 'name' => $name, 'layer' => $c->layer, 'scale' => $c->scale, 'untranslated' => $fallback ? ['name'] : []];
+            })->all();
+    }
+
+    /** Baris skor teori-teori ini dengan status tinjauan klaim seluruh barisnya (tanpa klaim = unverified). */
+    private function scoreRows(array $theoryIds, string $locale): Collection
+    {
+        return CandidateScore::whereIn('theory_id', $theoryIds)
+            ->with(['criterion:id,code', 'source', 'claims' => fn ($q) => $q->where('field', Claim::WHOLE_ROW)->whereNull('locale')])
+            ->get()
+            ->map(function (CandidateScore $s) use ($locale) {
+                $note = $s->note === null ? null : $s->translation('note', $locale);
+
+                return [
+                    'theory_id' => $s->theory_id,
+                    'code' => $s->criterion->code,
+                    'achievement' => (float) $s->achievement,
+                    'basis' => $s->basis,
+                    'review_status' => $s->claims->first()?->review_status ?? Claim::REVIEW_STATUSES[0],
+                    'note' => $note['text'] ?? null,
+                    'untranslated' => ($note['fallback'] ?? false) ? ['note'] : [],
+                    'source' => $s->source?->only(['title', 'authors', 'year', 'url', 'kind']),
+                ];
+            });
     }
 
     /** Variabel dengan pemakai di kedua pilar; variabel non-umum lebih dulu, urutan graf dipertahankan. */

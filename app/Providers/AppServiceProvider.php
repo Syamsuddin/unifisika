@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Branch;
+use App\Models\CandidateScore;
 use App\Models\Claim;
 use App\Models\Equation;
 use App\Models\Experiment;
@@ -33,6 +34,7 @@ class AppServiceProvider extends ServiceProvider
             'person' => Person::class,
             'variable' => Variable::class,
             'relation' => Relation::class,
+            'candidate_score' => CandidateScore::class,
         ]);
 
         // Entitas yang membentuk /graf.json. Tulis pivot lewat DB::table tidak memicu observer: bila tak ada

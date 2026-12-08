@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\CandidateScore;
 use App\Models\Claim;
+use App\Models\Criterion;
 use App\Models\Experiment;
 use App\Models\Media;
 use App\Models\OpenProblem;
@@ -253,6 +255,91 @@ class ReviewService
             DB::table('problem_theory')->where('problem_id', $saved->id)->delete();
             DB::table('problem_theory')->insert($links->map(fn ($row) => ['problem_id' => $saved->id, ...$row])->all());
         });
+    }
+
+    /**
+     * Kartu skor satu teori (docs/07 candidate_scores, F-13): baris yang dikirim menjadi isi kartu; syarat yang
+     * tidak dikirim tidak punya baris (= tidak diketahui). Tiap baris punya klaim seluruh baris sendiri dengan
+     * sumber baris itu, dan revisi hanya bila isi atau klaimnya berubah.
+     *
+     * @param  list<array{criterion_id: int, achievement: float|int|string, basis: string, source_id: ?int, review_status: string, note: ?array}>  $rows
+     */
+    public function saveScores(Theory $theory, array $rows, User $actor): void
+    {
+        $criteria = Criterion::whereIn('id', array_column($rows, 'criterion_id'))->get()->keyBy('id');
+        $seen = [];
+        foreach (array_values($rows) as $i => $row) {
+            $criterion = $criteria->get((int) $row['criterion_id']);
+            if ($criterion === null || isset($seen[$criterion->id])) {
+                throw ValidationException::withMessages(["scores.{$i}.criterion_id" => __('admin.score_criterion_invalid')]);
+            }
+            $seen[$criterion->id] = true;
+            $this->guardScore($criterion, $row, $i);
+        }
+
+        DB::transaction(function () use ($theory, $rows, $actor) {
+            $existing = $theory->candidateScores()->get()->keyBy('criterion_id');
+            foreach ($rows as $row) {
+                $score = $existing->pull((int) $row['criterion_id']) ?? new CandidateScore(['theory_id' => $theory->id]);
+                $sourceId = empty($row['source_id']) ? null : (int) $row['source_id'];
+                $before = $score->exists ? $this->snapshot($score) : null;
+                $score->fill([
+                    'criterion_id' => (int) $row['criterion_id'],
+                    'achievement' => round((float) $row['achievement'], 2),
+                    'basis' => $row['basis'],
+                    'source_id' => $sourceId,
+                    'note' => $this->optionalTr($row['note'] ?? null),
+                ])->save();
+
+                $claim = $this->wholeRowClaim($score);
+                $review = ['review_status' => $row['review_status'], 'source_id' => $sourceId];
+                if ($claim === null || $claim->review_status !== $review['review_status'] || $claim->source_id !== $review['source_id']) {
+                    $this->writeClaim($score, $review, $actor);
+                }
+
+                $after = $this->snapshot($score->refresh());
+                if ($before != $after) {
+                    $this->recordRevision($score, $before, $after, $actor);
+                }
+            }
+            $existing->each(fn (CandidateScore $score) => $this->deleteScore($score, $actor));
+        });
+    }
+
+    /** Kosongkan kartu skor satu teori; teorinya sendiri tidak disentuh. */
+    public function deleteScores(Theory $theory, User $actor): void
+    {
+        DB::transaction(fn () => $theory->candidateScores()->get()->each(fn (CandidateScore $score) => $this->deleteScore($score, $actor)));
+    }
+
+    /**
+     * Aturan integritas docs/07 #1 (verified wajib bersumber), #2 (basis independent/experimental wajib
+     * source_id), dan #8 (capaian pecahan hanya pada skala fraction).
+     */
+    private function guardScore(Criterion $criterion, array $row, int $i): void
+    {
+        $achievement = (float) $row['achievement'];
+        $sourced = ! empty($row['source_id']);
+        if ($achievement < 0 || $achievement > 1) {
+            throw ValidationException::withMessages(["scores.{$i}.achievement" => __('admin.score_achievement_range')]);
+        }
+        if ($criterion->scale !== 'fraction' && ! in_array($achievement, [0.0, 1.0], true)) {
+            throw ValidationException::withMessages(["scores.{$i}.achievement" => __('admin.score_fraction_only')]);
+        }
+        if (in_array($row['basis'], CandidateScore::SOURCED_BASES, true) && ! $sourced) {
+            throw ValidationException::withMessages(["scores.{$i}.source_id" => __('admin.score_basis_requires_source')]);
+        }
+        if ($row['review_status'] === 'verified' && ! $sourced) {
+            throw ValidationException::withMessages(["scores.{$i}.source_id" => __('admin.verified_requires_source')]);
+        }
+    }
+
+    private function deleteScore(CandidateScore $score, User $actor): void
+    {
+        $before = $this->snapshot($score);
+        $score->claims()->delete();
+        $score->delete();
+        $this->recordRevision($score, $before, null, $actor);
     }
 
     /**

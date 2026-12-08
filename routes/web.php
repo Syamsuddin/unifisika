@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Account\ProfileController;
+use App\Http\Controllers\Admin\CandidateController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExperimentController;
 use App\Http\Controllers\Admin\MediaController;
@@ -65,6 +66,10 @@ Route::get('/frontier/{problem:slug}', [AnalysisController::class, 'problem'])->
 // F-12 — publik
 Route::get('/konflik', [AnalysisController::class, 'conflicts'])->name('conflicts');
 
+// F-13 — publik
+Route::get('/kandidat', [AnalysisController::class, 'candidates'])->name('candidates');
+Route::get('/kandidat/{theory:slug}', [AnalysisController::class, 'candidate'])->name('candidates.show');
+
 // F-20 — publik
 Route::post('/bahasa', [LocaleController::class, 'store'])->name('locale.update');
 
@@ -99,7 +104,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/akun/profil', [ProfileController::class, 'update'])->name('profile.update');
 });
 
-// F-05 (+ rute relasi F-02, media F-04, masalah terbuka F-11, sumber + riwayat F-21) — admin (auth + verified + role:admin)
+// F-05 (+ rute relasi F-02, media F-04, masalah terbuka F-11, kandidat F-13, sumber + riwayat F-21) — admin (auth + verified + role:admin)
 Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'show'])->name('index');
 
@@ -138,6 +143,14 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/masalah/{problem}/ubah', [ProblemController::class, 'edit'])->name('masalah.edit');
     Route::put('/masalah/{problem}', [ProblemController::class, 'update'])->name('masalah.update');
     Route::delete('/masalah/{problem}', [ProblemController::class, 'destroy'])->name('masalah.destroy');
+
+    // F-13 — kartu skor kandidat ({theory} = id teori)
+    Route::get('/kandidat', [CandidateController::class, 'index'])->name('kandidat.index');
+    Route::get('/kandidat/buat', [CandidateController::class, 'create'])->name('kandidat.create');
+    Route::post('/kandidat', [CandidateController::class, 'store'])->name('kandidat.store');
+    Route::get('/kandidat/{theory}/ubah', [CandidateController::class, 'edit'])->name('kandidat.edit');
+    Route::put('/kandidat/{theory}', [CandidateController::class, 'update'])->name('kandidat.update');
+    Route::delete('/kandidat/{theory}', [CandidateController::class, 'destroy'])->name('kandidat.destroy');
 
     Route::get('/media', [MediaController::class, 'index'])->name('media.index');
     Route::post('/media', [MediaController::class, 'store'])->name('media.store');

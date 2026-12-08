@@ -91,4 +91,10 @@ class Theory extends Model
     {
         return $this->morphMany(Claim::class, 'subject');
     }
+
+    /** Skor kartu kandidat (F-13); berlaku untuk teori apa pun, kandidat maupun mapan (docs/07). */
+    public function candidateScores(): HasMany
+    {
+        return $this->hasMany(CandidateScore::class);
+    }
 }

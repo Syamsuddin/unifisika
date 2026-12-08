@@ -23,7 +23,8 @@
         "analysis": "Analisis",
         "regimes": "Peta rezim",
         "frontier": "Frontier",
-        "conflicts": "Konflik"
+        "conflicts": "Konflik",
+        "candidates": "Kandidat ToE"
     },
     "locale": {
         "label": "Bahasa",
@@ -281,7 +282,8 @@
             "media": "Media",
             "revisions": "Riwayat",
             "sources": "Sumber",
-            "problems": "Masalah terbuka"
+            "problems": "Masalah terbuka",
+            "candidates": "Kandidat"
         },
         "table": {
             "search": "Cari",
@@ -583,6 +585,38 @@
             "delete_title": "Hapus sumber?",
             "delete_message": "{title} akan dihapus permanen.",
             "delete_blocked": "{title} masih dirujuk {n} klaim dan tidak bisa dihapus sebelum klaim itu diubah."
+        },
+        "candidate": {
+            "list_title": "Kandidat",
+            "new": "Kartu skor baru",
+            "edit_title": "Ubah kartu skor",
+            "back": "← Kembali ke daftar kandidat",
+            "empty": "Belum ada kandidat atau kartu skor.",
+            "name": "Teori",
+            "is_candidate": "Kandidat",
+            "evidence_status": "Status bukti",
+            "scores_count": "Syarat tercatat",
+            "scores_of": "{n} dari {total}",
+            "theory": "Teori",
+            "no_theories": "Semua teori sudah punya kartu skor, atau belum ada teori. Teori dikelola di menu Admin › Teori.",
+            "criteria_none": "Belum ada syarat di basis data. Jalankan seeder syarat (docs/11).",
+            "recorded": "Tercatat",
+            "achievement": "Capaian",
+            "achievement_hint": "Pecahan 0–1: bagian yang dicapai.",
+            "achieved": {
+                "0": "0 — tidak tercapai",
+                "1": "1 — tercapai"
+            },
+            "basis": "Tingkat bukti",
+            "note": "Catatan",
+            "scores": "Skor per syarat",
+            "scores_hint": "Centang syarat yang skornya tercatat. Syarat tanpa centang tidak punya baris dan tampil sebagai tidak diketahui. Bukti independen atau eksperimental wajib bersumber.",
+            "reproduction_hint": "Reproduksi Relativitas Umum dan Model Standar bukan syarat: catat sebagai relasi limit ber-dasar bukti di form teori, tab Relasi.",
+            "not_candidate_hint": "Teori ini bukan kandidat; skornya dipakai sebagai pembanding.",
+            "edit_theory": "Ubah teori",
+            "delete": "Kosongkan",
+            "delete_title": "Kosongkan kartu skor?",
+            "delete_message": "Semua {n} skor “{name}” dihapus; teorinya tetap ada. Isinya tetap tercatat di riwayat."
         }
     },
     "variable": {
@@ -720,6 +754,37 @@
         "relation_status": "Relasi: {status}",
         "variables": "Variabel non-umum bersama",
         "variables_empty": "Kedua teori belum tercatat memakai variabel non-umum yang sama."
+    },
+    "candidate": {
+        "title": "Kandidat ToE",
+        "intro": "Kartu skor kandidat Theory of Everything pada syarat yang sama. Sistem tidak menilai kandidat; setiap sel adalah capaian yang dicatat beserta tingkat buktinya. Sel kosong berarti tidak diketahui.",
+        "count": "{candidates} kandidat × {criteria} syarat; {recorded} sel tercatat",
+        "empty": "Belum ada kandidat.",
+        "criteria_empty": "Belum ada syarat tercatat.",
+        "legend": "Tingkat bukti, dari terkuat: eksperimental, independen, klaim penulis. Nama tingkat selalu tertulis di setiap sel; warnanya mengikuti tingkat itu.",
+        "layer": {
+            "2": "Lapis 2 — masalah yang harus dijawab",
+            "3": "Lapis 3 — syarat yang diperdebatkan"
+        },
+        "criterion": "Syarat",
+        "unknown": "tidak diketahui",
+        "achievement": "Capaian {value}",
+        "detail_link": "Detail skor",
+        "open_card": "Buka kartu teori",
+        "graph_error": "Graf gagal dimuat, jadi kartu teori belum bisa dibuka.",
+        "not_candidate": "Bukan kandidat",
+        "candidate_badge": "Kandidat",
+        "detail": {
+            "back": "← Kembali ke kandidat ToE",
+            "scores": "Skor per syarat",
+            "note": "Catatan",
+            "source": "Sumber",
+            "source_none": "Tanpa sumber",
+            "reproductions": "Reproduksi teori mapan",
+            "reproductions_hint": "Relasi limit: teori mapan yang muncul sebagai limit teori ini, beserta dasar buktinya.",
+            "reproductions_empty": "Belum ada reproduksi teori mapan tercatat.",
+            "scores_empty": "Belum ada skor tercatat untuk teori ini."
+        }
     },
     "regime": {
         "title": "Peta rezim",

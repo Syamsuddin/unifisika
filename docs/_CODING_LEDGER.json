@@ -7,7 +7,7 @@
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint · npm run lint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter=RegimeGapTest",
+    "test_satu": "php artisan test --filter=CandidateScoreTest",
     "test_one": "php artisan test --filter=<NamaTes>"
   },
   "sesi": [
@@ -129,14 +129,21 @@
       "step": 6,
       "detik": 1130,
       "tok_est": 75456
+    },
+    {
+      "mulai": "2026-12-08T23:49:46+08:00",
+      "selesai": null,
+      "step": 7,
+      "detik": 1054,
+      "tok_est": 99690
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "8cda4365fd2dcada",
+    "sidik": "ed11db4386a7ab5d",
     "dokumen": 27,
-    "disegel": "2026-12-08T23:21:34+08:00",
+    "disegel": "2026-12-08T23:49:46+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -212,9 +219,14 @@
         "dari": "500d47a0c2f7ed3a",
         "ke": "8cda4365fd2dcada",
         "pada": "2026-12-08T23:21:34+08:00"
+      },
+      {
+        "dari": "8cda4365fd2dcada",
+        "ke": "ed11db4386a7ab5d",
+        "pada": "2026-12-08T23:49:46+08:00"
       }
     ],
-    "sidik_sebelumnya": "500d47a0c2f7ed3a"
+    "sidik_sebelumnya": "8cda4365fd2dcada"
   },
   "riwayat_fitur": [
     {
@@ -2690,13 +2702,181 @@
         "Grafik mode terang belum dilihat di Chrome"
       ],
       "selesai": "2026-12-08T23:43:37+08:00"
+    },
+    {
+      "fitur": "F-13 kartu skor kandidat",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-08T23:52:19+08:00",
+      "rencana": [
+        "database/migrations/2026_12_08_100001_create_candidate_score_tables.php",
+        "database/seeders/CriterionSeeder.php",
+        "database/seeders/DatabaseSeeder.php",
+        "app/Models/Criterion.php",
+        "app/Models/CandidateScore.php",
+        "app/Models/Theory.php",
+        "app/Providers/AppServiceProvider.php",
+        "app/Services/ReviewService.php",
+        "app/Services/AnalysisService.php",
+        "app/Http/Requests/CandidateScoreRequest.php",
+        "app/Http/Controllers/Admin/CandidateController.php",
+        "app/Http/Controllers/AnalysisController.php",
+        "routes/web.php",
+        "resources/js/Pages/Analysis/Candidates.vue",
+        "resources/js/Pages/Analysis/Candidate.vue",
+        "resources/js/Pages/Admin/Candidates.vue",
+        "resources/js/Pages/Admin/CandidateForm.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "lang/id/admin.php",
+        "lang/en/admin.php",
+        "tests/Feature/CandidateScoreTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-13.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Skema/migrasi",
+          "mulai": "2026-12-08T23:52:19+08:00",
+          "selesai": "2026-12-08T23:53:01+08:00",
+          "detik": 42,
+          "tok_est": 13468,
+          "muat": [
+            "docs/07_DATA_MODEL.md",
+            "docs/06_BUSINESS_PROCESS.md",
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/08_ARCHITECTURE.md",
+            "database/migrations/2026_12_08_100001_create_candidate_score_tables.php",
+            "database/seeders/CriterionSeeder.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Model/akses data",
+          "mulai": "2026-12-08T23:53:01+08:00",
+          "selesai": "2026-12-08T23:53:30+08:00",
+          "detik": 29,
+          "tok_est": 2780,
+          "muat": [
+            "app/Models/Criterion.php",
+            "app/Models/CandidateScore.php",
+            "app/Models/OpenProblem.php",
+            "app/Models/Theory.php",
+            "app/Providers/AppServiceProvider.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Service/logika domain",
+          "mulai": "2026-12-08T23:53:30+08:00",
+          "selesai": "2026-12-08T23:54:44+08:00",
+          "detik": 74,
+          "tok_est": 23118,
+          "muat": [
+            "app/Services/ReviewService.php",
+            "app/Services/AnalysisService.php",
+            "app/Services/GraphService.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Endpoint/controller/rute",
+          "mulai": "2026-12-08T23:54:44+08:00",
+          "selesai": "2026-12-08T23:55:37+08:00",
+          "detik": 54,
+          "tok_est": 9680,
+          "muat": [
+            "app/Http/Requests/CandidateScoreRequest.php",
+            "app/Http/Controllers/Admin/CandidateController.php",
+            "app/Http/Controllers/AnalysisController.php",
+            "routes/web.php",
+            "lang/id/admin.php",
+            "lang/en/admin.php",
+            "app/Http/Controllers/Admin/ProblemController.php",
+            "app/Http/Requests/TheoryStoreRequest.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-08T23:55:37+08:00",
+          "selesai": "2026-12-08T23:59:44+08:00",
+          "detik": 247,
+          "tok_est": 24502,
+          "muat": [
+            "resources/js/Pages/Analysis/Candidates.vue",
+            "resources/js/Pages/Analysis/Candidate.vue",
+            "resources/js/Pages/Admin/Candidates.vue",
+            "resources/js/Pages/Admin/CandidateForm.vue",
+            "resources/js/Pages/Admin/ProblemForm.vue",
+            "resources/js/Pages/Admin/Problems.vue",
+            "resources/js/Pages/Analysis/Conflicts.vue",
+            "resources/js/Components/AppShell.vue",
+            "docs/26_UI_CONVENTIONS.md"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Tes",
+          "mulai": "2026-12-08T23:59:44+08:00",
+          "selesai": "2026-12-09T00:04:31+08:00",
+          "detik": 288,
+          "tok_est": 10615,
+          "muat": [
+            "tests/Feature/CandidateScoreTest.php",
+            "tests/Feature/ProblemTest.php"
+          ]
+        },
+        {
+          "no": 7,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-09T00:12:22+08:00",
+          "selesai": "2026-12-09T00:17:42+08:00",
+          "detik": 320,
+          "tok_est": 15527,
+          "muat": [
+            "docs/_archive/23-F-13.md",
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_MANIFEST.json"
+          ]
+        }
+      ],
+      "detik": 1054,
+      "tok_est": 99690,
+      "warn_dilewati": [
+        "S1: kriteria F-13 dibuktikan CandidateScoreTest 40 tes + peramban Kitesurf, lalu diarsipkan",
+        "S6: periksa manual — controller tipis, logika di AnalysisService/ReviewService, tulis skor lewat ReviewService (klaim+revisi per baris), FormRequest authorize admin, aturan #1 #2 #8 ditegakkan di Request dan Service",
+        "S8: AppShell hanya navigasi; daftar admin memakai DataTable (state milik komponen); /kandidat datanya props Inertia (preseden F-06/F-08/F-12); detail punya kosong + gagal graf + aria-busy"
+      ],
+      "asumsi": [
+        "/admin/kandidat/{id} = id teori; simpan menyinkronkan kartu, hapus mengosongkan kartu (teori tetap)",
+        "Klaim + status tinjauan per baris skor, sumber klaim = sumber baris",
+        "Nama en syarat kosong sampai dikurasi (preseden BranchSeeder)",
+        "criteria.open_problem_id tidak diisi seed: docs/07 tak menyebut pasangannya",
+        "/kandidat/{slug} menerima teori aktif apa pun, bukan hanya kandidat"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-13 diarsipkan)",
+        "docs/_archive/23-F-13.md",
+        "docs/_MANIFEST.json (updated_at)"
+      ],
+      "ditunda": [
+        "candidate_score belum bisa dikembalikan dari Riwayat (REVERTIBLE tak diubah; komentar ClaimTest baris 283 'belum punya jalur tulis admin' kini usang)",
+        "ToeIndexService::completeness criteria_recorded masih null — butuh profil F-22",
+        "Kartu skor di beranda head to head tetap 'belum tersedia' sampai F-22"
+      ],
+      "selesai": "2026-12-09T00:17:42+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 14665,
-    "tok_est": 1023692,
+    "detik": 15719,
+    "tok_est": 1123382,
     "tok_terukur": 0,
-    "step": 96,
-    "fitur": 19
+    "step": 103,
+    "fitur": 20
   }
 }
