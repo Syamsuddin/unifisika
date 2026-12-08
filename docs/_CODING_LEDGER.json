@@ -101,6 +101,13 @@
       "step": 4,
       "detik": 617,
       "tok_est": 31480
+    },
+    {
+      "mulai": "2026-12-08T22:07:48+08:00",
+      "selesai": null,
+      "step": 2,
+      "detik": 628,
+      "tok_est": 22005
     }
   ],
   "step_berjalan": null,
@@ -108,7 +115,7 @@
     "sidik_awal": "ec6503009d8b5c48",
     "sidik": "111edb4557985a73",
     "dokumen": 27,
-    "disegel": "2026-12-06T21:04:33+08:00",
+    "disegel": "2026-12-08T22:07:48+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -170,8 +177,7 @@
         "ke": "111edb4557985a73",
         "pada": "2026-12-06T21:04:33+08:00"
       }
-    ],
-    "sidik_sebelumnya": "7386cd2e92aa99c3"
+    ]
   },
   "riwayat_fitur": [
     {
@@ -2139,90 +2145,155 @@
         "docs/_MANIFEST.json (updated_at)"
       ],
       "selesai": "2026-12-06T21:03:06+08:00"
+    },
+    {
+      "fitur": "F-09 pohon penyatuan",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-06T21:06:03+08:00",
+      "rencana": [
+        "routes/web.php",
+        "app/Http/Controllers/ViewController.php",
+        "resources/js/views/tree.js",
+        "resources/js/Components/TreeView.vue",
+        "resources/js/Pages/Explore/UnificationTree.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/GraphTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-09.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Rute + controller (step 1-3 dilewati: tanpa skema/model/service baru — proyeksi di klien, docs/06 P1)",
+          "mulai": "2026-12-06T21:06:04+08:00",
+          "selesai": "2026-12-06T21:06:09+08:00",
+          "detik": 5,
+          "tok_est": 2791,
+          "muat": [
+            "routes/web.php",
+            "app/Http/Controllers/ViewController.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "UI: views/tree.js + TreeView + halaman + menu + i18n",
+          "mulai": "2026-12-06T21:06:24+08:00",
+          "selesai": "2026-12-06T21:07:45+08:00",
+          "detik": 82,
+          "tok_est": 24304,
+          "muat": [
+            "resources/js/views/tree.js",
+            "resources/js/Components/TreeView.vue",
+            "resources/js/Pages/Explore/UnificationTree.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "resources/js/Pages/Explore/Timeline.vue",
+            "resources/js/Components/Timeline.vue"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Tes GraphTest F-09",
+          "mulai": "2026-12-06T21:07:45+08:00",
+          "selesai": "2026-12-06T21:11:44+08:00",
+          "detik": 239,
+          "tok_est": 3820,
+          "muat": [
+            "tests/Feature/GraphTest.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-06T21:11:44+08:00",
+          "selesai": "2026-12-06T21:16:35+08:00",
+          "detik": 291,
+          "tok_est": 565,
+          "muat": [
+            "docs/22_CHANGE_POLICY.md"
+          ]
+        }
+      ],
+      "detik": 617,
+      "tok_est": 31480,
+      "selesai": "2026-12-08T22:08:05+08:00"
+    },
+    {
+      "fitur": "F-09",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-08T22:08:05+08:00",
+      "rencana": [
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-09.md",
+        "docs/03_ROADMAP.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json",
+        "resources/js/Components/TreeView.vue",
+        "resources/js/Pages/Explore/UnificationTree.vue",
+        "resources/js/views/tree.js"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Verifikasi peramban",
+          "mulai": "2026-12-08T22:08:06+08:00",
+          "selesai": "2026-12-08T22:13:27+08:00",
+          "detik": 322,
+          "tok_est": 6255,
+          "muat": [
+            "resources/js/views/tree.js",
+            "resources/js/Pages/Explore/UnificationTree.vue",
+            "tests/Feature/GraphTest.php",
+            "docs/_archive/23-F-08.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-08T22:13:28+08:00",
+          "selesai": "2026-12-08T22:18:34+08:00",
+          "detik": 306,
+          "tok_est": 15750,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-09.md",
+            "docs/_MANIFEST.json"
+          ]
+        }
+      ],
+      "detik": 628,
+      "tok_est": 22005,
+      "deviasi": [
+        "Verifikasi peramban kriteria 1 memakai salinan DB sekali pakai (unifisika_uji_f09, 8 teori placeholder 'Uji …', 6 tepi unifies) karena seed resmi tanpa relasi unifies; DB dihapus setelah uji"
+      ],
+      "warn_dilewati": [
+        "S1: blok F-09 sudah diarsipkan ke docs/_archive/23-F-09.md sebelum gerbang",
+        "S4/S7/S8: gerbang hanya melihat working tree, sedangkan kode F-09 sudah di commit ac56519; S4/S5 dicek manual atas 9 berkas kode commit itu (nihil), empat state UnificationTree hadir",
+        "S6: diperiksa manual — views/tree.js, Pages/Explore, Components/TreeView sesuai docs/12; rute publik; tak ada otorisasi dilonggarkan"
+      ],
+      "asumsi": [
+        "Arah unifies from→to: to induk, from anak (docs/07 tak menyebut arah pohon)",
+        "Siklus ditandai dan tidak diturunkan; komponen penuh-siklus dimulai dari nama terkecil"
+      ],
+      "ditunda": [
+        "Kartu teori (<dialog> showModal) di luar viewport Kitesurf — PERLU CEK DI CHROME, komponen dari F-01"
+      ],
+      "selesai": "2026-12-08T22:18:34+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 11397,
-    "tok_est": 778402,
+    "detik": 12025,
+    "tok_est": 800407,
     "tok_terukur": 0,
-    "step": 79,
-    "fitur": 14
-  },
-  "fitur_aktif": {
-    "fitur": "F-09 pohon penyatuan",
-    "rute": "Fitur baru (vertical slice)",
-    "mulai": "2026-12-06T21:06:03+08:00",
-    "rencana": [
-      "routes/web.php",
-      "app/Http/Controllers/ViewController.php",
-      "resources/js/views/tree.js",
-      "resources/js/Components/TreeView.vue",
-      "resources/js/Pages/Explore/UnificationTree.vue",
-      "resources/js/Components/AppShell.vue",
-      "resources/js/i18n/id.json",
-      "resources/js/i18n/en.json",
-      "tests/Feature/GraphTest.php",
-      "docs/23_ACCEPTANCE_CRITERIA.md",
-      "docs/_archive/23-F-09.md",
-      "docs/_MANIFEST.json",
-      "docs/_CODING_LEDGER.json"
-    ],
-    "total_step": 0,
-    "step": [
-      {
-        "no": 1,
-        "nama": "Rute + controller (step 1-3 dilewati: tanpa skema/model/service baru — proyeksi di klien, docs/06 P1)",
-        "mulai": "2026-12-06T21:06:04+08:00",
-        "selesai": "2026-12-06T21:06:09+08:00",
-        "detik": 5,
-        "tok_est": 2791,
-        "muat": [
-          "routes/web.php",
-          "app/Http/Controllers/ViewController.php"
-        ]
-      },
-      {
-        "no": 2,
-        "nama": "UI: views/tree.js + TreeView + halaman + menu + i18n",
-        "mulai": "2026-12-06T21:06:24+08:00",
-        "selesai": "2026-12-06T21:07:45+08:00",
-        "detik": 82,
-        "tok_est": 24304,
-        "muat": [
-          "resources/js/views/tree.js",
-          "resources/js/Components/TreeView.vue",
-          "resources/js/Pages/Explore/UnificationTree.vue",
-          "resources/js/Components/AppShell.vue",
-          "resources/js/i18n/id.json",
-          "resources/js/i18n/en.json",
-          "resources/js/Pages/Explore/Timeline.vue",
-          "resources/js/Components/Timeline.vue"
-        ]
-      },
-      {
-        "no": 3,
-        "nama": "Tes GraphTest F-09",
-        "mulai": "2026-12-06T21:07:45+08:00",
-        "selesai": "2026-12-06T21:11:44+08:00",
-        "detik": 239,
-        "tok_est": 3820,
-        "muat": [
-          "tests/Feature/GraphTest.php"
-        ]
-      },
-      {
-        "no": 4,
-        "nama": "Gerbang fitur",
-        "mulai": "2026-12-06T21:11:44+08:00",
-        "selesai": "2026-12-06T21:16:35+08:00",
-        "detik": 291,
-        "tok_est": 565,
-        "muat": [
-          "docs/22_CHANGE_POLICY.md"
-        ]
-      }
-    ],
-    "detik": 617,
-    "tok_est": 31480
+    "step": 81,
+    "fitur": 16
   }
 }

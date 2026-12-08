@@ -12,12 +12,7 @@ Semua fitur fase 1 sudah diterima dan diarsipkan (`docs/_archive/23-F-*.md`).
 
 ## Fase 2
 
-F-06, F-07, dan F-08 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
-
-### F-09 — Pohon penyatuan
-- [ ] Pohon dibangun dari relasi `unifies`; cabang tanpa induk bersama tampil terpisah
-- [ ] Kosong → pesan "Belum ada relasi penyatuan"
-- Verifikasi: manual di peramban (terang, gelap, 768 px) + `php artisan test --filter=GraphTest`
+Semua fitur fase 2 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
 
 ## Fase 3
 
