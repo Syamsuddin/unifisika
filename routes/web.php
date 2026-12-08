@@ -55,6 +55,9 @@ Route::get('/variabel/{variable:slug}', [PublicVariableController::class, 'show'
 // F-08 — publik
 Route::get('/konstanta', [ViewController::class, 'constantCube'])->name('constants');
 
+// F-10 — publik
+Route::get('/rezim', [AnalysisController::class, 'regimes'])->name('regimes');
+
 // F-11 — publik
 Route::get('/frontier', [AnalysisController::class, 'frontier'])->name('frontier');
 Route::get('/frontier/{problem:slug}', [AnalysisController::class, 'problem'])->name('frontier.show');

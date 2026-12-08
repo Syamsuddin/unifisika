@@ -21,6 +21,7 @@
         "cube": "Kubus konstanta",
         "tree": "Pohon penyatuan",
         "analysis": "Analisis",
+        "regimes": "Peta rezim",
         "frontier": "Frontier",
         "conflicts": "Konflik"
     },
@@ -719,5 +720,25 @@
         "relation_status": "Relasi: {status}",
         "variables": "Variabel non-umum bersama",
         "variables_empty": "Kedua teori belum tercatat memakai variabel non-umum yang sama."
+    },
+    "regime": {
+        "title": "Peta rezim",
+        "intro": "Wilayah berlaku teori mapan dan teori yang sebagian teruji, ditumpuk pada satu sumbu berskala logaritmik. Selang yang belum tercakup wilayah teruji ditandai sebagai gap. Pilih nama teori untuk membuka kartunya.",
+        "axes": "Sumbu",
+        "scale": "Skala log₁₀ · {axis}",
+        "summary": "{theories} teori dengan {regimes} wilayah berlaku; {gaps} selang tanpa cakupan teruji.",
+        "empty": "Belum ada wilayah berlaku tercatat pada sumbu ini.",
+        "error": "Peta rezim gagal dimuat.",
+        "graph_error": "Graf gagal dimuat, jadi kartu teori belum bisa dibuka.",
+        "legend": "Keterangan",
+        "tested": "Teruji",
+        "extrapolated": "Ekstrapolasi",
+        "fuzzy": "Batas kabur",
+        "sharp": "Batas tegas",
+        "gap": "Gap",
+        "gap_title": "Selang tanpa cakupan teruji",
+        "gaps_empty": "Seluruh rentang sumbu ini tercakup wilayah teruji.",
+        "bands_title": "Wilayah berlaku per teori",
+        "range_text": "10^{min} sampai 10^{max}"
     }
 }

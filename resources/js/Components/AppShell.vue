@@ -99,6 +99,9 @@ function logout() {
                     <summary class="topbar__link menu__toggle">{{ t('nav.analysis') }}</summary>
                     <ul class="menu__list">
                         <li>
+                            <Link href="/rezim" class="topbar__link menu__item">{{ t('nav.regimes') }}</Link>
+                        </li>
+                        <li>
                             <Link href="/frontier" class="topbar__link menu__item">{{ t('nav.frontier') }}</Link>
                         </li>
                         <li>

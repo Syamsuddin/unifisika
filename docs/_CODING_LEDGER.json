@@ -7,7 +7,7 @@
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint · npm run lint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter=ConflictTest",
+    "test_satu": "php artisan test --filter=RegimeGapTest",
     "test_one": "php artisan test --filter=<NamaTes>"
   },
   "sesi": [
@@ -122,14 +122,25 @@
       "step": 5,
       "detik": 1103,
       "tok_est": 78181
+    },
+    {
+      "mulai": "2026-12-08T23:21:34+08:00",
+      "selesai": null,
+      "step": 5,
+      "detik": 770,
+      "tok_est": 69264
     }
   ],
-  "step_berjalan": null,
+  "step_berjalan": {
+    "no": 6,
+    "nama": "Gerbang fitur",
+    "mulai": "2026-12-08T23:37:37+08:00"
+  },
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "500d47a0c2f7ed3a",
+    "sidik": "8cda4365fd2dcada",
     "dokumen": 27,
-    "disegel": "2026-12-08T22:57:27+08:00",
+    "disegel": "2026-12-08T23:21:34+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -200,9 +211,14 @@
         "dari": "9a755954dee8643f",
         "ke": "500d47a0c2f7ed3a",
         "pada": "2026-12-08T22:57:27+08:00"
+      },
+      {
+        "dari": "500d47a0c2f7ed3a",
+        "ke": "8cda4365fd2dcada",
+        "pada": "2026-12-08T23:21:34+08:00"
       }
     ],
-    "sidik_sebelumnya": "9a755954dee8643f"
+    "sidik_sebelumnya": "500d47a0c2f7ed3a"
   },
   "riwayat_fitur": [
     {
@@ -2548,10 +2564,105 @@
     }
   ],
   "akumulasi": {
-    "detik": 13535,
-    "tok_est": 948236,
+    "detik": 14305,
+    "tok_est": 1017500,
     "tok_terukur": 0,
-    "step": 90,
+    "step": 95,
     "fitur": 18
+  },
+  "fitur_aktif": {
+    "fitur": "F-10",
+    "rute": "Fitur baru (vertical slice)",
+    "mulai": "2026-12-08T23:24:50+08:00",
+    "rencana": [
+      "app/Services/AnalysisService.php",
+      "app/Http/Controllers/AnalysisController.php",
+      "routes/web.php",
+      "resources/js/Pages/Analysis/Regimes.vue",
+      "resources/js/Components/RegimeChart.vue",
+      "resources/js/Components/AppShell.vue",
+      "resources/js/i18n/id.json",
+      "resources/js/i18n/en.json",
+      "tests/Feature/RegimeGapTest.php",
+      "docs/26_UI_CONVENTIONS.md",
+      "docs/23_ACCEPTANCE_CRITERIA.md",
+      "docs/_archive/23-F-10.md",
+      "docs/_MANIFEST.json",
+      "docs/03_ROADMAP.md"
+    ],
+    "total_step": 0,
+    "step": [
+      {
+        "no": 1,
+        "nama": "Service layer",
+        "mulai": "2026-12-08T23:24:51+08:00",
+        "selesai": "2026-12-08T23:25:34+08:00",
+        "detik": 44,
+        "tok_est": 19596,
+        "muat": [
+          "app/Services/AnalysisService.php",
+          "app/Services/GraphService.php",
+          "docs/06_BUSINESS_PROCESS.md",
+          "docs/07_DATA_MODEL.md",
+          "docs/23_ACCEPTANCE_CRITERIA.md"
+        ]
+      },
+      {
+        "no": 2,
+        "nama": "Controller + rute",
+        "mulai": "2026-12-08T23:25:34+08:00",
+        "selesai": "2026-12-08T23:25:42+08:00",
+        "detik": 8,
+        "tok_est": 7697,
+        "muat": [
+          "app/Http/Controllers/AnalysisController.php",
+          "routes/web.php",
+          "docs/08_ARCHITECTURE.md"
+        ]
+      },
+      {
+        "no": 3,
+        "nama": "UI + empat state",
+        "mulai": "2026-12-08T23:25:42+08:00",
+        "selesai": "2026-12-08T23:28:41+08:00",
+        "detik": 180,
+        "tok_est": 35180,
+        "muat": [
+          "resources/js/Components/RegimeChart.vue",
+          "resources/js/Pages/Analysis/Regimes.vue",
+          "resources/js/Components/AppShell.vue",
+          "resources/js/i18n/id.json",
+          "resources/js/i18n/en.json",
+          "docs/26_UI_CONVENTIONS.md",
+          "resources/js/Pages/Variables/ConstantCube.vue",
+          "resources/js/Pages/Analysis/Conflicts.vue"
+        ]
+      },
+      {
+        "no": 4,
+        "nama": "Tes",
+        "mulai": "2026-12-08T23:28:41+08:00",
+        "selesai": "2026-12-08T23:31:52+08:00",
+        "detik": 192,
+        "tok_est": 4263,
+        "muat": [
+          "tests/Feature/RegimeGapTest.php",
+          "tests/Feature/ConflictTest.php"
+        ]
+      },
+      {
+        "no": 5,
+        "nama": "Verifikasi peramban",
+        "mulai": "2026-12-08T23:31:52+08:00",
+        "selesai": "2026-12-08T23:37:37+08:00",
+        "detik": 346,
+        "tok_est": 2528,
+        "muat": [
+          "resources/js/Components/RegimeChart.vue"
+        ]
+      }
+    ],
+    "detik": 770,
+    "tok_est": 69264
   }
 }

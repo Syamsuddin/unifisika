@@ -16,12 +16,7 @@ Semua fitur fase 2 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
 
 ## Fase 3
 
-F-11 dan F-12 sudah diterima dan diarsipkan (`docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`).
-
-### F-10 — Peta rezim
-- [ ] Pita per teori pada sumbu terpilih; `tested=false` digambar berbeda; `fuzzy` digambar kabur
-- [ ] Selang tanpa cakupan teruji ditandai sebagai gap
-- Verifikasi: `php artisan test --filter=RegimeGapTest`
+F-10, F-11, dan F-12 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`).
 
 ### F-13 — Kartu skor kandidat
 - [ ] Tabel kandidat × syarat S01–S13 dikelompokkan per lapis; sel tanpa baris = tidak diketahui

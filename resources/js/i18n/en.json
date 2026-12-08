@@ -21,6 +21,7 @@
         "cube": "Constants cube",
         "tree": "Unification tree",
         "analysis": "Analysis",
+        "regimes": "Regime map",
         "frontier": "Frontier",
         "conflicts": "Conflicts"
     },
@@ -719,5 +720,25 @@
         "relation_status": "Relation: {status}",
         "variables": "Shared non-generic variables",
         "variables_empty": "The two theories are not yet recorded as using the same non-generic variable."
+    },
+    "regime": {
+        "title": "Regime map",
+        "intro": "Domains of validity of established and partly tested theories, stacked on one logarithmic axis. Intervals not covered by any tested domain are marked as gaps. Select a theory name to open its card.",
+        "axes": "Axis",
+        "scale": "log₁₀ scale · {axis}",
+        "summary": "{theories} theories with {regimes} domains of validity; {gaps} intervals without tested coverage.",
+        "empty": "No domain of validity recorded on this axis yet.",
+        "error": "The regime map failed to load.",
+        "graph_error": "The graph failed to load, so theory cards cannot be opened yet.",
+        "legend": "Legend",
+        "tested": "Tested",
+        "extrapolated": "Extrapolation",
+        "fuzzy": "Fuzzy boundary",
+        "sharp": "Sharp boundary",
+        "gap": "Gap",
+        "gap_title": "Intervals without tested coverage",
+        "gaps_empty": "The whole range of this axis is covered by tested domains.",
+        "bands_title": "Domains of validity by theory",
+        "range_text": "10^{min} to 10^{max}"
     }
 }

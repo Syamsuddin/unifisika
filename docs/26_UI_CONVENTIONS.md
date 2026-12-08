@@ -66,6 +66,9 @@ Pemetaan makna → token:
 | Tepi conflicts_with | putus 8-3 `--danger` |
 | Tepi problem involves, addresses | putus 3-3 `--cat-problem` (keputusan pemilik 2026-12-05) |
 | Tepi enabled_by | putus 3-3 `--cat-experiment` (keputusan pemilik 2026-12-05) |
+| Pita rezim teruji / ekstrapolasi (F-10) | isi penuh warna kategori teori / garis tepi putus 6-4 warna kategori tanpa isi (keputusan pemilik 2026-12-08) |
+| Batas rezim kabur / tegas (F-10) | ujung pita bergaris titik 1-4 `--ink` / garis penuh `--ink` (keputusan pemilik 2026-12-08) |
+| Gap peta rezim (F-10) | latar `--grid` berlabel "Gap" |
 
 Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, tepi disertai pola garis.
 

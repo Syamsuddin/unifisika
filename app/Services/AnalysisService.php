@@ -2,17 +2,22 @@
 
 namespace App\Services;
 
+use App\Models\Regime;
 use Illuminate\Support\Collection;
 
 /**
  * Alat analisis deterministik (docs/06 P3). Semua dihitung dari graf ber-cache GraphService
  * (docs/08: "Head to head dan konflik dihitung dari data graf, tanpa tabel aspek tersendiri"),
- * sehingga tidak ada fakta ganda dan tidak ada teks aspek di kode.
+ * sehingga tidak ada fakta ganda dan tidak ada teks aspek di kode. Peta rezim (F-10) membaca tabel
+ * `regimes` (tidak ada di graf, docs/08) dan memakai simpul graf untuk teorinya.
  */
 class AnalysisService
 {
     /** Dua pilar yang dibandingkan; `shared` adalah lajur titik temu (docs/04). */
     public const PILLARS = ['gr', 'qm'];
+
+    /** Teori yang wilayah berlakunya ditumpuk di peta rezim (docs/06 P3 F-10). */
+    public const REGIME_EVIDENCE = ['established', 'partial'];
 
     /** Sumbu kubus konstanta (docs/23 F-08): kunci sumbu → slug variabel yang dihitung. */
     public const CUBE_AXES = ['c' => ['c'], 'G' => ['G'], 'hbar' => ['hbar', 'h']];
@@ -170,6 +175,47 @@ class AnalysisService
             })->values()->all();
     }
 
+    /**
+     * Peta rezim (F-10, docs/06 P3): rezim teori `established`/`partial` pada satu sumbu, ditumpuk per
+     * teori. Domain = rentang gabungan semua rezim yang tampil; gap = bagian domain yang tidak dicakup
+     * rezim `tested` mana pun (rezim ekstrapolasi tidak menutup gap). Batas berupa log10 (docs/07).
+     *
+     * @return array{axis: string, axes: list<string>, domain: ?array{min: float, max: float}, bands: list<array>, gaps: list<array{min: float, max: float}>}
+     */
+    public function regimes(?string $axis = null, ?string $locale = null): array
+    {
+        $axis = in_array($axis, Regime::AXES, true) ? $axis : Regime::AXES[0];
+        $locale ??= app()->getLocale();
+        $theories = collect($this->graph->graph($locale)['nodes'])
+            ->where('kind', 'theory')
+            ->whereIn('evidence_status', self::REGIME_EVIDENCE)
+            ->keyBy('slug');
+
+        $rows = Regime::query()->where('axis', $axis)->with('theory:id,slug')
+            ->orderBy('min_exp')->orderBy('id')->get()
+            ->filter(fn (Regime $r) => $r->theory !== null && $theories->has($r->theory->slug));
+
+        $bands = $rows->groupBy(fn (Regime $r) => $r->theory->slug)
+            ->map(fn (Collection $group, string $slug) => [
+                'theory' => $this->theoryRef($theories->get($slug)),
+                'regimes' => $group->map(fn (Regime $r) => $this->regimeRow($r, $locale))->values()->all(),
+            ])
+            ->sortBy([
+                fn (array $a, array $b) => $a['regimes'][0]['min_exp'] <=> $b['regimes'][0]['min_exp'],
+                fn (array $a, array $b) => strcmp($a['theory']['name'] ?? '', $b['theory']['name'] ?? ''),
+            ])->values()->all();
+
+        $domain = $rows->isEmpty() ? null : ['min' => (float) $rows->min('min_exp'), 'max' => (float) $rows->max('max_exp')];
+
+        return [
+            'axis' => $axis,
+            'axes' => Regime::AXES,
+            'domain' => $domain,
+            'bands' => $bands,
+            'gaps' => $domain === null ? [] : $this->regimeGaps($domain, $rows->where('tested', true)),
+        ];
+    }
+
     /** Variabel dengan pemakai di kedua pilar; variabel non-umum lebih dulu, urutan graf dipertahankan. */
     private function variableAspects(array $graph, Collection $theories): array
     {
@@ -293,6 +339,45 @@ class AnalysisService
         }
 
         return $sides;
+    }
+
+    private function regimeRow(Regime $r, string $locale): array
+    {
+        $note = $r->note === null ? null : $r->translation('note', $locale);
+
+        return [
+            'id' => $r->id,
+            'min_exp' => (float) $r->min_exp,
+            'max_exp' => (float) $r->max_exp,
+            'tested' => (bool) $r->tested,
+            'fuzzy' => (bool) $r->fuzzy,
+            'note' => $note['text'] ?? null,
+            'untranslated' => ($note['fallback'] ?? false) ? ['note'] : [],
+        ];
+    }
+
+    /**
+     * Selang domain tanpa cakupan teruji: gabungkan selang `tested` yang bertumpuk atau bersentuhan,
+     * lalu ambil celahnya, termasuk di kedua ujung domain. Selang selebar nol tidak dihitung gap.
+     *
+     * @param  array{min: float, max: float}  $domain
+     * @return list<array{min: float, max: float}>
+     */
+    private function regimeGaps(array $domain, Collection $tested): array
+    {
+        $gaps = [];
+        $cursor = $domain['min'];
+        foreach ($tested->sortBy('min_exp') as $r) {
+            if ($r->min_exp > $cursor) {
+                $gaps[] = ['min' => $cursor, 'max' => (float) $r->min_exp];
+            }
+            $cursor = max($cursor, (float) $r->max_exp);
+        }
+        if ($domain['max'] > $cursor) {
+            $gaps[] = ['min' => $cursor, 'max' => $domain['max']];
+        }
+
+        return $gaps;
     }
 
     private function theoryRef(array $theory): array
