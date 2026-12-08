@@ -20,6 +20,7 @@ const adminMenu = [
     { href: '/admin/tokoh', key: 'people' },
     { href: '/admin/variabel', key: 'variables' },
     { href: '/admin/eksperimen', key: 'experiments' },
+    { href: '/admin/masalah', key: 'problems' },
     { href: '/admin/sumber', key: 'sources' },
     { href: '/admin/media', key: 'media' },
     { href: '/admin/pengguna', key: 'users' },
@@ -91,6 +92,14 @@ function logout() {
                         </li>
                         <li>
                             <Link href="/konstanta" class="topbar__link menu__item">{{ t('nav.cube') }}</Link>
+                        </li>
+                    </ul>
+                </details>
+                <details class="menu">
+                    <summary class="topbar__link menu__toggle">{{ t('nav.analysis') }}</summary>
+                    <ul class="menu__list">
+                        <li>
+                            <Link href="/frontier" class="topbar__link menu__item">{{ t('nav.frontier') }}</Link>
                         </li>
                     </ul>
                 </details>

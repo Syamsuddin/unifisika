@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Claim;
 use App\Models\Experiment;
 use App\Models\Media;
+use App\Models\OpenProblem;
 use App\Models\Person;
 use App\Models\Relation;
 use App\Models\Revision;
@@ -46,8 +47,10 @@ class ReviewService
         'slug', 'name', 'summary', 'result', 'precision', 'year_label', 'year_sort', 'pillar', 'map_col', 'map_row',
     ];
 
+    public const PROBLEM_FIELDS = ['slug', 'name', 'description', 'severity', 'status', 'map_col', 'map_row'];
+
     /** Subjek revisi yang bisa dikembalikan: entitas yang ditulis lewat Service ini (docs/23 F-21 butir 3). */
-    public const REVERTIBLE = ['theory', 'relation', 'person', 'variable', 'experiment'];
+    public const REVERTIBLE = ['theory', 'relation', 'person', 'variable', 'experiment', 'open_problem'];
 
     public function __construct(private GraphService $graph) {}
 
@@ -230,10 +233,33 @@ class ReviewService
     }
 
     /**
-     * Hapus fisik tokoh, variabel, atau eksperimen (docs/07 tidak memberi soft delete selain teori). Pivot
+     * Masalah terbuka beserta tautan teorinya (`problem_theory`, PK masalah+teori+peran, docs/07 F-11).
+     * Sama seperti eksperimen: tautan tidak punya rute sendiri, jadi diganti seluruhnya dengan isi form.
+     *
+     * @param  array<string, mixed>  $data  kolom PROBLEM_FIELDS + theories[{theory_id, role, label}]
+     * @param  array{review_status: string, source_id: ?int}  $review
+     */
+    public function saveProblem(?OpenProblem $problem, array $data, array $review, User $actor): OpenProblem
+    {
+        $attributes = Arr::only($data, self::PROBLEM_FIELDS);
+        $links = collect($data['theories'] ?? [])->map(fn ($row) => [
+            'theory_id' => (int) $row['theory_id'], 'role' => $row['role'], 'label' => $this->pivotTr($row['label'] ?? null),
+        ]);
+        if ($links->unique(fn ($row) => "{$row['theory_id']}|{$row['role']}")->count() !== $links->count()) {
+            throw ValidationException::withMessages(['theories' => __('admin.problem_link_duplicate')]);
+        }
+
+        return $this->persist($problem ?? new OpenProblem, $attributes, $review, $actor, function (OpenProblem $saved) use ($links) {
+            DB::table('problem_theory')->where('problem_id', $saved->id)->delete();
+            DB::table('problem_theory')->insert($links->map(fn ($row) => ['problem_id' => $saved->id, ...$row])->all());
+        });
+    }
+
+    /**
+     * Hapus fisik tokoh, variabel, eksperimen, atau masalah terbuka (docs/07 tidak memberi soft delete selain teori). Pivot
      * ikut terhapus lewat FK CASCADE; isinya tersimpan di snapshot revisi penghapusan, begitu juga klaimnya.
      */
-    public function deleteEntity(Person|Variable|Experiment $model, User $actor): void
+    public function deleteEntity(Person|Variable|Experiment|OpenProblem $model, User $actor): void
     {
         DB::transaction(function () use ($model, $actor) {
             $before = $this->snapshot($model);
@@ -448,6 +474,7 @@ class ReviewService
             $model instanceof Person => ['theory_person', 'person_id'],
             $model instanceof Variable => ['theory_variable', 'variable_id'],
             $model instanceof Experiment => ['experiment_theory', 'experiment_id'],
+            $model instanceof OpenProblem => ['problem_theory', 'problem_id'],
         };
         $existing = $theoryIds($target['theories']);
         DB::table($table)->where($key, $model->getKey())->delete();
@@ -516,6 +543,9 @@ class ReviewService
         if ($model instanceof Experiment) {
             $snapshot['theories'] = $this->experimentLinks($model);
         }
+        if ($model instanceof OpenProblem) {
+            $snapshot['theories'] = $this->problemLinks($model);
+        }
 
         return $snapshot;
     }
@@ -526,6 +556,14 @@ class ReviewService
         return DB::table('experiment_theory')->where('experiment_id', $experiment->id)->orderBy('theory_id')->orderBy('outcome')
             ->get(['theory_id', 'outcome', 'label'])
             ->map(fn ($row) => ['theory_id' => $row->theory_id, 'outcome' => $row->outcome, 'label' => $this->decodePivot($row->label)])->all();
+    }
+
+    /** @return list<array{theory_id: int, role: string, label: ?array}> */
+    public function problemLinks(OpenProblem $problem): array
+    {
+        return DB::table('problem_theory')->where('problem_id', $problem->id)->orderBy('theory_id')->orderBy('role')
+            ->get(['theory_id', 'role', 'label'])
+            ->map(fn ($row) => ['theory_id' => $row->theory_id, 'role' => $row->role, 'label' => $this->decodePivot($row->label)])->all();
     }
 
     /**

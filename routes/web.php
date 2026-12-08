@@ -5,12 +5,14 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExperimentController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PersonController as AdminPersonController;
+use App\Http\Controllers\Admin\ProblemController;
 use App\Http\Controllers\Admin\RelationController;
 use App\Http\Controllers\Admin\RevisionController;
 use App\Http\Controllers\Admin\SourceController;
 use App\Http\Controllers\Admin\TheoryController as AdminTheoryController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VariableController;
+use App\Http\Controllers\AnalysisController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
@@ -53,6 +55,10 @@ Route::get('/variabel/{variable:slug}', [PublicVariableController::class, 'show'
 // F-08 — publik
 Route::get('/konstanta', [ViewController::class, 'constantCube'])->name('constants');
 
+// F-11 — publik
+Route::get('/frontier', [AnalysisController::class, 'frontier'])->name('frontier');
+Route::get('/frontier/{problem:slug}', [AnalysisController::class, 'problem'])->name('frontier.show');
+
 // F-20 — publik
 Route::post('/bahasa', [LocaleController::class, 'store'])->name('locale.update');
 
@@ -87,7 +93,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/akun/profil', [ProfileController::class, 'update'])->name('profile.update');
 });
 
-// F-05 (+ rute relasi F-02, media F-04, sumber + riwayat F-21) — admin (auth + verified + role:admin)
+// F-05 (+ rute relasi F-02, media F-04, masalah terbuka F-11, sumber + riwayat F-21) — admin (auth + verified + role:admin)
 Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'show'])->name('index');
 
@@ -118,6 +124,14 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/eksperimen/{experiment}/ubah', [ExperimentController::class, 'edit'])->name('eksperimen.edit');
     Route::put('/eksperimen/{experiment}', [ExperimentController::class, 'update'])->name('eksperimen.update');
     Route::delete('/eksperimen/{experiment}', [ExperimentController::class, 'destroy'])->name('eksperimen.destroy');
+
+    // F-11 — masalah terbuka
+    Route::get('/masalah', [ProblemController::class, 'index'])->name('masalah.index');
+    Route::get('/masalah/buat', [ProblemController::class, 'create'])->name('masalah.create');
+    Route::post('/masalah', [ProblemController::class, 'store'])->name('masalah.store');
+    Route::get('/masalah/{problem}/ubah', [ProblemController::class, 'edit'])->name('masalah.edit');
+    Route::put('/masalah/{problem}', [ProblemController::class, 'update'])->name('masalah.update');
+    Route::delete('/masalah/{problem}', [ProblemController::class, 'destroy'])->name('masalah.destroy');
 
     Route::get('/media', [MediaController::class, 'index'])->name('media.index');
     Route::post('/media', [MediaController::class, 'store'])->name('media.store');

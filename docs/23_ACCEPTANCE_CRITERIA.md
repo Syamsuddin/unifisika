@@ -16,10 +16,7 @@ Semua fitur fase 2 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
 
 ## Fase 3
 
-### F-11 — Papan frontier
-- [ ] Daftar masalah terbuka dengan keparahan dan teori terkait; detail menautkan ke kartu teori
-- [ ] Admin CRUD masalah terbuka
-- Verifikasi: `php artisan test --filter=ProblemTest`
+F-11 sudah diterima dan diarsipkan (`docs/_archive/23-F-11.md`).
 
 ### F-12 — Pemeriksa konflik
 - [ ] Daftar memuat tiap relasi `conflicts_with` + variabel non-umum bersama

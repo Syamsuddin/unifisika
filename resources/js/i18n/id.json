@@ -19,7 +19,9 @@
         "variables": "Variabel",
         "matrix": "Matriks variabel",
         "cube": "Kubus konstanta",
-        "tree": "Pohon penyatuan"
+        "tree": "Pohon penyatuan",
+        "analysis": "Analisis",
+        "frontier": "Frontier"
     },
     "locale": {
         "label": "Bahasa",
@@ -276,7 +278,8 @@
             "users": "Pengguna",
             "media": "Media",
             "revisions": "Riwayat",
-            "sources": "Sumber"
+            "sources": "Sumber",
+            "problems": "Masalah terbuka"
         },
         "table": {
             "search": "Cari",
@@ -440,6 +443,28 @@
             "theory_deleted": "(terhapus)",
             "theories_count": "Teori terkait",
             "delete_title": "Hapus eksperimen?",
+            "delete_message": "\"{name}\" dihapus permanen beserta tautannya ke {n} teori. Isinya tetap tercatat di riwayat."
+        },
+        "problem": {
+            "list_title": "Masalah terbuka",
+            "new": "Masalah terbuka baru",
+            "edit_title": "Ubah masalah terbuka",
+            "back": "← Kembali ke daftar masalah terbuka",
+            "empty": "Belum ada masalah terbuka.",
+            "name": "Nama",
+            "description": "Deskripsi",
+            "severity": "Keparahan",
+            "status": "Status",
+            "theories": "Teori terkait",
+            "theories_empty": "Belum ada teori ditautkan.",
+            "no_theories": "Belum ada teori di basis data. Teori dikelola di menu Admin › Teori.",
+            "theory": "Teori",
+            "role": "Peran teori",
+            "label": "Label tautan",
+            "add_theory": "Tautkan teori",
+            "theory_deleted": "(terhapus)",
+            "theories_count": "Teori terkait",
+            "delete_title": "Hapus masalah terbuka?",
             "delete_message": "\"{name}\" dihapus permanen beserta tautannya ke {n} teori. Isinya tetap tercatat di riwayat."
         },
         "relation": {
@@ -664,6 +689,24 @@
             "open": "Terbuka",
             "partly_resolved": "Sebagian terjawab",
             "resolved": "Terjawab"
+        }
+    },
+    "frontier": {
+        "title": "Frontier",
+        "intro": "Masalah fisika yang belum terpecahkan dan teori yang terkait dengannya. Pilih nama masalah untuk detail, atau nama teori untuk membuka kartunya.",
+        "severity": "Keparahan",
+        "count": "{shown} dari {total} masalah terbuka",
+        "empty": "Belum ada masalah terbuka tercatat.",
+        "filtered_empty": "Tidak ada masalah terbuka dengan keparahan ini.",
+        "error": "Graf gagal dimuat, jadi daftar masalah terbuka belum bisa ditampilkan.",
+        "theories": "Teori terkait",
+        "theories_empty": "Belum ada teori ditautkan ke masalah ini.",
+        "detail": {
+            "back": "← Kembali ke frontier",
+            "description": "Deskripsi",
+            "sources": "Sumber",
+            "sources_empty": "Belum ada sumber tercatat untuk masalah ini.",
+            "graph_error": "Graf gagal dimuat, jadi kartu teori belum bisa dibuka."
         }
     }
 }

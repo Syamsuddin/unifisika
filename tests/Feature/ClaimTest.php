@@ -280,8 +280,8 @@ describe('riwayat dan kembalikan revisi (docs/23 F-21 butir 3)', function () {
     });
 
     it('menolak jenis subjek yang belum punya jalur tulis admin', function () {
-        $revision = Revision::where('subject_type', 'open_problem')->first()
-            ?? Revision::create(['subject_type' => 'open_problem', 'subject_id' => 1, 'before' => null, 'after' => ['slug' => 'uji']]);
+        // candidate_score (docs/07 morph, F-13) belum punya jalur tulis admin; open_problem sudah sejak F-11.
+        $revision = Revision::create(['subject_type' => 'candidate_score', 'subject_id' => 1, 'before' => null, 'after' => ['slug' => 'uji']]);
 
         $this->actingAs($this->admin)->post("/admin/riwayat/{$revision->id}/kembalikan")->assertSessionHasErrors('revision');
     });

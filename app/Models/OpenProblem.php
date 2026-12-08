@@ -16,6 +16,8 @@ class OpenProblem extends Model
 
     public const SEVERITIES = ['low', 'medium', 'high'];
 
+    public const STATUSES = ['open', 'partly_resolved', 'resolved'];
+
     public const ROLES = ['involves', 'addresses'];
 
     protected function casts(): array

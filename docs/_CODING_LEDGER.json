@@ -108,14 +108,21 @@
       "step": 2,
       "detik": 628,
       "tok_est": 22005
+    },
+    {
+      "mulai": "2026-12-08T22:33:06+08:00",
+      "selesai": null,
+      "step": 4,
+      "detik": 407,
+      "tok_est": 69648
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "111edb4557985a73",
+    "sidik": "9a755954dee8643f",
     "dokumen": 27,
-    "disegel": "2026-12-08T22:07:48+08:00",
+    "disegel": "2026-12-08T22:33:06+08:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -176,8 +183,14 @@
         "dari": "7386cd2e92aa99c3",
         "ke": "111edb4557985a73",
         "pada": "2026-12-06T21:04:33+08:00"
+      },
+      {
+        "dari": "111edb4557985a73",
+        "ke": "9a755954dee8643f",
+        "pada": "2026-12-08T22:33:06+08:00"
       }
-    ]
+    ],
+    "sidik_sebelumnya": "111edb4557985a73"
   },
   "riwayat_fitur": [
     {
@@ -2287,13 +2300,130 @@
         "Kartu teori (<dialog> showModal) di luar viewport Kitesurf — PERLU CEK DI CHROME, komponen dari F-01"
       ],
       "selesai": "2026-12-08T22:18:34+08:00"
+    },
+    {
+      "fitur": "F-11",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-08T22:35:05+08:00",
+      "rencana": [
+        "app/Http/Controllers/AnalysisController.php",
+        "app/Http/Controllers/Admin/ProblemController.php",
+        "app/Http/Requests/ProblemStoreRequest.php",
+        "app/Http/Requests/ProblemUpdateRequest.php",
+        "app/Services/ReviewService.php",
+        "app/Services/GraphService.php",
+        "routes/web.php",
+        "resources/js/Pages/Analysis/Frontier.vue",
+        "resources/js/Pages/Analysis/Problem.vue",
+        "resources/js/Pages/Admin/Problems.vue",
+        "resources/js/Pages/Admin/ProblemForm.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "lang/id/admin.php",
+        "lang/en/admin.php",
+        "tests/Feature/ProblemTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-11.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service layer",
+          "mulai": "2026-12-08T22:35:10+08:00",
+          "selesai": "2026-12-08T22:35:36+08:00",
+          "detik": 26,
+          "tok_est": 15087,
+          "muat": [
+            "app/Services/ReviewService.php",
+            "app/Services/GraphService.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Controller + rute",
+          "mulai": "2026-12-08T22:35:41+08:00",
+          "selesai": "2026-12-08T22:36:25+08:00",
+          "detik": 45,
+          "tok_est": 6311,
+          "muat": [
+            "app/Http/Controllers/AnalysisController.php",
+            "app/Http/Controllers/Admin/ProblemController.php",
+            "app/Http/Requests/ProblemStoreRequest.php",
+            "app/Http/Requests/ProblemUpdateRequest.php",
+            "routes/web.php",
+            "lang/id/admin.php",
+            "lang/en/admin.php",
+            "app/Models/OpenProblem.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-08T22:36:25+08:00",
+          "selesai": "2026-12-08T22:38:20+08:00",
+          "detik": 116,
+          "tok_est": 34053,
+          "muat": [
+            "resources/js/Pages/Analysis/Frontier.vue",
+            "resources/js/Pages/Analysis/Problem.vue",
+            "resources/js/Pages/Admin/Problems.vue",
+            "resources/js/Pages/Admin/ProblemForm.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "resources/js/Pages/Admin/ExperimentForm.vue",
+            "resources/js/Pages/Admin/Experiments.vue",
+            "resources/js/Pages/Variables/Variable.vue"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Tes",
+          "mulai": "2026-12-08T22:38:20+08:00",
+          "selesai": "2026-12-08T22:42:00+08:00",
+          "detik": 220,
+          "tok_est": 14197,
+          "muat": [
+            "tests/Feature/ProblemTest.php",
+            "tests/Feature/AdminCrudTest.php"
+          ]
+        }
+      ],
+      "detik": 407,
+      "tok_est": 69648,
+      "deviasi": [
+        "app/Models/OpenProblem.php — konstanta STATUSES (enum docs/07) untuk validasi FormRequest",
+        "tests/Feature/ClaimTest.php — contoh subjek non-revertible open_problem→candidate_score, keputusan pemilik 2026-12-08, asersi sama"
+      ],
+      "warn_dilewati": [
+        "S2: ledger test_satu=GraphTest; blok verifikasi F-11 ProblemTest dijalankan terpisah 32/32",
+        "S8: AppShell bukan halaman berdata; Admin/Problems pakai DataTable seperti admin lain; Analysis/Problem memuat dari server, tombol kartu disabled+aria-busy saat graf dimuat"
+      ],
+      "asumsi": [
+        "Daftar frontier diproyeksikan klien dari graf.json; detail dirender server dengan sumber",
+        "open_problem dimasukkan ke REVERTIBLE (F-21 butir 3)"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-11 diarsipkan)",
+        "docs/_archive/23-F-11.md",
+        "docs/_MANIFEST.json (updated_at)"
+      ],
+      "ditunda": [
+        "Uji peramban halaman admin masalah terbuka — butuh login admin"
+      ],
+      "selesai": "2026-12-08T22:49:01+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 12025,
-    "tok_est": 800407,
+    "detik": 12432,
+    "tok_est": 870055,
     "tok_terukur": 0,
-    "step": 81,
-    "fitur": 16
+    "step": 85,
+    "fitur": 17
   }
 }

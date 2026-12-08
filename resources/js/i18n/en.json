@@ -19,7 +19,9 @@
         "variables": "Variables",
         "matrix": "Variable matrix",
         "cube": "Constants cube",
-        "tree": "Unification tree"
+        "tree": "Unification tree",
+        "analysis": "Analysis",
+        "frontier": "Frontier"
     },
     "locale": {
         "label": "Language",
@@ -276,7 +278,8 @@
             "users": "Users",
             "media": "Media",
             "revisions": "History",
-            "sources": "Sources"
+            "sources": "Sources",
+            "problems": "Open problems"
         },
         "table": {
             "search": "Search",
@@ -441,6 +444,28 @@
             "theories_count": "Related theories",
             "delete_title": "Delete experiment?",
             "delete_message": "\"{name}\" will be permanently deleted along with its links to {n} theories. Its content stays in the history."
+        },
+        "problem": {
+            "list_title": "Open problems",
+            "new": "New open problem",
+            "edit_title": "Edit open problem",
+            "back": "← Back to open problems",
+            "empty": "No open problems yet.",
+            "name": "Name",
+            "description": "Description",
+            "severity": "Severity",
+            "status": "Status",
+            "theories": "Related theories",
+            "theories_empty": "No theories linked yet.",
+            "no_theories": "No theories in the database yet. Theories are managed under Admin › Theories.",
+            "theory": "Theory",
+            "role": "Theory role",
+            "label": "Link label",
+            "add_theory": "Link a theory",
+            "theory_deleted": "(deleted)",
+            "theories_count": "Related theories",
+            "delete_title": "Delete open problem?",
+            "delete_message": "\"{name}\" is permanently deleted along with its links to {n} theories. Its content stays in the history."
         },
         "relation": {
             "save_first": "Save the theory first, then add its relations.",
@@ -664,6 +689,24 @@
             "open": "Open",
             "partly_resolved": "Partly resolved",
             "resolved": "Resolved"
+        }
+    },
+    "frontier": {
+        "title": "Frontier",
+        "intro": "Unsolved problems in physics and the theories connected to them. Choose a problem name for details, or a theory name to open its card.",
+        "severity": "Severity",
+        "count": "{shown} of {total} open problems",
+        "empty": "No open problems recorded yet.",
+        "filtered_empty": "No open problems with this severity.",
+        "error": "The graph failed to load, so the list of open problems cannot be shown yet.",
+        "theories": "Related theories",
+        "theories_empty": "No theories linked to this problem yet.",
+        "detail": {
+            "back": "← Back to frontier",
+            "description": "Description",
+            "sources": "Sources",
+            "sources_empty": "No sources recorded for this problem yet.",
+            "graph_error": "The graph failed to load, so theory cards cannot be opened yet."
         }
     }
 }

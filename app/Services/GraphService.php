@@ -252,6 +252,52 @@ class GraphService
         ];
     }
 
+    /**
+     * Masalah terbuka: detail (docs/08 `/frontier/{slug}`, docs/23 F-11): deskripsi, keparahan, status,
+     * status tinjauan + sumber, dan teori terkait beserta perannya (involves/addresses) dan label tautan.
+     * Teori ter-soft-delete tidak ikut; urutan menurut peran, lalu tahun, lalu nama.
+     */
+    public function problemDetail(OpenProblem $problem, ?string $locale = null): array
+    {
+        $locale ??= App::getLocale();
+        $problem->load(['claims.source', 'theories']);
+
+        $theories = $problem->theories
+            ->map(function (Theory $t) use ($locale) {
+                [$label, $fallback] = $this->localize($this->decode($t->pivot->label), $locale);
+                $name = $this->texts($t, ['name'], $locale);
+
+                return [
+                    'id' => "t:{$t->slug}",
+                    'slug' => $t->slug,
+                    'role' => $t->pivot->role,
+                    'year_label' => $t->year_label,
+                    'year_sort' => $t->year_sort,
+                    'name' => $name['name'],
+                    'label' => $label,
+                    'untranslated' => [...$name['untranslated'], ...($fallback ? ['label'] : [])],
+                ];
+            })
+            ->sortBy([
+                fn ($a, $b) => array_search($a['role'], OpenProblem::ROLES, true) <=> array_search($b['role'], OpenProblem::ROLES, true),
+                fn ($a, $b) => ($a['year_sort'] ?? PHP_INT_MAX) <=> ($b['year_sort'] ?? PHP_INT_MAX),
+                ['name', 'asc'],
+            ])
+            ->values();
+
+        return [
+            'slug' => $problem->slug,
+            'severity' => $problem->severity,
+            'status' => $problem->status,
+            ...$this->texts($problem, ['name', 'description'], $locale),
+            'review_status' => $problem->claims->first(fn (Claim $c) => $c->field === Claim::WHOLE_ROW && $c->locale === null)?->review_status
+                ?? Claim::REVIEW_STATUSES[0],
+            'sources' => $problem->claims->pluck('source')->filter()->unique('id')->values()
+                ->map(fn ($s) => $s->only(['title', 'authors', 'year', 'url', 'kind']))->all(),
+            'theories' => $theories->all(),
+        ];
+    }
+
     /** Identitas ringkas tokoh untuk daftar, kartu teori, dan PersonAvatar (docs/26). */
     private function personRef(Person $p): array
     {
