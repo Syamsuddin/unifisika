@@ -87,7 +87,7 @@ function revert() {
             </template>
             <template #cell-user="{ row }">{{ row.user ?? t('admin.revision.system') }}</template>
             <template #actions="{ row }">
-                <button v-if="row.revertible" type="button" class="row-action row-action--danger" @click="target = row">
+                <button v-if="row.revertible" type="button" class="admin-action admin-action--danger" @click="target = row">
                     {{ t('admin.revision.revert') }}
                 </button>
             </template>
@@ -123,23 +123,6 @@ function revert() {
     margin-top: var(--sp-1);
     font-size: var(--fs-1);
     color: var(--mut);
-}
-.row-action {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--hit);
-    padding: 0 var(--sp-3);
-    border: var(--bw);
-    border-radius: var(--r-control);
-    background: var(--card);
-    color: var(--ink);
-    font: inherit;
-    font-weight: var(--fw-semibold);
-    cursor: pointer;
-}
-.row-action--danger {
-    color: var(--danger);
-    border-color: var(--danger);
 }
 .filter {
     display: grid;

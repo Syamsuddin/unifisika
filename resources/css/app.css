@@ -122,3 +122,43 @@ a:focus-visible,
     gap: var(--sp-2);
     font-size: var(--fs-2);
 }
+
+/* Aksi daftar admin — satu rumah gaya untuk tombol "tambah" (primary) dan aksi baris
+   (docs/26 §Gaya jurnal riset: satu primary per view; primary isian --ink, sorot --mut). */
+.admin-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hit);
+    padding: 0 var(--sp-3);
+    border: var(--bw);
+    border-radius: var(--r-control);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color var(--t-hover),
+        border-color var(--t-hover);
+}
+.admin-action:hover {
+    border-color: var(--ink);
+}
+.admin-action + .admin-action {
+    margin-left: var(--sp-2);
+}
+.admin-action--primary {
+    color: var(--bg);
+    background: var(--acc);
+    border-color: var(--acc);
+}
+.admin-action--primary:hover {
+    background: var(--mut);
+    border-color: var(--mut);
+}
+.admin-action--danger,
+.admin-action--danger:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+}

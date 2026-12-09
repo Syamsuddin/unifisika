@@ -683,6 +683,8 @@
     },
     "home": {
         "title": "Head to head: Relativitas Umum vs Mekanika Kuantum",
+        "title_lead": "Head to head:",
+        "title_rest": "Relativitas Umum vs Mekanika Kuantum",
         "intro": "Dua pilar fisika berdampingan. Setiap baris dihitung dari graf: variabel yang dipakai kedua pilar, relasi bertentangan, akar bersama, jembatan, dan masalah terbuka yang menyentuh keduanya. Klik nama teori untuk membuka kartunya.",
         "graph_error": "Graf gagal dimuat; kartu teori belum bisa dibuka.",
         "lane": {

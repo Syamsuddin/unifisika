@@ -113,7 +113,7 @@ function destroy() {
             </template>
             <template #cell-size="{ row }">{{ row.width && row.height ? `${row.width} × ${row.height}` : '' }}</template>
             <template #actions="{ row }">
-                <button type="button" class="row-action row-action--danger" @click="target = row">{{ t('action.delete') }}</button>
+                <button type="button" class="admin-action admin-action--danger" @click="target = row">{{ t('action.delete') }}</button>
             </template>
         </DataTable>
         <ConfirmDialog
@@ -189,22 +189,6 @@ function destroy() {
 .source {
     margin-left: var(--sp-2);
     font-size: var(--fs-1);
-}
-.row-action {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--hit);
-    padding: 0 var(--sp-3);
-    border: var(--bw);
-    border-radius: var(--r-control);
-    background: var(--card);
-    font: inherit;
-    font-weight: var(--fw-semibold);
-    cursor: pointer;
-}
-.row-action--danger {
-    color: var(--danger);
-    border-color: var(--danger);
 }
 @media (max-width: 600px) {
     .panel {

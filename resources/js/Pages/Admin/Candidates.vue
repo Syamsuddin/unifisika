@@ -44,7 +44,7 @@ function destroy() {
     <AppShell>
         <header class="page-head">
             <h1>{{ t('admin.candidate.list_title') }}</h1>
-            <Link href="/admin/kandidat/buat" class="page-head__action">{{ t('admin.candidate.new') }}</Link>
+            <Link href="/admin/kandidat/buat" class="admin-action admin-action--primary">{{ t('admin.candidate.new') }}</Link>
         </header>
         <DataTable
             :page="theories"
@@ -67,8 +67,8 @@ function destroy() {
                 {{ t('admin.candidate.scores_of', { n: n(row.scores_count), total: n(props.criteriaCount) }) }}
             </template>
             <template #actions="{ row }">
-                <Link :href="`/admin/kandidat/${row.id}/ubah`" class="row-action">{{ t('admin.action.edit') }}</Link>
-                <button v-if="row.scores_count" type="button" class="row-action row-action--danger" @click="target = row">
+                <Link :href="`/admin/kandidat/${row.id}/ubah`" class="admin-action">{{ t('admin.action.edit') }}</Link>
+                <button v-if="row.scores_count" type="button" class="admin-action admin-action--danger" @click="target = row">
                     {{ t('admin.candidate.delete') }}
                 </button>
             </template>
@@ -92,36 +92,5 @@ function destroy() {
     justify-content: space-between;
     gap: var(--sp-3);
     margin-bottom: var(--sp-5);
-}
-.page-head__action,
-.row-action {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--hit);
-    padding: 0 var(--sp-3);
-    border: var(--bw);
-    border-radius: var(--r-control);
-    background: var(--card);
-    color: var(--ink);
-    font: inherit;
-    font-weight: var(--fw-semibold);
-    text-decoration: none;
-    cursor: pointer;
-}
-.page-head__action {
-    color: var(--bg);
-    background: var(--acc);
-    border-color: var(--acc);
-}
-.page-head__action:hover {
-    background: var(--mut);
-    border-color: var(--mut);
-}
-.row-action + .row-action {
-    margin-left: var(--sp-2);
-}
-.row-action--danger {
-    color: var(--danger);
-    border-color: var(--danger);
 }
 </style>

@@ -24,6 +24,7 @@
     },
     "dependencies": {
         "@inertiajs/vue3": "^3.11.0",
+        "@lucide/vue": "^1.89.0",
         "cytoscape": "^3.35.0",
         "katex": "^0.19.1",
         "pinia": "^3.0.4",

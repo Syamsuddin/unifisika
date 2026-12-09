@@ -49,7 +49,7 @@ function destroy() {
     <AppShell>
         <header class="page-head">
             <h1>{{ t('admin.problem.list_title') }}</h1>
-            <Link href="/admin/masalah/buat" class="page-head__action">{{ t('admin.problem.new') }}</Link>
+            <Link href="/admin/masalah/buat" class="admin-action admin-action--primary">{{ t('admin.problem.new') }}</Link>
         </header>
         <DataTable
             :page="problems"
@@ -79,8 +79,8 @@ function destroy() {
                 <Badge :tone="REVIEW_TONE[row.review_status]">{{ t(`review.${row.review_status}`) }}</Badge>
             </template>
             <template #actions="{ row }">
-                <Link :href="`/admin/masalah/${row.id}/ubah`" class="row-action">{{ t('admin.action.edit') }}</Link>
-                <button type="button" class="row-action row-action--danger" @click="target = row">{{ t('action.delete') }}</button>
+                <Link :href="`/admin/masalah/${row.id}/ubah`" class="admin-action">{{ t('admin.action.edit') }}</Link>
+                <button type="button" class="admin-action admin-action--danger" @click="target = row">{{ t('action.delete') }}</button>
             </template>
         </DataTable>
         <ConfirmDialog
@@ -102,37 +102,6 @@ function destroy() {
     justify-content: space-between;
     gap: var(--sp-3);
     margin-bottom: var(--sp-5);
-}
-.page-head__action,
-.row-action {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--hit);
-    padding: 0 var(--sp-3);
-    border: var(--bw);
-    border-radius: var(--r-control);
-    background: var(--card);
-    color: var(--ink);
-    font: inherit;
-    font-weight: var(--fw-semibold);
-    text-decoration: none;
-    cursor: pointer;
-}
-.page-head__action {
-    color: var(--bg);
-    background: var(--acc);
-    border-color: var(--acc);
-}
-.page-head__action:hover {
-    background: var(--mut);
-    border-color: var(--mut);
-}
-.row-action + .row-action {
-    margin-left: var(--sp-2);
-}
-.row-action--danger {
-    color: var(--danger);
-    border-color: var(--danger);
 }
 .filter {
     display: grid;

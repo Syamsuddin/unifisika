@@ -98,8 +98,8 @@ function destroy() {
                 <Badge tone="info">{{ t(`admin.source.kind.${row.kind}`) }}</Badge>
             </template>
             <template #actions="{ row }">
-                <button type="button" class="row-action" @click="openForm(row)">{{ t('admin.action.edit') }}</button>
-                <button type="button" class="row-action row-action--danger" @click="target = row">{{ t('action.delete') }}</button>
+                <button type="button" class="admin-action" @click="openForm(row)">{{ t('admin.action.edit') }}</button>
+                <button type="button" class="admin-action admin-action--danger" @click="target = row">{{ t('action.delete') }}</button>
             </template>
         </DataTable>
 
@@ -191,25 +191,5 @@ function destroy() {
     align-items: start;
     grid-template-columns: repeat(auto-fill, minmax(calc(var(--node-w) + var(--sp-5)), 1fr));
     gap: var(--sp-3) var(--sp-4);
-}
-.row-action {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--hit);
-    padding: 0 var(--sp-3);
-    border: var(--bw);
-    border-radius: var(--r-control);
-    background: var(--card);
-    color: var(--ink);
-    font: inherit;
-    font-weight: var(--fw-semibold);
-    cursor: pointer;
-}
-.row-action + .row-action {
-    margin-left: var(--sp-2);
-}
-.row-action--danger {
-    color: var(--danger);
-    border-color: var(--danger);
 }
 </style>

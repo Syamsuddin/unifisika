@@ -65,7 +65,11 @@ const baseline = computed(() => props.headToHead.baseline);
             <header class="h2h__head">
                 <h1 class="h2h__brand">{{ t('app.name') }}</h1>
                 <p class="h2h__tagline">{{ t('app.tagline') }}</p>
-                <h2 class="h2h__title">{{ t('home.title') }}</h2>
+                <!-- Kalimat pembuka (docs/26 §Gaya jurnal riset): pembuka Inter 600, lanjutan Newsreader --fw-prose. -->
+                <h2 class="h2h__title">
+                    <span class="h2h__title-lead">{{ t('home.title_lead') }}</span>
+                    {{ ' ' }}<span class="h2h__title-rest">{{ t('home.title_rest') }}</span>
+                </h2>
                 <p class="h2h__intro">{{ t('home.intro') }}</p>
             </header>
 
@@ -256,10 +260,16 @@ const baseline = computed(() => props.headToHead.baseline);
 }
 .h2h__title {
     margin: var(--sp-3) 0 0;
-    font-family: var(--font-title);
-    font-weight: var(--fw-title);
     font-size: var(--fs-5);
     line-height: var(--lh-title);
+}
+.h2h__title-lead {
+    font-family: var(--font-body);
+    font-weight: var(--fw-semibold);
+}
+.h2h__title-rest {
+    font-family: var(--font-title);
+    font-weight: var(--fw-prose);
 }
 .h2h__intro {
     margin: 0;

@@ -80,17 +80,17 @@ Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, te
 ## Gaya jurnal riset (keputusan pemilik 2026-12-09)
 - **Chrome netral, warna milik data.** Antarmuka (tombol, nav, fokus, tautan, chip) hanya memakai `--ink`, `--mut`, `--line`, `--card`, `--bg`; `--acc` = `--ink`. Warna hanya untuk kategori, relasi, status bukti/tinjauan, dan semantik (ok/warn/danger/info).
 - **Netralitas visual.** Tidak ada elemen chrome yang memakai warna kategori, agar UI tidak tampak memihak satu teori atau pilar (RU vs MK).
-- **Satu primary per view.** Setiap halaman atau modal punya paling banyak satu tombol primary; aksi lain secondary. Primary: isian `--ink`, teks `--bg`; sorot → isian `--mut`.
+- **Satu primary per view.** Setiap halaman atau modal punya paling banyak satu tombol primary; aksi lain secondary. Primary: isian `--ink`, teks `--bg`; sorot → isian `--mut`. Rumah gayanya: `Button` untuk `<button>`, dan kelas global `.admin-action` (+ `--primary`, `--danger`) di `resources/css/app.css` untuk tautan aksi daftar admin; jangan menulis ulang per halaman.
 - **Daftar bergaris atas tanpa kotak.** Item daftar (relasi, bukti, sumber, tokoh, antrean tinjauan, usulan) dipisah garis atas 1 px `--line`, tanpa border keliling dan tanpa isian `--card`.
 - **Kedalaman dari nada, bukan bayangan.** Tingkat 0 datar di `--bg`; tingkat 1 isian `--card`; tingkat 2 kontrol bergaris 1 px `--line`.
 - **Serif untuk makna, sans untuk mekanik.** Prosa bacaan (kartu teori: ringkasan 20 px, ide inti dan postulat 16 px; kalimat pembuka halaman) memakai Newsreader `--fw-prose` (kelas `.prose-serif`); antarmuka, label, metadata, tabel, form, dan admin memakai Inter. Persamaan tetap `Formula`/KaTeX.
-- **Kalimat pembuka.** Judul pernyataan halaman boleh dibuka 2–5 kata Inter 600, lalu berlanjut Newsreader `--fw-prose` di ukuran yang sama.
+- **Kalimat pembuka.** Judul pernyataan halaman boleh dibuka 2–5 kata Inter 600, lalu berlanjut Newsreader `--fw-prose` di ukuran yang sama; teksnya dipecah menjadi dua kunci i18n (`*_lead`, `*_rest`). Diterapkan di judul Head to head beranda.
 - **Metadata.** Rumpun, tahun, status, tanggal, penulis: `--mut` 13 px, sentence case, tanpa huruf kapital semua.
 - **Tautan.** Tautan teks selalu bergaris bawah: warna `--ink`, garis 1 px `--mut` dengan jarak `--link-offset`, menjadi `--ink` saat sorot/fokus. `<button>` yang berperan sebagai tautan memakai kelas `.u-link`. Pengecualian tanpa garis bawah: item nav, tombol, chip, dan kartu yang seluruhnya bisa diklik (sorot → garis tepi `--ink`).
 - **Penanda aktif.** Nav topbar dan tab: garis bawah `--line-strong` `--ink` + tebal 600, butir tidak aktif `--mut`; butir daftar tarik-turun, sidebar admin, dan daftar simpul terpilih: garis kiri `--line-strong` `--ink` (+ isian `--card`); bahasa aktif: garis bawah teks `--line-strong`. Chip/sakelar aktif (FilterBar, sumbu peta rezim, profil kandidat): diisi `--ink`, teks `--bg`.
 - **Latar kisi hanya untuk visual.** `--grid` (kelas `.paper-grid`) dipakai di belakang graf 2D/3D, garis waktu, dan pohon penyatuan; halaman, teks bacaan, rumus, tabel, dan form selalu di atas `--bg` atau `--card` polos. Peta rezim tidak memakai kisi karena `--grid` di sana bermakna "gap".
 - **Angka skor.** Indeks ToE dan skor komponen memakai Inter dengan `font-variant-numeric: tabular-nums`.
-- **Status epistemik selalu eksplisit.** Setiap lencana status memakai teks (dan gaya garis bila relevan); `unverified` tidak boleh disembunyikan, dipudarkan sampai tak terbaca, atau dibedakan hanya dengan warna.
+- **Status epistemik selalu eksplisit.** Setiap lencana status memakai teks + ikon Lucide per nada; nada warn (unverified, speculative, author_claim, kurasi belum cukup) bergaris tepi putus-putus, sejalan dengan tepi graf putus-putus. `unverified` tidak boleh disembunyikan, dipudarkan sampai tak terbaca, atau dibedakan hanya dengan warna.
 - **Fokus.** Cincin 2 px `--ink` dengan jarak 4 px (`--sp-1`) agar tetap terlihat di atas tombol primary yang juga berisi `--ink`.
 
 ## Inventaris komponen
@@ -105,7 +105,7 @@ Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, te
 | RegimeChart | peta rezim | Components/RegimeChart.vue |
 | DataTable | daftar dengan cari, saring, halaman | Components/DataTable.vue |
 | FilterBar | chip rumpun, status, pilar, tahun | Components/FilterBar.vue |
-| Badge | status bukti; status tinjauan; kategori | Components/Badge.vue |
+| Badge | status bukti; status tinjauan; kategori — ikon Lucide per nada (ok `CircleCheck`, info `Info`, warn `CircleDashed`, danger `CircleX`); nada warn bergaris tepi putus-putus | Components/Badge.vue |
 | VarSymbol | simbol variabel yang bisa diklik | Components/VarSymbol.vue |
 | Formula | render KaTeX | Components/Formula.vue |
 | PersonAvatar | foto + atribusi, atau inisial | Components/PersonAvatar.vue |

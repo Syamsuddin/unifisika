@@ -683,6 +683,8 @@
     },
     "home": {
         "title": "Head to head: General Relativity vs Quantum Mechanics",
+        "title_lead": "Head to head:",
+        "title_rest": "General Relativity vs Quantum Mechanics",
         "intro": "The two pillars of physics side by side. Every row is computed from the graph: variables used by both pillars, conflicting relations, shared roots, bridges, and open problems that touch both. Click a theory name to open its card.",
         "graph_error": "The graph failed to load; theory cards cannot be opened yet.",
         "lane": {
