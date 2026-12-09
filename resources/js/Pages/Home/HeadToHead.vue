@@ -93,7 +93,7 @@ const baseline = computed(() => props.headToHead.baseline);
                             <span class="lane__caption">{{ t('home.lane.gr') }}</span>
                             <ul class="entries">
                                 <li v-for="entry in row.gr" :key="`${entry.theory.id}|${entry.note ?? ''}`" class="entry">
-                                    <button type="button" class="link" @click="graph.openCard(entry.theory.slug)">
+                                    <button type="button" class="link u-link" @click="graph.openCard(entry.theory.slug)">
                                         {{ entry.theory.name }}
                                     </button>
                                     <Badge v-if="entry.theory.review_status === 'unverified'" tone="warn">{{
@@ -140,7 +140,7 @@ const baseline = computed(() => props.headToHead.baseline);
                             </template>
                             <template v-else-if="row.middle.type === 'theory'">
                                 <p class="middle">
-                                    <button type="button" class="link middle__name" @click="graph.openCard(row.middle.theory.slug)">
+                                    <button type="button" class="link u-link middle__name" @click="graph.openCard(row.middle.theory.slug)">
                                         {{ row.middle.theory.name }}
                                     </button>
                                 </p>
@@ -173,7 +173,7 @@ const baseline = computed(() => props.headToHead.baseline);
                             <span class="lane__caption">{{ t('home.lane.qm') }}</span>
                             <ul class="entries">
                                 <li v-for="entry in row.qm" :key="`${entry.theory.id}|${entry.note ?? ''}`" class="entry">
-                                    <button type="button" class="link" @click="graph.openCard(entry.theory.slug)">
+                                    <button type="button" class="link u-link" @click="graph.openCard(entry.theory.slug)">
                                         {{ entry.theory.name }}
                                     </button>
                                     <Badge v-if="entry.theory.review_status === 'unverified'" tone="warn">{{
@@ -201,7 +201,7 @@ const baseline = computed(() => props.headToHead.baseline);
 
                 <ul v-else class="candidates">
                     <li v-for="row in candidates" :key="row.theory.id" class="candidate">
-                        <button type="button" class="link candidate__name" @click="graph.openCard(row.theory.slug)">
+                        <button type="button" class="link u-link candidate__name" @click="graph.openCard(row.theory.slug)">
                             {{ row.theory.name }}
                         </button>
                         <p class="middle__badges">
@@ -387,9 +387,6 @@ const baseline = computed(() => props.headToHead.baseline);
     font: inherit;
     text-align: left;
     cursor: pointer;
-}
-.link:hover {
-    text-decoration: underline;
 }
 .candidates {
     grid-template-columns: repeat(auto-fill, minmax(var(--node-w), 1fr));

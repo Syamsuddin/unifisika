@@ -54,7 +54,11 @@ function choose(locale) {
     cursor: pointer;
     transition: color var(--t-hover);
 }
+/* Bahasa aktif: garis --line-strong --ink di bawah teks (docs/26 §Gaya jurnal riset), bukan warna. */
 .locale__option--active {
-    color: var(--acc);
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--line-strong);
+    text-underline-offset: var(--link-offset);
 }
 </style>

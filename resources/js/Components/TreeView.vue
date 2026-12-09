@@ -4,7 +4,7 @@ import { UNIFIES_LINE_WIDTH } from '../views/tree';
 import Badge from './Badge.vue';
 
 // Pohon penyatuan (docs/26 TreeView, docs/23 F-09): daftar bersarang induk → anak hasil
-// views/tree.js. Garis penghubung = tepi unifies (garis penuh `--acc`, tebal dari adaptor).
+// views/tree.js. Garis penghubung = tepi unifies (garis penuh `--data-emph`, tebal dari adaptor).
 // Warna kategori mengikuti pemetaan docs/26 (core diisi penuh warna pilar, lainnya garis tepi).
 defineProps({
     items: { type: Array, required: true }, // simpul pohon: { key, node, edge, cycle, children }
@@ -25,7 +25,7 @@ function catClass(node) {
 </script>
 
 <template>
-    <ul class="tree" :class="{ 'tree--sub': !root }">
+    <ul class="tree" :class="{ 'tree--sub': !root, 'tree--root paper-grid': root }">
         <li v-for="item in items" :key="item.key" class="tree__item">
             <div class="tree__row">
                 <button
@@ -64,11 +64,16 @@ function catClass(node) {
     padding: 0;
     list-style: none;
 }
+.tree--root {
+    padding: var(--sp-4);
+    border: var(--bw);
+    border-radius: var(--r-card);
+}
 .tree--sub {
     margin-top: var(--sp-3);
     margin-left: var(--sp-4);
     padding-left: var(--sp-4);
-    border-left: v-bind(lineWidth) solid var(--acc);
+    border-left: v-bind(lineWidth) solid var(--data-emph);
 }
 .tree--sub > .tree__item {
     position: relative;
@@ -79,7 +84,7 @@ function catClass(node) {
     top: calc(var(--node-h) / 2);
     left: calc(-1 * var(--sp-4));
     width: var(--sp-4);
-    border-top: v-bind(lineWidth) solid var(--acc);
+    border-top: v-bind(lineWidth) solid var(--data-emph);
 }
 .tree__row {
     display: flex;

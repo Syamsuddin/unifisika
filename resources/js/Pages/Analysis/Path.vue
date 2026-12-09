@@ -204,7 +204,7 @@ function untranslated(list, field) {
                             <ol class="chain">
                                 <template v-for="(node, i) in chainNodes" :key="node.id">
                                     <li class="chain__node">
-                                        <button type="button" class="panel__link" @click="openTheory(node)">{{ node.name }}</button>
+                                        <button type="button" class="panel__link u-link" @click="openTheory(node)">{{ node.name }}</button>
                                         <span class="chain__badges">
                                             <Badge :tone="REVIEW_TONE[node.review_status]">{{ t(`review.${node.review_status}`) }}</Badge>
                                             <Badge v-if="untranslated(node.untranslated, 'name')" tone="info">{{
@@ -240,7 +240,7 @@ function untranslated(list, field) {
                             </p>
                             <ul class="chain">
                                 <li v-for="node in chainNodes" :key="node.id" class="chain__node">
-                                    <button type="button" class="panel__link" @click="openTheory(node)">{{ node.name }}</button>
+                                    <button type="button" class="panel__link u-link" @click="openTheory(node)">{{ node.name }}</button>
                                     <span class="chain__badges">
                                         <Badge :tone="REVIEW_TONE[node.review_status]">{{ t(`review.${node.review_status}`) }}</Badge>
                                         <Badge v-if="untranslated(node.untranslated, 'name')" tone="info">{{

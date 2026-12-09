@@ -115,6 +115,10 @@ function destroy() {
     background: var(--acc);
     border-color: var(--acc);
 }
+.page-head__action:hover {
+    background: var(--mut);
+    border-color: var(--mut);
+}
 .row-action + .row-action {
     margin-left: var(--sp-2);
 }

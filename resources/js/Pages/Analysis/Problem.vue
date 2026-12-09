@@ -60,7 +60,7 @@ onMounted(() => graph.ensure(page.props.locale));
                     <li v-for="theory in problem.theories" :key="`${theory.id}:${theory.role}`" class="list__item">
                         <button
                             type="button"
-                            class="list__button"
+                            class="list__button u-link"
                             :disabled="graph.status !== 'ready'"
                             :aria-busy="graph.status !== 'ready'"
                             @click="graph.openCard(theory.slug)"
@@ -171,7 +171,6 @@ onMounted(() => graph.ensure(page.props.locale));
     background: none;
     font: inherit;
     text-align: left;
-    text-decoration: underline;
     cursor: pointer;
 }
 .list__button:disabled {

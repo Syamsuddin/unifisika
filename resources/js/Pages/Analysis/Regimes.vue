@@ -126,7 +126,7 @@ function selectAxis(axis) {
                 <ul class="list">
                     <li v-for="band in props.regimes.bands" :key="band.theory.id" class="theory">
                         <div class="theory__head">
-                            <button type="button" class="link" @click="graph.openCard(band.theory.slug)">{{ band.theory.name }}</button>
+                            <button type="button" class="link u-link" @click="graph.openCard(band.theory.slug)">{{ band.theory.name }}</button>
                             <Badge v-if="band.theory.pillar" tone="info">{{ t(`theory.pillar.${band.theory.pillar}`) }}</Badge>
                             <Badge :tone="EVIDENCE_TONE[band.theory.evidence_status]">{{
                                 t(`theory.evidence.${band.theory.evidence_status}`)
@@ -191,11 +191,18 @@ function selectAxis(axis) {
     font: inherit;
     font-size: var(--fs-2);
     cursor: pointer;
-    transition: border-color var(--t-hover);
+    transition:
+        border-color var(--t-hover),
+        background-color var(--t-hover),
+        color var(--t-hover);
+}
+.axis:hover:not(:disabled) {
+    border-color: var(--ink);
 }
 .axis[aria-pressed='true'] {
-    border-color: var(--acc);
-    color: var(--acc);
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
     font-weight: var(--fw-semibold);
 }
 .axis:disabled {
@@ -257,9 +264,6 @@ function selectAxis(axis) {
     font-weight: var(--fw-semibold);
     text-align: left;
     cursor: pointer;
-}
-.link:hover {
-    text-decoration: underline;
 }
 @media (prefers-reduced-motion: reduce) {
     .axis {

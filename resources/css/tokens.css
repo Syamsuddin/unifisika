@@ -10,7 +10,10 @@
     --line: #e4e4df;
     --card: #ffffff;
     --grid: #efefea;
-    --acc: #2b2f8f;
+    /* Chrome netral (docs/26 §Gaya jurnal riset): aksen antarmuka = tinta, warna milik data. */
+    --acc: var(--ink);
+    /* Penekanan data netral (tepi unifies, simpul terpilih, batang Indeks ToE); bisa disetel terpisah dari chrome. */
+    --data-emph: var(--ink);
 
     --cat-math: #0f766e;
     --cat-classical: #5b47c9;
@@ -28,7 +31,7 @@
     --ok: #1a7f4b;
     --warn: #a15c00;
     --danger: #b3261e;
-    --info: #2b2f8f;
+    --info: #0e5f7a;
 
     --font-title: Newsreader, Georgia, serif;
     --font-body: Inter, system-ui, sans-serif;
@@ -37,6 +40,8 @@
     --fw-regular: 400;
     --fw-medium: 500;
     --fw-semibold: 600;
+    /* Prosa bacaan serif (ringkasan, ide inti, postulat, kalimat pembuka), dipakai bersama --font-title. */
+    --fw-prose: 400;
 
     --fs-1: 13px;
     --fs-2: 15px;
@@ -62,6 +67,10 @@
     --bw-size: 1px;
     --bw: var(--bw-size) solid var(--line);
     --focus-ring: 2px solid var(--acc);
+    /* Penanda aktif (nav, tab, bahasa, sidebar admin): selalu berwarna --ink. */
+    --line-strong: 2px;
+    /* Jarak garis bawah tautan; em agar ikut ukuran huruf 13–40 px. */
+    --link-offset: 0.2em;
 
     --hit: 44px;
     --content-max: 1240px;
@@ -82,7 +91,6 @@
         --line: #222a3d;
         --card: #151b2d;
         --grid: #161d30;
-        --acc: #9aa6ff;
         --cat-math: #5fd0c1;
         --cat-classical: #a99bff;
         --cat-old-quantum: #e39af0;
@@ -97,7 +105,7 @@
         --ok: #5fd39a;
         --warn: #f2b866;
         --danger: #ff8a80;
-        --info: #9aa6ff;
+        --info: #6ccbea;
     }
 }
 
@@ -108,7 +116,6 @@
     --line: #222a3d;
     --card: #151b2d;
     --grid: #161d30;
-    --acc: #9aa6ff;
     --cat-math: #5fd0c1;
     --cat-classical: #a99bff;
     --cat-old-quantum: #e39af0;
@@ -123,7 +130,7 @@
     --ok: #5fd39a;
     --warn: #f2b866;
     --danger: #ff8a80;
-    --info: #9aa6ff;
+    --info: #6ccbea;
 }
 
 @media (prefers-reduced-motion: reduce) {

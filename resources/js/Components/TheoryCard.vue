@@ -23,6 +23,8 @@ const REVIEW_TONE = { verified: 'ok', sourced: 'info', unverified: 'warn' };
 const BASIS_TONE = { experimental: 'ok', independent: 'info', author_claim: 'warn' };
 const REVIEWED_FIELDS = ['name', 'summary', 'year_label', 'problem', 'idea', 'postulates', 'gap', 'equations'];
 const CONTENT_FIELDS = ['problem', 'idea', 'postulates'];
+// Prosa bacaan serif Newsreader --fw-prose (docs/26 §Gaya jurnal riset): ringkasan, ide inti, postulat.
+const PROSE_FIELDS = ['idea', 'postulates'];
 
 const { t } = useI18n();
 const graph = useGraphStore();
@@ -157,7 +159,7 @@ function untranslated(list, field) {
                     <span class="math" :title="item.variable.name">{{ item.variable.symbol }}</span>
                 </Badge>
             </div>
-            <Link v-if="variant === 'modal'" :href="`/teori/${slug}`" class="card__page-link" @click="graph.closeCard()">{{
+            <Link v-if="variant === 'modal'" :href="`/teori/${slug}`" class="card__page-link u-link" @click="graph.closeCard()">{{
                 t('theory.card.open_page')
             }}</Link>
         </header>
@@ -171,7 +173,7 @@ function untranslated(list, field) {
             <ul v-else class="list">
                 <li v-for="person in info.people" :key="person.slug" class="list__item list__item--person">
                     <PersonAvatar :name="person.name" :photo="person.photo" size="sm">
-                        <Link :href="`/tokoh/${person.slug}`" class="link" @click="graph.closeCard()">{{ person.name }}</Link>
+                        <Link :href="`/tokoh/${person.slug}`" class="link u-link" @click="graph.closeCard()">{{ person.name }}</Link>
                     </PersonAvatar>
                     <span class="list__muted">{{ t(`admin.person_role.${person.role}`) }}</span>
                     <Badge :tone="REVIEW_TONE[person.review_status]">{{ t(`review.${person.review_status}`) }}</Badge>
@@ -188,7 +190,7 @@ function untranslated(list, field) {
                     <Badge :tone="REVIEW_TONE[fieldReview('summary')]">{{ t(`review.${fieldReview('summary')}`) }}</Badge>
                     <Badge v-if="untranslated(node.untranslated, 'summary')" tone="info">{{ t('content.untranslated') }}</Badge>
                 </h4>
-                <p class="field__text">{{ node.summary }}</p>
+                <p class="field__text field__text--lead prose-serif">{{ node.summary }}</p>
             </div>
             <StateBlock v-if="detailState === 'loading'" kind="loading" />
             <StateBlock v-else-if="detailState === 'error'" kind="error" :message="t('theory.card.detail_error')" @retry="loadDetail" />
@@ -200,7 +202,7 @@ function untranslated(list, field) {
                             <Badge :tone="REVIEW_TONE[fieldReview(field)]">{{ t(`review.${fieldReview(field)}`) }}</Badge>
                             <Badge v-if="untranslated(info.untranslated, field)" tone="info">{{ t('content.untranslated') }}</Badge>
                         </h4>
-                        <p class="field__text">{{ info.content[field] }}</p>
+                        <p class="field__text" :class="{ 'prose-serif': PROSE_FIELDS.includes(field) }">{{ info.content[field] }}</p>
                     </div>
                 </template>
                 <div class="field">
@@ -263,10 +265,10 @@ function untranslated(list, field) {
                 <ul v-else class="list">
                     <li v-for="{ edge, other, direction } in relations[group]" :key="edge.id" class="list__item">
                         <span v-if="direction" class="list__muted">{{ t(`theory.card.${direction}`) }}</span>
-                        <button v-if="variant === 'modal'" type="button" class="link" @click="graph.openCard(other.slug)">
+                        <button v-if="variant === 'modal'" type="button" class="link u-link" @click="graph.openCard(other.slug)">
                             {{ other.name }}
                         </button>
-                        <Link v-else :href="`/teori/${other.slug}`" class="link">{{ other.name }}</Link>
+                        <Link v-else :href="`/teori/${other.slug}`" class="link u-link">{{ other.name }}</Link>
                         <span class="list__muted">{{ t(`relation.${edge.type}`) }}</span>
                         <span v-if="edge.label">— {{ edge.label }}</span>
                         <Badge v-if="edge.basis" :tone="BASIS_TONE[edge.basis]">{{ t(`basis.${edge.basis}`) }}</Badge>
@@ -279,10 +281,10 @@ function untranslated(list, field) {
                 <p v-if="!viaVariables.length" class="card__empty">{{ t('theory.card.none') }}</p>
                 <ul v-else class="list">
                     <li v-for="{ other, symbols } in viaVariables.slice(0, VIA_VARIABLES_SHOWN)" :key="other.id" class="list__item">
-                        <button v-if="variant === 'modal'" type="button" class="link" @click="graph.openCard(other.slug)">
+                        <button v-if="variant === 'modal'" type="button" class="link u-link" @click="graph.openCard(other.slug)">
                             {{ other.name }}
                         </button>
-                        <Link v-else :href="`/teori/${other.slug}`" class="link">{{ other.name }}</Link>
+                        <Link v-else :href="`/teori/${other.slug}`" class="link u-link">{{ other.name }}</Link>
                         <span class="math list__muted">{{ symbols.join(', ') }}</span>
                     </li>
                 </ul>
@@ -351,7 +353,7 @@ function untranslated(list, field) {
                     <p v-if="!info.sources.length" class="card__empty">{{ t('theory.card.sources_empty') }}</p>
                     <ul v-else class="list">
                         <li v-for="(source, index) in info.sources" :key="index" class="list__item">
-                            <a v-if="source.url" :href="source.url" class="link" rel="noopener noreferrer" target="_blank">{{
+                            <a v-if="source.url" :href="source.url" class="link u-link" rel="noopener noreferrer" target="_blank">{{
                                 source.title
                             }}</a>
                             <span v-else>{{ source.title }}</span>
@@ -447,7 +449,6 @@ function untranslated(list, field) {
     color: var(--acc);
     font: inherit;
     text-align: left;
-    text-decoration: underline;
     cursor: pointer;
 }
 .card__page-link {
@@ -493,6 +494,9 @@ function untranslated(list, field) {
     margin: 0;
     line-height: var(--lh-body);
 }
+.field__text--lead {
+    font-size: var(--fs-4);
+}
 .equation {
     display: grid;
     gap: var(--sp-1);
@@ -506,16 +510,18 @@ function untranslated(list, field) {
 }
 .list {
     display: grid;
-    gap: var(--sp-2);
     margin: 0;
     padding: 0;
     list-style: none;
 }
+/* Daftar bergaris atas tanpa kotak (docs/26 §Gaya jurnal riset). */
 .list__item {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--sp-2);
+    padding: var(--sp-2) 0;
+    border-top: var(--bw);
     line-height: var(--lh-body);
 }
 .list__item--person {

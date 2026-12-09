@@ -14,7 +14,7 @@ export const EDGE_STYLE = {
     motivates: { color: '--cat-experiment', dash: [3, 3] },
     enabled_by: { color: '--cat-experiment', dash: [3, 3] },
     limit_of: { color: '--cat-classical', dash: [1, 4] },
-    unifies: { color: '--acc', width: 2.5 },
+    unifies: { color: '--data-emph', width: 2.5 },
     conflicts_with: { color: '--danger', dash: [8, 3] },
     involves: { color: '--cat-problem', dash: [3, 3] },
     addresses: { color: '--cat-problem', dash: [3, 3] },
@@ -117,7 +117,7 @@ function stylesheet() {
             style: { 'border-color': tok('--line'), 'background-color': tok('--card'), color: tok('--mut') },
         },
         { selector: 'edge.is-dim', style: { 'line-color': tok('--line'), 'target-arrow-color': tok('--line') } },
-        { selector: 'node.is-selected', style: { 'border-width': focus, 'border-color': tok('--acc') } },
+        { selector: 'node.is-selected', style: { 'border-width': focus, 'border-color': tok('--data-emph') } },
         { selector: 'edge.is-selected', style: { width: focus } },
         { selector: '.is-hidden', style: { display: 'none' } },
     ];

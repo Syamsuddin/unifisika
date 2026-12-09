@@ -2,7 +2,7 @@
 
 **Identitas.** Nama aplikasi ditulis `UNIFISIKA`; kalimat pendamping tetap di bawah nama pada beranda dan halaman masuk: "Atlas teori fisika dan ukuran jaraknya menuju Theory of Everything." (en: "An atlas of physics theories and their distance to a Theory of Everything."). Tanpa logo gambar di MVP; nama diset dengan `--font-title`.
 
-**Jangkar desain.** Meneruskan artefak "Peta Fisika Modern" (peta gabungan RU–MK yang sudah dibuat): latar kertas bergaris kisi, judul Newsreader, isi Inter, warna per kategori simpul, garis sebagai pemisah, mode terang dan gelap.
+**Jangkar desain.** Meneruskan artefak "Peta Fisika Modern" (peta gabungan RU–MK yang sudah dibuat): kertas terang/gelap, kisi di belakang visual, judul Newsreader, isi Inter, warna per kategori simpul, garis sebagai pemisah, mode terang dan gelap. Dipertajam dengan gaya "jurnal riset tercetak" (rujukan: awesome-design-md `anthropic/DESIGN.md`; keputusan pemilik 2026-12-09) — aturannya di §Gaya jurnal riset.
 
 ## Tabel token (BEKU) — rumah nilai: `resources/css/tokens.css`
 Nilai di luar tabel ini TERLARANG. Mode gelap mengikuti `prefers-color-scheme` dan atribut `data-theme` pada akar.
@@ -15,7 +15,8 @@ Nilai di luar tabel ini TERLARANG. Mode gelap mengikuti `prefers-color-scheme` d
 | Warna | --line | #e4e4df | #222a3d |
 | Warna | --card | #ffffff | #151b2d |
 | Warna | --grid | #efefea | #161d30 |
-| Warna | --acc | #2b2f8f | #9aa6ff |
+| Warna | --acc | var(--ink) | var(--ink) |
+| Warna | --data-emph | var(--ink) | var(--ink) |
 | Kategori | --cat-math | #0f766e | #5fd0c1 |
 | Kategori | --cat-classical | #5b47c9 | #a99bff |
 | Kategori | --cat-old-quantum | #9a3fa6 | #e39af0 |
@@ -30,11 +31,12 @@ Nilai di luar tabel ini TERLARANG. Mode gelap mengikuti `prefers-color-scheme` d
 | Semantik | --ok | #1a7f4b | #5fd39a |
 | Semantik | --warn | #a15c00 | #f2b866 |
 | Semantik | --danger | #b3261e | #ff8a80 |
-| Semantik | --info | #2b2f8f | #9aa6ff |
+| Semantik | --info | #0e5f7a | #6ccbea |
 
 | Kelompok | Token | Nilai |
 |---|---|---|
-| Huruf | --font-title | Newsreader, Georgia, serif; weight 500 |
+| Huruf | --font-title | Newsreader, Georgia, serif; weight 500 (judul) |
+| Huruf | --fw-prose | 400 — Newsreader untuk prosa bacaan (§Gaya jurnal riset) |
 | Huruf | --font-body | Inter, system-ui, sans-serif; weight 400 / 500 / 600 |
 | Huruf | --font-math | "Cambria Math", "STIX Two Math", Georgia, serif (di luar KaTeX) |
 | Ukuran huruf | --fs-1 … --fs-6 | 13 · 15 · 16 · 20 · 30 · 40 px |
@@ -42,6 +44,8 @@ Nilai di luar tabel ini TERLARANG. Mode gelap mengikuti `prefers-color-scheme` d
 | Jarak | --sp-1 … --sp-6 | 4 · 8 · 12 · 16 · 24 · 32 px |
 | Radius | --r-control / --r-card / --r-pill | 10 / 14 / 999 px |
 | Garis | --bw | 1 px solid var(--line) |
+| Garis | --line-strong | 2 px; warnanya selalu `--ink` (penanda aktif) |
+| Tautan | --link-offset | 0.2em (jarak garis bawah tautan) |
 | Bayangan | — | tidak ada; pemisah memakai garis |
 | Target sentuh | --hit | 44 px minimum |
 | Lebar isi | --content-max | 1240 px |
@@ -57,20 +61,37 @@ Pemetaan makna → token:
 | Status tinjauan verified / sourced / unverified | `--ok` / `--info` / `--warn` |
 | Tingkat bukti experimental / independent / author_claim | `--ok` / `--info` / `--warn` |
 | Tanda "kurasi belum cukup" dan "belum dikurasi" | `--warn` |
-| Batang komponen Indeks ToE | `--acc` di atas `--line` |
+| Batang komponen Indeks ToE | `--data-emph` di atas `--line` |
 | Tepi inherits | garis penuh `--mut` |
 | Tepi math_prerequisite | putus 6-4 `--cat-math` |
 | Tepi challenges, tests, refutes, motivates | putus 3-3 `--cat-experiment` |
 | Tepi limit_of | titik 1-4 `--cat-classical` |
-| Tepi unifies | garis penuh 2.5 px `--acc` |
+| Tepi unifies | garis penuh 2.5 px `--data-emph` |
 | Tepi conflicts_with | putus 8-3 `--danger` |
 | Tepi problem involves, addresses | putus 3-3 `--cat-problem` (keputusan pemilik 2026-12-05) |
 | Tepi enabled_by | putus 3-3 `--cat-experiment` (keputusan pemilik 2026-12-05) |
 | Pita rezim teruji / ekstrapolasi (F-10) | isi penuh warna kategori teori / garis tepi putus 6-4 warna kategori tanpa isi (keputusan pemilik 2026-12-08) |
 | Batas rezim kabur / tegas (F-10) | ujung pita bergaris titik 1-4 `--ink` / garis penuh `--ink` (keputusan pemilik 2026-12-08) |
 | Gap peta rezim (F-10) | latar `--grid` berlabel "Gap" |
+| Simpul terpilih (peta relasi) | garis tepi `--data-emph` |
 
 Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, tepi disertai pola garis.
+
+## Gaya jurnal riset (keputusan pemilik 2026-12-09)
+- **Chrome netral, warna milik data.** Antarmuka (tombol, nav, fokus, tautan, chip) hanya memakai `--ink`, `--mut`, `--line`, `--card`, `--bg`; `--acc` = `--ink`. Warna hanya untuk kategori, relasi, status bukti/tinjauan, dan semantik (ok/warn/danger/info).
+- **Netralitas visual.** Tidak ada elemen chrome yang memakai warna kategori, agar UI tidak tampak memihak satu teori atau pilar (RU vs MK).
+- **Satu primary per view.** Setiap halaman atau modal punya paling banyak satu tombol primary; aksi lain secondary. Primary: isian `--ink`, teks `--bg`; sorot → isian `--mut`.
+- **Daftar bergaris atas tanpa kotak.** Item daftar (relasi, bukti, sumber, tokoh, antrean tinjauan, usulan) dipisah garis atas 1 px `--line`, tanpa border keliling dan tanpa isian `--card`.
+- **Kedalaman dari nada, bukan bayangan.** Tingkat 0 datar di `--bg`; tingkat 1 isian `--card`; tingkat 2 kontrol bergaris 1 px `--line`.
+- **Serif untuk makna, sans untuk mekanik.** Prosa bacaan (kartu teori: ringkasan 20 px, ide inti dan postulat 16 px; kalimat pembuka halaman) memakai Newsreader `--fw-prose` (kelas `.prose-serif`); antarmuka, label, metadata, tabel, form, dan admin memakai Inter. Persamaan tetap `Formula`/KaTeX.
+- **Kalimat pembuka.** Judul pernyataan halaman boleh dibuka 2–5 kata Inter 600, lalu berlanjut Newsreader `--fw-prose` di ukuran yang sama.
+- **Metadata.** Rumpun, tahun, status, tanggal, penulis: `--mut` 13 px, sentence case, tanpa huruf kapital semua.
+- **Tautan.** Tautan teks selalu bergaris bawah: warna `--ink`, garis 1 px `--mut` dengan jarak `--link-offset`, menjadi `--ink` saat sorot/fokus. `<button>` yang berperan sebagai tautan memakai kelas `.u-link`. Pengecualian tanpa garis bawah: item nav, tombol, chip, dan kartu yang seluruhnya bisa diklik (sorot → garis tepi `--ink`).
+- **Penanda aktif.** Nav topbar dan tab: garis bawah `--line-strong` `--ink` + tebal 600, butir tidak aktif `--mut`; butir daftar tarik-turun, sidebar admin, dan daftar simpul terpilih: garis kiri `--line-strong` `--ink` (+ isian `--card`); bahasa aktif: garis bawah teks `--line-strong`. Chip/sakelar aktif (FilterBar, sumbu peta rezim, profil kandidat): diisi `--ink`, teks `--bg`.
+- **Latar kisi hanya untuk visual.** `--grid` (kelas `.paper-grid`) dipakai di belakang graf 2D/3D, garis waktu, dan pohon penyatuan; halaman, teks bacaan, rumus, tabel, dan form selalu di atas `--bg` atau `--card` polos. Peta rezim tidak memakai kisi karena `--grid` di sana bermakna "gap".
+- **Angka skor.** Indeks ToE dan skor komponen memakai Inter dengan `font-variant-numeric: tabular-nums`.
+- **Status epistemik selalu eksplisit.** Setiap lencana status memakai teks (dan gaya garis bila relevan); `unverified` tidak boleh disembunyikan, dipudarkan sampai tak terbaca, atau dibedakan hanya dengan warna.
+- **Fokus.** Cincin 2 px `--ink` dengan jarak 4 px (`--sp-1`) agar tetap terlihat di atas tombol primary yang juga berisi `--ink`.
 
 ## Inventaris komponen
 | Komponen | Varian / catatan | Rumah |

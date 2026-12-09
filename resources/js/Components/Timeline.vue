@@ -46,7 +46,7 @@ function catClass(node) {
 </script>
 
 <template>
-    <div class="timeline">
+    <div class="timeline paper-grid">
         <ol class="timeline__axis">
             <li v-for="group in years" :key="group.year" class="timeline__row">
                 <span class="timeline__year">{{ yearText(group.year) }}</span>
@@ -91,6 +91,9 @@ function catClass(node) {
 .timeline {
     display: grid;
     gap: var(--sp-6);
+    padding: var(--sp-4);
+    border: var(--bw);
+    border-radius: var(--r-card);
 }
 .timeline__axis {
     display: grid;

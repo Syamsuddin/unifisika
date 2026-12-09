@@ -152,7 +152,7 @@ function select(key) {
                     />
                     <ul v-if="selected.theories.length" class="theories">
                         <li v-for="theory in selected.theories" :key="theory.id" class="theory">
-                            <button type="button" class="link" @click="graph.openCard(theory.slug)">{{ theory.name }}</button>
+                            <button type="button" class="link u-link" @click="graph.openCard(theory.slug)">{{ theory.name }}</button>
                             <Badge :tone="EVIDENCE_TONE[theory.evidence_status]">{{
                                 t(`theory.evidence.${theory.evidence_status}`)
                             }}</Badge>
@@ -240,7 +240,7 @@ function select(key) {
     stroke-dasharray: 3 3;
 }
 .diagram__corner--active circle {
-    stroke: var(--acc);
+    stroke: var(--data-emph);
     stroke-width: calc(var(--bw-size) * 2);
 }
 .diagram__count,
@@ -346,9 +346,6 @@ function select(key) {
     font: inherit;
     text-align: left;
     cursor: pointer;
-}
-.link:hover {
-    text-decoration: underline;
 }
 @media (max-width: 980px) {
     .cube__body {

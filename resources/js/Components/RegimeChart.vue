@@ -93,7 +93,7 @@ function regimeTitle(regime) {
 
             <div v-for="band in props.bands" :key="band.theory.id" class="row" :class="catClass(band.theory)">
                 <div class="row__label">
-                    <button type="button" class="link" @click="$emit('select', band.theory.slug)">{{ band.theory.name }}</button>
+                    <button type="button" class="link u-link" @click="$emit('select', band.theory.slug)">{{ band.theory.name }}</button>
                     <Badge v-if="band.theory.review_status !== 'verified'" :tone="REVIEW_TONE[band.theory.review_status]">
                         {{ t(`review.${band.theory.review_status}`) }}
                     </Badge>
@@ -252,9 +252,6 @@ function regimeTitle(regime) {
     font: inherit;
     text-align: left;
     cursor: pointer;
-}
-.link:hover {
-    text-decoration: underline;
 }
 .legend {
     display: flex;

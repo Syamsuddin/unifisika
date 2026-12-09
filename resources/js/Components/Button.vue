@@ -23,6 +23,7 @@ defineProps({
     font-weight: var(--fw-semibold);
     cursor: pointer;
     transition:
+        background-color var(--t-hover),
         border-color var(--t-hover),
         color var(--t-hover);
 }
@@ -34,6 +35,10 @@ defineProps({
     color: var(--bg);
     background: var(--acc);
     border-color: var(--acc);
+}
+.btn--primary:hover:not(:disabled) {
+    background: var(--mut);
+    border-color: var(--mut);
 }
 .btn--primary:disabled {
     background: var(--line);

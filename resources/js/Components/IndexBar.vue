@@ -92,9 +92,11 @@ const date = (iso) => new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium
     margin: 0;
 }
 .ix__value {
-    font-family: var(--font-title);
+    /* Angka skor: Inter tabular (docs/26 §Gaya jurnal riset). */
+    font-family: var(--font-body);
     font-size: var(--fs-5);
-    font-weight: var(--fw-title);
+    font-weight: var(--fw-semibold);
+    font-variant-numeric: tabular-nums;
     line-height: var(--lh-title);
 }
 .ix--compact .ix__value {
@@ -107,6 +109,7 @@ const date = (iso) => new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium
 }
 .ix__inline {
     display: flex;
+    font-variant-numeric: tabular-nums;
     flex-wrap: wrap;
     gap: var(--sp-1) var(--sp-3);
     margin: 0;
@@ -138,7 +141,7 @@ const date = (iso) => new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium
 .ix__fill {
     display: block;
     height: 100%;
-    background: var(--acc);
+    background: var(--data-emph);
 }
 .ix__num {
     font-variant-numeric: tabular-nums;

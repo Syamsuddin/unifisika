@@ -10,7 +10,7 @@ export default defineConfig({
             refresh: true,
             // Diunduh saat build lalu disajikan dari aset sendiri; tanpa CDN saat runtime.
             fonts: [
-                bunny('Newsreader', { weights: [500] }),
+                bunny('Newsreader', { weights: [400, 500] }),
                 bunny('Inter', { weights: [400, 500, 600] }),
             ],
         }),

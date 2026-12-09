@@ -31,6 +31,21 @@ function isCurrent(item) {
     const path = page.url.split('?')[0];
     return item.exact ? path === item.href : path === item.href || path.startsWith(`${item.href}/`);
 }
+// Penanda aktif topbar (docs/26 §Gaya jurnal riset: garis --line-strong --ink, bukan warna).
+function here(href) {
+    return isCurrent({ href, exact: href === '/' });
+}
+function currentIf(href) {
+    return here(href) ? 'page' : undefined;
+}
+const sections = {
+    explore: ['/peta', '/waktu', '/penyatuan', '/tokoh', '/teori'],
+    variables: ['/variabel', '/konstanta'],
+    analysis: ['/rezim', '/frontier', '/konflik', '/kandidat', '/jalur'],
+};
+function inSection(key) {
+    return !inAdmin.value && sections[key].some(here);
+}
 const graph = useGraphStore();
 // Dimuat malas: KaTeX dan kartu hanya diunduh saat modal pertama kali dibuka.
 const TheoryCard = defineAsyncComponent(() => import('./TheoryCard.vue'));
@@ -65,66 +80,66 @@ function logout() {
             <span class="topbar__brand">{{ t('app.name') }}</span>
             <nav class="topbar__nav" :aria-label="t('nav.main')">
                 <!-- Menu publik docs/26 §Navigasi; submenu ditambah saat halamannya dibangun. -->
-                <Link href="/" class="topbar__link" :aria-current="page.url.split('?')[0] === '/' ? 'page' : undefined">{{
+                <Link href="/" class="topbar__link" :aria-current="currentIf('/')">{{
                     t('nav.home')
                 }}</Link>
                 <details class="menu">
-                    <summary class="topbar__link menu__toggle">{{ t('nav.explore') }}</summary>
+                    <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('explore') }">{{ t('nav.explore') }}</summary>
                     <ul class="menu__list">
                         <li>
-                            <Link href="/peta" class="topbar__link menu__item">{{ t('nav.map') }}</Link>
+                            <Link href="/peta" class="topbar__link menu__item" :aria-current="currentIf('/peta')">{{ t('nav.map') }}</Link>
                         </li>
                         <li>
-                            <Link href="/waktu" class="topbar__link menu__item">{{ t('nav.timeline') }}</Link>
+                            <Link href="/waktu" class="topbar__link menu__item" :aria-current="currentIf('/waktu')">{{ t('nav.timeline') }}</Link>
                         </li>
                         <li>
-                            <Link href="/penyatuan" class="topbar__link menu__item">{{ t('nav.tree') }}</Link>
+                            <Link href="/penyatuan" class="topbar__link menu__item" :aria-current="currentIf('/penyatuan')">{{ t('nav.tree') }}</Link>
                         </li>
                         <li>
-                            <Link href="/tokoh" class="topbar__link menu__item">{{ t('nav.people') }}</Link>
+                            <Link href="/tokoh" class="topbar__link menu__item" :aria-current="currentIf('/tokoh')">{{ t('nav.people') }}</Link>
                         </li>
                     </ul>
                 </details>
                 <details class="menu">
-                    <summary class="topbar__link menu__toggle">{{ t('nav.variables') }}</summary>
+                    <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('variables') }">{{ t('nav.variables') }}</summary>
                     <ul class="menu__list">
                         <li>
-                            <Link href="/variabel" class="topbar__link menu__item">{{ t('nav.matrix') }}</Link>
+                            <Link href="/variabel" class="topbar__link menu__item" :aria-current="currentIf('/variabel')">{{ t('nav.matrix') }}</Link>
                         </li>
                         <li>
-                            <Link href="/konstanta" class="topbar__link menu__item">{{ t('nav.cube') }}</Link>
+                            <Link href="/konstanta" class="topbar__link menu__item" :aria-current="currentIf('/konstanta')">{{ t('nav.cube') }}</Link>
                         </li>
                     </ul>
                 </details>
                 <details class="menu">
-                    <summary class="topbar__link menu__toggle">{{ t('nav.analysis') }}</summary>
+                    <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('analysis') }">{{ t('nav.analysis') }}</summary>
                     <ul class="menu__list">
                         <li>
-                            <Link href="/rezim" class="topbar__link menu__item">{{ t('nav.regimes') }}</Link>
+                            <Link href="/rezim" class="topbar__link menu__item" :aria-current="currentIf('/rezim')">{{ t('nav.regimes') }}</Link>
                         </li>
                         <li>
-                            <Link href="/frontier" class="topbar__link menu__item">{{ t('nav.frontier') }}</Link>
+                            <Link href="/frontier" class="topbar__link menu__item" :aria-current="currentIf('/frontier')">{{ t('nav.frontier') }}</Link>
                         </li>
                         <li>
-                            <Link href="/konflik" class="topbar__link menu__item">{{ t('nav.conflicts') }}</Link>
+                            <Link href="/konflik" class="topbar__link menu__item" :aria-current="currentIf('/konflik')">{{ t('nav.conflicts') }}</Link>
                         </li>
                         <li>
-                            <Link href="/kandidat" class="topbar__link menu__item">{{ t('nav.candidates') }}</Link>
+                            <Link href="/kandidat" class="topbar__link menu__item" :aria-current="currentIf('/kandidat')">{{ t('nav.candidates') }}</Link>
                         </li>
                         <li>
-                            <Link href="/jalur" class="topbar__link menu__item">{{ t('nav.path') }}</Link>
+                            <Link href="/jalur" class="topbar__link menu__item" :aria-current="currentIf('/jalur')">{{ t('nav.path') }}</Link>
                         </li>
                     </ul>
                 </details>
                 <LocaleSwitch />
                 <template v-if="user">
-                    <Link v-if="isAdmin" href="/admin" class="topbar__link">{{ t('nav.admin') }}</Link>
-                    <Link href="/akun/profil" class="topbar__link">{{ t('nav.profile') }}</Link>
+                    <Link v-if="isAdmin" href="/admin" class="topbar__link" :aria-current="currentIf('/admin')">{{ t('nav.admin') }}</Link>
+                    <Link href="/akun/profil" class="topbar__link" :aria-current="currentIf('/akun/profil')">{{ t('nav.profile') }}</Link>
                     <button type="button" class="topbar__link topbar__button" @click="logout">{{ t('nav.logout') }}</button>
                 </template>
                 <template v-else>
-                    <Link href="/masuk" class="topbar__link">{{ t('nav.login') }}</Link>
-                    <Link href="/daftar" class="topbar__link">{{ t('nav.register') }}</Link>
+                    <Link href="/masuk" class="topbar__link" :aria-current="currentIf('/masuk')">{{ t('nav.login') }}</Link>
+                    <Link href="/daftar" class="topbar__link" :aria-current="currentIf('/daftar')">{{ t('nav.register') }}</Link>
                 </template>
             </nav>
         </header>
@@ -183,13 +198,22 @@ function logout() {
     align-items: center;
     min-height: var(--hit);
     padding: 0 var(--sp-2);
-    color: var(--ink);
+    border-bottom: var(--line-strong) solid transparent;
+    color: var(--mut);
     font-size: var(--fs-2);
     font-weight: var(--fw-medium);
     text-decoration: none;
+    transition: color var(--t-hover);
 }
 .topbar__link:hover {
-    color: var(--acc);
+    color: var(--ink);
+}
+/* Butir aktif: garis bawah --line-strong --ink + tebal 600 (docs/26 §Gaya jurnal riset). */
+.topbar__link[aria-current='page'],
+.menu__toggle.is-active {
+    border-bottom-color: var(--ink);
+    color: var(--ink);
+    font-weight: var(--fw-semibold);
 }
 .topbar__button {
     border: 0;
@@ -199,6 +223,8 @@ function logout() {
 }
 .menu {
     position: relative;
+    /* Ringkasan menu sejajar dengan tautan topbar lain (garis aktif di dasar yang sama). */
+    display: flex;
 }
 .menu__toggle {
     cursor: pointer;
@@ -220,6 +246,11 @@ function logout() {
 .menu__item {
     display: flex;
     padding: 0 var(--sp-3);
+    border-bottom: 0;
+}
+/* Di dalam daftar tarik-turun, butir aktif ditandai garis kiri (bukan garis bawah). */
+.menu__item[aria-current='page'] {
+    border-left: var(--line-strong) solid var(--ink);
 }
 .shell__main {
     max-width: var(--content-max);
@@ -249,19 +280,21 @@ function logout() {
     align-items: center;
     min-height: var(--hit);
     padding: 0 var(--sp-3);
-    border-radius: var(--r-control);
-    color: var(--ink);
+    border-left: var(--line-strong) solid transparent;
+    color: var(--mut);
     font-size: var(--fs-2);
     font-weight: var(--fw-medium);
     text-decoration: none;
 }
 .sidebar__link:hover {
-    color: var(--acc);
+    color: var(--ink);
 }
+/* Butir aktif sidebar admin: garis kiri --line-strong --ink + isian --card + tebal 600. */
 .sidebar__link[aria-current='page'] {
-    color: var(--acc);
+    border-left-color: var(--ink);
     background: var(--card);
-    border: var(--bw);
+    color: var(--ink);
+    font-weight: var(--fw-semibold);
 }
 /* docs/26 §Perangkat: di bawah 980 px panel samping pindah ke atas isi. */
 @media (max-width: 980px) {

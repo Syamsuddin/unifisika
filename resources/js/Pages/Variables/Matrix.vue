@@ -368,7 +368,7 @@ function cellTitle(row, theory) {
     width: var(--sp-3);
     height: var(--sp-3);
     border-radius: var(--r-pill);
-    background: var(--acc);
+    background: var(--data-emph);
     vertical-align: middle;
 }
 .is-generic .grid__mark {

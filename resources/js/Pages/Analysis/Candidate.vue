@@ -59,7 +59,7 @@ const decimal = computed(() => new Intl.NumberFormat(locale.value, { maximumFrac
                 <div v-else>
                     <button
                         type="button"
-                        class="link-button"
+                        class="link-button u-link"
                         :disabled="graph.status !== 'ready'"
                         :aria-busy="graph.status !== 'ready'"
                         @click="graph.openCard(theory.slug)"
@@ -155,7 +155,7 @@ const decimal = computed(() => new Intl.NumberFormat(locale.value, { maximumFrac
                         <div class="item__head">
                             <button
                                 type="button"
-                                class="link-button"
+                                class="link-button u-link"
                                 :disabled="graph.status !== 'ready'"
                                 :aria-busy="graph.status !== 'ready'"
                                 @click="graph.openCard(r.theory.slug)"
@@ -198,7 +198,7 @@ const decimal = computed(() => new Intl.NumberFormat(locale.value, { maximumFrac
     display: grid;
     gap: var(--sp-2);
     padding-left: var(--sp-3);
-    border-left: var(--bw-size) solid var(--acc);
+    border-left: var(--bw-size) solid var(--data-emph);
 }
 .detail__title {
     font-size: var(--fs-5);
@@ -232,10 +232,17 @@ const decimal = computed(() => new Intl.NumberFormat(locale.value, { maximumFrac
     padding: 0 var(--sp-3);
     border: var(--bw);
     border-radius: var(--r-pill);
-    color: var(--acc);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color var(--t-hover);
+}
+.profile-link:hover {
+    border-color: var(--ink);
 }
 .profile-link[aria-current='true'] {
-    border-color: var(--acc);
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
     font-weight: var(--fw-semibold);
 }
 .muted {

@@ -3,7 +3,7 @@
 // sehingga `to` adalah induk dan `from` anaknya. Akar = teori yang tidak disatukan ke teori lain;
 // tiap akar menjadi pohon tersendiri, jadi cabang tanpa induk bersama tampil terpisah.
 
-// Tebal garis tepi unifies (docs/26 §Pemetaan makna → token: garis penuh 2.5 px `--acc`).
+// Tebal garis tepi unifies (docs/26 §Pemetaan makna → token: garis penuh 2.5 px `--data-emph`).
 export const UNIFIES_LINE_WIDTH = 2.5;
 
 /**

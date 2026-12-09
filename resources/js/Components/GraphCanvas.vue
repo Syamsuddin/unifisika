@@ -67,7 +67,7 @@ defineExpose({ fit: () => map?.fit() });
 
 <template>
     <figure class="canvas">
-        <div ref="container" class="canvas__surface" role="img" :aria-label="label" />
+        <div ref="container" class="canvas__surface paper-grid" role="img" :aria-label="label" />
         <figcaption class="canvas__legend">
             <span class="canvas__legend-title">{{ t('map.legend_edges') }}</span>
             <ul class="canvas__legend-list">
@@ -101,7 +101,6 @@ defineExpose({ fit: () => map?.fit() });
     height: calc(var(--node-h) * 12);
     border: var(--bw);
     border-radius: var(--r-card);
-    background: var(--bg);
     overflow: hidden;
 }
 .canvas__legend {

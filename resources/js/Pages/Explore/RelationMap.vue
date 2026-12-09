@@ -187,7 +187,7 @@ function openTheory(node) {
                             <p class="panel__ends">
                                 <button
                                     type="button"
-                                    class="panel__link"
+                                    class="panel__link u-link"
                                     :disabled="edgeEnds.from?.kind !== 'theory'"
                                     @click="openTheory(edgeEnds.from)"
                                 >
@@ -196,7 +196,7 @@ function openTheory(node) {
                                 <span class="panel__muted">{{ typeText(selectedEdge) }}</span>
                                 <button
                                     type="button"
-                                    class="panel__link"
+                                    class="panel__link u-link"
                                     :disabled="edgeEnds.to?.kind !== 'theory'"
                                     @click="openTheory(edgeEnds.to)"
                                 >
@@ -428,9 +428,17 @@ function openTheory(node) {
     text-align: left;
     cursor: pointer;
 }
-.nodes__item:hover,
+.nodes__item:hover {
+    background: var(--card);
+}
+/* Simpul terpilih: garis kiri --line-strong --ink + isian --card (bukan warna, docs/26 §Gaya jurnal riset). */
 .nodes__item--on {
-    color: var(--acc);
+    padding-left: calc(var(--sp-2) - var(--line-strong));
+    border-left: var(--line-strong) solid var(--ink);
+    background: var(--card);
+}
+.nodes__item--on .nodes__name {
+    font-weight: var(--fw-semibold);
 }
 .nodes__name {
     font-size: var(--fs-2);

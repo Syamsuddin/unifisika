@@ -96,7 +96,7 @@ const active = () =>
             </div>
             <p v-if="range.hint" class="filters__hint">{{ range.hint }}</p>
         </fieldset>
-        <button v-if="active()" type="button" class="filters__reset" @click="reset">{{ t('filter.reset') }}</button>
+        <button v-if="active()" type="button" class="filters__reset u-link" @click="reset">{{ t('filter.reset') }}</button>
     </div>
 </template>
 
@@ -137,14 +137,17 @@ const active = () =>
     cursor: pointer;
     transition:
         border-color var(--t-hover),
+        background-color var(--t-hover),
         color var(--t-hover);
 }
 .chip:hover {
-    border-color: var(--acc);
+    border-color: var(--ink);
 }
+/* Chip aktif diisi --ink (docs/26 §Gaya jurnal riset), bukan sekadar warna garis. */
 .chip--on {
-    border-color: var(--acc);
-    color: var(--acc);
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
     font-weight: var(--fw-semibold);
 }
 .filters__range {
@@ -187,7 +190,6 @@ const active = () =>
     color: var(--acc);
     font: inherit;
     font-size: var(--fs-2);
-    text-decoration: underline;
     cursor: pointer;
 }
 </style>
