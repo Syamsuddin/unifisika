@@ -8,7 +8,9 @@
     "lint": "vendor/bin/pint · npm run lint",
     "build": "npm run build",
     "test_satu": "php artisan test --filter=PathTest",
-    "test_one": "php artisan test --filter=<NamaTes>"
+    "test_one": "php artisan test --filter=<NamaTes>",
+    "testf": "php artisan test --filter=",
+    "api": "curl -s $APP_URL/api/v1/rumpun"
   },
   "sesi": [
     {
@@ -150,14 +152,21 @@
       "step": 6,
       "detik": 852,
       "tok_est": 87258
+    },
+    {
+      "mulai": "2026-12-10T06:23:42+07:00",
+      "selesai": null,
+      "step": 4,
+      "detik": 746,
+      "tok_est": 55626
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "cd9d7e67a38af360",
+    "sidik": "187edeab9a57f19c",
     "dokumen": 27,
-    "disegel": "2026-12-09T21:27:01+07:00",
+    "disegel": "2026-12-10T06:23:42+07:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -248,9 +257,14 @@
         "dari": "b61f6c3bf67cbedf",
         "ke": "cd9d7e67a38af360",
         "pada": "2026-12-09T21:27:01+07:00"
+      },
+      {
+        "dari": "cd9d7e67a38af360",
+        "ke": "187edeab9a57f19c",
+        "pada": "2026-12-10T06:23:42+07:00"
       }
     ],
-    "sidik_sebelumnya": "b61f6c3bf67cbedf"
+    "sidik_sebelumnya": "cd9d7e67a38af360"
   },
   "riwayat_fitur": [
     {
@@ -3158,13 +3172,145 @@
         "Kasus 'Tidak ada jalur' dan 429 tidak teruji di peramban (DB lokal terhubung penuh) — diuji PathTest"
       ],
       "selesai": "2026-12-09T21:43:28+07:00"
+    },
+    {
+      "fitur": "F-23",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-10T06:27:02+07:00",
+      "rencana": [
+        "routes/api.php",
+        "bootstrap/app.php",
+        "config/cors.php",
+        "app/Providers/AppServiceProvider.php",
+        "app/Services/GraphQueryService.php",
+        "app/Http/Controllers/Api/V1/BranchController.php",
+        "app/Http/Controllers/Api/V1/TheoryController.php",
+        "app/Http/Controllers/Api/V1/VariableController.php",
+        "app/Http/Controllers/Api/V1/ProblemController.php",
+        "app/Http/Controllers/Api/V1/PathController.php",
+        "app/Http/Controllers/Api/V1/ToeIndexController.php",
+        "app/Http/Requests/Api/V1/ApiRequest.php",
+        "app/Http/Requests/Api/V1/TheoryIndexRequest.php",
+        "app/Http/Requests/Api/V1/RelationRequest.php",
+        "app/Http/Requests/Api/V1/ProblemIndexRequest.php",
+        "app/Http/Requests/Api/V1/PathRequest.php",
+        "app/Http/Requests/Api/V1/ToeIndexRequest.php",
+        "app/Http/Resources/Api/V1/Envelope.php",
+        "lang/id/api.php",
+        "lang/en/api.php",
+        "tests/Feature/ApiV1Test.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-23.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/03_ROADMAP.md"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service layer (GraphQueryService)",
+          "mulai": "2026-12-10T06:27:02+07:00",
+          "selesai": "2026-12-10T06:29:33+07:00",
+          "detik": 152,
+          "tok_est": 29513,
+          "muat": [
+            "docs/08_ARCHITECTURE.md",
+            "docs/07_DATA_MODEL.md",
+            "docs/21_SECURITY_RULES.md",
+            "docs/13_TESTING.md",
+            "app/Services/GraphService.php",
+            "app/Services/ToeIndexService.php",
+            "app/Services/GraphQueryService.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Endpoint/controller/rute",
+          "mulai": "2026-12-10T06:29:33+07:00",
+          "selesai": "2026-12-10T06:31:03+07:00",
+          "detik": 91,
+          "tok_est": 4952,
+          "muat": [
+            "routes/api.php",
+            "bootstrap/app.php",
+            "config/cors.php",
+            "app/Providers/AppServiceProvider.php",
+            "app/Http/Controllers/Api/V1",
+            "app/Http/Requests/Api/V1",
+            "app/Http/Resources/Api/V1/Envelope.php",
+            "lang/id/api.php",
+            "lang/en/api.php",
+            "docs/12_PROJECT_STRUCTURE.md",
+            "docs/14_ERROR_HANDLING.md"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Tes (ApiV1Test)",
+          "mulai": "2026-12-10T06:31:37+07:00",
+          "selesai": "2026-12-10T06:36:56+07:00",
+          "detik": 319,
+          "tok_est": 18182,
+          "muat": [
+            "tests/Feature/ApiV1Test.php",
+            "tests/Feature/ToeIndexTest.php",
+            "tests/Feature/ClaimTest.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-10T06:36:56+07:00",
+          "selesai": "2026-12-10T06:39:59+07:00",
+          "detik": 184,
+          "tok_est": 2979,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-23.md",
+            "docs/_archive/23-F-14.md"
+          ]
+        }
+      ],
+      "detik": 746,
+      "tok_est": 55626,
+      "deviasi": [
+        "config/cors.php — dipublikasikan (config:publish cors) untuk membatasi CORS ke api/v1/* dan GET; tidak tercantum eksplisit di pohon docs/12",
+        "app/Http/Requests/Api/V1/* — FormRequest untuk parameter baca (docs/12 menyebut FormRequest per aksi tulis); dipakai agar 422 seragam"
+      ],
+      "warn_dilewati": [
+        "S2: gerbang menjalankan --filter=PathTest (tebakan skrip); ApiV1Test dijalankan terpisah: 48/48",
+        "S7: package-lock.json termodifikasi sejak sebelum sesi, tidak disentuh dan tidak di-commit"
+      ],
+      "asumsi": [
+        "review_status API = status terendah klaim ber-locale diminta atau NULL",
+        "url eksperimen = /peta (tanpa halaman publik)",
+        "relasi: leluhur/keturunan lewat inherits, math_prerequisite, challenges, unifies; limits/conflicts langsung",
+        "profil tak dikenal -> inti (docs/21); himpunan tak dikenal/math saja -> 422",
+        "jalur slug tak dikenal -> 404, salah bentuk -> 422",
+        "slug variabel [A-Za-z0-9-] (docs/07 case-sensitive vs pola docs/21)",
+        "flags indeks: curation_insufficient, framework_uncurated, math_excluded, no_theories"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-23 diarsipkan)",
+        "docs/_archive/23-F-23.md",
+        "docs/_MANIFEST.json (updated_at)"
+      ],
+      "landmine_tersentuh": [
+        "docs/21 pola slug [a-z0-9-] tidak cocok untuk variables.slug yang peka huruf besar (G, kB, Lam)"
+      ],
+      "ditunda": [
+        "Lisensi data (UNIFISIKA_DATA_LICENSE) masih [TERBUKA]; API tidak boleh dirilis publik sebelum diisi (docs/22)",
+        "Dispatcher intent tanya graf di GraphQueryService — F-18"
+      ],
+      "selesai": "2026-12-10T06:40:00+07:00"
     }
   ],
   "akumulasi": {
-    "detik": 17785,
-    "tok_est": 1284298,
+    "detik": 18531,
+    "tok_est": 1339924,
     "tok_terukur": 0,
-    "step": 115,
-    "fitur": 22
+    "step": 119,
+    "fitur": 23
   }
 }
