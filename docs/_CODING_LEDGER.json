@@ -5,12 +5,13 @@
     "test": "php artisan test",
     "run": "php artisan serve + npm run dev",
     "migrate": "php artisan migrate",
-    "lint": "vendor/bin/pint · npm run lint",
+    "lint": "vendor/bin/pint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter=PathTest",
+    "test_satu": "UNIFISIKA_API_URL=http://127.0.0.1:8000 npm --prefix mcp test",
     "test_one": "php artisan test --filter=<NamaTes>",
     "testf": "php artisan test --filter=",
-    "api": "curl -s $APP_URL/api/v1/rumpun"
+    "api": "curl -s $APP_URL/api/v1/rumpun",
+    "mcp_test": "npm --prefix mcp test"
   },
   "sesi": [
     {
@@ -159,14 +160,21 @@
       "step": 4,
       "detik": 746,
       "tok_est": 55626
+    },
+    {
+      "mulai": "2026-12-10T06:48:34+07:00",
+      "selesai": null,
+      "step": 4,
+      "detik": 543,
+      "tok_est": 48794
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "187edeab9a57f19c",
+    "sidik": "713961f928de6cd8",
     "dokumen": 27,
-    "disegel": "2026-12-10T06:23:42+07:00",
+    "disegel": "2026-12-10T06:48:34+07:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -262,9 +270,14 @@
         "dari": "cd9d7e67a38af360",
         "ke": "187edeab9a57f19c",
         "pada": "2026-12-10T06:23:42+07:00"
+      },
+      {
+        "dari": "187edeab9a57f19c",
+        "ke": "713961f928de6cd8",
+        "pada": "2026-12-10T06:48:34+07:00"
       }
     ],
-    "sidik_sebelumnya": "cd9d7e67a38af360"
+    "sidik_sebelumnya": "187edeab9a57f19c"
   },
   "riwayat_fitur": [
     {
@@ -3304,13 +3317,124 @@
         "Dispatcher intent tanya graf di GraphQueryService — F-18"
       ],
       "selesai": "2026-12-10T06:40:00+07:00"
+    },
+    {
+      "fitur": "F-24 server MCP",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-10T06:49:52+07:00",
+      "rencana": [
+        "mcp/package.json",
+        "mcp/package-lock.json",
+        "mcp/src/api.js",
+        "mcp/src/tools.js",
+        "mcp/src/server.js",
+        "mcp/src/index.js",
+        "mcp/test/tools.test.js",
+        "mcp/test/live.test.js",
+        "mcp/README.md",
+        "docs/02_SCOPE.md",
+        "docs/08_ARCHITECTURE.md",
+        "docs/09_STACK.md",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-24.md",
+        "docs/03_ROADMAP.md",
+        "docs/_MANIFEST.json",
+        "mcp/.gitignore"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service: klien API + definisi alat MCP",
+          "mulai": "2026-12-10T06:49:52+07:00",
+          "selesai": "2026-12-10T06:51:26+07:00",
+          "detik": 94,
+          "tok_est": 23573,
+          "muat": [
+            "INDEX.md",
+            "docs/_MANIFEST.json",
+            "docs/03_ROADMAP.md",
+            "docs/11_COMMANDS.md",
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/08_ARCHITECTURE.md",
+            "mcp/src/api.js",
+            "mcp/src/tools.js",
+            "mcp/src/server.js",
+            "mcp/src/index.js",
+            "mcp/package.json"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Tes MCP (node:test, API dipalsukan + uji langsung)",
+          "mulai": "2026-12-10T06:51:45+07:00",
+          "selesai": "2026-12-10T06:53:00+07:00",
+          "detik": 76,
+          "tok_est": 3791,
+          "muat": [
+            "mcp/test/tools.test.js",
+            "mcp/test/live.test.js",
+            "docs/13_TESTING.md"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Dokumen: README mcp + keputusan SDK/transport (02,08,09)",
+          "mulai": "2026-12-10T06:53:00+07:00",
+          "selesai": "2026-12-10T06:53:30+07:00",
+          "detik": 30,
+          "tok_est": 6439,
+          "muat": [
+            "docs/02_SCOPE.md",
+            "docs/08_ARCHITECTURE.md",
+            "docs/09_STACK.md",
+            "mcp/README.md"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-10T06:53:30+07:00",
+          "selesai": "2026-12-10T06:59:12+07:00",
+          "detik": 343,
+          "tok_est": 14991,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-24.md",
+            "docs/_MANIFEST.json"
+          ]
+        }
+      ],
+      "detik": 543,
+      "tok_est": 48794,
+      "deviasi": [
+        "mcp/.gitignore — di luar rencana awal, ditambahkan karena .gitignore akar hanya mengabaikan /node_modules di akar"
+      ],
+      "warn_dilewati": [
+        "S6: konvensi 12 diperiksa manual, berkas di mcp/ sesuai docs/12",
+        "S7: package-lock.json akar — perubahan field name dari sebelum sesi, tidak di-commit"
+      ],
+      "asumsi": [
+        "Argumen alat = nama query API, validasi nilai tetap milik API",
+        "UNIFISIKA_API_URL = URL dasar tanpa /api/v1; http diizinkan untuk lokal",
+        "Uji langsung (live.test.js) hanya berjalan bila UNIFISIKA_API_URL diisi"
+      ],
+      "dokumen_diperbarui": [
+        "docs/02_SCOPE.md ([TERBUKA] SDK MCP → [ASUMSI])",
+        "docs/08_ARCHITECTURE.md (transport stdio, galat alat)",
+        "docs/09_STACK.md (SDK v2 2.5.0)"
+      ],
+      "ditunda": [
+        "Rilis publik server MCP mengikuti rilis API: menunggu UNIFISIKA_DATA_LICENSE (docs/22)"
+      ],
+      "selesai": "2026-12-10T06:59:12+07:00"
     }
   ],
   "akumulasi": {
-    "detik": 18531,
-    "tok_est": 1339924,
+    "detik": 19074,
+    "tok_est": 1388718,
     "tok_terukur": 0,
-    "step": 119,
-    "fitur": 23
+    "step": 123,
+    "fitur": 24
   }
 }

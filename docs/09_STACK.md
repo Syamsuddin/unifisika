@@ -19,7 +19,7 @@
 | Antrean | driver `database` | — |
 | Tes | Pest (di atas PHPUnit) | stabil |
 | Format kode | Laravel Pint; ESLint + Prettier | stabil |
-| Server MCP (paket `mcp/`) | Node.js + SDK MCP | [TERBUKA] pilihan SDK dan versi; kunci di `mcp/package-lock.json` |
+| Server MCP (paket `mcp/`) | SDK MCP resmi v2 `@modelcontextprotocol/server` + `zod` 4; tes `node:test` + `@modelcontextprotocol/client` (dev); transport stdio (diperiksa ke dokumentasi SDK dan registri npm pada 2026-12-10, F-24) | 2.5.0; kunci di `mcp/package-lock.json` |
 | Node | Node.js | ≥ 20 |
 
 ## Terlarang

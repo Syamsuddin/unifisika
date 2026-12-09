@@ -72,7 +72,7 @@ Konvensi:
 Nama field respons = nama kolom docs/07_DATA_MODEL.md kecuali yang didefinisikan di tabel ini. Kolom dwibahasa dikirim sebagai teks pada locale yang diminta, bukan objek.
 
 ## Server MCP (F-24)
-Paket terpisah di `mcp/`, dijalankan di mesin pemakai, memanggil API v1 lewat HTTPS (`UNIFISIKA_API_URL`). Tidak menambah rute server. [TERBUKA] pilihan SDK dan transport: periksa dokumentasi MCP terbaru saat slice dikerjakan.
+Paket terpisah di `mcp/`, dijalankan di mesin pemakai, memanggil API v1 lewat HTTPS (`UNIFISIKA_API_URL`). Tidak menambah rute server. Transport stdio (klien MCP menjalankan `node mcp/src/index.js` sebagai proses anak); SDK: docs/09_STACK.md. Hasil alat = badan respons API apa adanya; galat API (404/422/429/5xx) menjadi galat alat dengan amplop yang sama.
 
 | Alat | Memanggil |
 |---|---|
