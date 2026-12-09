@@ -16,7 +16,7 @@ Semua fitur fase 2 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
 
 ## Fase 3
 
-F-10, F-11, F-12, F-13, dan F-22 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`, `docs/_archive/23-F-13.md`, `docs/_archive/23-F-22.md`).
+F-10, F-11, F-12, F-13, F-22, dan F-14 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`, `docs/_archive/23-F-13.md`, `docs/_archive/23-F-22.md`, `docs/_archive/23-F-14.md`).
 
 ### F-23 — API baca publik v1
 - [ ] Delapan titik `/api/v1` mengembalikan bentuk docs/08; setiap objek membawa `review_status` dan `url`; detail membawa `claims` dan `sources`
@@ -38,11 +38,6 @@ F-10, F-11, F-12, F-13, dan F-22 sudah diterima dan diarsipkan (`docs/_archive/2
 - [ ] Putar otomatis mati secara bawaan dan tidak tersedia saat `prefers-reduced-motion`; tanpa WebGL tampil pesan dengan tautan ke `/peta`
 - [ ] Pustaka 3D tidak ada di bundel halaman lain (periksa keluaran `npm run build`)
 - Verifikasi: manual di peramban (terang, gelap, 768 px) + `php artisan test --filter=GraphTest`
-
-### F-14 — Pelacak jalur
-- [ ] Dua simpul terhubung → rantai tersorot; tidak terhubung → "Tidak ada jalur"
-- [ ] Mode variabel menampilkan subgraf teori pemakai
-- Verifikasi: `php artisan test --filter=PathTest`
 
 ## Fase 4
 

@@ -225,15 +225,17 @@ export function createRelationMap(container, { nodes, edges, onNodeTap, onEdgeTa
         },
         /**
          * `node`/`edge`: sorot satu elemen + tetangganya. `nodes`: mode sorot variabel (docs/23 F-07) —
-         * sorot himpunan simpul beserta tepi di antara mereka saja.
-         * @param {{ node?: string, edge?: string, nodes?: string[] } | null} selection
+         * sorot himpunan simpul beserta tepi di antara mereka saja. `nodes` + `edges`: rantai pelacak jalur
+         * (docs/23 F-14) — hanya tepi yang disebut ikut tersorot.
+         * @param {{ node?: string, edge?: string, nodes?: string[], edges?: string[] } | null} selection
          */
         highlight(selection) {
             cy.batch(() => {
                 cy.elements().removeClass('is-dim is-selected');
                 if (selection?.nodes) {
                     const group = cy.nodes().filter((n) => selection.nodes.includes(n.id()));
-                    const focus = group.union(group.edgesWith(group));
+                    const links = selection.edges ? cy.edges().filter((e) => selection.edges.includes(e.id())) : group.edgesWith(group);
+                    const focus = group.union(links);
                     focus.addClass('is-selected');
                     cy.elements().not(focus).addClass('is-dim');
                     return;

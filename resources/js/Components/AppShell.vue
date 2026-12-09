@@ -111,6 +111,9 @@ function logout() {
                         <li>
                             <Link href="/kandidat" class="topbar__link menu__item">{{ t('nav.candidates') }}</Link>
                         </li>
+                        <li>
+                            <Link href="/jalur" class="topbar__link menu__item">{{ t('nav.path') }}</Link>
+                        </li>
                     </ul>
                 </details>
                 <LocaleSwitch />

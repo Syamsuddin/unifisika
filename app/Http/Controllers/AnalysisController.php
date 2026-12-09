@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PathRequest;
 use App\Models\OpenProblem;
 use App\Models\Theory;
 use App\Services\AnalysisService;
 use App\Services\GraphService;
 use App\Services\ToeIndexService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -16,6 +18,7 @@ use Inertia\Response;
  * terbuka dan tautannya diproyeksikan klien dari `/graf.json`; detail membawa isi yang tidak ada di
  * graf (sumber, teori terkait beserta label) dari GraphService. Konflik (F-12) dan peta rezim (F-10)
  * dihitung AnalysisService, begitu juga kartu skor kandidat (F-13). Indeks ToE (F-22) dihitung ToeIndexService.
+ * Pelacak jalur (F-14) dihitung GraphService dari graf ter-cache.
  */
 class AnalysisController extends Controller
 {
@@ -53,6 +56,22 @@ class AnalysisController extends Controller
             'scorecard' => $analysis->scorecard(),
             'index' => $toe->page($request->query('profil'), $request->query('himpunan')),
         ]);
+    }
+
+    /** Pelacak jalur (F-14): halaman hanya kerangka — pilihan teori/variabel diproyeksikan klien dari `/graf.json`. */
+    public function path(): Response
+    {
+        return Inertia::render('Analysis/Path');
+    }
+
+    /** Hitung jalur (F-14): dua teori → BFS; satu variabel → subgraf teori pemakai (docs/06 P3). */
+    public function findPath(PathRequest $request, GraphService $graph): JsonResponse
+    {
+        $input = $request->validated();
+
+        return response()->json($input['mode'] === 'variable'
+            ? $graph->variablePath($input['variabel'])
+            : $graph->path($input['dari'], $input['ke']));
     }
 
     /** Detail skor satu teori (F-13) + rincian Indeks ToE-nya sendirian (F-22, docs/06 P5 "Satu teori"). */

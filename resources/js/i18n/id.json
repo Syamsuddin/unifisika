@@ -24,7 +24,8 @@
         "regimes": "Peta rezim",
         "frontier": "Frontier",
         "conflicts": "Konflik",
-        "candidates": "Kandidat ToE"
+        "candidates": "Kandidat ToE",
+        "path": "Pelacak jalur"
     },
     "locale": {
         "label": "Bahasa",
@@ -754,6 +755,39 @@
         "relation_status": "Relasi: {status}",
         "variables": "Variabel non-umum bersama",
         "variables_empty": "Kedua teori belum tercatat memakai variabel non-umum yang sama."
+    },
+    "path": {
+        "title": "Pelacak jalur",
+        "intro": "Cari rantai relasi terpendek antara dua teori, atau lihat teori yang memakai satu variabel beserta relasi di antara mereka. Arah relasi diabaikan saat mencari dan ditulis apa adanya di hasil.",
+        "graph_error": "Graf gagal dimuat, jadi pilihan teori dan variabel belum tersedia.",
+        "empty": "Belum ada teori di graf.",
+        "mode": {
+            "label": "Mode",
+            "theories": "Dua teori",
+            "variable": "Satu variabel"
+        },
+        "from": "Dari teori",
+        "to": "Ke teori",
+        "variable": "Variabel",
+        "choose_theory": "Pilih teori",
+        "choose_variable": "Pilih variabel",
+        "invalid_theory": "Teori tidak ditemukan.",
+        "invalid_variable": "Variabel tidak ditemukan.",
+        "submit": "Lacak",
+        "panel": "Hasil pelacakan",
+        "hint": "Pilih dua teori atau satu variabel, lalu tekan Lacak.",
+        "none": "Tidak ada jalur",
+        "none_theories": "Kedua teori tidak terhubung lewat relasi yang tercatat.",
+        "none_variable": "Belum ada teori yang tercatat memakai variabel ini.",
+        "throttled": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
+        "failed": "Jalur gagal dihitung.",
+        "result_title": "Rantai relasi",
+        "steps": "Langkah: {n}",
+        "edge_forward": "{type} (searah jalur)",
+        "edge_backward": "{type} (berlawanan arah jalur)",
+        "variable_count": "{theories} teori pemakai; {edges} relasi di antara mereka",
+        "canvas_label_idle": "Peta relasi {nodes} teori; belum ada jalur tersorot",
+        "canvas_label": "Peta relasi; jalur tersorot: {nodes} teori dan {edges} relasi"
     },
     "candidate": {
         "title": "Kandidat ToE",

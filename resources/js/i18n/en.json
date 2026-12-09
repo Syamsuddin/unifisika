@@ -24,7 +24,8 @@
         "regimes": "Regime map",
         "frontier": "Frontier",
         "conflicts": "Conflicts",
-        "candidates": "ToE candidates"
+        "candidates": "ToE candidates",
+        "path": "Path tracer"
     },
     "locale": {
         "label": "Language",
@@ -754,6 +755,39 @@
         "relation_status": "Relation: {status}",
         "variables": "Shared non-generic variables",
         "variables_empty": "The two theories are not yet recorded as using the same non-generic variable."
+    },
+    "path": {
+        "title": "Path tracer",
+        "intro": "Find the shortest chain of relations between two theories, or see the theories that use one variable and the relations among them. Relation direction is ignored while searching and shown as recorded in the result.",
+        "graph_error": "The graph failed to load, so theory and variable choices are not available yet.",
+        "empty": "There are no theories in the graph yet.",
+        "mode": {
+            "label": "Mode",
+            "theories": "Two theories",
+            "variable": "One variable"
+        },
+        "from": "From theory",
+        "to": "To theory",
+        "variable": "Variable",
+        "choose_theory": "Choose a theory",
+        "choose_variable": "Choose a variable",
+        "invalid_theory": "Theory not found.",
+        "invalid_variable": "Variable not found.",
+        "submit": "Trace",
+        "panel": "Trace result",
+        "hint": "Choose two theories or one variable, then press Trace.",
+        "none": "No path",
+        "none_theories": "The two theories are not connected through any recorded relation.",
+        "none_variable": "No theory is recorded as using this variable yet.",
+        "throttled": "Too many requests. Wait a moment and try again.",
+        "failed": "The path could not be computed.",
+        "result_title": "Relation chain",
+        "steps": "Steps: {n}",
+        "edge_forward": "{type} (along the path)",
+        "edge_backward": "{type} (against the path)",
+        "variable_count": "{theories} using theories; {edges} relations among them",
+        "canvas_label_idle": "Relation map of {nodes} theories; no path highlighted yet",
+        "canvas_label": "Relation map; highlighted path: {nodes} theories and {edges} relations"
     },
     "candidate": {
         "title": "ToE candidates",

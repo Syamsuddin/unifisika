@@ -298,6 +298,79 @@ class GraphService
         ];
     }
 
+    /**
+     * Pelacak jalur (docs/06 P3, docs/23 F-14): jalur terpendek antara dua teori lewat BFS pada tepi
+     * relasi graf ter-cache. Arah diabaikan saat mencari; tepi dikembalikan apa adanya (source → target)
+     * sehingga klien menampilkannya sesuai arah. Tetangga dikunjungi menurut urutan tepi di graf agar
+     * hasil deterministik. Teori di luar graf (tak ada / ter-soft-delete) → tidak ditemukan.
+     *
+     * @return array{found: bool, nodes: list<array>, edges: list<array>} simpul dan tepi berurutan dari `from` ke `to`
+     */
+    public function path(string $fromSlug, string $toSlug, ?string $locale = null): array
+    {
+        $graph = $this->graph($locale);
+        $nodes = collect($graph['nodes'])->where('kind', 'theory')->keyBy('id');
+        $from = "t:{$fromSlug}";
+        $to = "t:{$toSlug}";
+
+        if (! $nodes->has($from) || ! $nodes->has($to)) {
+            return ['found' => false, 'nodes' => [], 'edges' => []];
+        }
+
+        $adjacent = [];
+        foreach ($graph['edges'] as $edge) {
+            if ($edge['kind'] === 'relation') {
+                $adjacent[$edge['source']][] = [$edge['target'], $edge];
+                $adjacent[$edge['target']][] = [$edge['source'], $edge];
+            }
+        }
+
+        $parent = [$from => null];
+        $queue = [$from];
+        while ($queue && ! array_key_exists($to, $parent)) {
+            $current = array_shift($queue);
+            foreach ($adjacent[$current] ?? [] as [$next, $edge]) {
+                if (! array_key_exists($next, $parent)) {
+                    $parent[$next] = [$current, $edge];
+                    $queue[] = $next;
+                }
+            }
+        }
+
+        if (! array_key_exists($to, $parent)) {
+            return ['found' => false, 'nodes' => [], 'edges' => []];
+        }
+
+        $chain = [$nodes[$to]];
+        $edges = [];
+        for ($step = $parent[$to]; $step !== null; $step = $parent[$step[0]]) {
+            array_unshift($chain, $nodes[$step[0]]);
+            array_unshift($edges, $step[1]);
+        }
+
+        return ['found' => true, 'nodes' => $chain, 'edges' => $edges];
+    }
+
+    /**
+     * Jalur satu variabel (docs/06 P3): subgraf teori pemakai variabel beserta relasi di antara mereka.
+     * Teori berurutan menurut urutan graf; `found` = ada teori pemakai.
+     *
+     * @return array{found: bool, variable: ?array, nodes: list<array>, edges: list<array>}
+     */
+    public function variablePath(string $variableSlug, ?string $locale = null): array
+    {
+        $graph = $this->graph($locale);
+        $variable = collect($graph['variables'])->firstWhere('slug', $variableSlug);
+        $users = collect($graph['usages'])->where('variable', $variableSlug)->pluck('theory')->flip();
+
+        $nodes = collect($graph['nodes'])->filter(fn (array $n) => $n['kind'] === 'theory' && $users->has($n['id']))->values();
+        $edges = collect($graph['edges'])
+            ->filter(fn (array $e) => $e['kind'] === 'relation' && $users->has($e['source']) && $users->has($e['target']))
+            ->values();
+
+        return ['found' => $nodes->isNotEmpty(), 'variable' => $variable, 'nodes' => $nodes->all(), 'edges' => $edges->all()];
+    }
+
     /** Identitas ringkas tokoh untuk daftar, kartu teori, dan PersonAvatar (docs/26). */
     private function personRef(Person $p): array
     {

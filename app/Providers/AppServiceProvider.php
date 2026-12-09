@@ -50,6 +50,9 @@ class AppServiceProvider extends ServiceProvider
         // docs/21: /masuk, /daftar, /sandi/lupa dibatasi 5/menit per IP, dihitung per rute.
         RateLimiter::for('auth', fn (Request $request) => Limit::perMinute(5)->by($request->ip().'|'.$request->path()));
 
+        // docs/21: POST /jalur dibatasi 60/menit per IP (juga bagi pengguna yang masuk).
+        RateLimiter::for('path', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
+
         // Surel dikirim dalam locale penerima (User::preferredLocale), teks dari lang/{id,en}/mail.php.
         VerifyEmail::toMailUsing(fn (object $notifiable, string $url) => (new MailMessage)
             ->subject(__('mail.verify.subject'))

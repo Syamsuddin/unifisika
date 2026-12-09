@@ -7,7 +7,7 @@
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint · npm run lint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter=ToeIndexTest",
+    "test_satu": "php artisan test --filter=PathTest",
     "test_one": "php artisan test --filter=<NamaTes>"
   },
   "sesi": [
@@ -143,14 +143,21 @@
       "step": 6,
       "detik": 1214,
       "tok_est": 73658
+    },
+    {
+      "mulai": "2026-12-09T21:27:01+07:00",
+      "selesai": null,
+      "step": 6,
+      "detik": 852,
+      "tok_est": 87258
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "b61f6c3bf67cbedf",
+    "sidik": "cd9d7e67a38af360",
     "dokumen": 27,
-    "disegel": "2026-12-09T20:39:10+07:00",
+    "disegel": "2026-12-09T21:27:01+07:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -236,9 +243,14 @@
         "dari": "ed11db4386a7ab5d",
         "ke": "b61f6c3bf67cbedf",
         "pada": "2026-12-09T20:39:10+07:00"
+      },
+      {
+        "dari": "b61f6c3bf67cbedf",
+        "ke": "cd9d7e67a38af360",
+        "pada": "2026-12-09T21:27:01+07:00"
       }
     ],
-    "sidik_sebelumnya": "ed11db4386a7ab5d"
+    "sidik_sebelumnya": "b61f6c3bf67cbedf"
   },
   "riwayat_fitur": [
     {
@@ -3012,13 +3024,147 @@
         "Uji visual baris kepekaan dan IndexBar per kandidat — DB lokal tanpa kandidat"
       ],
       "selesai": "2026-12-09T21:04:20+07:00"
+    },
+    {
+      "fitur": "F-14 pelacak jalur",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-09T21:29:08+07:00",
+      "rencana": [
+        "app/Services/GraphService.php",
+        "app/Http/Requests/PathRequest.php",
+        "app/Http/Controllers/AnalysisController.php",
+        "app/Providers/AppServiceProvider.php",
+        "routes/web.php",
+        "resources/js/Pages/Analysis/Path.vue",
+        "resources/js/views/cytoscape.js",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/PathTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-14.md",
+        "docs/03_ROADMAP.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service layer",
+          "mulai": "2026-12-09T21:29:18+07:00",
+          "selesai": "2026-12-09T21:29:43+07:00",
+          "detik": 25,
+          "tok_est": 11289,
+          "muat": [
+            "app/Services/GraphService.php",
+            "docs/06_BUSINESS_PROCESS.md",
+            "docs/12_PROJECT_STRUCTURE.md",
+            "docs/13_TESTING.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Endpoint/controller/rute",
+          "mulai": "2026-12-09T21:29:43+07:00",
+          "selesai": "2026-12-09T21:30:26+07:00",
+          "detik": 43,
+          "tok_est": 10505,
+          "muat": [
+            "app/Http/Requests/PathRequest.php",
+            "app/Http/Controllers/AnalysisController.php",
+            "app/Providers/AppServiceProvider.php",
+            "routes/web.php",
+            "docs/08_ARCHITECTURE.md",
+            "docs/21_SECURITY_RULES.md"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-09T21:30:26+07:00",
+          "selesai": "2026-12-09T21:32:27+07:00",
+          "detik": 122,
+          "tok_est": 43785,
+          "muat": [
+            "resources/js/Pages/Analysis/Path.vue",
+            "resources/js/views/cytoscape.js",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "docs/26_UI_CONVENTIONS.md",
+            "resources/js/Pages/Explore/RelationMap.vue",
+            "resources/js/Pages/Variables/Variable.vue"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Tes",
+          "mulai": "2026-12-09T21:32:28+07:00",
+          "selesai": "2026-12-09T21:35:55+07:00",
+          "detik": 207,
+          "tok_est": 2321,
+          "muat": [
+            "tests/Feature/PathTest.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Verifikasi peramban",
+          "mulai": "2026-12-09T21:35:55+07:00",
+          "selesai": "2026-12-09T21:37:58+07:00",
+          "detik": 124,
+          "tok_est": 4134,
+          "muat": [
+            "resources/js/Pages/Analysis/Path.vue"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-09T21:37:58+07:00",
+          "selesai": "2026-12-09T21:43:28+07:00",
+          "detik": 331,
+          "tok_est": 15224,
+          "muat": [
+            "docs/_archive/23-F-14.md",
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_MANIFEST.json"
+          ]
+        }
+      ],
+      "detik": 852,
+      "tok_est": 87258,
+      "deviasi": [
+        "Ledger perintah test_satu masih ToeIndexTest dari slice lalu — diganti PathTest sebelum gerbang"
+      ],
+      "warn_dilewati": [
+        "S1: blok 23 F-14 dibuktikan manual (PathTest + peramban) lalu diarsipkan",
+        "S6: konvensi 12 diperiksa manual — BFS di GraphService, controller tipis, validasi di PathRequest",
+        "S8: AppShell adalah kerangka tata letak, bukan halaman berdata; Path.vue punya empat state"
+      ],
+      "asumsi": [
+        "Graf relasi = tepi relation antarteori saja (eksperimen/masalah bersama bukan jalur)",
+        "POST /jalur mengembalikan JSON {found,nodes,edges} sebentuk /api/v1/jalur agar F-23 memakai ulang GraphService::path()",
+        "Throttle 60/menit per IP juga untuk pengguna yang masuk",
+        "Pilihan jalur tidak disimpan di URL (08 tak menyebut query /jalur)"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-14 diarsipkan)",
+        "docs/_archive/23-F-14.md"
+      ],
+      "ditunda": [
+        "Kasus 'Tidak ada jalur' dan 429 tidak teruji di peramban (DB lokal terhubung penuh) — diuji PathTest"
+      ],
+      "selesai": "2026-12-09T21:43:28+07:00"
     }
   ],
   "akumulasi": {
-    "detik": 16933,
-    "tok_est": 1197040,
+    "detik": 17785,
+    "tok_est": 1284298,
     "tok_terukur": 0,
-    "step": 109,
-    "fitur": 21
+    "step": 115,
+    "fitur": 22
   }
 }

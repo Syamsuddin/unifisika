@@ -70,6 +70,10 @@ Route::get('/konflik', [AnalysisController::class, 'conflicts'])->name('conflict
 Route::get('/kandidat', [AnalysisController::class, 'candidates'])->name('candidates');
 Route::get('/kandidat/{theory:slug}', [AnalysisController::class, 'candidate'])->name('candidates.show');
 
+// F-14 — publik
+Route::get('/jalur', [AnalysisController::class, 'path'])->name('path');
+Route::post('/jalur', [AnalysisController::class, 'findPath'])->middleware('throttle:path')->name('path.find');
+
 // F-20 — publik
 Route::post('/bahasa', [LocaleController::class, 'store'])->name('locale.update');
 
