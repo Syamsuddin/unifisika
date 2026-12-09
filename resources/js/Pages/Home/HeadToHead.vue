@@ -4,12 +4,14 @@ import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppShell from '../../Components/AppShell.vue';
 import Badge from '../../Components/Badge.vue';
+import IndexBar from '../../Components/IndexBar.vue';
 import StateBlock from '../../Components/StateBlock.vue';
 import VarSymbol from '../../Components/VarSymbol.vue';
 import { useGraphStore } from '../../stores/graph';
 
 // Beranda head to head (docs/23 F-06). Isi dihitung AnalysisService dari graf (docs/06 P3); halaman
-// hanya menata tiga lajur RU | titik temu | MK. Store graf dimuat untuk kartu teori (modal).
+// hanya menata tiga lajur RU | titik temu | MK. Store graf dimuat untuk kartu teori (modal). Kandidat dan
+// garis dasar membawa Indeks ToE profil `inti` (F-22) dalam varian ringkas IndexBar.
 const props = defineProps({
     headToHead: { type: Object, required: true },
 });
@@ -53,6 +55,7 @@ const sections = computed(() => {
 });
 
 const candidates = computed(() => props.headToHead.candidates);
+const baseline = computed(() => props.headToHead.baseline);
 </script>
 
 <template>
@@ -207,15 +210,24 @@ const candidates = computed(() => props.headToHead.candidates);
                             }}</Badge>
                             <Badge :tone="REVIEW_TONE[row.theory.review_status]">{{ t(`review.${row.theory.review_status}`) }}</Badge>
                         </p>
-                        <p class="candidate__score">
+                        <div class="candidate__score">
                             <span>{{ t('home.candidates.score') }}</span>
-                            <strong v-if="row.score !== null">{{
-                                n(row.score, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                            }}</strong>
-                            <Badge v-else tone="warn">{{ t('home.candidates.score_pending') }}</Badge>
-                        </p>
+                            <IndexBar v-if="row.index" :index="row.index" compact />
+                            <span v-else class="block__hint">{{ t('candidate.index.no_index') }}</span>
+                        </div>
                     </li>
                 </ul>
+
+                <!-- Garis dasar fisika mapan (docs/06 P5): di bawah ambang kelengkapan bukan pembanding kandidat. -->
+                <div class="baseline">
+                    <p class="baseline__title">
+                        {{ t('candidate.index.baseline_title') }}
+                        <Badge v-if="baseline.insufficient" tone="warn">{{ t('toe_index.insufficient') }}</Badge>
+                    </p>
+                    <p v-if="baseline.insufficient" class="block__hint">{{ t('home.candidates.baseline_insufficient') }}</p>
+                    <IndexBar v-if="baseline.index" :index="baseline.index" compact />
+                    <StateBlock v-else kind="empty" :message="t('candidate.index.baseline_empty')" />
+                </div>
             </section>
         </div>
     </AppShell>
@@ -398,13 +410,28 @@ const candidates = computed(() => props.headToHead.candidates);
     justify-content: flex-start;
 }
 .candidate__score {
+    display: grid;
+    gap: var(--sp-1);
+    margin: 0;
+    color: var(--mut);
+    font-size: var(--fs-2);
+}
+.baseline {
+    display: grid;
+    gap: var(--sp-2);
+    margin-top: var(--sp-4);
+    padding: var(--sp-3);
+    border: var(--bw);
+    border-radius: var(--r-card);
+    background: var(--card);
+}
+.baseline__title {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--sp-2);
     margin: 0;
-    color: var(--mut);
-    font-size: var(--fs-2);
+    font-weight: var(--fw-semibold);
 }
 @media (max-width: 600px) {
     .lanes {

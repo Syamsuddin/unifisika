@@ -711,10 +711,10 @@
         },
         "candidates": {
             "title": "Kandidat penyatuan",
-            "hint": "Teori kandidat ToE. Skor Indeks ToE ditampilkan setelah alat Indeks ToE tersedia.",
+            "hint": "Teori kandidat ToE beserta Indeks ToE-nya (profil inti). Rincian komponen dan profil lain ada di halaman Kandidat ToE.",
             "empty": "Belum ada kandidat tercatat.",
             "score": "Indeks ToE",
-            "score_pending": "belum tersedia"
+            "baseline_insufficient": "Kelengkapan kurasi di bawah ambang, jadi garis dasar belum dipakai sebagai pembanding kandidat."
         },
         "severity": {
             "low": "Keparahan rendah",
@@ -784,6 +784,59 @@
             "reproductions_hint": "Relasi limit: teori mapan yang muncul sebagai limit teori ini, beserta dasar buktinya.",
             "reproductions_empty": "Belum ada reproduksi teori mapan tercatat.",
             "scores_empty": "Belum ada skor tercatat untuk teori ini."
+        },
+        "scorecard_title": "Kartu skor per syarat",
+        "index": {
+            "profile_picker": "Profil syarat",
+            "error": "Indeks ToE gagal dimuat ulang.",
+            "candidates_title": "Indeks ToE per kandidat",
+            "candidates_intro": "Skor 0–1 capaian menuju ToE: I = G · U · (α·R + (1−α)·P). Tiap kandidat dinilai sendirian, tidak digabung dengan garis dasar; angka selalu tampil bersama komponennya.",
+            "no_index": "Tidak ada angka Indeks ToE: teori berkategori matematika tidak dinilai.",
+            "baseline_title": "Garis dasar: fisika mapan",
+            "baseline_insufficient": "Kelengkapan kurasi di bawah ambang (keterhubungan ≥ {connectedness}, cakupan rumpun ≥ {branch_coverage}), jadi garis dasar belum dipakai sebagai pembanding kandidat.",
+            "baseline_empty": "Belum ada teori mapan di rumpun berbobot.",
+            "completeness_title": "Kelengkapan kurasi",
+            "selection_title": "Himpunan pilihan",
+            "selection_hint": "Pilih hingga {max} teori untuk dinilai bersama. Teori berkategori matematika tidak dihitung.",
+            "selection_label": "Tambah teori",
+            "selection_placeholder": "Pilih teori…",
+            "selection_full": "Himpunan sudah berisi {max} teori.",
+            "selection_remove": "Keluarkan {name} dari himpunan",
+            "selection_submit": "Hitung",
+            "selection_clear": "Kosongkan",
+            "selection_too_many": "Himpunan berisi {count} teori; maksimum {max}. Tidak ada angka yang dihitung.",
+            "selection_empty": "Himpunan kosong setelah teori tak dikenal dan teori matematika dibuang, jadi tidak ada angka yang dihitung.",
+            "selection_unknown": "Tidak dikenal: {slugs}",
+            "selection_excluded": "Tidak dihitung (matematika): {slugs}",
+            "sensitivity_title": "Kepekaan per profil",
+            "sensitivity_intro": "Peringkat kandidat di bawah setiap profil syarat, tiap kandidat dinilai sendirian. Nilai sama berbagi peringkat.",
+            "candidate": "Kandidat",
+            "rank": "peringkat {rank} · {value}"
+        }
+    },
+    "toe_index": {
+        "title": "Indeks ToE",
+        "profile": {
+            "inti": "inti",
+            "ketat": "ketat"
+        },
+        "profile_label": "Profil {profile}",
+        "date": "dihitung {date}",
+        "component": {
+            "G": "G gerbang",
+            "U": "U kesatuan",
+            "R": "R reproduksi",
+            "P": "P penyelesaian"
+        },
+        "frameworks": "Kerangka mandiri (k = {k})",
+        "uncurated": "belum dikurasi",
+        "insufficient": "kurasi belum cukup",
+        "not_available": "belum tersedia",
+        "indicator": {
+            "branch_coverage": "Cakupan rumpun",
+            "connectedness": "Keterhubungan",
+            "verification": "Verifikasi (id)",
+            "criteria_recorded": "Syarat tercatat"
         }
     },
     "regime": {

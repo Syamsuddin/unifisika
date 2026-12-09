@@ -7,7 +7,7 @@
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint · npm run lint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter=CandidateScoreTest",
+    "test_satu": "php artisan test --filter=ToeIndexTest",
     "test_one": "php artisan test --filter=<NamaTes>"
   },
   "sesi": [
@@ -136,14 +136,21 @@
       "step": 7,
       "detik": 1054,
       "tok_est": 99690
+    },
+    {
+      "mulai": "2026-12-09T20:39:10+07:00",
+      "selesai": null,
+      "step": 6,
+      "detik": 1214,
+      "tok_est": 73658
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "ed11db4386a7ab5d",
+    "sidik": "b61f6c3bf67cbedf",
     "dokumen": 27,
-    "disegel": "2026-12-08T23:49:46+08:00",
+    "disegel": "2026-12-09T20:39:10+07:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -224,9 +231,14 @@
         "dari": "8cda4365fd2dcada",
         "ke": "ed11db4386a7ab5d",
         "pada": "2026-12-08T23:49:46+08:00"
+      },
+      {
+        "dari": "ed11db4386a7ab5d",
+        "ke": "b61f6c3bf67cbedf",
+        "pada": "2026-12-09T20:39:10+07:00"
       }
     ],
-    "sidik_sebelumnya": "8cda4365fd2dcada"
+    "sidik_sebelumnya": "ed11db4386a7ab5d"
   },
   "riwayat_fitur": [
     {
@@ -2870,13 +2882,143 @@
         "Kartu skor di beranda head to head tetap 'belum tersedia' sampai F-22"
       ],
       "selesai": "2026-12-09T00:17:42+08:00"
+    },
+    {
+      "fitur": "F-22 Indeks ToE",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-09T20:43:21+07:00",
+      "rencana": [
+        "config/toe_index.php",
+        "app/Services/ToeIndexService.php",
+        "app/Services/AnalysisService.php",
+        "app/Http/Controllers/AnalysisController.php",
+        "app/Http/Controllers/Admin/DashboardController.php",
+        "resources/js/Components/IndexBar.vue",
+        "resources/js/Pages/Analysis/Candidates.vue",
+        "resources/js/Pages/Analysis/Candidate.vue",
+        "resources/js/Pages/Home/HeadToHead.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/ToeIndexTest.php",
+        "tests/Feature/HeadToHeadTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-22.md",
+        "docs/_MANIFEST.json",
+        "CHANGELOG.md",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Service: config + ToeIndexService",
+          "mulai": "2026-12-09T20:44:08+07:00",
+          "selesai": "2026-12-09T20:46:11+07:00",
+          "detik": 124,
+          "tok_est": 18146,
+          "muat": [
+            "docs/06_BUSINESS_PROCESS.md",
+            "docs/07_DATA_MODEL.md",
+            "config/toe_index.php",
+            "app/Services/ToeIndexService.php",
+            "app/Services/AnalysisService.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Controller",
+          "mulai": "2026-12-09T20:46:12+07:00",
+          "selesai": "2026-12-09T20:46:30+07:00",
+          "detik": 18,
+          "tok_est": 846,
+          "muat": [
+            "app/Http/Controllers/AnalysisController.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "UI: IndexBar + halaman",
+          "mulai": "2026-12-09T20:46:30+07:00",
+          "selesai": "2026-12-09T20:51:43+07:00",
+          "detik": 313,
+          "tok_est": 43354,
+          "muat": [
+            "docs/26_UI_CONVENTIONS.md",
+            "resources/js/Components/IndexBar.vue",
+            "resources/js/Pages/Analysis/Candidates.vue",
+            "resources/js/Pages/Analysis/Candidate.vue",
+            "resources/js/Pages/Home/HeadToHead.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Tes",
+          "mulai": "2026-12-09T20:51:43+07:00",
+          "selesai": "2026-12-09T20:56:22+07:00",
+          "detik": 280,
+          "tok_est": 7430,
+          "muat": [
+            "tests/Feature/ToeIndexTest.php",
+            "tests/Feature/HeadToHeadTest.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Verifikasi peramban",
+          "mulai": "2026-12-09T20:56:22+07:00",
+          "selesai": "2026-12-09T20:58:40+07:00",
+          "detik": 138,
+          "tok_est": 1541,
+          "muat": [
+            "resources/js/Components/IndexBar.vue"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-09T20:58:40+07:00",
+          "selesai": "2026-12-09T21:04:20+07:00",
+          "detik": 341,
+          "tok_est": 2341,
+          "muat": [
+            "docs/_archive/23-F-22.md",
+            "docs/23_ACCEPTANCE_CRITERIA.md"
+          ]
+        }
+      ],
+      "detik": 1214,
+      "tok_est": 73658,
+      "warn_dilewati": [
+        "S1: blok 23 dibuktikan manual (ToeIndexTest, HeadToHeadTest, peramban)",
+        "S6: konvensi 12 diperiksa manual",
+        "S8: IndexBar komponen presentasional; Candidate.vue/HeadToHead.vue tanpa state memuat untuk props Inertia (pola F-06/F-12/F-13)"
+      ],
+      "asumsi": [
+        "Siklus limit_of antaranggota dihitung satu kerangka mandiri (wakil urutan id)",
+        "Batas himpunan 12 dihitung atas slug unik yang diminta termasuk tak dikenal",
+        "Tanggal hitung = tanggal server per permintaan, tidak disimpan",
+        "Rantai limit_of boleh melewati teori di luar S dan T",
+        "Peringkat kepekaan = peringkat kompetisi (1,1,3)"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-22 diarsipkan)",
+        "docs/_archive/23-F-22.md"
+      ],
+      "ditunda": [
+        "toe_index_inti di /graf.json + Indeks ToE di kartu teori — bersama F-25 (pemakai pertama; kartu tujuh bagian docs/26 tanpa slot indeks)",
+        "Uji visual baris kepekaan dan IndexBar per kandidat — DB lokal tanpa kandidat"
+      ],
+      "selesai": "2026-12-09T21:04:20+07:00"
     }
   ],
   "akumulasi": {
-    "detik": 15719,
-    "tok_est": 1123382,
+    "detik": 16933,
+    "tok_est": 1197040,
     "tok_terukur": 0,
-    "step": 103,
-    "fitur": 20
+    "step": 109,
+    "fitur": 21
   }
 }

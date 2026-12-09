@@ -711,10 +711,10 @@
         },
         "candidates": {
             "title": "Unification candidates",
-            "hint": "ToE candidate theories. The ToE Index score appears once the ToE Index tool is available.",
+            "hint": "ToE candidate theories with their ToE Index (core profile). Component details and other profiles are on the ToE candidates page.",
             "empty": "No candidates recorded yet.",
             "score": "ToE Index",
-            "score_pending": "not yet available"
+            "baseline_insufficient": "Curation completeness is below the threshold, so the baseline is not yet used to compare candidates."
         },
         "severity": {
             "low": "Low severity",
@@ -784,6 +784,59 @@
             "reproductions_hint": "Limit relations: established theories recovered as a limit of this theory, with their basis of evidence.",
             "reproductions_empty": "No reproduction of established theories recorded yet.",
             "scores_empty": "No scores recorded for this theory yet."
+        },
+        "scorecard_title": "Scorecard by criterion",
+        "index": {
+            "profile_picker": "Criteria profile",
+            "error": "The ToE Index could not be reloaded.",
+            "candidates_title": "ToE Index per candidate",
+            "candidates_intro": "A 0–1 score of progress towards a ToE: I = G · U · (α·R + (1−α)·P). Each candidate is scored on its own, never combined with the baseline; the number is always shown with its components.",
+            "no_index": "No ToE Index: theories in the mathematics category are not scored.",
+            "baseline_title": "Baseline: established physics",
+            "baseline_insufficient": "Curation completeness is below the threshold (connectedness ≥ {connectedness}, branch coverage ≥ {branch_coverage}), so the baseline is not yet used to compare candidates.",
+            "baseline_empty": "No established theories in weighted branches yet.",
+            "completeness_title": "Curation completeness",
+            "selection_title": "Chosen set",
+            "selection_hint": "Choose up to {max} theories to score together. Theories in the mathematics category are not counted.",
+            "selection_label": "Add a theory",
+            "selection_placeholder": "Choose a theory…",
+            "selection_full": "The set already holds {max} theories.",
+            "selection_remove": "Remove {name} from the set",
+            "selection_submit": "Compute",
+            "selection_clear": "Clear",
+            "selection_too_many": "The set holds {count} theories; the maximum is {max}. Nothing was computed.",
+            "selection_empty": "The set is empty once unknown and mathematics theories are dropped, so nothing was computed.",
+            "selection_unknown": "Unknown: {slugs}",
+            "selection_excluded": "Not counted (mathematics): {slugs}",
+            "sensitivity_title": "Sensitivity by profile",
+            "sensitivity_intro": "Candidate rank under each criteria profile, each candidate scored on its own. Equal values share a rank.",
+            "candidate": "Candidate",
+            "rank": "rank {rank} · {value}"
+        }
+    },
+    "toe_index": {
+        "title": "ToE Index",
+        "profile": {
+            "inti": "core",
+            "ketat": "strict"
+        },
+        "profile_label": "{profile} profile",
+        "date": "computed {date}",
+        "component": {
+            "G": "G gate",
+            "U": "U unity",
+            "R": "R reproduction",
+            "P": "P resolution"
+        },
+        "frameworks": "Independent frameworks (k = {k})",
+        "uncurated": "not yet curated",
+        "insufficient": "curation insufficient",
+        "not_available": "not yet available",
+        "indicator": {
+            "branch_coverage": "Branch coverage",
+            "connectedness": "Connectedness",
+            "verification": "Verification (id)",
+            "criteria_recorded": "Criteria recorded"
         }
     },
     "regime": {

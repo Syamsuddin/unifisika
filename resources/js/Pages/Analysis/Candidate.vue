@@ -4,14 +4,17 @@ import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppShell from '../../Components/AppShell.vue';
 import Badge from '../../Components/Badge.vue';
+import IndexBar from '../../Components/IndexBar.vue';
 import StateBlock from '../../Components/StateBlock.vue';
 import { useGraphStore } from '../../stores/graph';
 
 // Kandidat: detail skor (docs/23 F-13; docs/26 pola detail). Skor per syarat beserta catatan dan sumbernya,
 // lalu reproduksi teori mapan = relasi `limit_of` dari teori ini (docs/07: bukan baris syarat). Nama teori
-// membuka kartu teori (modal milik AppShell, dibaca dari store graf).
+// membuka kartu teori (modal milik AppShell, dibaca dari store graf). Rincian Indeks ToE teori ini sendirian
+// (docs/06 P5 "Satu teori"); `?profil=` selain `inti` menambah angka kedua.
 const props = defineProps({
     detail: { type: Object, required: true },
+    index: { type: Object, required: true },
 });
 
 const BASIS_TONE = { experimental: 'ok', independent: 'info', author_claim: 'warn' };
@@ -65,6 +68,25 @@ const decimal = computed(() => new Intl.NumberFormat(locale.value, { maximumFrac
                     </button>
                 </div>
             </header>
+
+            <section class="detail__section">
+                <h2 class="detail__heading">{{ t('toe_index.title') }}</h2>
+                <nav class="profiles" :aria-label="t('candidate.index.profile_picker')">
+                    <span class="muted">{{ t('candidate.index.profile_picker') }}</span>
+                    <Link
+                        v-for="profile in index.profiles"
+                        :key="profile"
+                        :href="profile === 'inti' ? `/kandidat/${theory.slug}` : `/kandidat/${theory.slug}?profil=${profile}`"
+                        class="profile-link"
+                        :aria-current="profile === index.profile ? 'true' : undefined"
+                        preserve-scroll
+                    >
+                        {{ t(`toe_index.profile.${profile}`) }}
+                    </Link>
+                </nav>
+                <IndexBar v-if="index.inti" :index="index.inti" :compare="index.selected" />
+                <p v-else class="muted">{{ t('candidate.index.no_index') }}</p>
+            </section>
 
             <section class="detail__section">
                 <h2 class="detail__heading">{{ t('candidate.detail.scores') }}</h2>
@@ -196,6 +218,25 @@ const decimal = computed(() => new Intl.NumberFormat(locale.value, { maximumFrac
     flex-wrap: wrap;
     align-items: center;
     gap: var(--sp-1) var(--sp-2);
+}
+.profiles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+}
+.profile-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hit);
+    padding: 0 var(--sp-3);
+    border: var(--bw);
+    border-radius: var(--r-pill);
+    color: var(--acc);
+}
+.profile-link[aria-current='true'] {
+    border-color: var(--acc);
+    font-weight: var(--fw-semibold);
 }
 .muted {
     margin: 0;

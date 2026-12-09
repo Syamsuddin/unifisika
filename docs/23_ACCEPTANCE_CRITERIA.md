@@ -16,16 +16,7 @@ Semua fitur fase 2 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
 
 ## Fase 3
 
-F-10, F-11, F-12, dan F-13 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`, `docs/_archive/23-F-13.md`).
-
-### F-22 — Indeks ToE
-- [ ] `/kandidat` menampilkan Indeks ToE tiap kandidat, garis dasar fisika mapan, empat indikator kelengkapan, dan tabel kepekaan per profil
-- [ ] Setiap angka tampil bersama profil, tanggal, komponen G, U, R, P, dan daftar kerangka mandiri; profil selain `inti` menampilkan dua angka
-- [ ] `?himpunan=` menghitung himpunan pilihan (≤ 12); `?profil=` tak dikenal jatuh ke `inti`
-- [ ] Pada seed, garis dasar bertanda "kurasi belum cukup"
-- [ ] Kandidat di beranda head to head (F-06) menampilkan Indeks ToE-nya, menggantikan tanda "belum tersedia"
-- [ ] Sifat rumus docs/06 P5 lulus uji (ToE lengkap = 1,00; refuted = 0; bobot 0 netral)
-- Verifikasi: `php artisan test --filter=ToeIndexTest`
+F-10, F-11, F-12, F-13, dan F-22 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`, `docs/_archive/23-F-13.md`, `docs/_archive/23-F-22.md`).
 
 ### F-23 — API baca publik v1
 - [ ] Delapan titik `/api/v1` mengembalikan bentuk docs/08; setiap objek membawa `review_status` dan `url`; detail membawa `claims` dan `sources`

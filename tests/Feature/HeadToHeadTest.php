@@ -6,6 +6,7 @@ use App\Models\Relation;
 use App\Models\Theory;
 use App\Models\Variable;
 use App\Services\GraphService;
+use App\Services\ToeIndexService;
 use Database\Seeders\BranchSeeder;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -114,7 +115,7 @@ it('beranda publik menampilkan tiga lajur dari AnalysisService', function () {
 
     $props = h2hProps($this);
 
-    expect(array_keys($props))->toBe(['aspects', 'shared_roots', 'bridges', 'collision_zones', 'candidates']);
+    expect(array_keys($props))->toBe(['aspects', 'shared_roots', 'bridges', 'collision_zones', 'candidates', 'baseline']);
 });
 
 it('aspek berasal dari variabel bersama dan relasi conflicts_with lintas pilar, bukan teks di kode', function () {
@@ -164,15 +165,22 @@ it('akar bersama, jembatan, dan zona tabrakan sesuai definisi docs/06 (induk lan
         ->and($props['collision_zones'][0]['gr'][0]['note'])->toBe('Kaitan g');
 });
 
-it('kandidat tampil dengan skor yang belum tersedia sampai F-22', function () {
+it('kandidat tampil dengan Indeks ToE-nya sendirian (profil inti, F-22) dan garis dasar ikut tampil', function () {
     h2hFixture();
 
-    $candidates = h2hProps($this)['candidates'];
+    $props = h2hProps($this);
+    $candidates = $props['candidates'];
+    $expected = app(ToeIndexService::class)->forTheory('calon');
 
     expect($candidates)->toHaveCount(1)
         ->and($candidates[0]['theory']['slug'])->toBe('calon')
         ->and($candidates[0]['theory']['evidence_status'])->toBe('speculative')
-        ->and($candidates[0]['score'])->toBeNull();
+        ->and($candidates[0]['index'])->not->toBeNull()
+        ->and($candidates[0]['index']['value'])->toEqual($expected['value']) // JSON: 0.0 tiba sebagai 0
+        ->and($candidates[0]['index']['profile'])->toBe('inti')
+        ->and(array_keys($candidates[0]['index']['components']))->toBe(['G', 'U', 'R', 'P'])
+        ->and(array_column($candidates[0]['index']['frameworks'], 'slug'))->toBe(['calon'])
+        ->and($props['baseline'])->toHaveKeys(['index', 'insufficient']);
 });
 
 it('status unverified tidak disembunyikan dan teori ter-soft-delete keluar dari head to head', function () {

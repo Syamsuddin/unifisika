@@ -27,7 +27,10 @@ class AnalysisService
     /** Sumbu kubus konstanta (docs/23 F-08): kunci sumbu → slug variabel yang dihitung. */
     public const CUBE_AXES = ['c' => ['c'], 'G' => ['G'], 'hbar' => ['hbar', 'h']];
 
-    public function __construct(private readonly GraphService $graph) {}
+    public function __construct(
+        private readonly GraphService $graph,
+        private readonly ToeIndexService $toe,
+    ) {}
 
     /**
      * Head to head RU vs MK (docs/06 P3, F-06).
@@ -37,9 +40,10 @@ class AnalysisService
      * - akar bersama: teori `shared` dengan keturunan langsung (`inherits`, from = induk) di dua pilar;
      * - jembatan: teori dengan induk langsung (`inherits`) di dua pilar;
      * - zona tabrakan: masalah terbuka yang terkait teori dua pilar;
-     * - kandidat: teori `is_candidate`; skor baru tersedia setelah F-22 (null = "belum tersedia").
+     * - kandidat: teori `is_candidate` beserta Indeks ToE-nya sendirian (profil `inti`, docs/06 P5 aturan 5);
+     * - garis dasar: Indeks ToE fisika mapan (profil `inti`) dengan tanda "kurasi belum cukup".
      *
-     * @return array{aspects: list<array>, shared_roots: list<array>, bridges: list<array>, collision_zones: list<array>, candidates: list<array>}
+     * @return array{aspects: list<array>, shared_roots: list<array>, bridges: list<array>, collision_zones: list<array>, candidates: list<array>, baseline: array}
      */
     public function headToHead(?string $locale = null): array
     {
@@ -58,7 +62,8 @@ class AnalysisService
             'bridges' => $this->lineage($theories, $inherits, 'target', 'source', $theories),
             'collision_zones' => $this->collisionZones($nodes->where('kind', 'problem'), $edges->where('kind', 'problem'), $theories),
             'candidates' => $theories->where('is_candidate', true)->values()
-                ->map(fn (array $t) => ['theory' => $this->theoryRef($t), 'score' => null])->all(),
+                ->map(fn (array $t) => ['theory' => $this->theoryRef($t), 'index' => $this->toe->forTheory($t['slug'], 'inti', $locale)])->all(),
+            'baseline' => $this->toe->baseline('inti', $locale),
         ];
     }
 

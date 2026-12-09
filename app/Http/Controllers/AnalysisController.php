@@ -6,6 +6,7 @@ use App\Models\OpenProblem;
 use App\Models\Theory;
 use App\Services\AnalysisService;
 use App\Services\GraphService;
+use App\Services\ToeIndexService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -14,7 +15,7 @@ use Inertia\Response;
  * Halaman menu Analisis (docs/12). Frontier (docs/08 F-11): daftar hanya kerangka Inertia — masalah
  * terbuka dan tautannya diproyeksikan klien dari `/graf.json`; detail membawa isi yang tidak ada di
  * graf (sumber, teori terkait beserta label) dari GraphService. Konflik (F-12) dan peta rezim (F-10)
- * dihitung AnalysisService, begitu juga kartu skor kandidat (F-13).
+ * dihitung AnalysisService, begitu juga kartu skor kandidat (F-13). Indeks ToE (F-22) dihitung ToeIndexService.
  */
 class AnalysisController extends Controller
 {
@@ -42,15 +43,31 @@ class AnalysisController extends Controller
         return Inertia::render('Analysis/Regimes', ['regimes' => $analysis->regimes(is_string($axis) ? $axis : null)]);
     }
 
-    /** Kartu skor kandidat (F-13): kandidat × syarat S01–S13 dari `candidate_scores`. */
-    public function candidates(AnalysisService $analysis): Response
+    /**
+     * Kartu skor kandidat (F-13) + Indeks ToE (F-22): `?profil=` (tak dikenal → `inti`) dan `?himpunan=slug,slug`
+     * (≤ 12); validasi keduanya di ToeIndexService karena nilai salah tidak ditolak, hanya dilaporkan.
+     */
+    public function candidates(Request $request, AnalysisService $analysis, ToeIndexService $toe): Response
     {
-        return Inertia::render('Analysis/Candidates', ['scorecard' => $analysis->scorecard()]);
+        return Inertia::render('Analysis/Candidates', [
+            'scorecard' => $analysis->scorecard(),
+            'index' => $toe->page($request->query('profil'), $request->query('himpunan')),
+        ]);
     }
 
-    /** Detail skor satu teori (F-13); teori apa pun boleh, karena skor berlaku juga untuk teori mapan. */
-    public function candidate(Theory $theory, AnalysisService $analysis): Response
+    /** Detail skor satu teori (F-13) + rincian Indeks ToE-nya sendirian (F-22, docs/06 P5 "Satu teori"). */
+    public function candidate(Request $request, Theory $theory, AnalysisService $analysis, ToeIndexService $toe): Response
     {
-        return Inertia::render('Analysis/Candidate', ['detail' => $analysis->candidateDetail($theory)]);
+        $profile = $toe->resolveProfile($request->query('profil'));
+
+        return Inertia::render('Analysis/Candidate', [
+            'detail' => $analysis->candidateDetail($theory),
+            'index' => [
+                'profile' => $profile,
+                'profiles' => $toe->profiles(),
+                'inti' => $toe->forTheory($theory->slug),
+                'selected' => $profile === 'inti' ? null : $toe->forTheory($theory->slug, $profile),
+            ],
+        ]);
     }
 }
