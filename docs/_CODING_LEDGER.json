@@ -5,7 +5,7 @@
     "test": "php artisan test",
     "run": "php artisan serve + npm run dev",
     "migrate": "php artisan migrate",
-    "lint": "vendor/bin/pint",
+    "lint": "vendor/bin/pint && npm run lint",
     "build": "npm run build",
     "test_satu": "UNIFISIKA_API_URL=http://127.0.0.1:8000 npm --prefix mcp test",
     "test_one": "php artisan test --filter=<NamaTes>",
@@ -167,14 +167,25 @@
       "step": 4,
       "detik": 543,
       "tok_est": 48794
+    },
+    {
+      "mulai": "2026-12-10T07:02:25+07:00",
+      "selesai": null,
+      "step": 3,
+      "detik": 31,
+      "tok_est": 19501
     }
   ],
-  "step_berjalan": null,
+  "step_berjalan": {
+    "no": 4,
+    "nama": "UI + empat state",
+    "mulai": "2026-12-10T07:05:48+07:00"
+  },
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "713961f928de6cd8",
+    "sidik": "a1fcc4cf004695f7",
     "dokumen": 27,
-    "disegel": "2026-12-10T06:48:34+07:00",
+    "disegel": "2026-12-10T07:02:25+07:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -275,9 +286,14 @@
         "dari": "187edeab9a57f19c",
         "ke": "713961f928de6cd8",
         "pada": "2026-12-10T06:48:34+07:00"
+      },
+      {
+        "dari": "713961f928de6cd8",
+        "ke": "a1fcc4cf004695f7",
+        "pada": "2026-12-10T07:02:25+07:00"
       }
     ],
-    "sidik_sebelumnya": "187edeab9a57f19c"
+    "sidik_sebelumnya": "713961f928de6cd8"
   },
   "riwayat_fitur": [
     {
@@ -3431,10 +3447,79 @@
     }
   ],
   "akumulasi": {
-    "detik": 19074,
-    "tok_est": 1388718,
+    "detik": 19105,
+    "tok_est": 1408219,
     "tok_terukur": 0,
-    "step": 123,
+    "step": 126,
     "fitur": 24
+  },
+  "fitur_aktif": {
+    "fitur": "F-25",
+    "rute": "Fitur baru (vertical slice)",
+    "mulai": "2026-12-10T07:05:10+07:00",
+    "rencana": [
+      "app/Services/ToeIndexService.php",
+      "app/Http/Controllers/GraphController.php",
+      "app/Http/Controllers/ViewController.php",
+      "routes/web.php",
+      "resources/js/views/graph3d.js",
+      "resources/js/Components/Graph3D.vue",
+      "resources/js/Pages/Explore/Graph3D.vue",
+      "resources/js/Components/AppShell.vue",
+      "resources/js/i18n/id.json",
+      "resources/js/i18n/en.json",
+      "tests/Feature/GraphTest.php",
+      "package.json",
+      "package-lock.json",
+      "docs/02_SCOPE.md",
+      "docs/09_STACK.md",
+      "docs/03_ROADMAP.md",
+      "docs/23_ACCEPTANCE_CRITERIA.md",
+      "docs/_archive/23-F-25.md",
+      "docs/_MANIFEST.json",
+      "docs/_CODING_LEDGER.json"
+    ],
+    "total_step": 0,
+    "step": [
+      {
+        "no": 1,
+        "nama": "Skema/Model (dilewati)",
+        "mulai": "2026-12-10T07:05:11+07:00",
+        "selesai": "2026-12-10T07:05:11+07:00",
+        "detik": 0,
+        "tok_est": 4096,
+        "muat": [
+          "docs/07_DATA_MODEL.md"
+        ]
+      },
+      {
+        "no": 2,
+        "nama": "Service layer",
+        "mulai": "2026-12-10T07:05:17+07:00",
+        "selesai": "2026-12-10T07:05:27+07:00",
+        "detik": 10,
+        "tok_est": 11635,
+        "muat": [
+          "app/Services/ToeIndexService.php",
+          "docs/06_BUSINESS_PROCESS.md",
+          "docs/08_ARCHITECTURE.md"
+        ]
+      },
+      {
+        "no": 3,
+        "nama": "Endpoint/controller/rute",
+        "mulai": "2026-12-10T07:05:27+07:00",
+        "selesai": "2026-12-10T07:05:48+07:00",
+        "detik": 21,
+        "tok_est": 3770,
+        "muat": [
+          "routes/web.php",
+          "app/Http/Controllers/ViewController.php",
+          "app/Http/Controllers/GraphController.php"
+        ]
+      }
+    ],
+    "detik": 31,
+    "tok_est": 19501
   }
 }
