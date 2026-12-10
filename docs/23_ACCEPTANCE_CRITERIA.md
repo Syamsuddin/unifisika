@@ -16,20 +16,7 @@ Semua fitur fase 2 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
 
 ## Fase 3
 
-F-10, F-11, F-12, F-13, F-22, dan F-14 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`, `docs/_archive/23-F-13.md`, `docs/_archive/23-F-22.md`, `docs/_archive/23-F-14.md`).
-
-### F-23 — API baca publik v1
-- [ ] Delapan titik `/api/v1` mengembalikan bentuk docs/08; setiap objek membawa `review_status` dan `url`; detail membawa `claims` dan `sources`
-- [ ] `bahasa=en` pada isi tanpa terjemahan mengembalikan teks `id` dengan `fallback: true`
-- [ ] Slug salah → 404 JSON; lebih dari 60 permintaan/menit → 429; `POST` → 405; tidak ada data pengguna di respons
-- [ ] Hasil `/api/v1/indeks` sama dengan angka di `/kandidat` untuk himpunan dan profil yang sama
-- Verifikasi: `php artisan test --filter=ApiV1Test`
-
-### F-24 — Server MCP (alat untuk asisten AI)
-- [ ] Delapan alat terdaftar dan masing-masing memanggil titik API yang benar
-- [ ] Hasil alat = JSON API tanpa perubahan; tidak ada alat tulis
-- [ ] Dengan `UNIFISIKA_API_URL` menunjuk ke aplikasi lokal, `unifisika_search_theories` mengembalikan teori seed
-- Verifikasi: `npm --prefix mcp test`
+F-10, F-11, F-12, F-13, F-22, F-14, F-23, dan F-24 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`, `docs/_archive/23-F-13.md`, `docs/_archive/23-F-22.md`, `docs/_archive/23-F-14.md`, `docs/_archive/23-F-23.md`, `docs/_archive/23-F-24.md`).
 
 ### F-25 — Graf 3D
 - [ ] `/graf-3d` menampilkan teori sebagai simpul 3D yang bisa diputar, diperbesar, dan digeser; klik simpul membuka kartu teori yang sama

@@ -1,0 +1,24 @@
+{
+    "name": "unifisika-mcp",
+    "version": "1.0.0",
+    "description": "MCP server exposing the UNIFISIKA read-only API v1 as eight tools for AI assistants.",
+    "private": true,
+    "type": "module",
+    "bin": {
+        "unifisika-mcp": "src/index.js"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "start": "node src/index.js",
+        "test": "node --test test/*.test.js"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/server": "2.5.0",
+        "zod": "^4.2.0"
+    },
+    "devDependencies": {
+        "@modelcontextprotocol/client": "2.5.0"
+    }
+}

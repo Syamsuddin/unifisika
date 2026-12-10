@@ -29,11 +29,11 @@
 - [ASUMSI] Bobot rumpun 0 untuk matematika-penopang, kandidat-penyatuan, teori-terbantah; 1 untuk sepuluh rumpun lain
 - [ASUMSI] API v1 terbuka tanpa kunci, dibatasi 60 permintaan/menit per IP (keputusan akses mengikuti rekomendasi; belum dijawab eksplisit)
 - [ASUMSI] Server MCP masuk blueprint sekarang sebagai paket Node di folder mcp/ yang berjalan di mesin pemakai (mengikuti rekomendasi)
+- [ASUMSI] SDK dan transport server MCP: SDK resmi v2 dengan transport stdio, dipilih saat slice F-24 (2026-12-10) setelah memeriksa dokumentasi terbaru; rincian versi di docs/09_STACK.md
 - [ASUMSI] Graf 3D: mode sumbu tegak bawaan = Indeks ToE; pustaka 3d-force-graph (API fx/fy/fz, onNodeClick, cameraPosition diperiksa ke dokumentasi pada 2026-12-04; versi belum dikunci)
 
 ## Terbuka
 - [TERBUKA] Nama domain dan penyedia VPS
 - [TERBUKA] Layanan penelusuran web untuk agen AI
 - [TERBUKA] Lisensi isi basis data untuk publik — WAJIB diputuskan sebelum API publik dirilis
-- [TERBUKA] Pilihan SDK dan transport server MCP (periksa dokumentasi MCP terbaru saat slice dikerjakan)
 - [TERBUKA] Ketersediaan domain dan kemungkinan bentrok merek untuk nama UNIFISIKA (belum diperiksa)
