@@ -49,7 +49,9 @@ const withVariables = computed(() => props.conflicts.filter((c) => c.variables.l
                         <template v-for="(side, i) in [conflict.from, conflict.to]" :key="side.id">
                             <span v-if="i === 1" class="conflict__verb">{{ t('relation.conflicts_with') }}</span>
                             <div class="theory">
-                                <button type="button" class="theory__name u-link" @click="graph.openCard(side.slug)">{{ side.name }}</button>
+                                <button type="button" class="theory__name u-link" @click="graph.openCard(side.slug)">
+                                    {{ side.name }}
+                                </button>
                                 <div class="badges">
                                     <Badge v-if="side.pillar" tone="info">{{ t(`theory.pillar.${side.pillar}`) }}</Badge>
                                     <Badge v-if="side.evidence_status" :tone="EVIDENCE_TONE[side.evidence_status]">
