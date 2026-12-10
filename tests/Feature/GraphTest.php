@@ -1,13 +1,17 @@
 <?php
 
 use App\Models\Branch;
+use App\Models\CandidateScore;
+use App\Models\Criterion;
 use App\Models\Experiment;
 use App\Models\OpenProblem;
 use App\Models\Relation;
 use App\Models\Theory;
 use App\Models\User;
 use App\Services\GraphService;
+use App\Services\ToeIndexService;
 use Database\Seeders\BranchSeeder;
+use Database\Seeders\CriterionSeeder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -283,4 +287,75 @@ it('membuang tepi unifies milik teori ter-soft-delete dari /graf.json', function
     $parent->delete();
     app(GraphService::class)->flush();
     expect(collect($this->getJson('/graf.json')->json('edges'))->where('type', 'unifies'))->toHaveCount(0);
+});
+
+// F-25 — Graf 3D: `toe_index_inti` per teori di /graf.json (docs/08) dan halaman /graf-3d (docs/23).
+
+it('membawa toe_index_inti tiap teori di /graf.json, sama dengan ToeIndexService; teori math bernilai null', function () {
+    $nodes = collect($this->getJson('/graf.json')->assertOk()->json('nodes'));
+    $theories = $nodes->where('kind', 'theory');
+    $toe = app(ToeIndexService::class);
+
+    expect($theories)->toHaveCount(Theory::count());
+    $theories->each(function (array $n) use ($toe) {
+        expect($n)->toHaveKey('toe_index_inti');
+        $n['category'] === 'math'
+            ? expect($n['toe_index_inti'])->toBeNull()
+            : expect($n['toe_index_inti'])->toEqual($toe->forTheory($n['slug'])['value']);
+    });
+    expect($theories->where('category', '!=', 'math')->every(fn ($n) => is_numeric($n['toe_index_inti'])))->toBeTrue()
+        ->and($nodes->where('kind', '!=', 'theory')->every(fn ($n) => ! array_key_exists('toe_index_inti', $n)))->toBeTrue();
+});
+
+it('memberi toe_index_inti 0 pada teori refuted (gerbang G = 0)', function () {
+    $theory = treeTheory('uji-refuted');
+    $theory->update(['evidence_status' => 'refuted']);
+
+    $node = collect($this->getJson('/graf.json')->assertOk()->json('nodes'))->firstWhere('id', 't:uji-refuted');
+
+    expect($node['toe_index_inti'])->toEqual(0);
+});
+
+it('menghitung toe_index_inti dari skor kandidat terbaru meski cache graf tidak dibuang', function () {
+    $this->seed(CriterionSeeder::class);
+    $candidate = treeTheory('uji-kandidat');
+    $candidate->update(['is_candidate' => true, 'evidence_status' => 'speculative']);
+
+    $value = fn () => collect($this->getJson('/graf.json')->assertOk()->json('nodes'))->firstWhere('id', 't:uji-kandidat')['toe_index_inti'];
+    $before = $value();
+    expect(Cache::has(GraphService::cacheKey('id')))->toBeTrue();
+
+    // Tulis skor tidak membuang cache graf; angka tetap harus segar.
+    CandidateScore::create([
+        'theory_id' => $candidate->id,
+        'criterion_id' => Criterion::where('code', 'S01')->value('id'),
+        'achievement' => 1,
+        'basis' => 'experimental',
+    ]);
+    expect(Cache::has(GraphService::cacheKey('id')))->toBeTrue();
+
+    $after = $value();
+    expect($after)->toBeGreaterThan($before)
+        ->and($after)->toEqual(app(ToeIndexService::class)->forTheory('uji-kandidat')['value']);
+});
+
+it('merender /graf-3d dengan sumbu bawaan indeks dan mempertahankan ?sumbu= yang dikenal', function (?string $query, string $axis) {
+    $this->get('/graf-3d'.($query === null ? '' : "?sumbu={$query}"))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->component('Explore/Graph3D')
+            ->where('axis', $axis)
+            ->where('axes', ['indeks', 'tahun', 'bebas']));
+})->with([
+    'tanpa query' => [null, 'indeks'],
+    'indeks' => ['indeks', 'indeks'],
+    'tahun' => ['tahun', 'tahun'],
+    'bebas' => ['bebas', 'bebas'],
+    'tak dikenal' => ['acak', 'indeks'],
+    'huruf besar' => ['TAHUN', 'indeks'],
+]);
+
+it('menolak ?sumbu= berbentuk larik dengan jatuh ke indeks', function () {
+    $this->get('/graf-3d?sumbu[]=tahun')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->component('Explore/Graph3D')->where('axis', 'indeks'));
 });

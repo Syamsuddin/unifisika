@@ -124,6 +124,21 @@ class ToeIndexService
     }
 
     /**
+     * `/graf.json` membawa `toe_index_inti` per teori (docs/08; dipakai graf 3D F-25). Nilai sama dengan
+     * forTheory(slug, 'inti'); teori `math` bernilai null. Dihitung saat dilayani, bukan disimpan di cache
+     * graf, karena tulis skor kandidat tidak membuang cache graf.
+     */
+    public function withTheoryIndex(array $graph): array
+    {
+        $locale = $graph['locale'] ?? null;
+        $graph['nodes'] = array_map(fn (array $node) => $node['kind'] === 'theory'
+            ? [...$node, 'toe_index_inti' => $this->index([$node['id']], 'inti', $locale)['value'] ?? null]
+            : $node, $graph['nodes']);
+
+        return $graph;
+    }
+
+    /**
      * Isi halaman `/kandidat` (docs/23 F-22): indeks tiap kandidat, garis dasar, kelengkapan, himpunan
      * pilihan (`?himpunan=`), dan tabel kepekaan. Profil selain `inti` membawa angka kedua (`selected`).
      */

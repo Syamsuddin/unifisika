@@ -39,7 +39,7 @@ function currentIf(href) {
     return here(href) ? 'page' : undefined;
 }
 const sections = {
-    explore: ['/peta', '/waktu', '/penyatuan', '/tokoh', '/teori'],
+    explore: ['/peta', '/graf-3d', '/waktu', '/penyatuan', '/tokoh', '/teori'],
     variables: ['/variabel', '/konstanta'],
     analysis: ['/rezim', '/frontier', '/konflik', '/kandidat', '/jalur'],
 };
@@ -88,6 +88,9 @@ function logout() {
                     <ul class="menu__list">
                         <li>
                             <Link href="/peta" class="topbar__link menu__item" :aria-current="currentIf('/peta')">{{ t('nav.map') }}</Link>
+                        </li>
+                        <li>
+                            <Link href="/graf-3d" class="topbar__link menu__item" :aria-current="currentIf('/graf-3d')">{{ t('nav.graph3d') }}</Link>
                         </li>
                         <li>
                             <Link href="/waktu" class="topbar__link menu__item" :aria-current="currentIf('/waktu')">{{ t('nav.timeline') }}</Link>

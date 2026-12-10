@@ -13,6 +13,7 @@
         "logout": "Keluar",
         "explore": "Jelajah",
         "map": "Peta relasi",
+        "graph3d": "Graf 3D",
         "admin": "Admin",
         "timeline": "Garis waktu",
         "people": "Tokoh",
@@ -229,6 +230,39 @@
             "open_card": "Buka kartu",
             "neighbors": "{n} tepi terhubung"
         }
+    },
+    "graph3d": {
+        "title": "Graf 3D",
+        "intro": "Teori fisika dalam tiga dimensi. Putar, perbesar, dan geser graf; ketinggian simpul mengikuti sumbu tegak yang dipilih. Klik simpul untuk menyorot tetangganya dan membuka kartu teori.",
+        "canvas_label": "Graf 3D, sumbu tegak {axis}: {nodes} simpul, {edges} tepi. Daftar simpul ada di panel samping.",
+        "axis_label": "Sumbu tegak",
+        "axis": {
+            "indeks": "Indeks ToE",
+            "tahun": "Tahun",
+            "bebas": "Bebas"
+        },
+        "axis_hint": {
+            "indeks": "Ketinggian sebanding Indeks ToE inti tiap teori: 0 di dasar, 1 di bidang puncak. Teori matematika tidak ditampilkan.",
+            "tahun": "Ketinggian sebanding tahun; simpul tanpa tahun berada di lapisan terpisah di bawah.",
+            "bebas": "Posisi seluruhnya hasil simulasi gaya-pegas; ketinggian tidak bermakna."
+        },
+        "show": "Tampilkan",
+        "view": "Tampilan",
+        "autorotate": "Putar otomatis",
+        "view_2d": "Lihat di peta 2D",
+        "narrow": "Peta relasi 2D lebih nyaman di layar sempit.",
+        "no_webgl": "Peramban ini tidak mendukung WebGL, jadi graf 3D tidak bisa ditampilkan.",
+        "load_error": "Gagal memuat penampil graf 3D.",
+        "empty": "Tidak ada simpul untuk sumbu ini.",
+        "panel": "Rincian graf 3D",
+        "hint": "Klik atau sentuh simpul untuk menyorot tetangganya.",
+        "neighbors": "Tetangga dan tipe relasi",
+        "neighbors_none": "Tidak ada tetangga yang tampil.",
+        "index_value": "Indeks ToE inti: {value}",
+        "search": "Cari simpul",
+        "no_results": "Tidak ada simpul yang cocok.",
+        "peak": "ToE = 1,00",
+        "no_year": "tanpa tahun"
     },
     "timeline": {
         "title": "Garis waktu",

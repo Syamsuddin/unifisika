@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\AnalysisService;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -12,6 +13,9 @@ use Inertia\Response;
  */
 class ViewController extends Controller
 {
+    /** Mode sumbu tegak graf 3D, bawaan lebih dulu (docs/06 P1). */
+    public const GRAPH3D_AXES = ['indeks', 'tahun', 'bebas'];
+
     /** Beranda head to head (F-06): tabel aspek dan tiga daftar dihitung AnalysisService dari graf. */
     public function headToHead(AnalysisService $analysis): Response
     {
@@ -27,6 +31,17 @@ class ViewController extends Controller
     public function relationMap(): Response
     {
         return Inertia::render('Explore/RelationMap');
+    }
+
+    /** Graf 3D (F-25): `?sumbu=` memilih sumbu tegak (docs/06 P1); nilai tak dikenal jatuh ke `indeks`. */
+    public function graph3d(Request $request): Response
+    {
+        $axis = $request->query('sumbu');
+
+        return Inertia::render('Explore/Graph3D', [
+            'axis' => in_array($axis, self::GRAPH3D_AXES, true) ? $axis : self::GRAPH3D_AXES[0],
+            'axes' => self::GRAPH3D_AXES,
+        ]);
     }
 
     public function timeline(): Response
