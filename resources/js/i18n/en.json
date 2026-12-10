@@ -27,6 +27,7 @@
         "conflicts": "Conflicts",
         "candidates": "ToE candidates",
         "path": "Path tracer",
+        "ask": "Ask the graph",
         "curation": "Curation",
         "reviews": "Reviews",
         "proposals": "My proposals"
@@ -830,6 +831,56 @@
         "variable_count": "{theories} using theories; {edges} relations among them",
         "canvas_label_idle": "Relation map of {nodes} theories; no path highlighted yet",
         "canvas_label": "Relation map; highlighted path: {nodes} theories and {edges} relations"
+    },
+    "ask": {
+        "title": "Ask the graph",
+        "intro": "Write a question in plain language. It is mapped to one registered graph query, and the answer is taken from the graph data, not made up. If the question fits none of the query forms, you are told it cannot be mapped.",
+        "graph_error": "The graph failed to load, so results cannot be shown yet.",
+        "empty": "There are no theories in the graph yet.",
+        "question": "Question",
+        "length": "{n} of {max} characters",
+        "invalid": "Write a question of at most {max} characters.",
+        "submit": "Ask",
+        "panel": "Answer",
+        "hint": "Questions that can be answered: theories that use given variables, the path between two theories, the ancestors or descendants of a theory, theories by branch, evidence status, pillar, or year range, the conflicts of a theory, the open problems of a theory, and candidates that claim to address an open problem.",
+        "unmapped": "The question could not be mapped",
+        "unmapped_hint": "This question does not fit any registered query form. Try rephrasing it with the name of a theory, variable, branch, or open problem in the graph.",
+        "none": "No results",
+        "none_hint": "The question was read as \"{intent}\", but the graph holds no results for it yet.",
+        "throttled": "Too many questions. Wait a moment and try again.",
+        "unavailable": "The service is currently unavailable.",
+        "failed": "The question could not be processed.",
+        "read_as": "Read as: {intent}",
+        "intent": {
+            "theories_using_variables": "Theories using variables",
+            "path_between": "Path between two theories",
+            "ancestors": "Ancestors of a theory",
+            "descendants": "Descendants of a theory",
+            "theories_by": "Theories by filter",
+            "conflicts_of": "Conflicts of a theory",
+            "problems_of": "Open problems of a theory",
+            "candidates_addressing": "Candidates for an open problem",
+            "unknown": "Not mapped"
+        },
+        "answer": {
+            "theories_using_variables_all": "Theories that use {vars}: {n}.",
+            "theories_using_variables_any": "Theories that use at least one of {vars}: {n}.",
+            "path_between": "Theories on the path from {from} to {to}: {n}.",
+            "ancestors": "Recorded ancestors of {theory} (up to three steps): {n}.",
+            "descendants": "Recorded descendants of {theory} (up to three steps): {n}.",
+            "theories_by": "Theories matching the filter ({filters}): {n}.",
+            "conflicts_of": "Theories recorded as conflicting with {theory}: {n}.",
+            "problems_of": "Open problems related to {theory}: {n}.",
+            "candidates_addressing": "Theories that claim to address {problem}: {n}."
+        },
+        "filters_none": "no filter",
+        "years": {
+            "range": "years {from} to {to}",
+            "from": "from year {from}",
+            "to": "up to year {to}"
+        },
+        "canvas_label_idle": "Relation map of {nodes} theories; no result highlighted yet",
+        "canvas_label": "Relation map; highlighted result: {nodes} theories and {edges} relations"
     },
     "candidate": {
         "title": "ToE candidates",

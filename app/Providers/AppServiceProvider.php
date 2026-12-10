@@ -80,6 +80,12 @@ class AppServiceProvider extends ServiceProvider
         // docs/21: POST /jalur dibatasi 60/menit per IP (juga bagi pengguna yang masuk).
         RateLimiter::for('path', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
 
+        // docs/21: POST /tanya dibatasi 10/menit dan 100/hari per IP (kunci dibedakan agar kedua batas terhitung sendiri).
+        RateLimiter::for('ask', fn (Request $request) => [
+            Limit::perMinute(10)->by('minute|'.$request->ip()),
+            Limit::perDay(100)->by('day|'.$request->ip()),
+        ]);
+
         // docs/21: /api/v1/* dibatasi 60/menit per IP [ASUMSI docs/02]; lewat batas → 429 amplop JSON.
         RateLimiter::for('api-v1', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
 

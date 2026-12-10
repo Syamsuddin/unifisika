@@ -20,10 +20,4 @@ Semua fitur fase 3 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `d
 
 ## Fase 4
 
-F-17, F-16, dan F-15 sudah diterima dan diarsipkan (`docs/_archive/23-F-17.md`, `docs/_archive/23-F-16.md`, `docs/_archive/23-F-15.md`).
-
-### F-18 — Tanya graf
-- [ ] Pertanyaan terpetakan → jawaban + simpul tersorot
-- [ ] Intent `unknown` / hasil kosong → pesan baku, tanpa teks karangan
-- [ ] Lebih dari 10 permintaan/menit → 429
-- Verifikasi: `php artisan test --filter=AskTest`
+Semua fitur fase 4 sudah diterima dan diarsipkan (`docs/_archive/23-F-17.md`, `docs/_archive/23-F-16.md`, `docs/_archive/23-F-15.md`, `docs/_archive/23-F-18.md`).

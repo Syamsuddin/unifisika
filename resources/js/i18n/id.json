@@ -27,6 +27,7 @@
         "conflicts": "Konflik",
         "candidates": "Kandidat ToE",
         "path": "Pelacak jalur",
+        "ask": "Tanya graf",
         "curation": "Kurasi",
         "reviews": "Tinjauan",
         "proposals": "Usulan saya"
@@ -830,6 +831,56 @@
         "variable_count": "{theories} teori pemakai; {edges} relasi di antara mereka",
         "canvas_label_idle": "Peta relasi {nodes} teori; belum ada jalur tersorot",
         "canvas_label": "Peta relasi; jalur tersorot: {nodes} teori dan {edges} relasi"
+    },
+    "ask": {
+        "title": "Tanya graf",
+        "intro": "Tulis pertanyaan dengan bahasa biasa. Pertanyaan dipetakan ke satu bentuk kueri graf yang terdaftar, lalu jawabannya diambil dari data graf, bukan dikarang. Bila pertanyaan tidak cocok dengan bentuk mana pun, Anda mendapat pesan bahwa pertanyaan tidak bisa dipetakan.",
+        "graph_error": "Graf gagal dimuat, jadi hasil belum bisa ditampilkan.",
+        "empty": "Belum ada teori di graf.",
+        "question": "Pertanyaan",
+        "length": "{n} dari {max} karakter",
+        "invalid": "Tulis pertanyaan, paling banyak {max} karakter.",
+        "submit": "Tanya",
+        "panel": "Jawaban",
+        "hint": "Bentuk pertanyaan yang bisa dijawab: teori yang memakai variabel tertentu, jalur antara dua teori, leluhur atau keturunan sebuah teori, teori menurut rumpun, status bukti, pilar, atau rentang tahun, konflik sebuah teori, masalah terbuka sebuah teori, dan kandidat yang mengklaim menjawab sebuah masalah terbuka.",
+        "unmapped": "Pertanyaan tidak bisa dipetakan",
+        "unmapped_hint": "Pertanyaan ini tidak cocok dengan bentuk kueri yang terdaftar. Coba rumuskan ulang dengan nama teori, variabel, rumpun, atau masalah terbuka yang ada di graf.",
+        "none": "Tidak ada hasil",
+        "none_hint": "Pertanyaan dibaca sebagai \"{intent}\", tetapi graf belum memuat hasil untuknya.",
+        "throttled": "Terlalu banyak pertanyaan. Tunggu sebentar lalu coba lagi.",
+        "unavailable": "Layanan sedang tidak tersedia.",
+        "failed": "Pertanyaan gagal diproses.",
+        "read_as": "Dibaca sebagai: {intent}",
+        "intent": {
+            "theories_using_variables": "Teori yang memakai variabel",
+            "path_between": "Jalur antara dua teori",
+            "ancestors": "Leluhur teori",
+            "descendants": "Keturunan teori",
+            "theories_by": "Teori menurut saringan",
+            "conflicts_of": "Konflik teori",
+            "problems_of": "Masalah terbuka teori",
+            "candidates_addressing": "Kandidat untuk masalah terbuka",
+            "unknown": "Tidak terpetakan"
+        },
+        "answer": {
+            "theories_using_variables_all": "{n} teori memakai {vars}.",
+            "theories_using_variables_any": "{n} teori memakai sedikitnya satu dari {vars}.",
+            "path_between": "Jalur dari {from} ke {to} melewati {n} teori.",
+            "ancestors": "{n} teori tercatat sebagai leluhur {theory} (sampai tiga langkah).",
+            "descendants": "{n} teori tercatat sebagai keturunan {theory} (sampai tiga langkah).",
+            "theories_by": "{n} teori cocok dengan saringan: {filters}.",
+            "conflicts_of": "{n} teori tercatat berkonflik dengan {theory}.",
+            "problems_of": "{n} masalah terbuka terkait {theory}.",
+            "candidates_addressing": "{n} teori mengklaim menjawab {problem}."
+        },
+        "filters_none": "tanpa saringan",
+        "years": {
+            "range": "tahun {from} sampai {to}",
+            "from": "sejak tahun {from}",
+            "to": "sampai tahun {to}"
+        },
+        "canvas_label_idle": "Peta relasi {nodes} teori; belum ada hasil tersorot",
+        "canvas_label": "Peta relasi; hasil tersorot: {nodes} teori dan {edges} relasi"
     },
     "candidate": {
         "title": "Kandidat ToE",
