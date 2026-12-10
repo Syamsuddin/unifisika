@@ -31,9 +31,9 @@
 - [ASUMSI] Server MCP masuk blueprint sekarang sebagai paket Node di folder mcp/ yang berjalan di mesin pemakai (mengikuti rekomendasi)
 - [ASUMSI] SDK dan transport server MCP: SDK resmi v2 dengan transport stdio, dipilih saat slice F-24 (2026-12-10) setelah memeriksa dokumentasi terbaru; rincian versi di docs/09_STACK.md
 - [ASUMSI] Graf 3D: mode sumbu tegak bawaan = Indeks ToE; pustaka 3d-force-graph (API fx/fy/fz, onNodeClick, cameraPosition diperiksa ke dokumentasi pada 2026-12-04 dan 2026-12-10; versi dikunci 1.80.3 saat F-25, docs/09)
+- [ASUMSI] Lisensi isi basis data untuk publik: MIT, diisi lewat `UNIFISIKA_DATA_LICENSE=MIT` dan tampil di `meta.license` API v1 (keputusan pemilik 2026-12-11)
 
 ## Terbuka
 - [TERBUKA] Nama domain dan penyedia VPS
 - [TERBUKA] Layanan penelusuran web untuk agen AI
-- [TERBUKA] Lisensi isi basis data untuk publik — WAJIB diputuskan sebelum API publik dirilis
 - [TERBUKA] Ketersediaan domain dan kemungkinan bentrok merek untuk nama UNIFISIKA (belum diperiksa)
