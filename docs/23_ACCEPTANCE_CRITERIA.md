@@ -20,13 +20,7 @@ Semua fitur fase 3 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `d
 
 ## Fase 4
 
-F-17 sudah diterima dan diarsipkan (`docs/_archive/23-F-17.md`).
-
-### F-16 — Impor dan ekspor JSON
-- [ ] Pratinjau melaporkan galat per baris tanpa menulis apa pun
-- [ ] Konfirmasi membuat `intake_batches(type=json)` + `proposals`, tidak menulis entitas
-- [ ] Ekspor menghasilkan berkas yang lulus pratinjau impor
-- Verifikasi: `php artisan test --filter=ImportTest`
+F-17 dan F-16 sudah diterima dan diarsipkan (`docs/_archive/23-F-17.md`, `docs/_archive/23-F-16.md`).
 
 ### F-15 — Pengisian AI lewat API
 - [ ] Menjalankan batch membuat job; dengan `LLM_DRIVER=fake` menghasilkan `proposals` ber-`batch_id`

@@ -5,6 +5,7 @@ use App\Http\Controllers\Account\ProposalController;
 use App\Http\Controllers\Admin\CandidateController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExperimentController;
+use App\Http\Controllers\Admin\ImportController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PersonController as AdminPersonController;
 use App\Http\Controllers\Admin\ProblemController;
@@ -128,7 +129,7 @@ Route::middleware(['auth', 'verified', 'role:curator,admin'])->prefix('kurasi')-
     Route::post('/tinjauan/{proposal}/tolak', [ReviewController::class, 'reject'])->name('reviews.reject');
 });
 
-// F-05 (+ rute relasi F-02, media F-04, masalah terbuka F-11, kandidat F-13, sumber + riwayat F-21) — admin (auth + verified + role:admin)
+// F-05 (+ rute relasi F-02, media F-04, masalah terbuka F-11, kandidat F-13, impor/ekspor F-16, sumber + riwayat F-21) — admin (auth + verified + role:admin)
 Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'show'])->name('index');
 
@@ -175,6 +176,12 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/kandidat/{theory}/ubah', [CandidateController::class, 'edit'])->name('kandidat.edit');
     Route::put('/kandidat/{theory}', [CandidateController::class, 'update'])->name('kandidat.update');
     Route::delete('/kandidat/{theory}', [CandidateController::class, 'destroy'])->name('kandidat.destroy');
+
+    // F-16 — impor / ekspor JSON (konfirmasi hanya membuat usulan di antrean tinjauan)
+    Route::get('/impor', [ImportController::class, 'index'])->name('import.index');
+    Route::post('/impor/pratinjau', [ImportController::class, 'preview'])->name('import.preview');
+    Route::post('/impor/konfirmasi', [ImportController::class, 'confirm'])->name('import.confirm');
+    Route::get('/ekspor', [ImportController::class, 'export'])->name('export');
 
     Route::get('/media', [MediaController::class, 'index'])->name('media.index');
     Route::post('/media', [MediaController::class, 'store'])->name('media.store');

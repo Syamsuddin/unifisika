@@ -25,6 +25,7 @@ const adminMenu = [
     { href: '/admin/kandidat', key: 'candidates' },
     { href: '/admin/sumber', key: 'sources' },
     { href: '/admin/media', key: 'media' },
+    { href: '/admin/impor', key: 'import' },
     { href: '/admin/pengguna', key: 'users' },
     { href: '/admin/riwayat', key: 'revisions' },
 ];

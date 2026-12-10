@@ -322,7 +322,8 @@
             "revisions": "History",
             "sources": "Sources",
             "problems": "Open problems",
-            "candidates": "Candidates"
+            "candidates": "Candidates",
+            "import": "Import / Export"
         },
         "table": {
             "search": "Search",
@@ -1002,6 +1003,82 @@
         "no_source": "No source",
         "approve": "Approve proposal",
         "reject_title": "Reject",
-        "reject": "Reject proposal"
+        "reject": "Reject proposal",
+        "subject": "Proposal",
+        "kind": {
+            "theory": "Theory",
+            "experiment": "Experiment",
+            "open_problem": "Open problem",
+            "variable": "Variable",
+            "relation": "Relation",
+            "experiment_theory": "Experiment–theory link",
+            "problem_theory": "Problem–theory link",
+            "theory_variable": "Theory–variable link"
+        },
+        "action_generic": {
+            "create": "New",
+            "update": "Correction",
+            "delete": "Delete"
+        },
+        "approve_hint_link": "Links have no review status of their own; the change is recorded in the history of the parent entity.",
+        "diff_new_generic": "New proposal with {n} fields."
+    },
+    "import": {
+        "title": "Import / Export",
+        "intro": "A unifisika.import.v1 file is checked first without writing anything. Confirming only creates proposals in the review queue; the graph changes when a curator approves them.",
+        "export_title": "Export",
+        "export_hint": "Download theories, experiments, open problems, variables, relations, and their links as a unifisika.import.v1 file. People, sources, equations, regimes, and scorecards are not included.",
+        "export_action": "Download JSON",
+        "import_title": "Import",
+        "file": "JSON file",
+        "file_hint": "unifisika.import.v1 format, at most 5 MB.",
+        "preview": "Preview",
+        "preview_title": "Preview result",
+        "preview_failed": "The preview could not run. Try again.",
+        "preview_empty": "Choose a file and run the preview.",
+        "errors_title": "{n} errors found. Fix the file and preview again; nothing was written.",
+        "counts_caption": "Rows per table by planned action",
+        "table": "Table",
+        "action": {
+            "create": "New",
+            "update": "Changed",
+            "unchanged": "Same",
+            "skipped": "Skipped"
+        },
+        "tables": {
+            "theories": "Theories",
+            "experiments": "Experiments",
+            "open_problems": "Open problems",
+            "variables": "Variables",
+            "relations": "Relations",
+            "experiment_theory": "Experiment–theory links",
+            "problem_theory": "Problem–theory links",
+            "theory_variables": "Variable usage"
+        },
+        "nothing": "No new or changed rows; no proposals will be created.",
+        "changes": "{n} rows will become proposals:",
+        "more": "and {n} more rows.",
+        "confirm": "Add to the review queue",
+        "confirm_title": "Add to the review queue?",
+        "confirm_message": "{n} proposals will be created and wait for a curator. The graph does not change until they are approved.",
+        "history_title": "Recent imports",
+        "history_empty": "No imports yet.",
+        "no_file_name": "(no file name)",
+        "history_row": "{n} proposals, {pending} pending · by {user}",
+        "to_queue": "Open the review queue →",
+        "field": {
+            "from": "Source theory",
+            "experiment": "Experiment",
+            "problem": "Open problem",
+            "node_kind": "Node kind",
+            "variable": "Variable",
+            "note": "Usage note"
+        },
+        "kind": {
+            "theory": "theory",
+            "experiment": "experiment",
+            "problem": "open problem"
+        },
+        "changed_fields": "{n} fields changed"
     }
 }

@@ -18,7 +18,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/** Antrean tinjauan (F-17, docs/08 §Peta Rute: /kurasi/tinjauan; kurator + admin). */
+/** Antrean tinjauan (F-17, docs/08 §Peta Rute: /kurasi/tinjauan; kurator + admin). Usulan impor F-16 ikut antrean yang sama. */
 class ReviewController extends Controller
 {
     public function index(Request $request): Response
@@ -31,6 +31,7 @@ class ReviewController extends Controller
             ->through(fn (Proposal $p) => [
                 'id' => $p->id,
                 'action' => $p->action,
+                'kind' => $p->subject_type,
                 'name' => ProposalController::payloadName($p),
                 'proposer' => $p->user?->name,
                 'own' => $p->user_id === $request->user()->id,
@@ -56,12 +57,13 @@ class ReviewController extends Controller
         } catch (AuthorizationException) {
             $canReview = false;
         }
-        $subject = $proposal->subject_id ? Theory::withTrashed()->find($proposal->subject_id) : null;
+        $subject = $proposal->subject_type === 'theory' ? $service->subject($proposal) : null;
 
         return Inertia::render('Curation/Review', [
             'proposal' => [
                 'id' => $proposal->id,
                 'action' => $proposal->action,
+                'kind' => $proposal->subject_type,
                 'name' => ProposalController::payloadName($proposal),
                 'status' => $proposal->status,
                 'proposer' => $proposal->user?->name,
@@ -71,7 +73,7 @@ class ReviewController extends Controller
                 'source_refs' => $proposal->source_refs ?? [],
                 'created_at' => $proposal->created_at?->toIso8601String(),
                 'reviewed_at' => $proposal->reviewed_at?->toIso8601String(),
-                'subject_slug' => $subject && ! $subject->trashed() ? $subject->slug : null,
+                'subject_slug' => $subject instanceof Theory && ! $subject->trashed() ? $subject->slug : null,
             ],
             'diff' => $service->diff($proposal),
             'canReview' => $canReview,

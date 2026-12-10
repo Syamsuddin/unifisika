@@ -123,9 +123,12 @@ class ImportValidator
 
     /**
      * @param  list<string>  $branchSlugs  rumpun yang sudah ada di basis data
+     * @param  array<string, list<string>>  $knownSlugs  slug entitas yang sudah ada di basis data per tabel
+     *                                                   (theories, experiments, open_problems, variables): rujukan
+     *                                                   antarbaris boleh menunjuk ke sana (impor F-16, sahkan per baris)
      * @return list<string>
      */
-    public function validate(mixed $payload, array $branchSlugs): array
+    public function validate(mixed $payload, array $branchSlugs, array $knownSlugs = []): array
     {
         $this->errors = [];
         $this->slugs = ['branches' => array_fill_keys($branchSlugs, true)];
@@ -149,6 +152,7 @@ class ImportValidator
         // Slug entitas dikumpulkan lebih dulu agar rujukan antarbaris tidak bergantung urutan tabel.
         foreach (['theories', 'experiments', 'open_problems', 'variables'] as $table) {
             $this->collectSlugs($table, $this->rows($payload, $table));
+            $this->slugs[$table] += array_fill_keys($knownSlugs[$table] ?? [], true);
         }
 
         foreach (self::TABLES as $table) {
@@ -160,6 +164,22 @@ class ImportValidator
         $this->checkCrossRowRules($payload);
 
         return $this->errors;
+    }
+
+    /**
+     * Kolom baris yang dikenal format untuk satu tabel, urutan tetap (docs/07).
+     *
+     * @return list<string>
+     */
+    public static function fields(string $table): array
+    {
+        return array_keys(self::SPECS[$table]);
+    }
+
+    /** Jenis kolom (slug|str|text|tr|enum|ref|int|bool) untuk satu tabel. */
+    public static function type(string $table, string $field): ?string
+    {
+        return self::SPECS[$table][$field][0] ?? null;
     }
 
     /**

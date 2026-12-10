@@ -7,7 +7,7 @@
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint && npm run lint",
     "build": "npm run build",
-    "test_satu": "UNIFISIKA_API_URL=http://127.0.0.1:8000 npm --prefix mcp test",
+    "test_satu": "php artisan test --filter=ImportTest",
     "test_one": "php artisan test --filter=<NamaTes>",
     "testf": "php artisan test --filter=",
     "api": "curl -s $APP_URL/api/v1/rumpun",
@@ -174,14 +174,21 @@
       "step": 12,
       "detik": 51836,
       "tok_est": 182583
+    },
+    {
+      "mulai": "2026-12-11T03:47:28+07:00",
+      "selesai": null,
+      "step": 7,
+      "detik": 1123,
+      "tok_est": 98056
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "a1fcc4cf004695f7",
+    "sidik": "030e93b837cd6391",
     "dokumen": 27,
-    "disegel": "2026-12-10T07:02:25+07:00",
+    "disegel": "2026-12-11T03:47:28+07:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -287,9 +294,14 @@
         "dari": "713961f928de6cd8",
         "ke": "a1fcc4cf004695f7",
         "pada": "2026-12-10T07:02:25+07:00"
+      },
+      {
+        "dari": "a1fcc4cf004695f7",
+        "ke": "030e93b837cd6391",
+        "pada": "2026-12-11T03:47:28+07:00"
       }
     ],
-    "sidik_sebelumnya": "713961f928de6cd8"
+    "sidik_sebelumnya": "a1fcc4cf004695f7"
   },
   "riwayat_fitur": [
     {
@@ -3739,13 +3751,180 @@
         "Gerbang S2 menjalankan tes mcp yang butuh aplikasi berjalan (uji live)"
       ],
       "selesai": "2026-12-10T21:33:48+07:00"
+    },
+    {
+      "fitur": "F-16 impor ekspor",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-11T03:52:51+07:00",
+      "rencana": [
+        "app/Models/Proposal.php",
+        "app/Models/IntakeBatch.php",
+        "app/Support/ImportValidator.php",
+        "app/Services/IntakeService.php",
+        "app/Services/ProposalService.php",
+        "app/Services/ReviewService.php",
+        "app/Http/Controllers/Admin/ImportController.php",
+        "app/Http/Requests/ImportPreviewRequest.php",
+        "app/Http/Requests/ImportConfirmRequest.php",
+        "app/Http/Controllers/Curation/ReviewController.php",
+        "app/Http/Controllers/Account/ProposalController.php",
+        "app/Console/Commands/ExportCommand.php",
+        "routes/web.php",
+        "resources/js/Pages/Admin/Import.vue",
+        "resources/js/Pages/Curation/Review.vue",
+        "resources/js/Pages/Curation/Reviews.vue",
+        "resources/js/Components/DiffView.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "lang/id/admin.php",
+        "lang/en/admin.php",
+        "tests/Feature/ImportTest.php",
+        "tests/Feature/ReviewTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-16.md",
+        "docs/_CODING_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Skema (dilewati)",
+          "mulai": "2026-12-11T03:52:51+07:00",
+          "selesai": "2026-12-11T03:52:51+07:00",
+          "detik": 0,
+          "tok_est": 4096,
+          "muat": [
+            "docs/07_DATA_MODEL.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Model",
+          "mulai": "2026-12-11T03:52:51+07:00",
+          "selesai": "2026-12-11T03:53:01+07:00",
+          "detik": 10,
+          "tok_est": 873,
+          "muat": [
+            "app/Models/Proposal.php",
+            "app/Models/IntakeBatch.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Service",
+          "mulai": "2026-12-11T03:53:01+07:00",
+          "selesai": "2026-12-11T03:56:26+07:00",
+          "detik": 206,
+          "tok_est": 27649,
+          "muat": [
+            "app/Support/ImportValidator.php",
+            "app/Services/IntakeService.php",
+            "app/Services/ReviewService.php",
+            "app/Services/ProposalService.php",
+            "app/Support/Translatable.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Controller+rute",
+          "mulai": "2026-12-11T03:56:26+07:00",
+          "selesai": "2026-12-11T03:57:29+07:00",
+          "detik": 64,
+          "tok_est": 10216,
+          "muat": [
+            "app/Http/Controllers/Admin/ImportController.php",
+            "app/Http/Requests/ImportPreviewRequest.php",
+            "app/Http/Requests/ImportConfirmRequest.php",
+            "app/Console/Commands/ExportCommand.php",
+            "routes/web.php",
+            "app/Http/Controllers/Curation/ReviewController.php",
+            "app/Http/Controllers/Account/ProposalController.php",
+            "lang/id/admin.php",
+            "lang/en/admin.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "UI",
+          "mulai": "2026-12-11T03:57:29+07:00",
+          "selesai": "2026-12-11T03:59:51+07:00",
+          "detik": 143,
+          "tok_est": 42601,
+          "muat": [
+            "resources/js/Pages/Admin/Import.vue",
+            "resources/js/Pages/Curation/Review.vue",
+            "resources/js/Pages/Curation/Reviews.vue",
+            "resources/js/Components/DiffView.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "resources/js/Pages/Admin/Media.vue"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Tes",
+          "mulai": "2026-12-11T03:59:51+07:00",
+          "selesai": "2026-12-11T04:04:59+07:00",
+          "detik": 309,
+          "tok_est": 11186,
+          "muat": [
+            "tests/Feature/ImportTest.php",
+            "tests/Feature/ReviewTest.php"
+          ]
+        },
+        {
+          "no": 7,
+          "nama": "Gerbang",
+          "mulai": "2026-12-11T04:14:16+07:00",
+          "selesai": "2026-12-11T04:20:46+07:00",
+          "detik": 391,
+          "tok_est": 1435,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-16.md"
+          ]
+        }
+      ],
+      "detik": 1123,
+      "tok_est": 98056,
+      "deviasi": [
+        "Sahkan diperluas ke 8 jenis usulan (ReviewService applyEntityProposal/applyRelationProposal/applyLinkProposal) — keputusan pemilik 2026-12-11",
+        "ImportValidator::validate menerima slug entitas di basis data (parameter ketiga opsional)",
+        "perintah.test_satu ledger diganti dari uji live MCP ke php artisan test --filter=ImportTest (blok verifikasi docs/23 F-16)"
+      ],
+      "warn_dilewati": [
+        "S1: dibuktikan ImportTest + peramban, diarsipkan",
+        "S6: diperiksa manual",
+        "S8: AppShell/DiffView komponen; Review/Reviews state lewat StateBlock/DataTable seperti F-17; Import.vue empat state lengkap",
+        "Lint: Prettier AppShell.vue, Conflicts.vue, Regimes.vue sudah tidak rapi di main sebelum slice"
+      ],
+      "asumsi": [
+        "Satu usulan per baris baru/berubah; baris sama dan node_kind non-teori tidak jadi usulan",
+        "Pengusul usulan impor = admin pemicu; origin klaim saat sahkan = web",
+        "Pivot tanpa klaim; sahkan pivot mencatat revisi pada entitas induk",
+        "Ekspor tanpa tokoh, sumber, persamaan, rezim, kartu skor",
+        "Galat per baris ImportValidator hanya berbahasa Indonesia (bawaan sejak F-01), tampil apa adanya di UI EN"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23 + docs/_archive/23-F-16.md"
+      ],
+      "landmine_tersentuh": [
+        "Uji peramban memakai DB sekali-pakai unifisika_peramban (sudah di-drop); DB dev unifisika tidak disentuh"
+      ],
+      "ditunda": [
+        "Usulan delete (enum ada di docs/07) belum bisa diusulkan/disahkan",
+        "Terjemahan EN untuk pesan galat ImportValidator"
+      ],
+      "selesai": "2026-12-11T04:20:47+07:00"
     }
   ],
   "akumulasi": {
-    "detik": 70910,
-    "tok_est": 1571301,
+    "detik": 72033,
+    "tok_est": 1669357,
     "tok_terukur": 0,
-    "step": 135,
-    "fitur": 26
+    "step": 142,
+    "fitur": 27
   }
 }

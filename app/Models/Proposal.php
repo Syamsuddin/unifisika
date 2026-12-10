@@ -17,6 +17,21 @@ class Proposal extends Model
 
     public const STATUSES = ['pending', 'approved', 'rejected'];
 
+    /**
+     * Jenis subjek usulan → tabel `unifisika.import.v1` yang memuat barisnya (F-16). Payload usulan selalu
+     * berisi tepat satu baris di tabel itu; jenis pivot tidak punya `subject_id` (kuncinya komposit).
+     */
+    public const SUBJECT_TABLES = [
+        'theory' => 'theories',
+        'experiment' => 'experiments',
+        'open_problem' => 'open_problems',
+        'variable' => 'variables',
+        'relation' => 'relations',
+        'experiment_theory' => 'experiment_theory',
+        'problem_theory' => 'problem_theory',
+        'theory_variable' => 'theory_variables',
+    ];
+
     protected function casts(): array
     {
         return [
@@ -24,6 +39,18 @@ class Proposal extends Model
             'source_refs' => 'array',
             'reviewed_at' => 'datetime',
         ];
+    }
+
+    /** Tabel payload untuk jenis subjek usulan ini. */
+    public function table(): string
+    {
+        return self::SUBJECT_TABLES[$this->subject_type] ?? 'theories';
+    }
+
+    /** Satu-satunya baris payload. */
+    public function row(): array
+    {
+        return $this->payload[$this->table()][0] ?? [];
     }
 
     public function user(): BelongsTo
