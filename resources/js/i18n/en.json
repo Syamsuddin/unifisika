@@ -26,7 +26,10 @@
         "frontier": "Frontier",
         "conflicts": "Conflicts",
         "candidates": "ToE candidates",
-        "path": "Path tracer"
+        "path": "Path tracer",
+        "curation": "Curation",
+        "reviews": "Reviews",
+        "proposals": "My proposals"
     },
     "locale": {
         "label": "Language",
@@ -132,7 +135,8 @@
             "review": "Review status per field",
             "not_found": "This theory is not in the graph.",
             "graph_error": "Failed to load graph data.",
-            "detail_error": "Failed to load card content."
+            "detail_error": "Failed to load card content.",
+            "propose": "Propose a correction"
         },
         "field": {
             "name": "Name",
@@ -928,5 +932,76 @@
         "gaps_empty": "The whole range of this axis is covered by tested domains.",
         "bands_title": "Domains of validity by theory",
         "range_text": "10^{min} to 10^{max}"
+    },
+    "proposal": {
+        "mine_title": "My proposals",
+        "mine_intro": "New theories and corrections you have sent. A proposal is published once a curator approves it.",
+        "mine_empty": "You have not sent any proposals yet.",
+        "new": "New proposal",
+        "create_title": "Propose a new theory",
+        "update_title": "Propose a correction: {name}",
+        "form_intro": "Proposals are not published right away: a curator compares the current content with your proposal, then approves it or rejects it with a note.",
+        "slug_hint": "Lowercase letters, digits, and hyphens, for example quantum-field-theory.",
+        "no_branches": "There are no branches yet, so proposals cannot be made.",
+        "sources": "Sources",
+        "sources_hint": "List references that support the proposal. Without a source, content can only be published as unverified.",
+        "source_title": "Source title",
+        "source_url": "Source URL",
+        "add_source": "Add source",
+        "submit": "Send proposal"
+    },
+    "review_queue": {
+        "title": "Reviews",
+        "intro": "Proposals from users and import routes. Approve to publish, or reject with a note.",
+        "submitted": "Sent",
+        "theory": "Theory",
+        "action_label": "Kind",
+        "status_label": "Status",
+        "proposer": "Proposer",
+        "action": {
+            "create": "New theory",
+            "update": "Correction",
+            "delete": "Delete"
+        },
+        "status": {
+            "pending": "Pending",
+            "approved": "Approved",
+            "rejected": "Rejected"
+        },
+        "empty": {
+            "pending": "No proposals are waiting for review.",
+            "approved": "No proposals have been approved yet.",
+            "rejected": "No proposals have been rejected yet."
+        },
+        "own": "Your proposal",
+        "batch": "Import route",
+        "open": "Review",
+        "back": "Back to the queue",
+        "detail_title": "Proposal: {name}",
+        "by": "by {name}",
+        "view_theory": "View the current theory",
+        "diff_title": "Before and after",
+        "diff_new": "New theory with {n} fields.",
+        "diff_changed": "{n} of {total} fields changed.",
+        "diff_empty": "The proposal contains no fields.",
+        "field": "Field",
+        "before": "Current",
+        "after": "Proposed",
+        "changed": "Changed",
+        "yes": "Yes",
+        "no": "No",
+        "source_refs": "Sources from the proposer",
+        "source_refs_none": "The proposer did not list any sources.",
+        "decision": "Decision",
+        "reviewed_by": "Reviewed by {name}, {when}",
+        "note_label": "Note",
+        "note_hint": "Explain why it is rejected; the proposer sees this note.",
+        "own_blocked": "You cannot review your own proposal.",
+        "approve_title": "Approve",
+        "approve_hint": "The content is written to the graph with the review status below. Verified requires choosing a source.",
+        "no_source": "No source",
+        "approve": "Approve proposal",
+        "reject_title": "Reject",
+        "reject": "Reject proposal"
     }
 }

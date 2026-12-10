@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Account\ProfileController;
+use App\Http\Controllers\Account\ProposalController;
 use App\Http\Controllers\Admin\CandidateController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExperimentController;
@@ -19,6 +20,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\VerificationController;
+use App\Http\Controllers\Curation\ReviewController;
 use App\Http\Controllers\GraphController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\PersonController;
@@ -109,6 +111,21 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/akun/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/akun/profil', [ProfileController::class, 'update'])->name('profile.update');
+});
+
+// F-17 — pengguna (auth + verified): usulan; simpan dibatasi 20/jam per pengguna (docs/21)
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/akun/usulan', [ProposalController::class, 'index'])->name('proposals.index');
+    Route::get('/akun/usulan/buat', [ProposalController::class, 'create'])->name('proposals.create');
+    Route::post('/akun/usulan', [ProposalController::class, 'store'])->middleware('throttle:proposals')->name('proposals.store');
+});
+
+// F-17 — kurator (auth + verified + role:curator,admin): antrean tinjauan
+Route::middleware(['auth', 'verified', 'role:curator,admin'])->prefix('kurasi')->name('curation.')->group(function () {
+    Route::get('/tinjauan', [ReviewController::class, 'index'])->name('reviews.index');
+    Route::get('/tinjauan/{proposal}', [ReviewController::class, 'show'])->name('reviews.show');
+    Route::post('/tinjauan/{proposal}/sahkan', [ReviewController::class, 'approve'])->name('reviews.approve');
+    Route::post('/tinjauan/{proposal}/tolak', [ReviewController::class, 'reject'])->name('reviews.reject');
 });
 
 // F-05 (+ rute relasi F-02, media F-04, masalah terbuka F-11, kandidat F-13, sumber + riwayat F-21) — admin (auth + verified + role:admin)

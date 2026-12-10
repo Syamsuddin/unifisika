@@ -20,12 +20,7 @@ Semua fitur fase 3 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `d
 
 ## Fase 4
 
-### F-17 — Usulan pengguna dan tinjauan
-- [ ] Usulan pengguna masuk `pending`; kurator melihat banding before/after
-- [ ] Sahkan menulis entitas + claim + revision dan membuang cache graf
-- [ ] Pengusul = peninjau (non-admin) → 403; tolak tanpa catatan → 422
-- [ ] Sebelum email diverifikasi, `/akun/usulan/buat` dan `POST /akun/usulan` menolak (pindahan dari F-19, docs/_archive/23-F-19.md)
-- Verifikasi: `php artisan test --filter=ReviewTest`
+F-17 sudah diterima dan diarsipkan (`docs/_archive/23-F-17.md`).
 
 ### F-16 — Impor dan ekspor JSON
 - [ ] Pratinjau melaporkan galat per baris tanpa menulis apa pun

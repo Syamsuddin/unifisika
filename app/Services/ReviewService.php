@@ -118,6 +118,50 @@ class ReviewService
         return $saved;
     }
 
+    /**
+     * Sahkan usulan teori (F-17, docs/06 P2): tulis hanya kolom yang ada di usulan, klaim seluruh baris dengan
+     * `origin` asal usulan, dan revisi yang merujuk usulannya. Isi tab (variabel, persamaan, rezim, tokoh)
+     * teori yang sudah ada tidak disentuh; teori baru boleh membawa satu persamaan dari `equation_text`.
+     *
+     * @param  array<string, mixed>  $attributes  kolom THEORY_FIELDS yang diusulkan
+     * @param  array{review_status: string, source_id: ?int}  $review
+     */
+    public function applyTheoryProposal(?Theory $theory, array $attributes, ?string $equationText, array $review, User $actor, string $origin, int $proposalId): Theory
+    {
+        $this->guardReview($review);
+        $attributes = Arr::only($attributes, self::THEORY_FIELDS);
+        foreach (['problem', 'idea', 'postulates', 'gap'] as $field) {
+            if (array_key_exists($field, $attributes)) {
+                $attributes[$field] = $this->optionalTr($attributes[$field]);
+            }
+        }
+        if (array_key_exists('year_label', $attributes)) {
+            $attributes['year_sort'] = IntakeService::yearSortFrom($attributes['year_label']);
+        }
+        $candidate = $attributes['is_candidate'] ?? $theory?->is_candidate ?? false;
+        $evidence = $attributes['evidence_status'] ?? $theory?->evidence_status ?? 'established';
+        if ($candidate && $evidence !== 'speculative') {
+            throw ValidationException::withMessages(['evidence_status' => __('admin.candidate_speculative')]);
+        }
+
+        $saved = DB::transaction(function () use ($theory, $attributes, $equationText, $review, $actor, $origin, $proposalId) {
+            $before = $theory ? $this->snapshot($theory) : null;
+            $theory ??= new Theory;
+            $theory->fill($attributes)->save();
+            if ($before === null && filled($equationText)) {
+                $theory->equations()->create(['latex' => $equationText, 'sort_order' => 0]);
+            }
+
+            $this->writeClaim($theory, $review, $actor, $origin);
+            $this->recordRevision($theory, $before, $this->snapshot($theory->refresh()), $actor, $proposalId);
+
+            return $theory;
+        });
+        $this->graph->flush();
+
+        return $saved;
+    }
+
     /** Soft delete: relasi dan pivot tetap ada sampai forceDelete (docs/07 aturan #6). */
     public function deleteTheory(Theory $theory, User $actor): void
     {
@@ -709,12 +753,13 @@ class ReviewService
             ->where('field', Claim::WHOLE_ROW)->whereNull('locale')->first();
     }
 
-    private function recordRevision(Model $subject, ?array $before, ?array $after, User $actor): void
+    private function recordRevision(Model $subject, ?array $before, ?array $after, User $actor, ?int $proposalId = null): void
     {
         Revision::create([
             'subject_type' => $subject->getMorphClass(),
             'subject_id' => $subject->getKey(),
             'user_id' => $actor->id,
+            'proposal_id' => $proposalId,
             'before' => $before,
             'after' => $after,
         ]);

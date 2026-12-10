@@ -375,6 +375,13 @@ function untranslated(list, field) {
                 </div>
             </template>
         </section>
+
+        <!-- Aksi kartu (docs/26 kartu bagian 7): usulan koreksi masuk antrean tinjauan (F-17). -->
+        <footer class="card__actions">
+            <Link :href="`/akun/usulan/buat?teori=${slug}`" class="link u-link" @click="graph.closeCard()">{{
+                t('theory.card.propose')
+            }}</Link>
+        </footer>
     </article>
 </template>
 
@@ -440,6 +447,10 @@ function untranslated(list, field) {
 .card__label {
     color: var(--mut);
     font-size: var(--fs-1);
+}
+.card__actions {
+    padding-top: var(--sp-3);
+    border-top: var(--bw);
 }
 .card__page-link,
 .link {

@@ -50,6 +50,9 @@ class AppServiceProvider extends ServiceProvider
         // docs/21: /masuk, /daftar, /sandi/lupa dibatasi 5/menit per IP, dihitung per rute.
         RateLimiter::for('auth', fn (Request $request) => Limit::perMinute(5)->by($request->ip().'|'.$request->path()));
 
+        // docs/21: POST /akun/usulan dibatasi 20/jam per pengguna.
+        RateLimiter::for('proposals', fn (Request $request) => Limit::perHour(20)->by((string) $request->user()?->id));
+
         // docs/21: POST /jalur dibatasi 60/menit per IP (juga bagi pengguna yang masuk).
         RateLimiter::for('path', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
 

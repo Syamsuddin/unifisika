@@ -171,9 +171,9 @@
     {
       "mulai": "2026-12-10T07:02:25+07:00",
       "selesai": null,
-      "step": 6,
-      "detik": 1345,
-      "tok_est": 84784
+      "step": 12,
+      "detik": 51836,
+      "tok_est": 182583
     }
   ],
   "step_berjalan": null,
@@ -3583,13 +3583,169 @@
         "Commit 5540df7 dari sesi lain menyapu perubahan package-lock.json F-25 yang belum selesai ke cabang F-24 (sudah di main)"
       ],
       "selesai": "2026-12-10T07:27:41+07:00"
+    },
+    {
+      "fitur": "F-17",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-10T07:32:21+07:00",
+      "rencana": [
+        "database/migrations/2026_12_10_100001_create_proposal_tables.php",
+        "app/Models/Proposal.php",
+        "app/Models/IntakeBatch.php",
+        "app/Services/ProposalService.php",
+        "app/Services/ReviewService.php",
+        "app/Http/Controllers/Account/ProposalController.php",
+        "app/Http/Controllers/Curation/ReviewController.php",
+        "app/Http/Requests/ProposalStoreRequest.php",
+        "app/Http/Requests/ReviewApproveRequest.php",
+        "app/Http/Requests/ReviewRejectRequest.php",
+        "app/Providers/AppServiceProvider.php",
+        "routes/web.php",
+        "lang/id/admin.php",
+        "lang/en/admin.php",
+        "resources/js/Pages/Account/Proposals.vue",
+        "resources/js/Pages/Account/ProposalForm.vue",
+        "resources/js/Pages/Curation/Reviews.vue",
+        "resources/js/Pages/Curation/Review.vue",
+        "resources/js/Components/DiffView.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/Components/TheoryCard.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/ReviewTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-17.md",
+        "docs/_CODING_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Skema/migrasi",
+          "mulai": "2026-12-10T07:32:21+07:00",
+          "selesai": "2026-12-10T07:32:56+07:00",
+          "detik": 36,
+          "tok_est": 5949,
+          "muat": [
+            "docs/07_DATA_MODEL.md",
+            "docs/22_CHANGE_POLICY.md",
+            "database/migrations/2026_12_10_100001_create_proposal_tables.php",
+            "app/Models/Proposal.php",
+            "app/Models/IntakeBatch.php"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Service layer",
+          "mulai": "2026-12-10T07:32:56+07:00",
+          "selesai": "2026-12-10T07:34:31+07:00",
+          "detik": 96,
+          "tok_est": 21914,
+          "muat": [
+            "app/Services/ProposalService.php",
+            "app/Services/ReviewService.php",
+            "app/Support/ImportValidator.php",
+            "docs/06_BUSINESS_PROCESS.md",
+            "docs/05_USER_ROLE.md",
+            "lang/id/admin.php",
+            "lang/en/admin.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Endpoint/controller/rute",
+          "mulai": "2026-12-10T07:34:31+07:00",
+          "selesai": "2026-12-10T07:35:56+07:00",
+          "detik": 85,
+          "tok_est": 12898,
+          "muat": [
+            "app/Http/Controllers/Account/ProposalController.php",
+            "app/Http/Controllers/Curation/ReviewController.php",
+            "app/Http/Requests/ProposalStoreRequest.php",
+            "app/Http/Requests/ReviewApproveRequest.php",
+            "app/Http/Requests/ReviewRejectRequest.php",
+            "routes/web.php",
+            "app/Providers/AppServiceProvider.php",
+            "docs/08_ARCHITECTURE.md",
+            "docs/21_SECURITY_RULES.md"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-10T07:35:56+07:00",
+          "selesai": "2026-12-10T07:39:30+07:00",
+          "detik": 215,
+          "tok_est": 49873,
+          "muat": [
+            "resources/js/Components/DiffView.vue",
+            "resources/js/Pages/Account/Proposals.vue",
+            "resources/js/Pages/Account/ProposalForm.vue",
+            "resources/js/Pages/Curation/Reviews.vue",
+            "resources/js/Pages/Curation/Review.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/Components/TheoryCard.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "docs/26_UI_CONVENTIONS.md"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Tes",
+          "mulai": "2026-12-10T07:39:30+07:00",
+          "selesai": "2026-12-10T21:27:32+07:00",
+          "detik": 49683,
+          "tok_est": 5614,
+          "muat": [
+            "tests/Feature/ReviewTest.php",
+            "docs/13_TESTING.md"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-10T21:27:32+07:00",
+          "selesai": "2026-12-10T21:33:48+07:00",
+          "detik": 376,
+          "tok_est": 1551,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-17.md"
+          ]
+        }
+      ],
+      "detik": 50491,
+      "tok_est": 97799,
+      "deviasi": [
+        "Migrasi membuat intake_batches (milik F-15 di docs/07) bersama proposals karena FK proposals.batch_id"
+      ],
+      "warn_dilewati": [
+        "S6: diperiksa manual",
+        "S8: Proposals/Reviews memakai DataTable (empat state di dalamnya); AppShell/DiffView komponen",
+        "Lint: Prettier AppShell.vue, Conflicts.vue, Regimes.vue sudah tidak rapi sebelum slice"
+      ],
+      "asumsi": [
+        "Usulan F-17 hanya teori create/update; delete belum",
+        "origin klaim: tanpa batch user, batch ai ai, batch json web",
+        "source_refs pengusul hanya ditampilkan, tidak menjadi baris sources",
+        "Koreksi tidak bisa menghapus isi (isian kosong dibuang)"
+      ],
+      "dokumen_diperbarui": [
+        "docs/23 + docs/_archive/23-F-17.md"
+      ],
+      "landmine_tersentuh": [
+        "Data uji di DB dev unifisika: users id 2 (uji-pengguna) dan 3 (uji-kurator), proposals id 1 (ditolak) dan 2 (disahkan), teori uji-peramban-f17 + klaim + revisi; backup sebelum migrasi di storage/app/backup/backup-2026-12-10-pra-F17.sql",
+        "Gerbang S2 menjalankan tes mcp yang butuh aplikasi berjalan (uji live)"
+      ],
+      "selesai": "2026-12-10T21:33:48+07:00"
     }
   ],
   "akumulasi": {
-    "detik": 20419,
-    "tok_est": 1473502,
+    "detik": 70910,
+    "tok_est": 1571301,
     "tok_terukur": 0,
-    "step": 129,
-    "fitur": 25
+    "step": 135,
+    "fitur": 26
   }
 }
