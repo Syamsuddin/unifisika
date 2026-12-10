@@ -44,7 +44,7 @@ function currentIf(href) {
 const sections = {
     explore: ['/peta', '/graf-3d', '/waktu', '/penyatuan', '/tokoh', '/teori'],
     variables: ['/variabel', '/konstanta'],
-    analysis: ['/rezim', '/frontier', '/konflik', '/kandidat', '/jalur'],
+    analysis: ['/rezim', '/frontier', '/konflik', '/kandidat', '/jalur', '/tanya'],
     curation: ['/kurasi/tinjauan'],
     account: ['/akun/usulan', '/akun/profil'],
 };
@@ -136,6 +136,9 @@ function logout() {
                         </li>
                         <li>
                             <Link href="/jalur" class="topbar__link menu__item" :aria-current="currentIf('/jalur')">{{ t('nav.path') }}</Link>
+                        </li>
+                        <li>
+                            <Link href="/tanya" class="topbar__link menu__item" :aria-current="currentIf('/tanya')">{{ t('nav.ask') }}</Link>
                         </li>
                     </ul>
                 </details>

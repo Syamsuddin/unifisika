@@ -7,7 +7,7 @@
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint && npm run lint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter=AiBatchTest",
+    "test_satu": "php artisan test --filter=AskTest",
     "test_one": "php artisan test --filter=<NamaTes>",
     "testf": "php artisan test --filter=",
     "api": "curl -s $APP_URL/api/v1/rumpun",
@@ -188,14 +188,21 @@
       "step": 7,
       "detik": 1165,
       "tok_est": 73191
+    },
+    {
+      "mulai": "2026-12-11T04:57:13+07:00",
+      "selesai": null,
+      "step": 7,
+      "detik": 858,
+      "tok_est": 95612
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "a40afaa6c24ee9d6",
+    "sidik": "714dabe9efe32ada",
     "dokumen": 27,
-    "disegel": "2026-12-11T04:25:31+07:00",
+    "disegel": "2026-12-11T04:57:13+07:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -311,9 +318,14 @@
         "dari": "030e93b837cd6391",
         "ke": "a40afaa6c24ee9d6",
         "pada": "2026-12-11T04:25:31+07:00"
+      },
+      {
+        "dari": "a40afaa6c24ee9d6",
+        "ke": "714dabe9efe32ada",
+        "pada": "2026-12-11T04:57:13+07:00"
       }
     ],
-    "sidik_sebelumnya": "030e93b837cd6391"
+    "sidik_sebelumnya": "a40afaa6c24ee9d6"
   },
   "riwayat_fitur": [
     {
@@ -4086,13 +4098,153 @@
         "Log impor konfirmasi F-16 (docs/15) belum ada, di luar slice"
       ],
       "selesai": "2026-12-11T04:51:00+07:00"
+    },
+    {
+      "fitur": "F-18 Tanya graf",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-11T04:59:08+07:00",
+      "rencana": [
+        "app/Services/GraphQueryService.php",
+        "app/Http/Controllers/AskController.php",
+        "app/Http/Requests/AskRequest.php",
+        "routes/web.php",
+        "app/Providers/AppServiceProvider.php",
+        "resources/js/Pages/Analysis/Ask.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/AskTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-18.md",
+        "docs/_CODING_LEDGER.json",
+        "docs/_TOKEN_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Skema/migrasi",
+          "mulai": "2026-12-11T04:59:08+07:00",
+          "selesai": "2026-12-11T04:59:08+07:00",
+          "detik": 1,
+          "tok_est": 4096,
+          "muat": [
+            "docs/07_DATA_MODEL.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Model/akses data",
+          "mulai": "2026-12-11T04:59:09+07:00",
+          "selesai": "2026-12-11T04:59:09+07:00",
+          "detik": 0,
+          "tok_est": 7225,
+          "muat": [
+            "app/Services/GraphService.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Service: intent tanya graf",
+          "mulai": "2026-12-11T04:59:09+07:00",
+          "selesai": "2026-12-11T05:01:00+07:00",
+          "detik": 111,
+          "tok_est": 21746,
+          "muat": [
+            "app/Services/GraphQueryService.php",
+            "docs/08_ARCHITECTURE.md",
+            "docs/06_BUSINESS_PROCESS.md",
+            "docs/21_SECURITY_RULES.md",
+            "docs/14_ERROR_HANDLING.md",
+            "app/Support/Llm/LlmClient.php",
+            "app/Support/Llm/FakeDriver.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Endpoint/controller/rute",
+          "mulai": "2026-12-11T05:01:00+07:00",
+          "selesai": "2026-12-11T05:01:28+07:00",
+          "detik": 29,
+          "tok_est": 5960,
+          "muat": [
+            "app/Http/Controllers/AskController.php",
+            "app/Http/Requests/AskRequest.php",
+            "routes/web.php",
+            "app/Providers/AppServiceProvider.php",
+            "app/Http/Requests/PathRequest.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-11T05:01:28+07:00",
+          "selesai": "2026-12-11T05:03:25+07:00",
+          "detik": 117,
+          "tok_est": 47454,
+          "muat": [
+            "resources/js/Pages/Analysis/Ask.vue",
+            "resources/js/Pages/Analysis/Path.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "docs/26_UI_CONVENTIONS.md"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Tes",
+          "mulai": "2026-12-11T05:03:25+07:00",
+          "selesai": "2026-12-11T05:09:51+07:00",
+          "detik": 387,
+          "tok_est": 7867,
+          "muat": [
+            "tests/Feature/AskTest.php",
+            "tests/Feature/PathTest.php",
+            "docs/13_TESTING.md"
+          ]
+        },
+        {
+          "no": 7,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-11T05:09:51+07:00",
+          "selesai": "2026-12-11T05:13:24+07:00",
+          "detik": 213,
+          "tok_est": 1264,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-18.md"
+          ]
+        }
+      ],
+      "detik": 858,
+      "tok_est": 95612,
+      "warn_dilewati": [
+        "S1: heading 23 'F-18 — Tanya graf' tak cocok pola skrip; tiga butir dibuktikan AskTest",
+        "S6: konvensi 12/20/21 diperiksa manual (AskController tercantum di 12, logika di GraphQueryService per 08, rute publik per 05)",
+        "S8: AppShell.vue kerangka navigasi, bukan halaman berdata; Ask.vue punya empat state"
+      ],
+      "asumsi": [
+        "Gagal parse keluaran LLM → unknown (bukan 503); 21 hanya menuntut tanpa eksekusi sebagian",
+        "theories_using_variables tanpa mode → all; maks 12 variabel",
+        "ancestors/descendants kedalaman 3 = batas /api/v1 relasi agar situs = API",
+        "Panjang pertanyaan maks 500 karakter (tak disebut di 21)",
+        "theories_by tanpa saringan = semua teori; rentang tahun pakai year_sort, teori tanpa tahun keluar",
+        "Kalimat jawaban dari templat i18n, bukan LLM"
+      ],
+      "ditunda": [
+        "Pemeriksaan peramban /tanya (360/768 px, terang/gelap)",
+        "Uji panggilan nyata API Claude untuk pemetaan intent",
+        "Prettier AppShell.vue, Conflicts.vue, Regimes.vue sudah gagal di main (tidak dirapikan di slice ini)"
+      ],
+      "selesai": "2026-12-11T05:13:24+07:00"
     }
   ],
   "akumulasi": {
-    "detik": 73198,
-    "tok_est": 1742548,
+    "detik": 74056,
+    "tok_est": 1838160,
     "tok_terukur": 0,
-    "step": 149,
-    "fitur": 28
+    "step": 156,
+    "fitur": 29
   }
 }

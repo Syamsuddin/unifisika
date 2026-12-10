@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\TheoryController as AdminTheoryController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VariableController;
 use App\Http\Controllers\AnalysisController;
+use App\Http\Controllers\AskController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
@@ -80,6 +81,10 @@ Route::get('/kandidat/{theory:slug}', [AnalysisController::class, 'candidate'])-
 // F-14 — publik
 Route::get('/jalur', [AnalysisController::class, 'path'])->name('path');
 Route::post('/jalur', [AnalysisController::class, 'findPath'])->middleware('throttle:path')->name('path.find');
+
+// F-18 — publik
+Route::get('/tanya', [AskController::class, 'show'])->name('ask');
+Route::post('/tanya', [AskController::class, 'ask'])->middleware('throttle:ask')->name('ask.submit');
 
 // F-20 — publik
 Route::post('/bahasa', [LocaleController::class, 'store'])->name('locale.update');
