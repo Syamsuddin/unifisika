@@ -126,7 +126,9 @@ function selectAxis(axis) {
                 <ul class="list">
                     <li v-for="band in props.regimes.bands" :key="band.theory.id" class="theory">
                         <div class="theory__head">
-                            <button type="button" class="link u-link" @click="graph.openCard(band.theory.slug)">{{ band.theory.name }}</button>
+                            <button type="button" class="link u-link" @click="graph.openCard(band.theory.slug)">
+                                {{ band.theory.name }}
+                            </button>
                             <Badge v-if="band.theory.pillar" tone="info">{{ t(`theory.pillar.${band.theory.pillar}`) }}</Badge>
                             <Badge :tone="EVIDENCE_TONE[band.theory.evidence_status]">{{
                                 t(`theory.evidence.${band.theory.evidence_status}`)

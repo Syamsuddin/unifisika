@@ -85,82 +85,123 @@ function logout() {
             <span class="topbar__brand">{{ t('app.name') }}</span>
             <nav class="topbar__nav" :aria-label="t('nav.main')">
                 <!-- Menu publik docs/26 §Navigasi; submenu ditambah saat halamannya dibangun. -->
-                <Link href="/" class="topbar__link" :aria-current="currentIf('/')">{{
-                    t('nav.home')
-                }}</Link>
+                <Link href="/" class="topbar__link" :aria-current="currentIf('/')">{{ t('nav.home') }}</Link>
                 <details class="menu">
-                    <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('explore') }">{{ t('nav.explore') }}</summary>
+                    <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('explore') }">
+                        {{ t('nav.explore') }}
+                    </summary>
                     <ul class="menu__list">
                         <li>
                             <Link href="/peta" class="topbar__link menu__item" :aria-current="currentIf('/peta')">{{ t('nav.map') }}</Link>
                         </li>
                         <li>
-                            <Link href="/graf-3d" class="topbar__link menu__item" :aria-current="currentIf('/graf-3d')">{{ t('nav.graph3d') }}</Link>
+                            <Link href="/graf-3d" class="topbar__link menu__item" :aria-current="currentIf('/graf-3d')">{{
+                                t('nav.graph3d')
+                            }}</Link>
                         </li>
                         <li>
-                            <Link href="/waktu" class="topbar__link menu__item" :aria-current="currentIf('/waktu')">{{ t('nav.timeline') }}</Link>
+                            <Link href="/waktu" class="topbar__link menu__item" :aria-current="currentIf('/waktu')">{{
+                                t('nav.timeline')
+                            }}</Link>
                         </li>
                         <li>
-                            <Link href="/penyatuan" class="topbar__link menu__item" :aria-current="currentIf('/penyatuan')">{{ t('nav.tree') }}</Link>
+                            <Link href="/penyatuan" class="topbar__link menu__item" :aria-current="currentIf('/penyatuan')">{{
+                                t('nav.tree')
+                            }}</Link>
                         </li>
                         <li>
-                            <Link href="/tokoh" class="topbar__link menu__item" :aria-current="currentIf('/tokoh')">{{ t('nav.people') }}</Link>
-                        </li>
-                    </ul>
-                </details>
-                <details class="menu">
-                    <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('variables') }">{{ t('nav.variables') }}</summary>
-                    <ul class="menu__list">
-                        <li>
-                            <Link href="/variabel" class="topbar__link menu__item" :aria-current="currentIf('/variabel')">{{ t('nav.matrix') }}</Link>
-                        </li>
-                        <li>
-                            <Link href="/konstanta" class="topbar__link menu__item" :aria-current="currentIf('/konstanta')">{{ t('nav.cube') }}</Link>
+                            <Link href="/tokoh" class="topbar__link menu__item" :aria-current="currentIf('/tokoh')">{{
+                                t('nav.people')
+                            }}</Link>
                         </li>
                     </ul>
                 </details>
                 <details class="menu">
-                    <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('analysis') }">{{ t('nav.analysis') }}</summary>
+                    <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('variables') }">
+                        {{ t('nav.variables') }}
+                    </summary>
                     <ul class="menu__list">
                         <li>
-                            <Link href="/rezim" class="topbar__link menu__item" :aria-current="currentIf('/rezim')">{{ t('nav.regimes') }}</Link>
+                            <Link href="/variabel" class="topbar__link menu__item" :aria-current="currentIf('/variabel')">{{
+                                t('nav.matrix')
+                            }}</Link>
                         </li>
                         <li>
-                            <Link href="/frontier" class="topbar__link menu__item" :aria-current="currentIf('/frontier')">{{ t('nav.frontier') }}</Link>
+                            <Link href="/konstanta" class="topbar__link menu__item" :aria-current="currentIf('/konstanta')">{{
+                                t('nav.cube')
+                            }}</Link>
+                        </li>
+                    </ul>
+                </details>
+                <details class="menu">
+                    <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('analysis') }">
+                        {{ t('nav.analysis') }}
+                    </summary>
+                    <ul class="menu__list">
+                        <li>
+                            <Link href="/rezim" class="topbar__link menu__item" :aria-current="currentIf('/rezim')">{{
+                                t('nav.regimes')
+                            }}</Link>
                         </li>
                         <li>
-                            <Link href="/konflik" class="topbar__link menu__item" :aria-current="currentIf('/konflik')">{{ t('nav.conflicts') }}</Link>
+                            <Link href="/frontier" class="topbar__link menu__item" :aria-current="currentIf('/frontier')">{{
+                                t('nav.frontier')
+                            }}</Link>
                         </li>
                         <li>
-                            <Link href="/kandidat" class="topbar__link menu__item" :aria-current="currentIf('/kandidat')">{{ t('nav.candidates') }}</Link>
+                            <Link href="/konflik" class="topbar__link menu__item" :aria-current="currentIf('/konflik')">{{
+                                t('nav.conflicts')
+                            }}</Link>
                         </li>
                         <li>
-                            <Link href="/jalur" class="topbar__link menu__item" :aria-current="currentIf('/jalur')">{{ t('nav.path') }}</Link>
+                            <Link href="/kandidat" class="topbar__link menu__item" :aria-current="currentIf('/kandidat')">{{
+                                t('nav.candidates')
+                            }}</Link>
                         </li>
                         <li>
-                            <Link href="/tanya" class="topbar__link menu__item" :aria-current="currentIf('/tanya')">{{ t('nav.ask') }}</Link>
+                            <Link href="/jalur" class="topbar__link menu__item" :aria-current="currentIf('/jalur')">{{
+                                t('nav.path')
+                            }}</Link>
+                        </li>
+                        <li>
+                            <Link href="/tanya" class="topbar__link menu__item" :aria-current="currentIf('/tanya')">{{
+                                t('nav.ask')
+                            }}</Link>
                         </li>
                     </ul>
                 </details>
                 <LocaleSwitch />
                 <template v-if="user">
                     <details v-if="isCurator" class="menu">
-                        <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('curation') }">{{ t('nav.curation') }}</summary>
+                        <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('curation') }">
+                            {{ t('nav.curation') }}
+                        </summary>
                         <ul class="menu__list">
                             <li>
-                                <Link href="/kurasi/tinjauan" class="topbar__link menu__item" :aria-current="currentIf('/kurasi/tinjauan')">{{ t('nav.reviews') }}</Link>
+                                <Link
+                                    href="/kurasi/tinjauan"
+                                    class="topbar__link menu__item"
+                                    :aria-current="currentIf('/kurasi/tinjauan')"
+                                    >{{ t('nav.reviews') }}</Link
+                                >
                             </li>
                         </ul>
                     </details>
                     <Link v-if="isAdmin" href="/admin" class="topbar__link" :aria-current="currentIf('/admin')">{{ t('nav.admin') }}</Link>
                     <details class="menu menu--end">
-                        <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('account') }">{{ t('nav.account') }}</summary>
+                        <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('account') }">
+                            {{ t('nav.account') }}
+                        </summary>
                         <ul class="menu__list">
                             <li>
-                                <Link href="/akun/usulan" class="topbar__link menu__item" :aria-current="currentIf('/akun/usulan')">{{ t('nav.proposals') }}</Link>
+                                <Link href="/akun/usulan" class="topbar__link menu__item" :aria-current="currentIf('/akun/usulan')">{{
+                                    t('nav.proposals')
+                                }}</Link>
                             </li>
                             <li>
-                                <Link href="/akun/profil" class="topbar__link menu__item" :aria-current="currentIf('/akun/profil')">{{ t('nav.profile') }}</Link>
+                                <Link href="/akun/profil" class="topbar__link menu__item" :aria-current="currentIf('/akun/profil')">{{
+                                    t('nav.profile')
+                                }}</Link>
                             </li>
                         </ul>
                     </details>
