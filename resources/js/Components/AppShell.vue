@@ -12,6 +12,7 @@ const page = usePage();
 const { t, locale } = useI18n();
 const user = computed(() => page.props.auth?.user);
 const isAdmin = computed(() => user.value?.role === 'admin');
+const isCurator = computed(() => ['curator', 'admin'].includes(user.value?.role));
 // Sidebar area Admin (docs/26 inventaris AppShell); butir ditambah saat halamannya dibangun.
 const inAdmin = computed(() => page.url === '/admin' || page.url.startsWith('/admin/') || page.url.startsWith('/admin?'));
 const adminMenu = [
@@ -42,6 +43,8 @@ const sections = {
     explore: ['/peta', '/graf-3d', '/waktu', '/penyatuan', '/tokoh', '/teori'],
     variables: ['/variabel', '/konstanta'],
     analysis: ['/rezim', '/frontier', '/konflik', '/kandidat', '/jalur'],
+    curation: ['/kurasi/tinjauan'],
+    account: ['/akun/usulan', '/akun/profil'],
 };
 function inSection(key) {
     return !inAdmin.value && sections[key].some(here);
@@ -136,8 +139,26 @@ function logout() {
                 </details>
                 <LocaleSwitch />
                 <template v-if="user">
+                    <details v-if="isCurator" class="menu">
+                        <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('curation') }">{{ t('nav.curation') }}</summary>
+                        <ul class="menu__list">
+                            <li>
+                                <Link href="/kurasi/tinjauan" class="topbar__link menu__item" :aria-current="currentIf('/kurasi/tinjauan')">{{ t('nav.reviews') }}</Link>
+                            </li>
+                        </ul>
+                    </details>
                     <Link v-if="isAdmin" href="/admin" class="topbar__link" :aria-current="currentIf('/admin')">{{ t('nav.admin') }}</Link>
-                    <Link href="/akun/profil" class="topbar__link" :aria-current="currentIf('/akun/profil')">{{ t('nav.profile') }}</Link>
+                    <details class="menu menu--end">
+                        <summary class="topbar__link menu__toggle" :class="{ 'is-active': inSection('account') }">{{ t('nav.account') }}</summary>
+                        <ul class="menu__list">
+                            <li>
+                                <Link href="/akun/usulan" class="topbar__link menu__item" :aria-current="currentIf('/akun/usulan')">{{ t('nav.proposals') }}</Link>
+                            </li>
+                            <li>
+                                <Link href="/akun/profil" class="topbar__link menu__item" :aria-current="currentIf('/akun/profil')">{{ t('nav.profile') }}</Link>
+                            </li>
+                        </ul>
+                    </details>
                     <button type="button" class="topbar__link topbar__button" @click="logout">{{ t('nav.logout') }}</button>
                 </template>
                 <template v-else>
@@ -245,6 +266,11 @@ function logout() {
     border-radius: var(--r-control);
     background: var(--card);
     list-style: none;
+}
+/* Menu di ujung kanan topbar dibuka rata kanan agar tidak keluar layar. */
+.menu--end .menu__list {
+    right: 0;
+    left: auto;
 }
 .menu__item {
     display: flex;

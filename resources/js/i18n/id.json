@@ -26,7 +26,10 @@
         "frontier": "Frontier",
         "conflicts": "Konflik",
         "candidates": "Kandidat ToE",
-        "path": "Pelacak jalur"
+        "path": "Pelacak jalur",
+        "curation": "Kurasi",
+        "reviews": "Tinjauan",
+        "proposals": "Usulan saya"
     },
     "locale": {
         "label": "Bahasa",
@@ -132,7 +135,8 @@
             "review": "Status tinjauan per isian",
             "not_found": "Teori ini tidak ada di graf.",
             "graph_error": "Gagal memuat data graf.",
-            "detail_error": "Gagal memuat isi kartu."
+            "detail_error": "Gagal memuat isi kartu.",
+            "propose": "Usulkan koreksi"
         },
         "field": {
             "name": "Nama",
@@ -928,5 +932,76 @@
         "gaps_empty": "Seluruh rentang sumbu ini tercakup wilayah teruji.",
         "bands_title": "Wilayah berlaku per teori",
         "range_text": "10^{min} sampai 10^{max}"
+    },
+    "proposal": {
+        "mine_title": "Usulan saya",
+        "mine_intro": "Usulan teori baru dan koreksi yang Anda kirim. Usulan terbit setelah disahkan kurator.",
+        "mine_empty": "Anda belum mengirim usulan.",
+        "new": "Buat usulan",
+        "create_title": "Usulkan teori baru",
+        "update_title": "Usulkan koreksi: {name}",
+        "form_intro": "Usulan tidak langsung terbit: kurator membandingkan isi sekarang dengan usulan Anda, lalu mengesahkan atau menolaknya dengan catatan.",
+        "slug_hint": "Huruf kecil, angka, dan tanda hubung, misalnya teori-medan-kuantum.",
+        "no_branches": "Belum ada rumpun; usulan belum bisa dibuat.",
+        "sources": "Sumber",
+        "sources_hint": "Cantumkan rujukan yang mendukung usulan. Tanpa sumber, isi hanya bisa terbit sebagai belum diverifikasi.",
+        "source_title": "Judul sumber",
+        "source_url": "URL sumber",
+        "add_source": "Tambah sumber",
+        "submit": "Kirim usulan"
+    },
+    "review_queue": {
+        "title": "Tinjauan",
+        "intro": "Usulan dari pengguna dan jalur impor. Sahkan untuk menerbitkan, atau tolak dengan catatan.",
+        "submitted": "Dikirim",
+        "theory": "Teori",
+        "action_label": "Jenis",
+        "status_label": "Status",
+        "proposer": "Pengusul",
+        "action": {
+            "create": "Teori baru",
+            "update": "Koreksi",
+            "delete": "Hapus"
+        },
+        "status": {
+            "pending": "Menunggu",
+            "approved": "Disahkan",
+            "rejected": "Ditolak"
+        },
+        "empty": {
+            "pending": "Tidak ada usulan yang menunggu tinjauan.",
+            "approved": "Belum ada usulan yang disahkan.",
+            "rejected": "Belum ada usulan yang ditolak."
+        },
+        "own": "Usulan Anda",
+        "batch": "Jalur impor",
+        "open": "Tinjau",
+        "back": "Kembali ke antrean",
+        "detail_title": "Usulan: {name}",
+        "by": "oleh {name}",
+        "view_theory": "Lihat teori sekarang",
+        "diff_title": "Banding sebelum dan sesudah",
+        "diff_new": "Teori baru dengan {n} isian.",
+        "diff_changed": "{n} dari {total} isian berubah.",
+        "diff_empty": "Usulan tidak memuat isian.",
+        "field": "Isian",
+        "before": "Sekarang",
+        "after": "Usulan",
+        "changed": "Berubah",
+        "yes": "Ya",
+        "no": "Tidak",
+        "source_refs": "Sumber dari pengusul",
+        "source_refs_none": "Pengusul tidak mencantumkan sumber.",
+        "decision": "Keputusan",
+        "reviewed_by": "Ditinjau {name}, {when}",
+        "note_label": "Catatan",
+        "note_hint": "Jelaskan alasan penolakan; pengusul melihat catatan ini.",
+        "own_blocked": "Anda tidak bisa meninjau usulan Anda sendiri.",
+        "approve_title": "Sahkan",
+        "approve_hint": "Isi ditulis ke graf dengan status tinjauan di bawah. Terverifikasi wajib memilih sumber.",
+        "no_source": "Tanpa sumber",
+        "approve": "Sahkan usulan",
+        "reject_title": "Tolak",
+        "reject": "Tolak usulan"
     }
 }
