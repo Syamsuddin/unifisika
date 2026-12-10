@@ -63,5 +63,9 @@ return [
     'import_nothing' => 'Tidak ada baris baru atau berubah; tidak ada usulan yang dibuat.',
     'import_theory_trashed' => "slug ':slug' milik teori yang sudah dihapus; pulihkan lewat Riwayat atau ganti slug.",
     'import_confirmed' => '{1} :n usulan masuk antrean tinjauan.|[2,*] :n usulan masuk antrean tinjauan.',
+    'ai_attr_branch' => 'rumpun',
+    'ai_attr_table' => 'jenis entitas',
+    'ai_attr_count' => 'jumlah draf',
+    'ai_started' => 'Batch #:id masuk antrean.',
     'proposal_attr' => ['sources.*.title' => 'judul sumber', 'sources.*.url' => 'URL sumber', 'row.slug' => 'slug', 'row.branch' => 'rumpun', 'row.name.id' => 'nama (ID)', 'row.summary.id' => 'ringkasan (ID)', 'row.category' => 'kategori', 'row.year_label' => 'tahun'],
 ];

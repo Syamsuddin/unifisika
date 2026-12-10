@@ -20,13 +20,7 @@ Semua fitur fase 3 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `d
 
 ## Fase 4
 
-F-17 dan F-16 sudah diterima dan diarsipkan (`docs/_archive/23-F-17.md`, `docs/_archive/23-F-16.md`).
-
-### F-15 — Pengisian AI lewat API
-- [ ] Menjalankan batch membuat job; dengan `LLM_DRIVER=fake` menghasilkan `proposals` ber-`batch_id`
-- [ ] Keluaran LLM tidak valid → batch `failed`, tanpa usulan rusak
-- [ ] Halaman batch menampilkan status dan statistik
-- Verifikasi: `php artisan test --filter=AiBatchTest`
+F-17, F-16, dan F-15 sudah diterima dan diarsipkan (`docs/_archive/23-F-17.md`, `docs/_archive/23-F-16.md`, `docs/_archive/23-F-15.md`).
 
 ### F-18 — Tanya graf
 - [ ] Pertanyaan terpetakan → jawaban + simpul tersorot

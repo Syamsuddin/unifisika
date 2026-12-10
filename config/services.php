@@ -41,4 +41,13 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI'),
     ],
 
+    // Model bahasa (docs/08 §Integrasi, docs/10): driver `anthropic` (SDK resmi) atau `fake` (tes, docs/13).
+    'llm' => [
+        'driver' => env('LLM_DRIVER', 'anthropic'),
+        'api_key' => env('LLM_API_KEY'),
+        'model' => env('LLM_MODEL') ?: 'claude-opus-5-5',
+        'timeout' => (int) (env('LLM_TIMEOUT') ?: 120),
+        'max_tokens' => 16000,
+    ],
+
 ];

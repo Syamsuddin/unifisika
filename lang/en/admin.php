@@ -63,5 +63,9 @@ return [
     'import_nothing' => 'No new or changed rows; no proposals were created.',
     'import_theory_trashed' => "slug ':slug' belongs to a deleted theory; restore it from History or change the slug.",
     'import_confirmed' => '{1} :n proposal added to the review queue.|[2,*] :n proposals added to the review queue.',
+    'ai_attr_branch' => 'branch',
+    'ai_attr_table' => 'entity type',
+    'ai_attr_count' => 'number of drafts',
+    'ai_started' => 'Batch #:id queued.',
     'proposal_attr' => ['sources.*.title' => 'source title', 'sources.*.url' => 'source URL', 'row.slug' => 'slug', 'row.branch' => 'branch', 'row.name.id' => 'name (ID)', 'row.summary.id' => 'summary (ID)', 'row.category' => 'category', 'row.year_label' => 'year'],
 ];

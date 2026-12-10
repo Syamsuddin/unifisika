@@ -7,7 +7,7 @@
     "migrate": "php artisan migrate",
     "lint": "vendor/bin/pint && npm run lint",
     "build": "npm run build",
-    "test_satu": "php artisan test --filter=ImportTest",
+    "test_satu": "php artisan test --filter=AiBatchTest",
     "test_one": "php artisan test --filter=<NamaTes>",
     "testf": "php artisan test --filter=",
     "api": "curl -s $APP_URL/api/v1/rumpun",
@@ -181,14 +181,21 @@
       "step": 7,
       "detik": 1123,
       "tok_est": 98056
+    },
+    {
+      "mulai": "2026-12-11T04:25:32+07:00",
+      "selesai": null,
+      "step": 7,
+      "detik": 1165,
+      "tok_est": 73191
     }
   ],
   "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
-    "sidik": "030e93b837cd6391",
+    "sidik": "a40afaa6c24ee9d6",
     "dokumen": 27,
-    "disegel": "2026-12-11T03:47:28+07:00",
+    "disegel": "2026-12-11T04:25:31+07:00",
     "riwayat": [
       {
         "dari": "ec6503009d8b5c48",
@@ -299,9 +306,14 @@
         "dari": "a1fcc4cf004695f7",
         "ke": "030e93b837cd6391",
         "pada": "2026-12-11T03:47:28+07:00"
+      },
+      {
+        "dari": "030e93b837cd6391",
+        "ke": "a40afaa6c24ee9d6",
+        "pada": "2026-12-11T04:25:31+07:00"
       }
     ],
-    "sidik_sebelumnya": "a1fcc4cf004695f7"
+    "sidik_sebelumnya": "030e93b837cd6391"
   },
   "riwayat_fitur": [
     {
@@ -3918,13 +3930,169 @@
         "Terjemahan EN untuk pesan galat ImportValidator"
       ],
       "selesai": "2026-12-11T04:20:47+07:00"
+    },
+    {
+      "fitur": "F-15 batch AI",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-11T04:31:31+07:00",
+      "rencana": [
+        "composer.json",
+        "composer.lock",
+        "docs/09_STACK.md",
+        "config/services.php",
+        "phpunit.xml",
+        "app/Support/Llm/LlmClient.php",
+        "app/Support/Llm/AnthropicDriver.php",
+        "app/Support/Llm/FakeDriver.php",
+        "app/Support/ImportValidator.php",
+        "app/Providers/AppServiceProvider.php",
+        "app/Services/IntakeService.php",
+        "app/Jobs/GenerateDraftsJob.php",
+        "app/Http/Controllers/Admin/AiBatchController.php",
+        "app/Http/Requests/AiBatchStoreRequest.php",
+        "routes/web.php",
+        "resources/js/Pages/Admin/AiBatches.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "lang/id/admin.php",
+        "lang/en/admin.php",
+        "tests/Feature/AiBatchTest.php",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-15.md",
+        "docs/_CODING_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Skema (dilewati: intake_batches sudah ada)",
+          "mulai": "2026-12-11T04:31:38+07:00",
+          "selesai": "2026-12-11T04:31:38+07:00",
+          "detik": 1,
+          "tok_est": 4096,
+          "muat": [
+            "docs/07_DATA_MODEL.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Konfigurasi + driver LLM",
+          "mulai": "2026-12-11T04:31:39+07:00",
+          "selesai": "2026-12-11T04:32:39+07:00",
+          "detik": 61,
+          "tok_est": 7906,
+          "muat": [
+            "config/services.php",
+            "phpunit.xml",
+            "app/Support/Llm/LlmClient.php",
+            "app/Support/Llm/AnthropicDriver.php",
+            "app/Support/Llm/FakeDriver.php",
+            "app/Providers/AppServiceProvider.php",
+            "app/Support/ImportValidator.php"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Service + Job",
+          "mulai": "2026-12-11T04:32:40+07:00",
+          "selesai": "2026-12-11T04:33:52+07:00",
+          "detik": 73,
+          "tok_est": 10272,
+          "muat": [
+            "app/Services/IntakeService.php",
+            "app/Jobs/GenerateDraftsJob.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "Rute + controller",
+          "mulai": "2026-12-11T04:33:52+07:00",
+          "selesai": "2026-12-11T04:34:18+07:00",
+          "detik": 27,
+          "tok_est": 7560,
+          "muat": [
+            "app/Http/Requests/AiBatchStoreRequest.php",
+            "app/Http/Controllers/Admin/AiBatchController.php",
+            "routes/web.php",
+            "lang/id/admin.php",
+            "lang/en/admin.php"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-11T04:34:18+07:00",
+          "selesai": "2026-12-11T04:35:56+07:00",
+          "detik": 99,
+          "tok_est": 37119,
+          "muat": [
+            "resources/js/Pages/Admin/AiBatches.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "app/Http/Controllers/Admin/AiBatchController.php"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Tes",
+          "mulai": "2026-12-11T04:35:56+07:00",
+          "selesai": "2026-12-11T04:40:26+07:00",
+          "detik": 270,
+          "tok_est": 4958,
+          "muat": [
+            "tests/Feature/AiBatchTest.php",
+            "docs/09_STACK.md"
+          ]
+        },
+        {
+          "no": 7,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-11T04:40:26+07:00",
+          "selesai": "2026-12-11T04:50:59+07:00",
+          "detik": 634,
+          "tok_est": 1280,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-15.md"
+          ]
+        }
+      ],
+      "detik": 1165,
+      "tok_est": 73191,
+      "deviasi": [
+        "composer.json/composer.lock — dependensi baru anthropic-ai/sdk ^1.20, disetujui pemilik 2026-12-11, dicatat di docs/09"
+      ],
+      "warn_dilewati": [
+        "S6: konvensi 12/20/21 diperiksa manual",
+        "S8: AppShell kerangka, bukan halaman berdata; AiBatches.vue punya empat state",
+        "Prettier: AppShell.vue, Conflicts.vue, Regimes.vue sudah gagal format sebelum slice ini"
+      ],
+      "asumsi": [
+        "Isian batch = rumpun + satu jenis entitas + 1-20 draf; docs tak merinci",
+        "Satu galat di keluaran LLM menggagalkan seluruh batch (docs/21 tanpa eksekusi sebagian)",
+        "intake_batches.error menyimpan kode ringkas yang diterjemahkan di UI",
+        "GET /admin/ai/{id} memakai halaman yang sama dengan /admin/ai (inventaris 26 hanya satu halaman)",
+        "Model bawaan claude-opus-5-5, effort medium, fallback server-side default"
+      ],
+      "dokumen_diperbarui": [
+        "docs/09_STACK.md (baris Model bahasa)",
+        "docs/23_ACCEPTANCE_CRITERIA.md (F-15 diarsipkan)"
+      ],
+      "ditunda": [
+        "Uji peramban halaman /admin/ai (360/768, terang/gelap)",
+        "Uji nyata driver anthropic dengan LLM_API_KEY",
+        "Log impor konfirmasi F-16 (docs/15) belum ada, di luar slice"
+      ],
+      "selesai": "2026-12-11T04:51:00+07:00"
     }
   ],
   "akumulasi": {
-    "detik": 72033,
-    "tok_est": 1669357,
+    "detik": 73198,
+    "tok_est": 1742548,
     "tok_terukur": 0,
-    "step": 142,
-    "fitur": 27
+    "step": 149,
+    "fitur": 28
   }
 }
