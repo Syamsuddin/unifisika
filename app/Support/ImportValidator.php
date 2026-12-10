@@ -176,6 +176,28 @@ class ImportValidator
         return array_keys(self::SPECS[$table]);
     }
 
+    /**
+     * Spesifikasi kolom satu tabel untuk prompt dan skema keluaran batch AI (F-15): jenis, wajib, nilai enum,
+     * tabel rujukan, dan panjang maksimum. Validasi tetap lewat validate().
+     *
+     * @return array<string, array{type: string, required: bool, values?: list<string>, ref?: string, max?: int}>
+     */
+    public static function spec(string $table): array
+    {
+        $out = [];
+        foreach (self::SPECS[$table] as $field => $spec) {
+            [$type, $required] = $spec;
+            $out[$field] = ['type' => $type, 'required' => $required] + match ($type) {
+                'enum' => ['values' => array_values($spec[2])],
+                'ref' => ['ref' => $spec[2]],
+                'slug', 'str' => ['max' => $spec[2]],
+                default => [],
+            };
+        }
+
+        return $out;
+    }
+
     /** Jenis kolom (slug|str|text|tr|enum|ref|int|bool) untuk satu tabel. */
     public static function type(string $table, string $field): ?string
     {

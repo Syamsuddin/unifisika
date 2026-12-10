@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Account\ProfileController;
 use App\Http\Controllers\Account\ProposalController;
+use App\Http\Controllers\Admin\AiBatchController;
 use App\Http\Controllers\Admin\CandidateController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExperimentController;
@@ -182,6 +183,11 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::post('/impor/pratinjau', [ImportController::class, 'preview'])->name('import.preview');
     Route::post('/impor/konfirmasi', [ImportController::class, 'confirm'])->name('import.confirm');
     Route::get('/ekspor', [ImportController::class, 'export'])->name('export');
+
+    // F-15 — pengisian AI (batch draf → GenerateDraftsJob → usulan di antrean tinjauan)
+    Route::get('/ai', [AiBatchController::class, 'index'])->name('ai.index');
+    Route::post('/ai', [AiBatchController::class, 'store'])->name('ai.store');
+    Route::get('/ai/{batch}', [AiBatchController::class, 'show'])->whereNumber('batch')->name('ai.show');
 
     Route::get('/media', [MediaController::class, 'index'])->name('media.index');
     Route::post('/media', [MediaController::class, 'store'])->name('media.store');

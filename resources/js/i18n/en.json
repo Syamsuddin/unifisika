@@ -323,6 +323,7 @@
             "sources": "Sources",
             "problems": "Open problems",
             "candidates": "Candidates",
+            "ai": "AI drafting",
             "import": "Import / Export"
         },
         "table": {
@@ -1080,5 +1081,51 @@
             "problem": "open problem"
         },
         "changed_fields": "{n} fields changed"
+    },
+    "ai": {
+        "title": "AI drafting",
+        "intro": "A language model drafts entities for one branch. Its output goes through the same validator as JSON import; rows that pass enter the review queue as proposals and are not published directly. Claims from a batch stay unverified until a source is added.",
+        "run_title": "Run a batch",
+        "branch": "Branch",
+        "table": "Entity type",
+        "count": "Number of drafts",
+        "count_hint": "1 to {max} drafts per batch.",
+        "review_note": "The batch runs in the background queue. If the model output is invalid, the whole batch fails without proposals.",
+        "run": "Run batch",
+        "no_branches": "There are no branches yet. Load the initial graph before running a batch.",
+        "batch_title": "Batch #{id}",
+        "scope": "{n} {table} drafts · {branch}",
+        "waiting": "The batch is being processed. This page refreshes automatically.",
+        "reload_failed": "The batch status could not be reloaded.",
+        "retry_hint": "Run a new batch to try again; failed batches are not retried automatically.",
+        "no_proposals": "The batch finished without proposals: every draft matches the graph.",
+        "history_title": "Batch history",
+        "history_empty": "No AI batches yet.",
+        "history_row": "{n} proposals, {pending} pending · {user}",
+        "status": {
+            "queued": "Queued",
+            "running": "Running",
+            "done": "Done",
+            "failed": "Failed"
+        },
+        "stat": {
+            "received": "Drafts received",
+            "proposals": "Proposals created",
+            "pending": "Awaiting review",
+            "unchanged": "Unchanged",
+            "model": "Provider · model",
+            "started": "Started"
+        },
+        "errors": {
+            "llm_api_error": "The language model service failed or timed out.",
+            "llm_refusal": "The language model declined this request.",
+            "llm_truncated": "The model output was cut off before it finished.",
+            "llm_empty": "The language model returned no content.",
+            "llm_invalid_json": "The model output is not valid JSON; no proposals were created.",
+            "llm_invalid_shape": "The model output does not match unifisika.import.v1 for the requested entity type; no proposals were created.",
+            "llm_too_many": "The model returned more drafts than requested; no proposals were created.",
+            "llm_invalid_rows": "Some drafts failed validation, so the whole batch was cancelled without proposals:",
+            "job_failed": "The batch stopped before it finished."
+        }
     }
 }

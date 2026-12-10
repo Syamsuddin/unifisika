@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Anthropic\Client as AnthropicClient;
 use App\Models\Branch;
 use App\Models\CandidateScore;
 use App\Models\Claim;
@@ -13,6 +14,10 @@ use App\Models\Relation;
 use App\Models\Theory;
 use App\Models\Variable;
 use App\Observers\GraphCacheObserver;
+use App\Support\Llm\AnthropicDriver;
+use App\Support\Llm\FakeDriver;
+use App\Support\Llm\LlmClient;
+use GuzzleHttp\Client as GuzzleClient;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -24,6 +29,25 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        // docs/08: LlmClient + driver dari .env (`LLM_DRIVER`); tes memakai `fake` (docs/13).
+        $this->app->bind(LlmClient::class, function () {
+            $config = config('services.llm');
+            if ($config['driver'] === 'fake') {
+                return new FakeDriver;
+            }
+
+            return new AnthropicDriver(
+                new AnthropicClient(apiKey: $config['api_key'] ?: null, requestOptions: [
+                    'transporter' => new GuzzleClient(['timeout' => $config['timeout']]),
+                ]),
+                $config['model'],
+                $config['max_tokens'],
+            );
+        });
+    }
+
     public function boot(): void
     {
         // claims/revisions.subject_type memakai nama pendek docs/07, bukan nama kelas PHP.

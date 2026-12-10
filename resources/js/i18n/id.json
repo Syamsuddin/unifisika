@@ -323,6 +323,7 @@
             "sources": "Sumber",
             "problems": "Masalah terbuka",
             "candidates": "Kandidat",
+            "ai": "Pengisian AI",
             "import": "Impor / Ekspor"
         },
         "table": {
@@ -1080,5 +1081,51 @@
             "problem": "masalah terbuka"
         },
         "changed_fields": "{n} isian berubah"
+    },
+    "ai": {
+        "title": "Pengisian AI",
+        "intro": "Model bahasa menyusun draf entitas untuk satu rumpun. Keluarannya diperiksa validator yang sama dengan impor JSON; yang lolos masuk antrean tinjauan sebagai usulan, tidak langsung terbit. Klaim hasil batch berstatus belum terverifikasi sampai diberi sumber.",
+        "run_title": "Jalankan batch",
+        "branch": "Rumpun",
+        "table": "Jenis entitas",
+        "count": "Jumlah draf",
+        "count_hint": "1 sampai {max} draf per batch.",
+        "review_note": "Batch berjalan di antrean latar. Bila keluaran model tidak sah, seluruh batch gagal tanpa usulan.",
+        "run": "Jalankan batch",
+        "no_branches": "Belum ada rumpun. Isi graf awal dulu sebelum menjalankan batch.",
+        "batch_title": "Batch #{id}",
+        "scope": "{n} draf {table} · {branch}",
+        "waiting": "Batch sedang diproses. Halaman ini diperbarui otomatis.",
+        "reload_failed": "Status batch tidak bisa dimuat ulang.",
+        "retry_hint": "Jalankan batch baru untuk mencoba lagi; batch gagal tidak diulang otomatis.",
+        "no_proposals": "Batch selesai tanpa usulan: semua draf sama dengan isi graf.",
+        "history_title": "Riwayat batch",
+        "history_empty": "Belum ada batch AI.",
+        "history_row": "{n} usulan, {pending} menunggu · {user}",
+        "status": {
+            "queued": "Antre",
+            "running": "Berjalan",
+            "done": "Selesai",
+            "failed": "Gagal"
+        },
+        "stat": {
+            "received": "Draf diterima",
+            "proposals": "Usulan dibuat",
+            "pending": "Menunggu tinjauan",
+            "unchanged": "Tanpa perubahan",
+            "model": "Penyedia · model",
+            "started": "Dimulai"
+        },
+        "errors": {
+            "llm_api_error": "Layanan model bahasa gagal atau melewati batas waktu.",
+            "llm_refusal": "Model bahasa menolak permintaan ini.",
+            "llm_truncated": "Keluaran model terpotong sebelum selesai.",
+            "llm_empty": "Model bahasa tidak mengembalikan isi.",
+            "llm_invalid_json": "Keluaran model bukan JSON yang sah; tidak ada usulan yang dibuat.",
+            "llm_invalid_shape": "Keluaran model tidak sesuai format unifisika.import.v1 untuk jenis entitas yang diminta; tidak ada usulan yang dibuat.",
+            "llm_too_many": "Keluaran model melebihi jumlah draf yang diminta; tidak ada usulan yang dibuat.",
+            "llm_invalid_rows": "Sebagian draf ditolak validator, jadi seluruh batch dibatalkan tanpa usulan:",
+            "job_failed": "Proses batch berhenti sebelum selesai."
+        }
     }
 }
