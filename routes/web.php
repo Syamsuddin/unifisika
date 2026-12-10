@@ -39,6 +39,9 @@ Route::get('/', [ViewController::class, 'headToHead'])->name('home');
 // F-02 — publik
 Route::get('/peta', [ViewController::class, 'relationMap'])->name('map');
 
+// F-25 — publik
+Route::get('/graf-3d', [ViewController::class, 'graph3d'])->name('graph3d');
+
 // F-03 — publik
 Route::get('/waktu', [ViewController::class, 'timeline'])->name('timeline');
 

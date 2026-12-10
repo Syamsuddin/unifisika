@@ -30,7 +30,7 @@
 - [ASUMSI] API v1 terbuka tanpa kunci, dibatasi 60 permintaan/menit per IP (keputusan akses mengikuti rekomendasi; belum dijawab eksplisit)
 - [ASUMSI] Server MCP masuk blueprint sekarang sebagai paket Node di folder mcp/ yang berjalan di mesin pemakai (mengikuti rekomendasi)
 - [ASUMSI] SDK dan transport server MCP: SDK resmi v2 dengan transport stdio, dipilih saat slice F-24 (2026-12-10) setelah memeriksa dokumentasi terbaru; rincian versi di docs/09_STACK.md
-- [ASUMSI] Graf 3D: mode sumbu tegak bawaan = Indeks ToE; pustaka 3d-force-graph (API fx/fy/fz, onNodeClick, cameraPosition diperiksa ke dokumentasi pada 2026-12-04; versi belum dikunci)
+- [ASUMSI] Graf 3D: mode sumbu tegak bawaan = Indeks ToE; pustaka 3d-force-graph (API fx/fy/fz, onNodeClick, cameraPosition diperiksa ke dokumentasi pada 2026-12-04 dan 2026-12-10; versi dikunci 1.80.3 saat F-25, docs/09)
 
 ## Terbuka
 - [TERBUKA] Nama domain dan penyedia VPS

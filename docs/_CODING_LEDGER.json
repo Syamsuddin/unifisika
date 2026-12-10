@@ -171,16 +171,12 @@
     {
       "mulai": "2026-12-10T07:02:25+07:00",
       "selesai": null,
-      "step": 3,
-      "detik": 31,
-      "tok_est": 19501
+      "step": 6,
+      "detik": 1345,
+      "tok_est": 84784
     }
   ],
-  "step_berjalan": {
-    "no": 4,
-    "nama": "UI + empat state",
-    "mulai": "2026-12-10T07:05:48+07:00"
-  },
+  "step_berjalan": null,
   "blueprint": {
     "sidik_awal": "ec6503009d8b5c48",
     "sidik": "a1fcc4cf004695f7",
@@ -3444,82 +3440,156 @@
         "Rilis publik server MCP mengikuti rilis API: menunggu UNIFISIKA_DATA_LICENSE (docs/22)"
       ],
       "selesai": "2026-12-10T06:59:12+07:00"
+    },
+    {
+      "fitur": "F-25",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-10T07:05:10+07:00",
+      "rencana": [
+        "app/Services/ToeIndexService.php",
+        "app/Http/Controllers/GraphController.php",
+        "app/Http/Controllers/ViewController.php",
+        "routes/web.php",
+        "resources/js/views/graph3d.js",
+        "resources/js/Components/Graph3D.vue",
+        "resources/js/Pages/Explore/Graph3D.vue",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/GraphTest.php",
+        "package.json",
+        "package-lock.json",
+        "docs/02_SCOPE.md",
+        "docs/09_STACK.md",
+        "docs/03_ROADMAP.md",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-25.md",
+        "docs/_MANIFEST.json",
+        "docs/_CODING_LEDGER.json"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "Skema/Model (dilewati)",
+          "mulai": "2026-12-10T07:05:11+07:00",
+          "selesai": "2026-12-10T07:05:11+07:00",
+          "detik": 0,
+          "tok_est": 4096,
+          "muat": [
+            "docs/07_DATA_MODEL.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "Service layer",
+          "mulai": "2026-12-10T07:05:17+07:00",
+          "selesai": "2026-12-10T07:05:27+07:00",
+          "detik": 10,
+          "tok_est": 11635,
+          "muat": [
+            "app/Services/ToeIndexService.php",
+            "docs/06_BUSINESS_PROCESS.md",
+            "docs/08_ARCHITECTURE.md"
+          ]
+        },
+        {
+          "no": 3,
+          "nama": "Endpoint/controller/rute",
+          "mulai": "2026-12-10T07:05:27+07:00",
+          "selesai": "2026-12-10T07:05:48+07:00",
+          "detik": 21,
+          "tok_est": 3770,
+          "muat": [
+            "routes/web.php",
+            "app/Http/Controllers/ViewController.php",
+            "app/Http/Controllers/GraphController.php"
+          ]
+        },
+        {
+          "no": 4,
+          "nama": "UI + empat state",
+          "mulai": "2026-12-10T07:05:48+07:00",
+          "selesai": "2026-12-10T07:10:41+07:00",
+          "detik": 294,
+          "tok_est": 42230,
+          "muat": [
+            "resources/js/views/graph3d.js",
+            "resources/js/views/palette.js",
+            "resources/js/Components/Graph3D.vue",
+            "resources/js/Pages/Explore/Graph3D.vue",
+            "resources/js/Components/AppShell.vue",
+            "resources/js/i18n/id.json",
+            "resources/js/i18n/en.json",
+            "docs/26_UI_CONVENTIONS.md"
+          ]
+        },
+        {
+          "no": 5,
+          "nama": "Tes",
+          "mulai": "2026-12-10T07:10:41+07:00",
+          "selesai": "2026-12-10T07:23:26+07:00",
+          "detik": 765,
+          "tok_est": 5482,
+          "muat": [
+            "tests/Feature/GraphTest.php",
+            "docs/13_TESTING.md"
+          ]
+        },
+        {
+          "no": 6,
+          "nama": "Gerbang fitur",
+          "mulai": "2026-12-10T07:23:26+07:00",
+          "selesai": "2026-12-10T07:27:40+07:00",
+          "detik": 255,
+          "tok_est": 17571,
+          "muat": [
+            "docs/23_ACCEPTANCE_CRITERIA.md",
+            "docs/_archive/23-F-25.md",
+            "docs/02_SCOPE.md",
+            "docs/09_STACK.md",
+            "docs/12_PROJECT_STRUCTURE.md",
+            "docs/_MANIFEST.json"
+          ]
+        }
+      ],
+      "detik": 1345,
+      "tok_est": 84784,
+      "deviasi": [
+        "resources/js/views/palette.js + cytoscape.js — EDGE_STYLE/nodeColor dipindah ke palette.js (diekspor ulang cytoscape.js) agar halaman 3D tidak memuat cytoscape; satu rumah pemetaan token",
+        "package.json three ^0.187.0 sebagai dependensi langsung (satu salinan dengan milik 3d-force-graph) untuk GridHelper dan CSS2DRenderer"
+      ],
+      "warn_dilewati": [
+        "S2: gerbang menjalankan tes mcp dari ledger, bukan GraphTest; GraphTest 29/29 dijalankan terpisah",
+        "S7: palette.js/cytoscape.js di luar rencana, alasan di deviasi",
+        "S8: AppShell.vue adalah kerangka, bukan halaman berdata",
+        "Lint: Prettier memperingatkan AppShell.vue, Conflicts.vue, Regimes.vue — sudah tidak rapi sebelum slice ini; AppShell hanya diberi 4 baris menu"
+      ],
+      "asumsi": [
+        "toe_index_inti dihitung saat /graf.json dilayani, bukan di cache graf, karena tulis CandidateScore tidak membuang cache",
+        "Ukuran simpul 3D = 1 + semua tepi simpul di graf penuh",
+        "Mode tahun diberi dua label skala (tahun terkecil/terbesar)",
+        "Seret simpul 3D dimatikan agar ketinggian tidak bisa digeser"
+      ],
+      "dokumen_diperbarui": [
+        "docs/02_SCOPE.md (versi 3d-force-graph dikunci)",
+        "docs/09_STACK.md (3d-force-graph 1.80.3, three 0.187.0)",
+        "docs/12_PROJECT_STRUCTURE.md (views/palette.js)",
+        "docs/_MANIFEST.json (asumsi graf 3D)",
+        "docs/23 + docs/_archive/23-F-25.md"
+      ],
+      "landmine_tersentuh": [
+        "Cabang prefers-reduced-motion graf 3D belum diuji di peramban (emulasi Kitesurf tidak mengubah matchMedia; Chrome ekstensi tak bisa mengemulasi)",
+        "Commit 5540df7 dari sesi lain menyapu perubahan package-lock.json F-25 yang belum selesai ke cabang F-24 (sudah di main)"
+      ],
+      "selesai": "2026-12-10T07:27:41+07:00"
     }
   ],
   "akumulasi": {
-    "detik": 19105,
-    "tok_est": 1408219,
+    "detik": 20419,
+    "tok_est": 1473502,
     "tok_terukur": 0,
-    "step": 126,
-    "fitur": 24
-  },
-  "fitur_aktif": {
-    "fitur": "F-25",
-    "rute": "Fitur baru (vertical slice)",
-    "mulai": "2026-12-10T07:05:10+07:00",
-    "rencana": [
-      "app/Services/ToeIndexService.php",
-      "app/Http/Controllers/GraphController.php",
-      "app/Http/Controllers/ViewController.php",
-      "routes/web.php",
-      "resources/js/views/graph3d.js",
-      "resources/js/Components/Graph3D.vue",
-      "resources/js/Pages/Explore/Graph3D.vue",
-      "resources/js/Components/AppShell.vue",
-      "resources/js/i18n/id.json",
-      "resources/js/i18n/en.json",
-      "tests/Feature/GraphTest.php",
-      "package.json",
-      "package-lock.json",
-      "docs/02_SCOPE.md",
-      "docs/09_STACK.md",
-      "docs/03_ROADMAP.md",
-      "docs/23_ACCEPTANCE_CRITERIA.md",
-      "docs/_archive/23-F-25.md",
-      "docs/_MANIFEST.json",
-      "docs/_CODING_LEDGER.json"
-    ],
-    "total_step": 0,
-    "step": [
-      {
-        "no": 1,
-        "nama": "Skema/Model (dilewati)",
-        "mulai": "2026-12-10T07:05:11+07:00",
-        "selesai": "2026-12-10T07:05:11+07:00",
-        "detik": 0,
-        "tok_est": 4096,
-        "muat": [
-          "docs/07_DATA_MODEL.md"
-        ]
-      },
-      {
-        "no": 2,
-        "nama": "Service layer",
-        "mulai": "2026-12-10T07:05:17+07:00",
-        "selesai": "2026-12-10T07:05:27+07:00",
-        "detik": 10,
-        "tok_est": 11635,
-        "muat": [
-          "app/Services/ToeIndexService.php",
-          "docs/06_BUSINESS_PROCESS.md",
-          "docs/08_ARCHITECTURE.md"
-        ]
-      },
-      {
-        "no": 3,
-        "nama": "Endpoint/controller/rute",
-        "mulai": "2026-12-10T07:05:27+07:00",
-        "selesai": "2026-12-10T07:05:48+07:00",
-        "detik": 21,
-        "tok_est": 3770,
-        "muat": [
-          "routes/web.php",
-          "app/Http/Controllers/ViewController.php",
-          "app/Http/Controllers/GraphController.php"
-        ]
-      }
-    ],
-    "detik": 31,
-    "tok_est": 19501
+    "step": 129,
+    "fitur": 25
   }
 }

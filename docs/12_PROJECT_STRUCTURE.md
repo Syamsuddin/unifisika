@@ -30,7 +30,7 @@ resources/js/
   Pages/{Home,Explore,Variables,Analysis,Auth,Account,Curation,Admin}/   # satu berkas per halaman docs/26
   Components/                  # inventaris docs/26
   stores/graph.js              # satu-satunya penyimpan graf
-  views/                       # adaptor gambar: cytoscape.js, graph3d.js (impor dinamis), timeline.js, regime.js, tree.js
+  views/                       # adaptor gambar: cytoscape.js, graph3d.js (impor dinamis), timeline.js, regime.js, tree.js; palette.js = pemetaan makna → token bersama tanpa pustaka
   i18n/{id,en}.json            # teks antarmuka klien
 resources/css/tokens.css       # satu-satunya rumah nilai token (docs/26)
 routes/web.php                 # rute situs (docs/08 Peta Rute)

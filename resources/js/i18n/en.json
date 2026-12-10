@@ -13,6 +13,7 @@
         "logout": "Sign out",
         "explore": "Explore",
         "map": "Relation map",
+        "graph3d": "3D graph",
         "admin": "Admin",
         "timeline": "Timeline",
         "people": "People",
@@ -229,6 +230,39 @@
             "open_card": "Open card",
             "neighbors": "{n} connected edges"
         }
+    },
+    "graph3d": {
+        "title": "3D graph",
+        "intro": "Physics theories in three dimensions. Rotate, zoom, and pan the graph; node height follows the chosen vertical axis. Click a node to highlight its neighbours and open the theory card.",
+        "canvas_label": "3D graph, vertical axis {axis}: {nodes} nodes, {edges} edges. The node list is in the side panel.",
+        "axis_label": "Vertical axis",
+        "axis": {
+            "indeks": "ToE index",
+            "tahun": "Year",
+            "bebas": "Free"
+        },
+        "axis_hint": {
+            "indeks": "Height is proportional to each theory's core ToE index: 0 at the base, 1 at the top plane. Mathematical theories are not shown.",
+            "tahun": "Height is proportional to the year; nodes without a year sit on a separate layer below.",
+            "bebas": "Positions come entirely from the force simulation; height carries no meaning."
+        },
+        "show": "Show",
+        "view": "View",
+        "autorotate": "Auto-rotate",
+        "view_2d": "View on the 2D map",
+        "narrow": "The 2D relation map is easier to use on a narrow screen.",
+        "no_webgl": "This browser does not support WebGL, so the 3D graph cannot be shown.",
+        "load_error": "The 3D graph viewer failed to load.",
+        "empty": "No nodes for this axis.",
+        "panel": "3D graph details",
+        "hint": "Click or tap a node to highlight its neighbours.",
+        "neighbors": "Neighbours and relation types",
+        "neighbors_none": "No visible neighbours.",
+        "index_value": "Core ToE index: {value}",
+        "search": "Search nodes",
+        "no_results": "No matching nodes.",
+        "peak": "ToE = 1.00",
+        "no_year": "no year"
     },
     "timeline": {
         "title": "Timeline",

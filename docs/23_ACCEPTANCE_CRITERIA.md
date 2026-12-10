@@ -16,15 +16,7 @@ Semua fitur fase 2 sudah diterima dan diarsipkan (`docs/_archive/23-F-0*.md`).
 
 ## Fase 3
 
-F-10, F-11, F-12, F-13, F-22, F-14, F-23, dan F-24 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`, `docs/_archive/23-F-13.md`, `docs/_archive/23-F-22.md`, `docs/_archive/23-F-14.md`, `docs/_archive/23-F-23.md`, `docs/_archive/23-F-24.md`).
-
-### F-25 — Graf 3D
-- [ ] `/graf-3d` menampilkan teori sebagai simpul 3D yang bisa diputar, diperbesar, dan digeser; klik simpul membuka kartu teori yang sama
-- [ ] Mode `indeks` (bawaan): ketinggian simpul sebanding `toe_index_inti`, ada penanda puncak "ToE = 1,00"; mode `tahun` dan `bebas` berfungsi dan tersimpan di `?sumbu=`
-- [ ] Menyentuh simpul menyorot tetangga dan menampilkan nama serta tipe relasi; kotak cari mengarahkan kamera ke teori
-- [ ] Putar otomatis mati secara bawaan dan tidak tersedia saat `prefers-reduced-motion`; tanpa WebGL tampil pesan dengan tautan ke `/peta`
-- [ ] Pustaka 3D tidak ada di bundel halaman lain (periksa keluaran `npm run build`)
-- Verifikasi: manual di peramban (terang, gelap, 768 px) + `php artisan test --filter=GraphTest`
+Semua fitur fase 3 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `docs/_archive/23-F-11.md`, `docs/_archive/23-F-12.md`, `docs/_archive/23-F-13.md`, `docs/_archive/23-F-22.md`, `docs/_archive/23-F-14.md`, `docs/_archive/23-F-23.md`, `docs/_archive/23-F-24.md`, `docs/_archive/23-F-25.md`).
 
 ## Fase 4
 

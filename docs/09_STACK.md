@@ -10,7 +10,7 @@
 | Build | Vite | bawaan Laravel |
 | State klien | Pinia | 2.x+ |
 | Graf | Cytoscape.js | 3.x |
-| Graf 3D | 3d-force-graph (di atas three.js, WebGL) | stabil terbaru saat dipasang; kunci di lock |
+| Graf 3D | 3d-force-graph (di atas three.js, WebGL); `three` juga dependensi langsung, satu salinan dengan milik 3d-force-graph, untuk bidang penanda dan label CSS2D (F-25) | 3d-force-graph 1.80.3, three 0.187.0 (dipasang 2026-12-10); kunci di lock |
 | Garis waktu, rezim, pohon | D3 | 7.x |
 | Rumus | KaTeX | 0.16+ |
 | Ikon | Lucide (`@lucide/vue`), garis 1.5 px; impor per ikon agar hanya ikon terpakai yang masuk build (keputusan pemilik 2026-12-09; alasan: penanda non-warna pada lencana status, docs/26) | 1.x; kunci di lock |
