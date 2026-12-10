@@ -322,7 +322,8 @@
             "revisions": "Riwayat",
             "sources": "Sumber",
             "problems": "Masalah terbuka",
-            "candidates": "Kandidat"
+            "candidates": "Kandidat",
+            "import": "Impor / Ekspor"
         },
         "table": {
             "search": "Cari",
@@ -1002,6 +1003,82 @@
         "no_source": "Tanpa sumber",
         "approve": "Sahkan usulan",
         "reject_title": "Tolak",
-        "reject": "Tolak usulan"
+        "reject": "Tolak usulan",
+        "subject": "Usulan",
+        "kind": {
+            "theory": "Teori",
+            "experiment": "Eksperimen",
+            "open_problem": "Masalah terbuka",
+            "variable": "Variabel",
+            "relation": "Relasi",
+            "experiment_theory": "Tautan eksperimen–teori",
+            "problem_theory": "Tautan masalah–teori",
+            "theory_variable": "Tautan teori–variabel"
+        },
+        "action_generic": {
+            "create": "Baru",
+            "update": "Koreksi",
+            "delete": "Hapus"
+        },
+        "approve_hint_link": "Tautan tidak punya status tinjauan sendiri; perubahannya tercatat di riwayat entitas induknya.",
+        "diff_new_generic": "Usulan baru dengan {n} isian."
+    },
+    "import": {
+        "title": "Impor / Ekspor",
+        "intro": "Berkas unifisika.import.v1 diperiksa dulu tanpa menulis apa pun. Konfirmasi hanya membuat usulan di antrean tinjauan; isi graf baru berubah saat kurator mengesahkan.",
+        "export_title": "Ekspor",
+        "export_hint": "Unduh teori, eksperimen, masalah terbuka, variabel, relasi, dan tautannya sebagai berkas unifisika.import.v1. Tokoh, sumber, persamaan, rezim, dan kartu skor tidak termasuk.",
+        "export_action": "Unduh JSON",
+        "import_title": "Impor",
+        "file": "Berkas JSON",
+        "file_hint": "Format unifisika.import.v1, maksimum 5 MB.",
+        "preview": "Pratinjau",
+        "preview_title": "Hasil pratinjau",
+        "preview_failed": "Pratinjau gagal dijalankan. Coba lagi.",
+        "preview_empty": "Pilih berkas lalu jalankan pratinjau.",
+        "errors_title": "{n} galat ditemukan. Perbaiki berkas lalu pratinjau ulang; tidak ada yang ditulis.",
+        "counts_caption": "Jumlah baris per tabel menurut rencana",
+        "table": "Tabel",
+        "action": {
+            "create": "Baru",
+            "update": "Berubah",
+            "unchanged": "Sama",
+            "skipped": "Dilewati"
+        },
+        "tables": {
+            "theories": "Teori",
+            "experiments": "Eksperimen",
+            "open_problems": "Masalah terbuka",
+            "variables": "Variabel",
+            "relations": "Relasi",
+            "experiment_theory": "Tautan eksperimen–teori",
+            "problem_theory": "Tautan masalah–teori",
+            "theory_variables": "Pemakaian variabel"
+        },
+        "nothing": "Tidak ada baris baru atau berubah; tidak ada usulan yang akan dibuat.",
+        "changes": "{n} baris akan menjadi usulan:",
+        "more": "dan {n} baris lain.",
+        "confirm": "Masukkan ke antrean tinjauan",
+        "confirm_title": "Masukkan ke antrean tinjauan?",
+        "confirm_message": "{n} usulan dibuat dan menunggu kurator. Isi graf belum berubah sampai usulan disahkan.",
+        "history_title": "Impor terakhir",
+        "history_empty": "Belum ada impor.",
+        "no_file_name": "(tanpa nama berkas)",
+        "history_row": "{n} usulan, {pending} menunggu · oleh {user}",
+        "to_queue": "Buka antrean tinjauan →",
+        "field": {
+            "from": "Teori asal",
+            "experiment": "Eksperimen",
+            "problem": "Masalah terbuka",
+            "node_kind": "Jenis simpul",
+            "variable": "Variabel",
+            "note": "Catatan pemakaian"
+        },
+        "kind": {
+            "theory": "teori",
+            "experiment": "eksperimen",
+            "problem": "masalah terbuka"
+        },
+        "changed_fields": "{n} isian berubah"
     }
 }

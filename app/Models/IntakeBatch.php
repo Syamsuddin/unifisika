@@ -13,6 +13,8 @@ class IntakeBatch extends Model
 {
     public const TYPES = ['ai', 'json'];
 
+    public const STATUSES = ['queued', 'running', 'done', 'failed'];
+
     protected function casts(): array
     {
         return [

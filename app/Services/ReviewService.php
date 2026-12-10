@@ -162,6 +162,93 @@ class ReviewService
         return $saved;
     }
 
+    /**
+     * Sahkan usulan eksperimen, masalah terbuka, atau variabel dari impor (F-16): tulis hanya kolom yang ada di
+     * usulan, klaim seluruh baris ber-`origin` asal usulan, revisi yang merujuk usulannya. Tautan teori entitas
+     * yang sudah ada tidak disentuh (tautan punya usulan sendiri).
+     *
+     * @param  array<string, mixed>  $attributes  kolom *_FIELDS yang diusulkan
+     * @param  array{review_status: string, source_id: ?int}  $review
+     */
+    public function applyEntityProposal(Experiment|OpenProblem|Variable $model, array $attributes, array $review, User $actor, string $origin, int $proposalId): Model
+    {
+        $fields = match (true) {
+            $model instanceof Experiment => self::EXPERIMENT_FIELDS,
+            $model instanceof OpenProblem => self::PROBLEM_FIELDS,
+            $model instanceof Variable => self::VARIABLE_FIELDS,
+        };
+        $attributes = Arr::only($attributes, $fields);
+        foreach (['summary', 'result', 'evolution'] as $field) {
+            if (array_key_exists($field, $attributes)) {
+                $attributes[$field] = $this->optionalTr($attributes[$field]);
+            }
+        }
+        if ($model instanceof Experiment && array_key_exists('year_label', $attributes)) {
+            $attributes['year_sort'] = IntakeService::yearSortFrom($attributes['year_label']);
+        }
+
+        return $this->persist($model, $attributes, $review, $actor, null, $origin, $proposalId);
+    }
+
+    /**
+     * Sahkan usulan relasi dari impor (F-16): buat relasi baru atau ubah label/basis relasi yang ada, dengan
+     * aturan docs/07 #2 dan #7 yang sama dengan form admin.
+     *
+     * @param  array{type: string, label?: ?array, basis?: ?string}  $data
+     * @param  array{review_status: string, source_id: ?int}  $review
+     */
+    public function applyRelationProposal(?Relation $relation, Theory $from, Theory $to, array $data, array $review, User $actor, string $origin, int $proposalId): Relation
+    {
+        $basis = array_key_exists('basis', $data) ? $data['basis'] : $relation?->basis;
+        if ($basis !== null && $data['type'] !== 'limit_of') {
+            throw ValidationException::withMessages(['basis' => __('admin.basis_limit_only')]);
+        }
+        if (in_array($basis, ['independent', 'experimental'], true) && $review['review_status'] !== 'verified') {
+            throw ValidationException::withMessages(['basis' => __('admin.basis_requires_verified')]);
+        }
+        if ($from->id === $to->id) {
+            throw ValidationException::withMessages(['to_theory_id' => __('admin.relation_self')]);
+        }
+        $attributes = ['from_theory_id' => $from->id, 'to_theory_id' => $to->id, 'type' => $data['type'], 'basis' => $basis];
+        if (array_key_exists('label', $data)) {
+            $attributes['label'] = $this->optionalTr($data['label']);
+        }
+
+        return $this->persist($relation ?? new Relation, $attributes, $review, $actor, null, $origin, $proposalId);
+    }
+
+    /**
+     * Sahkan usulan tautan pivot dari impor (F-16): `experiment_theory`, `problem_theory`, atau `theory_variable`.
+     * Pivot tidak punya klaim (docs/07 claims); perubahannya dicatat sebagai revisi entitas induknya (eksperimen,
+     * masalah terbuka, atau teori, yang snapshot-nya memuat tautan) dengan rujukan usulan.
+     *
+     * @param  array<string, int|string>  $keys  kolom kunci pivot (id)
+     * @param  array<string, mixed>  $values  kolom isi pivot (label/note dwibahasa, sort_order)
+     */
+    public function applyLinkProposal(Theory|Experiment|OpenProblem $parent, string $table, array $keys, array $values, User $actor, int $proposalId): void
+    {
+        foreach (['label', 'note'] as $field) {
+            if (array_key_exists($field, $values)) {
+                $values[$field] = $this->pivotTr($values[$field]);
+            }
+        }
+
+        DB::transaction(function () use ($parent, $table, $keys, $values, $actor, $proposalId) {
+            $before = $this->snapshot($parent);
+            $query = DB::table($table)->where($keys);
+            if ($query->exists()) {
+                if ($values !== []) {
+                    $query->update($values);
+                }
+            } else {
+                DB::table($table)->insert([...$keys, ...$values]);
+            }
+            $this->recordRevision($parent, $before, $this->snapshot($parent->refresh()), $actor, $proposalId);
+        });
+        // Tulis pivot lewat DB::table tidak memicu observer (AppServiceProvider): buang cache graf di sini.
+        $this->graph->flush();
+    }
+
     /** Soft delete: relasi dan pivot tetap ada sampai forceDelete (docs/07 aturan #6). */
     public function deleteTheory(Theory $theory, User $actor): void
     {
@@ -698,21 +785,21 @@ class ReviewService
     }
 
     /**
-     * Inti tulis entitas non-teori: isi kolom, tulis anak (pivot) bila ada, klaim seluruh baris origin=admin,
-     * dan satu revisi sebelum/sesudah — dalam satu transaksi, lalu cache graf dibuang.
+     * Inti tulis entitas non-teori: isi kolom, tulis anak (pivot) bila ada, klaim seluruh baris (origin=admin untuk
+     * form admin, asal usulan untuk sahkan), dan satu revisi sebelum/sesudah (merujuk usulan bila ada) — dalam satu transaksi, lalu cache graf dibuang.
      */
-    private function persist(Model $model, array $attributes, array $review, User $actor, ?\Closure $children = null): Model
+    private function persist(Model $model, array $attributes, array $review, User $actor, ?\Closure $children = null, string $origin = 'admin', ?int $proposalId = null): Model
     {
         $this->guardReview($review);
 
-        $saved = DB::transaction(function () use ($model, $attributes, $review, $actor, $children) {
+        $saved = DB::transaction(function () use ($model, $attributes, $review, $actor, $children, $origin, $proposalId) {
             $before = $model->exists ? $this->snapshot($model) : null;
             $model->fill($attributes)->save();
             if ($children) {
                 $children($model);
             }
-            $this->writeClaim($model, $review, $actor);
-            $this->recordRevision($model, $before, $this->snapshot($model->refresh()), $actor);
+            $this->writeClaim($model, $review, $actor, $origin);
+            $this->recordRevision($model, $before, $this->snapshot($model->refresh()), $actor, $proposalId);
 
             return $model;
         });

@@ -63,16 +63,19 @@ class ProposalController extends Controller
     {
         $term = addcslashes($request->string('cari')->trim()->value(), '%_\\');
         if ($term !== '') {
-            $query->where(fn ($w) => $w->where('payload->theories[0]->name->id', 'like', "%{$term}%")
-                ->orWhere('payload->theories[0]->name->en', 'like', "%{$term}%"));
+            // Nama entitas di payload satu baris (teori dari form; teori, eksperimen, masalah, variabel dari impor F-16).
+            $query->where(function ($w) use ($term) {
+                foreach (['theories', 'experiments', 'open_problems', 'variables'] as $table) {
+                    $w->orWhere("payload->{$table}[0]->name->id", 'like', "%{$term}%")
+                        ->orWhere("payload->{$table}[0]->name->en", 'like', "%{$term}%");
+                }
+            });
         }
     }
 
-    /** Nama teori di payload menurut locale aktif, jatuh ke `id`. */
+    /** Nama usulan menurut locale aktif (entitas: nama, jatuh ke `id`; relasi dan tautan: rujukan slug). */
     public static function payloadName(Proposal $proposal): string
     {
-        $name = $proposal->payload['theories'][0]['name'] ?? [];
-
-        return (app()->getLocale() === 'en' && filled($name['en'] ?? null)) ? $name['en'] : (string) ($name['id'] ?? '');
+        return app(ProposalService::class)->label($proposal);
     }
 }

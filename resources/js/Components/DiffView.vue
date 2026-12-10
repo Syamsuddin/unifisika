@@ -9,6 +9,7 @@ const props = defineProps({
     rows: { type: Array, required: true }, // [{ field, before, after, changed }]
     isNew: { type: Boolean, default: false },
     branches: { type: Object, default: () => ({}) },
+    kind: { type: String, default: 'theory' }, // jenis subjek usulan (F-16): theory, experiment, open_problem, variable, relation, tautan pivot
 });
 
 const { t } = useI18n();
@@ -24,13 +25,66 @@ const LABEL = {
     map_col: 'admin.theory.map_col',
     map_row: 'admin.theory.map_row',
     equation_text: 'theory.field.equations',
+    sort_order: 'admin.form.sort_order',
 };
-const ENUM = { category: 'theory.category', pillar: 'theory.pillar', evidence_status: 'theory.evidence' };
+// Label kolom yang maknanya bergantung pada jenis subjek.
+const KIND_LABEL = {
+    experiment: { summary: 'admin.experiment.summary', result: 'admin.experiment.result', precision: 'admin.experiment.precision' },
+    open_problem: { description: 'admin.problem.description', severity: 'admin.problem.severity', status: 'admin.problem.status' },
+    variable: {
+        symbol: 'admin.variable.symbol',
+        unit: 'admin.variable.unit',
+        dimension: 'admin.variable.dimension',
+        value: 'admin.variable.value',
+        kind: 'admin.variable.kind',
+        is_generic: 'admin.variable.is_generic',
+        evolution: 'admin.variable.evolution',
+    },
+    relation: {
+        from: 'import.field.from',
+        to: 'admin.relation.target',
+        type: 'admin.relation.type',
+        basis: 'admin.relation.basis',
+        label: 'admin.relation.label',
+    },
+    experiment_theory: {
+        experiment: 'import.field.experiment',
+        theory: 'admin.experiment.theory',
+        outcome: 'admin.experiment.outcome',
+        label: 'admin.experiment.label',
+    },
+    problem_theory: {
+        problem: 'import.field.problem',
+        theory: 'admin.problem.theory',
+        role: 'admin.problem.role',
+        label: 'admin.problem.label',
+    },
+    theory_variable: {
+        node: 'admin.experiment.theory',
+        node_kind: 'import.field.node_kind',
+        variable: 'import.field.variable',
+        note: 'import.field.note',
+    },
+};
+const ENUM = {
+    category: 'theory.category',
+    pillar: 'theory.pillar',
+    evidence_status: 'theory.evidence',
+    type: 'relation',
+    basis: 'basis',
+    outcome: 'outcome',
+    role: 'problem_role',
+    severity: 'home.severity',
+    kind: 'admin.variable.kinds',
+    node_kind: 'import.kind',
+};
+// `status` hanya enum pada masalah terbuka.
+const KIND_ENUM = { open_problem: { status: 'home.problem_status' } };
 
 const changedCount = computed(() => props.rows.filter((r) => r.changed).length);
 
 function label(field) {
-    return t(LABEL[field] ?? `theory.field.${field}`);
+    return t(KIND_LABEL[props.kind]?.[field] ?? LABEL[field] ?? `theory.field.${field}`);
 }
 
 function isTranslation(value) {
@@ -47,8 +101,9 @@ function display(field, value) {
     if (field === 'branch') {
         return props.branches[value] ?? value;
     }
-    if (ENUM[field]) {
-        return t(`${ENUM[field]}.${value}`);
+    const prefix = KIND_ENUM[props.kind]?.[field] ?? ENUM[field];
+    if (prefix) {
+        return t(`${prefix}.${value}`);
     }
     return String(value);
 }
@@ -59,7 +114,7 @@ function display(field, value) {
         <p class="diff__summary">
             {{
                 isNew
-                    ? t('review_queue.diff_new', { n: rows.length })
+                    ? t(kind === 'theory' ? 'review_queue.diff_new' : 'review_queue.diff_new_generic', { n: rows.length })
                     : t('review_queue.diff_changed', { n: changedCount, total: rows.length })
             }}
         </p>
