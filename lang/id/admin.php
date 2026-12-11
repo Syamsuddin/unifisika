@@ -62,6 +62,8 @@ return [
     'import_attr_file' => 'berkas',
     'import_nothing' => 'Tidak ada baris baru atau berubah; tidak ada usulan yang dibuat.',
     'import_theory_trashed' => "slug ':slug' milik teori yang sudah dihapus; pulihkan lewat Riwayat atau ganti slug.",
+    'import_regime_ambiguous' => 'teori ini punya lebih dari satu wilayah berlaku dengan sumbu dan status teruji yang sama; ubah lewat form teori.',
+    'regime_range' => 'Batas atas wilayah berlaku tidak boleh lebih kecil dari batas bawahnya.',
     'import_confirmed' => '{1} :n usulan masuk antrean tinjauan.|[2,*] :n usulan masuk antrean tinjauan.',
     'ai_attr_branch' => 'rumpun',
     'ai_attr_table' => 'jenis entitas',

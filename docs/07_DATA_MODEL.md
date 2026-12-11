@@ -305,7 +305,9 @@ Tabel bawaan Laravel (`jobs`, `failed_jobs`, `sessions`, `cache`, `password_rese
 - Isi awal: `database/seed/peta-awal.json` (format `unifisika.import.v1`).
 
 ## Format `unifisika.import.v1`
-Objek dengan kunci: `schema`, `theories[]`, `experiments[]`, `open_problems[]`, `people[]`, `variables[]`, `theory_variables[]`, `relations[]`, `experiment_theory[]`, `problem_theory[]`, `sources[]`. Rujukan antarbaris memakai `slug`, bukan id. Kolom tiap baris = nama kolom tabelnya. Contoh hidup: berkas seed.
+Objek dengan kunci: `schema`, `theories[]`, `experiments[]`, `open_problems[]`, `people[]`, `variables[]`, `theory_variables[]`, `relations[]`, `experiment_theory[]`, `problem_theory[]`, `regimes[]`, `sources[]`. Rujukan antarbaris memakai `slug`, bukan id. Kolom tiap baris = nama kolom tabelnya. Contoh hidup: berkas seed.
+
+`regimes[]` (F-10, ditambahkan 2026-12-11): kolom `theory` (slug teori), `axis`, `min_exp`, `max_exp`, `tested`, `fuzzy`, `note`. Kunci baris = (`theory`, `axis`, `tested`): lewat format ini satu teori punya paling banyak satu wilayah teruji dan satu wilayah ekstrapolasi per sumbu; baris berkunci sama dengan isi basis data menjadi koreksi. Rezim tidak punya klaim sendiri (lihat `claims.subject_type`): saat usulan rezim disahkan, status tinjauan dan sumber pilihan kurator ditulis ke klaim seluruh baris teorinya, sama seperti simpan form teori.
 
 ## Data sensitif
 `users.email`, `users.password`, `social_accounts.provider_id`. Aturan: docs/21_SECURITY_RULES.md.

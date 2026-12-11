@@ -111,3 +111,54 @@ it('menolak kunci format yang belum punya jalur tulis agar isinya tidak hilang d
     expect(validateWith(fn (array &$p) => $p['people'] = [['slug' => 'x']]))
         ->toContain('people: belum didukung jalur impor ini; kosongkan atau impor lewat kurasi.');
 });
+
+// Rezim (F-10, docs/07 regimes): bilangan di sini sintetis, bukan wilayah berlaku teori mana pun.
+function regimeRows(array ...$rows): Closure
+{
+    return fn (array &$p) => $p['regimes'] = $rows;
+}
+
+it('menerima rezim sah: batas bulat atau pecahan, satu wilayah teruji dan satu ekstrapolasi per teori per sumbu', function () {
+    expect(validateWith(regimeRows(
+        ['theory' => 'ta', 'axis' => 'length_m', 'min_exp' => -3, 'max_exp' => 2.5, 'tested' => true],
+        ['theory' => 'ta', 'axis' => 'length_m', 'min_exp' => 2.5, 'max_exp' => 2.5, 'tested' => false, 'fuzzy' => false,
+            'note' => ['id' => 'Catatan uji', 'en' => '']],
+        ['theory' => 'tb', 'axis' => 'energy_ev', 'min_exp' => 0, 'max_exp' => 1, 'tested' => true],
+    )))->toBe([]);
+});
+
+it('melaporkan galat rezim per baris', function (callable $mutate, string $expected) {
+    expect(validateWith($mutate))->toContain($expected);
+})->with([
+    'teori tak dikenal' => [regimeRows(['theory' => 'tx', 'axis' => 'length_m', 'min_exp' => 0, 'max_exp' => 1, 'tested' => true]),
+        "regimes[0].theory: rujukan 'tx' tidak ditemukan di theories."],
+    'sumbu tidak sah' => [regimeRows(['theory' => 'ta', 'axis' => 'waktu_s', 'min_exp' => 0, 'max_exp' => 1, 'tested' => true]),
+        "regimes[0].axis: nilai 'waktu_s' tidak sah."],
+    'batas berupa teks' => [regimeRows(['theory' => 'ta', 'axis' => 'length_m', 'min_exp' => '0', 'max_exp' => 1, 'tested' => true]),
+        'regimes[0].min_exp: harus bilangan antara -9999.99 dan 9999.99.'],
+    'batas di luar decimal(6,2)' => [regimeRows(['theory' => 'ta', 'axis' => 'length_m', 'min_exp' => 0, 'max_exp' => 10000, 'tested' => true]),
+        'regimes[0].max_exp: harus bilangan antara -9999.99 dan 9999.99.'],
+    'batas atas di bawah batas bawah' => [regimeRows(['theory' => 'ta', 'axis' => 'length_m', 'min_exp' => 2, 'max_exp' => 1.99, 'tested' => true]),
+        'regimes[0].max_exp: tidak boleh lebih kecil dari min_exp.'],
+    'batas kosong' => [regimeRows(['theory' => 'ta', 'axis' => 'length_m', 'max_exp' => 1, 'tested' => true]),
+        'regimes[0].min_exp: wajib diisi.'],
+    'tested kosong' => [regimeRows(['theory' => 'ta', 'axis' => 'length_m', 'min_exp' => 0, 'max_exp' => 1]),
+        'regimes[0].tested: wajib diisi.'],
+    'tested bukan boolean' => [regimeRows(['theory' => 'ta', 'axis' => 'length_m', 'min_exp' => 0, 'max_exp' => 1, 'tested' => 1]),
+        'regimes[0].tested: harus true atau false.'],
+    'kunci ganda' => [regimeRows(
+        ['theory' => 'ta', 'axis' => 'length_m', 'min_exp' => 0, 'max_exp' => 1, 'tested' => true],
+        ['theory' => 'ta', 'axis' => 'length_m', 'min_exp' => 3, 'max_exp' => 4, 'tested' => true],
+    ), 'regimes[1]: baris ganda untuk (theory, axis, tested).'],
+    'bukan daftar' => [fn (array &$p) => $p['regimes'] = ['theory' => 'ta'], 'regimes: harus berupa daftar.'],
+]);
+
+it('menerima rezim yang merujuk teori di basis data lewat slug yang dikenal', function () {
+    $payload = ['schema' => 'unifisika.import.v1', 'regimes' => [
+        ['theory' => 'teori-di-db', 'axis' => 'speed_c', 'min_exp' => -8, 'max_exp' => 0, 'tested' => false],
+    ]];
+
+    expect((new ImportValidator)->validate($payload, TEST_BRANCHES, ['theories' => ['teori-di-db']]))->toBe([])
+        ->and((new ImportValidator)->validate($payload, TEST_BRANCHES))
+        ->toBe(["regimes[0].theory: rujukan 'teori-di-db' tidak ditemukan di theories."]);
+});

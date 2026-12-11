@@ -1065,7 +1065,8 @@
             "relation": "Relasi",
             "experiment_theory": "Tautan eksperimen–teori",
             "problem_theory": "Tautan masalah–teori",
-            "theory_variable": "Tautan teori–variabel"
+            "theory_variable": "Tautan teori–variabel",
+            "regime": "Wilayah berlaku"
         },
         "action_generic": {
             "create": "Baru",
@@ -1073,13 +1074,14 @@
             "delete": "Hapus"
         },
         "approve_hint_link": "Tautan tidak punya status tinjauan sendiri; perubahannya tercatat di riwayat entitas induknya.",
+        "approve_hint_regime": "Wilayah berlaku tidak punya status tinjauan sendiri: status dan sumber di bawah menggantikan status tinjauan teorinya. Terverifikasi wajib memilih sumber.",
         "diff_new_generic": "Usulan baru dengan {n} isian."
     },
     "import": {
         "title": "Impor / Ekspor",
         "intro": "Berkas unifisika.import.v1 diperiksa dulu tanpa menulis apa pun. Konfirmasi hanya membuat usulan di antrean tinjauan; isi graf baru berubah saat kurator mengesahkan.",
         "export_title": "Ekspor",
-        "export_hint": "Unduh teori, eksperimen, masalah terbuka, variabel, relasi, dan tautannya sebagai berkas unifisika.import.v1. Tokoh, sumber, persamaan, rezim, dan kartu skor tidak termasuk.",
+        "export_hint": "Unduh teori, eksperimen, masalah terbuka, variabel, relasi, tautannya, dan wilayah berlaku sebagai berkas unifisika.import.v1. Tokoh, sumber, persamaan, dan kartu skor tidak termasuk.",
         "export_action": "Unduh JSON",
         "import_title": "Impor",
         "file": "Berkas JSON",
@@ -1105,7 +1107,8 @@
             "relations": "Relasi",
             "experiment_theory": "Tautan eksperimen–teori",
             "problem_theory": "Tautan masalah–teori",
-            "theory_variables": "Pemakaian variabel"
+            "theory_variables": "Pemakaian variabel",
+            "regimes": "Wilayah berlaku"
         },
         "nothing": "Tidak ada baris baru atau berubah; tidak ada usulan yang akan dibuat.",
         "changes": "{n} baris akan menjadi usulan:",
@@ -1176,7 +1179,8 @@
             "llm_invalid_shape": "Keluaran model tidak sesuai format unifisika.import.v1 untuk jenis entitas yang diminta; tidak ada usulan yang dibuat.",
             "llm_too_many": "Keluaran model melebihi jumlah draf yang diminta; tidak ada usulan yang dibuat.",
             "llm_invalid_rows": "Sebagian draf ditolak validator, jadi seluruh batch dibatalkan tanpa usulan:",
-            "job_failed": "Proses batch berhenti sebelum selesai."
+            "job_failed": "Proses batch berhenti sebelum selesai.",
+            "no_targets": "Rumpun ini belum punya teori mapan atau sebagian teruji untuk didraf wilayah berlakunya; model bahasa tidak dipanggil."
         }
     }
 }

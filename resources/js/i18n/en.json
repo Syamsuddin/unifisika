@@ -1065,7 +1065,8 @@
             "relation": "Relation",
             "experiment_theory": "Experiment–theory link",
             "problem_theory": "Problem–theory link",
-            "theory_variable": "Theory–variable link"
+            "theory_variable": "Theory–variable link",
+            "regime": "Domain of validity"
         },
         "action_generic": {
             "create": "New",
@@ -1073,13 +1074,14 @@
             "delete": "Delete"
         },
         "approve_hint_link": "Links have no review status of their own; the change is recorded in the history of the parent entity.",
+        "approve_hint_regime": "A domain of validity has no review status of its own: the status and source below replace the review status of its theory. Verified requires choosing a source.",
         "diff_new_generic": "New proposal with {n} fields."
     },
     "import": {
         "title": "Import / Export",
         "intro": "A unifisika.import.v1 file is checked first without writing anything. Confirming only creates proposals in the review queue; the graph changes when a curator approves them.",
         "export_title": "Export",
-        "export_hint": "Download theories, experiments, open problems, variables, relations, and their links as a unifisika.import.v1 file. People, sources, equations, regimes, and scorecards are not included.",
+        "export_hint": "Download theories, experiments, open problems, variables, relations, their links, and domains of validity as a unifisika.import.v1 file. People, sources, equations, and scorecards are not included.",
         "export_action": "Download JSON",
         "import_title": "Import",
         "file": "JSON file",
@@ -1105,7 +1107,8 @@
             "relations": "Relations",
             "experiment_theory": "Experiment–theory links",
             "problem_theory": "Problem–theory links",
-            "theory_variables": "Variable usage"
+            "theory_variables": "Variable usage",
+            "regimes": "Domains of validity"
         },
         "nothing": "No new or changed rows; no proposals will be created.",
         "changes": "{n} rows will become proposals:",
@@ -1176,7 +1179,8 @@
             "llm_invalid_shape": "The model output does not match unifisika.import.v1 for the requested entity type; no proposals were created.",
             "llm_too_many": "The model returned more drafts than requested; no proposals were created.",
             "llm_invalid_rows": "Some drafts failed validation, so the whole batch was cancelled without proposals:",
-            "job_failed": "The batch stopped before it finished."
+            "job_failed": "The batch stopped before it finished.",
+            "no_targets": "This branch has no established or partly tested theories to draft domains of validity for; the language model was not called."
         }
     }
 }

@@ -6,6 +6,7 @@ use App\Models\Experiment;
 use App\Models\IntakeBatch;
 use App\Models\OpenProblem;
 use App\Models\Proposal;
+use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Revision;
 use App\Models\Theory;
@@ -78,11 +79,11 @@ function imWrites(): array
     return [
         Theory::withTrashed()->count(), Experiment::count(), OpenProblem::count(), Variable::count(), Relation::count(),
         DB::table('experiment_theory')->count(), DB::table('problem_theory')->count(), DB::table('theory_variable')->count(),
-        Claim::count(), Revision::count(),
+        Regime::count(), Claim::count(), Revision::count(),
     ];
 }
 
-/** Isi uji kecil: dua teori, satu eksperimen, satu masalah, satu variabel, dengan relasi dan tautan. */
+/** Isi uji kecil: dua teori, satu eksperimen, satu masalah, satu variabel, dengan relasi, tautan, dan satu rezim. */
 function imSeedGraph(): void
 {
     $a = imTheory('teori-a-uji');
@@ -94,6 +95,13 @@ function imSeedGraph(): void
     DB::table('experiment_theory')->insert(['experiment_id' => $e->id, 'theory_id' => $a->id, 'outcome' => 'tests', 'label' => null]);
     DB::table('problem_theory')->insert(['problem_id' => $p->id, 'theory_id' => $b->id, 'role' => 'involves', 'label' => null]);
     DB::table('theory_variable')->insert(['theory_id' => $a->id, 'variable_id' => $v->id, 'note' => json_encode(['id' => 'Catatan uji', 'en' => null]), 'sort_order' => 0]);
+    Regime::create(['theory_id' => $a->id, 'axis' => 'length_m', 'min_exp' => -2, 'max_exp' => 3.5, 'tested' => true, 'note' => ['id' => 'Catatan rezim uji']]);
+}
+
+/** Baris rezim uji; bilangannya sintetis, bukan wilayah berlaku teori mana pun (docs/20). */
+function imRegimeRow(string $theory, array $overrides = []): array
+{
+    return ['theory' => $theory, 'axis' => 'length_m', 'min_exp' => -2, 'max_exp' => 3.5, 'tested' => true, ...$overrides];
 }
 
 beforeEach(function () {
@@ -299,7 +307,7 @@ describe('ekspor', function () {
             ->and(collect($payload['theories'])->pluck('slug')->all())->toBe(['teori-a-uji', 'teori-b-uji'])
             ->and(array_map('count', array_diff_key($payload, ['schema' => 1])))->toBe([
                 'theories' => 2, 'experiments' => 1, 'open_problems' => 1, 'variables' => 1, 'relations' => 1,
-                'experiment_theory' => 1, 'problem_theory' => 1, 'theory_variables' => 1,
+                'experiment_theory' => 1, 'problem_theory' => 1, 'theory_variables' => 1, 'regimes' => 1,
             ]);
     });
 
@@ -421,5 +429,164 @@ describe('sahkan usulan impor', function () {
 
         imApprove($this->curator, Proposal::sole())->assertSessionHasErrors(['basis' => __('admin.basis_requires_verified')]);
         expect(Relation::where('type', 'limit_of')->exists())->toBeFalse();
+    });
+});
+
+// F-10 lewat jalur masuk (Mode Pembaruan 2026-12-11): `regimes[]` di unifisika.import.v1, kunci (theory, axis, tested).
+describe('rezim di jalur impor', function () {
+    it('merencanakan baris rezim sebagai sama, berubah, atau baru, lalu konfirmasi hanya membuat usulan', function () {
+        imSeedGraph();
+        $existing = Regime::sole();
+        $payload = imPayload(['regimes' => [
+            imRegimeRow('teori-a-uji', ['fuzzy' => true, 'note' => ['id' => 'Catatan rezim uji', 'en' => null]]),
+            imRegimeRow('teori-a-uji', ['tested' => false, 'min_exp' => 3.5, 'max_exp' => 6]),
+            imRegimeRow('teori-b-uji', ['axis' => 'energy_ev', 'min_exp' => 0, 'max_exp' => 1.004]),
+        ]]);
+
+        $preview = imPreview($this->admin, $payload)->assertOk();
+        expect($preview->json('errors'))->toBe([])
+            ->and($preview->json('counts.regimes'))->toBe(['unchanged' => 1, 'create' => 2])
+            ->and(collect($preview->json('rows'))->pluck('label')->all())->toBe(['teori-a-uji · length_m', 'teori-a-uji · length_m', 'teori-b-uji · energy_ev']);
+
+        $payload['regimes'][0]['max_exp'] = 4;
+        $payload['regimes'][0]['fuzzy'] = false;
+        $changed = imPreview($this->admin, $payload)->assertOk();
+        expect($changed->json('rows.0.action'))->toBe('update')
+            ->and($changed->json('rows.0.changed'))->toBe(['max_exp', 'fuzzy']);
+
+        $before = imWrites();
+        imConfirm($this->admin, $payload)->assertRedirect('/admin/impor');
+
+        $proposals = Proposal::orderBy('id')->get();
+        expect(imWrites())->toBe($before)
+            ->and($proposals)->toHaveCount(3)
+            ->and($proposals->pluck('subject_type')->unique()->all())->toBe(['regime'])
+            ->and($proposals->pluck('status')->unique()->all())->toBe(['pending'])
+            ->and($proposals->pluck('action')->all())->toBe(['update', 'create', 'create'])
+            ->and($proposals->pluck('subject_id')->all())->toBe([$existing->id, null, null])
+            ->and(array_keys($proposals[2]->payload))->toEqualCanonicalizing(['schema', 'regimes'])
+            ->and($proposals[2]->payload['regimes'])->toHaveCount(1)
+            // Kolom JSON MySQL mengurutkan ulang kunci objek; batas dibulatkan ke dua desimal (1.004 → 1).
+            ->and($proposals[2]->row())->toEqual(['theory' => 'teori-b-uji', 'axis' => 'energy_ev', 'min_exp' => 0, 'max_exp' => 1, 'tested' => true])
+            ->and(array_keys($proposals[1]->row()))->toEqualCanonicalizing(['theory', 'axis', 'min_exp', 'max_exp', 'tested'])
+            ->and($proposals[1]->row()['max_exp'])->toBe(6)
+            ->and($proposals[1]->row()['min_exp'])->toBe(3.5);
+    });
+
+    it('menolak di pratinjau baris yang kuncinya cocok dengan lebih dari satu rezim di basis data', function () {
+        imSeedGraph();
+        Regime::create(['theory_id' => Theory::where('slug', 'teori-a-uji')->value('id'), 'axis' => 'length_m', 'min_exp' => 5, 'max_exp' => 6, 'tested' => true]);
+
+        $preview = imPreview($this->admin, imPayload(['regimes' => [imRegimeRow('teori-a-uji', ['max_exp' => 9])]]))->assertOk();
+
+        expect($preview->json('errors'))->toBe(['regimes[0]: '.__('admin.import_regime_ambiguous')])
+            ->and($preview->json('rows'))->toBe([]);
+    });
+
+    it('mengesahkan rezim baru: tulis rezim, klaim seluruh baris teorinya ber-origin web, dan revisi teori yang merujuk usulan', function () {
+        imSeedGraph();
+        imConfirm($this->admin, imPayload(['regimes' => [
+            imRegimeRow('teori-b-uji', ['axis' => 'speed_c', 'min_exp' => -8, 'max_exp' => -2, 'tested' => false, 'note' => ['id' => 'Catatan usulan uji']]),
+        ]]));
+        $proposal = Proposal::sole();
+        $theory = Theory::where('slug', 'teori-b-uji')->sole();
+        app(GraphService::class)->graph('id');
+
+        imApprove($this->curator, $proposal)->assertRedirect('/kurasi/tinjauan');
+
+        $regime = Regime::where('theory_id', $theory->id)->sole();
+        $claim = Claim::where('subject_type', 'theory')->where('subject_id', $theory->id)->sole();
+        $revision = Revision::where('subject_type', 'theory')->where('subject_id', $theory->id)->sole();
+        expect($regime->only(['axis', 'min_exp', 'max_exp', 'tested', 'fuzzy']))
+            ->toBe(['axis' => 'speed_c', 'min_exp' => -8.0, 'max_exp' => -2.0, 'tested' => false, 'fuzzy' => true])
+            ->and($regime->note)->toBe(['id' => 'Catatan usulan uji', 'en' => null])
+            ->and($claim->only(['field', 'origin', 'review_status', 'source_id', 'reviewed_by']))
+            ->toBe(['field' => '*', 'origin' => 'web', 'review_status' => 'unverified', 'source_id' => null, 'reviewed_by' => $this->curator->id])
+            ->and(Claim::where('subject_type', 'regime')->exists())->toBeFalse()
+            ->and($revision->proposal_id)->toBe($proposal->id)
+            ->and($revision->before['regimes'])->toBe([])
+            ->and($revision->after['regimes'])->toHaveCount(1)
+            ->and($revision->after['regimes'][0]['axis'])->toBe('speed_c')
+            ->and($proposal->fresh()->status)->toBe('approved')
+            ->and(Cache::has('graf:id'))->toBeFalse();
+    });
+
+    it('mengesahkan koreksi rezim pada baris yang sama tanpa menyentuh rezim lain teori itu', function () {
+        imSeedGraph();
+        $theory = Theory::where('slug', 'teori-a-uji')->sole();
+        $other = Regime::create(['theory_id' => $theory->id, 'axis' => 'length_m', 'min_exp' => 3.5, 'max_exp' => 7, 'tested' => false]);
+        $target = Regime::where('tested', true)->sole();
+        imConfirm($this->admin, imPayload(['regimes' => [imRegimeRow('teori-a-uji', ['min_exp' => -4.25])]]));
+
+        imApprove($this->curator, Proposal::sole())->assertRedirect('/kurasi/tinjauan');
+
+        expect(Regime::count())->toBe(2)
+            ->and($target->fresh()->min_exp)->toBe(-4.25)
+            ->and($target->fresh()->max_exp)->toBe(3.5)
+            ->and($target->fresh()->note)->toBe(['id' => 'Catatan rezim uji', 'en' => null])
+            ->and($other->fresh()->only(['min_exp', 'max_exp', 'tested']))->toBe(['min_exp' => 3.5, 'max_exp' => 7.0, 'tested' => false])
+            ->and(Revision::where('subject_type', 'theory')->where('subject_id', $theory->id)->value('proposal_id'))->toBe(Proposal::sole()->id);
+    });
+
+    it('tidak mengizinkan terverifikasi tanpa sumber saat mengesahkan rezim', function () {
+        imSeedGraph();
+        imConfirm($this->admin, imPayload(['regimes' => [imRegimeRow('teori-b-uji')]]));
+        $before = imWrites();
+
+        imApprove($this->curator, Proposal::sole(), 'verified')->assertSessionHasErrors('source_id');
+
+        expect(imWrites())->toBe($before)->and(Proposal::sole()->status)->toBe('pending');
+    });
+
+    it('menahan rezim untuk teori yang usulannya belum disahkan atau sudah dihapus, dan baris yang menjadi ambigu', function () {
+        imSeedGraph();
+        imConfirm($this->admin, imPayload([
+            'theories' => [imTheoryRow('teori-baru-uji')],
+            'regimes' => [imRegimeRow('teori-baru-uji'), imRegimeRow('teori-b-uji'), imRegimeRow('teori-a-uji', ['max_exp' => 8])],
+        ]));
+        [, $forNew, $forB, $forA] = Proposal::orderBy('id')->get()->all();
+        $before = Regime::count();
+
+        imApprove($this->curator, $forNew)->assertSessionHasErrors('payload');
+
+        Theory::where('slug', 'teori-b-uji')->sole()->delete();
+        imApprove($this->curator, $forB)->assertSessionHasErrors('payload');
+
+        Regime::create(['theory_id' => Theory::where('slug', 'teori-a-uji')->value('id'), 'axis' => 'length_m', 'min_exp' => 5, 'max_exp' => 6, 'tested' => true]);
+        imApprove($this->curator, $forA)->assertSessionHasErrors(['proposal' => __('admin.import_regime_ambiguous')]);
+
+        expect(Regime::count())->toBe($before + 1)
+            ->and(Proposal::whereIn('id', [$forNew->id, $forB->id, $forA->id])->pluck('status')->unique()->all())->toBe(['pending']);
+    });
+
+    it('menampilkan usulan rezim di antrean dan halaman tinjauan dengan banding per kolom', function () {
+        imSeedGraph();
+        imConfirm($this->admin, imPayload(['regimes' => [imRegimeRow('teori-a-uji', ['max_exp' => 4])]]));
+        $proposal = Proposal::sole();
+
+        $this->actingAs($this->curator)->get("/kurasi/tinjauan/{$proposal->id}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Curation/Review')
+                ->where('proposal.kind', 'regime')
+                ->where('proposal.action', 'update')
+                ->where('proposal.name', 'teori-a-uji · length_m')
+                ->where('canReview', true)
+                ->where('diff', fn ($diff) => collect($diff)->pluck('changed', 'field')->all() === [
+                    'theory' => false, 'axis' => false, 'min_exp' => false, 'max_exp' => true, 'tested' => false,
+                ]));
+    });
+
+    it('memuat rezim saat isi awal diimpor ke basis data kosong, dicakup klaim teorinya', function () {
+        $result = app(IntakeService::class)->seedImport(imPayload([
+            'theories' => [imTheoryRow('teori-awal-uji')],
+            'regimes' => [imRegimeRow('teori-awal-uji', ['fuzzy' => false])],
+        ]));
+
+        $regime = Regime::sole();
+        expect($result['errors'])->toBe([])
+            ->and($result['counts']['regimes'])->toBe(1)
+            ->and($regime->theory->slug)->toBe('teori-awal-uji')
+            ->and($regime->only(['min_exp', 'max_exp', 'tested', 'fuzzy']))->toBe(['min_exp' => -2.0, 'max_exp' => 3.5, 'tested' => true, 'fuzzy' => false])
+            ->and(Claim::where('subject_type', 'theory')->where('subject_id', $regime->theory_id)->value('review_status'))->toBe('unverified');
     });
 });

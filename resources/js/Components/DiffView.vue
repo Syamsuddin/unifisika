@@ -9,7 +9,7 @@ const props = defineProps({
     rows: { type: Array, required: true }, // [{ field, before, after, changed }]
     isNew: { type: Boolean, default: false },
     branches: { type: Object, default: () => ({}) },
-    kind: { type: String, default: 'theory' }, // jenis subjek usulan (F-16): theory, experiment, open_problem, variable, relation, tautan pivot
+    kind: { type: String, default: 'theory' }, // jenis subjek usulan (F-16): theory, experiment, open_problem, variable, relation, tautan pivot, regime
 });
 
 const { t } = useI18n();
@@ -65,6 +65,15 @@ const KIND_LABEL = {
         variable: 'import.field.variable',
         note: 'import.field.note',
     },
+    regime: {
+        theory: 'admin.experiment.theory',
+        axis: 'admin.theory.axis',
+        min_exp: 'admin.theory.min_exp',
+        max_exp: 'admin.theory.max_exp',
+        tested: 'admin.theory.tested',
+        fuzzy: 'admin.theory.fuzzy',
+        note: 'admin.theory.regime_note',
+    },
 };
 const ENUM = {
     category: 'theory.category',
@@ -77,6 +86,7 @@ const ENUM = {
     severity: 'home.severity',
     kind: 'admin.variable.kinds',
     node_kind: 'import.kind',
+    axis: 'admin.axis',
 };
 // `status` hanya enum pada masalah terbuka.
 const KIND_ENUM = { open_problem: { status: 'home.problem_status' } };

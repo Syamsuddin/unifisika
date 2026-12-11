@@ -8,7 +8,8 @@ use RuntimeException;
 /**
  * Driver tanpa jaringan untuk tes dan pengembangan lokal (`LLM_DRIVER=fake`, docs/13). Tanpa respons yang
  * dipasang, ia membalas permintaan batch draf (prompt JSON berisi `table`, `branch`, `count`, `fields`) dengan
- * baris placeholder "Draf uji N" yang hanya mengisi kolom wajib — bukan isi fisika (docs/20).
+ * baris placeholder "Draf uji N" yang hanya mengisi kolom wajib — bukan isi fisika (docs/20). Untuk batch rezim
+ * (`table=regimes`) ia membalas satu baris bernilai nol per teori sasaran di `theories`, paling banyak `count`.
  * Tes memasang respons lain lewat `respondWith()`: string mentah, Closure(system, prompt), atau Throwable.
  */
 class FakeDriver implements LlmClient
@@ -63,8 +64,15 @@ class FakeDriver implements LlmClient
             throw new RuntimeException('llm_empty');
         }
 
+        $targets = array_column($request['theories'] ?? [], 'slug');
+        $count = (int) ($request['count'] ?? 1);
+        if ($request['table'] === 'regimes') {
+            // Kunci rezim (teori, sumbu, teruji) harus unik: satu baris per teori sasaran.
+            $count = min($count, count($targets));
+        }
+
         $rows = [];
-        for ($n = 1; $n <= (int) ($request['count'] ?? 1); $n++) {
+        for ($n = 1; $n <= $count; $n++) {
             $row = [];
             foreach ($request['fields'] as $field => $spec) {
                 if (! ($spec['required'] ?? false)) {
@@ -74,8 +82,8 @@ class FakeDriver implements LlmClient
                     'slug' => "draf-uji-{$n}",
                     'tr' => ['id' => "Draf uji {$n}", 'en' => "Test draft {$n}"],
                     'enum' => $spec['values'][0],
-                    'ref' => $request['branch'] ?? null,
-                    'int' => 0,
+                    'ref' => ($spec['ref'] ?? null) === 'theories' ? $targets[$n - 1] : ($request['branch'] ?? null),
+                    'int', 'num' => 0,
                     'bool' => false,
                     default => "draf-uji-{$n}",
                 };

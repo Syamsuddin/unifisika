@@ -35,6 +35,13 @@ const sourceOptions = computed(() => [
 ]);
 const PIVOTS = ['experiment_theory', 'problem_theory', 'theory_variable'];
 const isLink = computed(() => PIVOTS.includes(props.proposal?.kind));
+// Rezim tidak punya klaim sendiri: status yang dipilih ditulis ke klaim teorinya (docs/07 format impor).
+const approveHint = computed(() => {
+    if (isLink.value) {
+        return t('review_queue.approve_hint_link');
+    }
+    return t(props.proposal?.kind === 'regime' ? 'review_queue.approve_hint_regime' : 'review_queue.approve_hint');
+});
 const actionText = computed(() =>
     props.proposal?.kind && props.proposal.kind !== 'theory'
         ? `${t(`review_queue.kind.${props.proposal.kind}`)} · ${t(`review_queue.action_generic.${props.proposal.action}`)}`
@@ -111,7 +118,7 @@ function reject() {
                         <p v-if="proposalError" class="form-error" role="alert">{{ proposalError }}</p>
                         <form class="panel stack" novalidate @submit.prevent="approve">
                             <h2 class="panel__title">{{ t('review_queue.approve_title') }}</h2>
-                            <p class="muted">{{ isLink ? t('review_queue.approve_hint_link') : t('review_queue.approve_hint') }}</p>
+                            <p class="muted">{{ approveHint }}</p>
                             <template v-if="!isLink">
                                 <FormField
                                     v-model="approveForm.review_status"

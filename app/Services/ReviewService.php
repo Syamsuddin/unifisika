@@ -9,6 +9,7 @@ use App\Models\Experiment;
 use App\Models\Media;
 use App\Models\OpenProblem;
 use App\Models\Person;
+use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Revision;
 use App\Models\Source;
@@ -215,6 +216,48 @@ class ReviewService
         }
 
         return $this->persist($relation ?? new Relation, $attributes, $review, $actor, null, $origin, $proposalId);
+    }
+
+    /**
+     * Sahkan usulan rezim (impor F-16 atau batch AI F-15): buat rezim baru pada teorinya atau ubah rezim yang ada.
+     * Rezim tidak punya klaim sendiri (docs/07 claims): seperti simpan form teori, status tinjauan dan sumber yang
+     * dipilih peninjau ditulis ke klaim seluruh baris teorinya ber-`origin` asal usulan, dan perubahannya dicatat
+     * sebagai revisi teori (snapshot memuat rezim) yang merujuk usulannya.
+     *
+     * @param  array<string, mixed>  $data  kolom regimes yang diusulkan (tanpa `theory`)
+     * @param  array{review_status: string, source_id: ?int}  $review
+     */
+    public function applyRegimeProposal(Theory $theory, ?Regime $regime, array $data, array $review, User $actor, string $origin, int $proposalId): Theory
+    {
+        $this->guardReview($review);
+        $attributes = Arr::only($data, ['axis', 'min_exp', 'max_exp', 'tested', 'fuzzy']);
+        if (array_key_exists('note', $data)) {
+            $attributes['note'] = $this->optionalTr($data['note']);
+        }
+        // docs/07 regimes: CHECK max_exp >= min_exp, ditegakkan di sini agar galatnya pesan, bukan galat basis data.
+        $min = $attributes['min_exp'] ?? $regime?->min_exp;
+        $max = $attributes['max_exp'] ?? $regime?->max_exp;
+        if ($min === null || $max === null || $max < $min) {
+            throw ValidationException::withMessages(['proposal' => __('admin.regime_range')]);
+        }
+
+        $saved = DB::transaction(function () use ($theory, $regime, $attributes, $review, $actor, $origin, $proposalId) {
+            $before = $this->snapshot($theory);
+            if ($regime === null) {
+                $theory->regimes()->create($attributes);
+            } else {
+                $regime->update($attributes);
+            }
+
+            $this->writeClaim($theory, $review, $actor, $origin);
+            $this->recordRevision($theory, $before, $this->snapshot($theory->refresh()), $actor, $proposalId);
+
+            return $theory;
+        });
+        // Peta rezim tidak ada di /graf.json, tetapi status tinjauan teorinya ada: buang cache graf.
+        $this->graph->flush();
+
+        return $saved;
     }
 
     /**
