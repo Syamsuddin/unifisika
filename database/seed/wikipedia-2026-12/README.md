@@ -7,6 +7,7 @@ Kandidat isi graf untuk jalur impor F-16 (usulan + tinjauan). **Bukan** isi awal
 |---|---|
 | `teori.import.json` | 363 teori, format `unifisika.import.v1`, lolos `ImportValidator` (dijaga `tests/Feature/WikipediaImportFileTest.php`) |
 | `teori-perlu-kurasi.import.json` | 17 teori tanpa ringkasan bersumber; ditolak validator sampai `summary` diisi, lalu pindahkan ke `teori.import.json` |
+| `relasi.import.json` | 131 relasi antarteori dari pernyataan Wikidata (diambil 2026-12-11): P279/P31/P361/P527/P1269/P2579 → `inherits` (from = kerangka induk), P461 → `conflicts_with`; properti lain dilewati. Jenis relasi adalah pemetaan mekanis, wajib ditinjau. Sumber per baris di `source_url` |
 | `teori-fisika.md` | Daftar baca-manusia 394 teori (termasuk 14 yang sudah ada di basis data), dengan tokoh, tahun, dan sumber |
 
 ## Asal data
