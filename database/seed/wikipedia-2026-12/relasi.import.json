@@ -1,0 +1,2109 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "Relasi antarteori dari pernyataan Wikidata (wbgetentities, diambil 2026-12-11) antara 377 item: 363 teori Wikipedia + 14 teori lama berpadanan persis. Pemetaan mekanis: P279/P31/P361/P527/P1269/P2579 -> inherits (from = kerangka induk, to = turunan); P461 -> conflicts_with. Properti lain dilewati. Tidak ada limit_of/unifies. Semua klaim origin=web, review_status=unverified; sumber = source_url per baris. Jenis relasi adalah perkiraan pemetaan, wajib ditinjau.",
+ "relations": [
+  {
+   "from": "theory-of-relativity",
+   "to": "big-bang",
+   "type": "inherits",
+   "label": {
+    "id": "Ledakan Besar dikaji dalam Teori relativitas (Wikidata P2579)",
+    "en": "Big Bang studied in Theory of relativity (Wikidata P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q323#P2579",
+   "wikidata_properties": [
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "big-bounce",
+   "to": "big-bang",
+   "type": "inherits",
+   "label": {
+    "id": "Ledakan Besar subkelas dari Pantulan Besar; Pantulan Besar memiliki bagian Ledakan Besar (Wikidata P279, P527)",
+    "en": "Big Bang subclass of Big Bounce; Big Bounce has part Big Bang (Wikidata P279, P527)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q323#P279",
+   "wikidata_properties": [
+    "P279",
+    "P527"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "general-relativity",
+   "to": "big-bang",
+   "type": "inherits",
+   "label": {
+    "id": "Ledakan Besar aspek dari Relativitas umum (Wikidata P1269)",
+    "en": "Big Bang facet of General relativity (Wikidata P1269)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q323#P1269",
+   "wikidata_properties": [
+    "P1269"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "theory-of-relativity",
+   "to": "general-relativity",
+   "type": "inherits",
+   "label": {
+    "id": "Relativitas umum bagian dari Teori relativitas; Teori relativitas memiliki bagian Relativitas umum (Wikidata P361, P527)",
+    "en": "General relativity part of Theory of relativity; Theory of relativity has part General relativity (Wikidata P361, P527)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q11452#P361",
+   "wikidata_properties": [
+    "P361",
+    "P527"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "theory-of-relativity",
+   "to": "rk",
+   "type": "inherits",
+   "label": {
+    "id": "Relativitas khusus bagian dari Teori relativitas; Teori relativitas memiliki bagian Relativitas khusus (Wikidata P361, P527)",
+    "en": "Relativitas khusus part of Theory of relativity; Theory of relativity has part Relativitas khusus (Wikidata P361, P527)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q11455#P361",
+   "wikidata_properties": [
+    "P361",
+    "P527"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "classical-mechanics",
+   "to": "newtonmek",
+   "type": "inherits",
+   "label": {
+    "id": "Mekanika Newton dikaji dalam Mekanika klasik (Wikidata P2579)",
+    "en": "Mekanika Newton studied in Classical mechanics (Wikidata P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q38433#P2579",
+   "wikidata_properties": [
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "many-worlds-interpretation",
+   "type": "inherits",
+   "label": {
+    "id": "Interpretasi banyak-dunia subkelas dari Tafsir mekanika kuantum (Wikidata P279)",
+    "en": "Many-worlds interpretation subclass of Tafsir mekanika kuantum (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q40590#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "copenhagen-interpretation",
+   "type": "inherits",
+   "label": {
+    "id": "Interpretasi Kopenhagen subkelas dari Tafsir mekanika kuantum (Wikidata P279)",
+    "en": "Copenhagen interpretation subclass of Tafsir mekanika kuantum (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q46079#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "geocentrism",
+   "to": "heliocentrism",
+   "type": "conflicts_with",
+   "label": {
+    "id": "Heliosentrisme lawan dari Geosentrisme (Wikidata P461)",
+    "en": "Heliocentrism opposite of Geocentrism (Wikidata P461)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q103983#P461",
+   "wikidata_properties": [
+    "P461"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "thermodynamics",
+   "to": "heat-death-of-the-universe",
+   "type": "inherits",
+   "label": {
+    "id": "Kematian panas alam semesta dikaji dalam Termodinamika (Wikidata P2579)",
+    "en": "Heat death of the universe studied in Thermodynamics (Wikidata P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q139931#P2579",
+   "wikidata_properties": [
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "supersymmetry",
+   "type": "inherits",
+   "label": {
+    "id": "Supersimetri dikaji dalam Teori medan kuantum (Wikidata P2579)",
+    "en": "Supersymmetry studied in Quantum field theory (Wikidata P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q193442#P2579",
+   "wikidata_properties": [
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "classical-mechanics",
+   "to": "continuum-mechanics",
+   "type": "inherits",
+   "label": {
+    "id": "Mekanika kontinuum subkelas dari Mekanika klasik (Wikidata P279)",
+    "en": "Continuum mechanics subclass of Classical mechanics (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q193463#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "aether-theories",
+   "to": "luminiferous-aether",
+   "type": "inherits",
+   "label": {
+    "id": "Eter dikaji dalam Teori-teori eter (Wikidata P2579)",
+    "en": "Luminiferous aether studied in Aether theories (Wikidata P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q208702#P2579",
+   "wikidata_properties": [
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "axiomatic-quantum-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan kuantum aksiomatik contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "Axiomatic quantum field theory instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q257189#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "string-theory",
+   "to": "string-cosmology",
+   "type": "inherits",
+   "label": {
+    "id": "Kosmologi dawai bagian dari Teori dawai; Kosmologi dawai aspek dari Teori dawai (Wikidata P361, P1269)",
+    "en": "String cosmology part of String theory; String cosmology facet of String theory (Wikidata P361, P1269)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q279029#P361",
+   "wikidata_properties": [
+    "P361",
+    "P1269"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "grand-unified-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori manunggal akbar subkelas dari Teori medan kuantum (Wikidata P279)",
+    "en": "Grand Unified Theory subclass of Quantum field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q382037#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "effective-field-theory",
+   "to": "standard-model-extension",
+   "type": "inherits",
+   "label": {
+    "id": "Perluasan Model Standar contoh dari Teori medan efektif (Wikidata P31)",
+    "en": "Standard-Model Extension instance of Effective field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q471418#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "jackiw-teitelboim-gravity",
+   "type": "inherits",
+   "label": {
+    "id": "Gravitasi Jackiw–Teitelboim contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "Jackiw–Teitelboim gravity instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q497408#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "thermodynamics",
+   "to": "dulong-petit-law",
+   "type": "inherits",
+   "label": {
+    "id": "Hukum Dulong–Petit bagian dari Termodinamika (Wikidata P361)",
+    "en": "Dulong–Petit law part of Thermodynamics (Wikidata P361)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q515546#P361",
+   "wikidata_properties": [
+    "P361"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-mechanics",
+   "to": "supersymmetric-quantum-mechanics",
+   "type": "inherits",
+   "label": {
+    "id": "Mekanika kuantum supersimetris subkelas dari Mekanika kuantum (Wikidata P279)",
+    "en": "Supersymmetric quantum mechanics subclass of Quantum mechanics (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q587607#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "algebraic-quantum-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan kuantum aljabar contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "Algebraic quantum field theory instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q602011#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "action-principles",
+   "to": "maupertuis-s-principle",
+   "type": "inherits",
+   "label": {
+    "id": "Prinsip Maupertuis subkelas dari Prinsip aksi (Wikidata P279)",
+    "en": "Maupertuis's principle subclass of Action principles (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q644922#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-chromodynamics",
+   "to": "perturbative-quantum-chromodynamics",
+   "type": "inherits",
+   "label": {
+    "id": "Kromodinamika kuantum perturbatif subkelas dari Kromodinamika kuantum (Wikidata P279)",
+    "en": "Perturbative quantum chromodynamics subclass of Quantum chromodynamics (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q661245#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "topological-quantum-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan kuantum topologis subkelas dari Teori medan kuantum (Wikidata P279)",
+    "en": "Topological quantum field theory subclass of Quantum field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q721094#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "variational-principle",
+   "to": "action-principles",
+   "type": "inherits",
+   "label": {
+    "id": "Prinsip aksi subkelas dari Prinsip variasi (Wikidata P279)",
+    "en": "Action principles subclass of Variational principle (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q722799#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-gravity",
+   "to": "loop-quantum-gravity",
+   "type": "inherits",
+   "label": {
+    "id": "Gravitasi kuantum simpal dikaji dalam Gravitasi kuantum (Wikidata P2579)",
+    "en": "Loop quantum gravity studied in Quantum gravity (Wikidata P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q739962#P2579",
+   "wikidata_properties": [
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "thermodynamics",
+   "to": "laws-of-thermodynamics",
+   "type": "inherits",
+   "label": {
+    "id": "Hukum termodinamika bagian dari Termodinamika; Hukum termodinamika dikaji dalam Termodinamika (Wikidata P361, P2579)",
+    "en": "Laws of thermodynamics part of Thermodynamics; Laws of thermodynamics studied in Thermodynamics (Wikidata P361, P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q849392#P361",
+   "wikidata_properties": [
+    "P361",
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "thermodynamics",
+   "to": "rayleigh-jeans-law",
+   "type": "inherits",
+   "label": {
+    "id": "Rayleigh-jeans bagian dari Termodinamika (Wikidata P361)",
+    "en": "Rayleigh–Jeans law part of Thermodynamics (Wikidata P361)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q849484#P361",
+   "wikidata_properties": [
+    "P361"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "two-dimensional-conformal-field-theory",
+   "to": "wess-zumino-witten-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model Wess–Zumino–Witten contoh dari Teori medan konformal dua dimensi (Wikidata P31)",
+    "en": "Wess–Zumino–Witten model instance of Two-dimensional conformal field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q850946#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "conformal-field-theory",
+   "to": "wess-zumino-witten-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model Wess–Zumino–Witten dikaji dalam Teori medan konformal (Wikidata P2579)",
+    "en": "Wess–Zumino–Witten model studied in Conformal field theory (Wikidata P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q850946#P2579",
+   "wikidata_properties": [
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "string-theory",
+   "to": "f-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori-F subkelas dari Teori dawai (Wikidata P279)",
+    "en": "F-theory subclass of String theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q852072#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "ensemble-interpretation",
+   "type": "inherits",
+   "label": {
+    "id": "Interpretasi ensembel subkelas dari Tafsir mekanika kuantum (Wikidata P279)",
+    "en": "Ensemble interpretation subclass of Tafsir mekanika kuantum (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q869255#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-mechanics",
+   "to": "path-integral-formulation",
+   "type": "inherits",
+   "label": {
+    "id": "Rumus integral lintasan subkelas dari Mekanika kuantum (Wikidata P279)",
+    "en": "Path-integral formulation subclass of Quantum mechanics (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q898323#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "scalar-tensor-theory",
+   "to": "brans-dicke-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Brans–Dicke contoh dari Teori skalar–tensor (Wikidata P31)",
+    "en": "Brans–Dicke theory instance of Scalar–tensor theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q898809#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-mechanics",
+   "to": "tafsir",
+   "type": "inherits",
+   "label": {
+    "id": "Tafsir mekanika kuantum dikaji dalam Mekanika kuantum (Wikidata P2579)",
+    "en": "Tafsir mekanika kuantum studied in Quantum mechanics (Wikidata P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q899137#P2579",
+   "wikidata_properties": [
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "de-broglie-bohm-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori de Broglie–Bohm contoh dari Tafsir mekanika kuantum (Wikidata P31)",
+    "en": "De Broglie–Bohm theory instance of Tafsir mekanika kuantum (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q899444#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "grand-unified-theory",
+   "to": "supergravity",
+   "type": "inherits",
+   "label": {
+    "id": "Supergravitasi bagian dari Teori manunggal akbar (Wikidata P361)",
+    "en": "Supergravity part of Grand Unified Theory (Wikidata P361)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q958871#P361",
+   "wikidata_properties": [
+    "P361"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "transactional-interpretation",
+   "type": "inherits",
+   "label": {
+    "id": "Interpretasi transaksional contoh dari Tafsir mekanika kuantum (Wikidata P31)",
+    "en": "Transactional interpretation instance of Tafsir mekanika kuantum (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q986786#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "peccei-quinn-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Peccei–Quinn contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "Peccei–Quinn theory instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1044068#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "string-theory",
+   "to": "type-0-string-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori dawai tipe 0 subkelas dari Teori dawai (Wikidata P279)",
+    "en": "Type 0 string theory subclass of String theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1051074#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "string-theory",
+   "to": "string-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan dawai subkelas dari Teori dawai (Wikidata P279)",
+    "en": "String field theory subclass of String theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1051921#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "brane-cosmology",
+   "to": "randall-sundrum-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model Randall–Sundrum subkelas dari Kosmologi brane (Wikidata P279)",
+    "en": "Randall–Sundrum model subclass of Brane cosmology (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1135677#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "superstring-theory",
+   "to": "heterotic-string-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori dawai heterotik subkelas dari Teori adibenang (Wikidata P279)",
+    "en": "Heterotic string theory subclass of Superstring theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1140761#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "thermodynamics",
+   "to": "debye-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model Debye dikaji dalam Termodinamika (Wikidata P2579)",
+    "en": "Debye model studied in Thermodynamics (Wikidata P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1151031#P2579",
+   "wikidata_properties": [
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "steady-state-model",
+   "to": "static-universe",
+   "type": "inherits",
+   "label": {
+    "id": "Alam semesta statis contoh dari Teori keadaan tetap (Wikidata P31)",
+    "en": "Static universe instance of Steady-state model (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1190516#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "conformal-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan konformal subkelas dari Teori medan kuantum (Wikidata P279)",
+    "en": "Conformal field theory subclass of Quantum field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1191271#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "gauge-theory",
+   "to": "yang-mills-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Yang–Mills contoh dari Teori ukuran (Wikidata P31)",
+    "en": "Yang–Mills theory instance of Gauge theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1192873#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "string-theory",
+   "to": "bosonic-string-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori dawai bosonik bagian dari Teori dawai (Wikidata P361)",
+    "en": "Bosonic string theory part of String theory (Wikidata P361)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1202882#P361",
+   "wikidata_properties": [
+    "P361"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "brane-cosmology",
+   "to": "ekpyrotic-universe",
+   "type": "inherits",
+   "label": {
+    "id": "Alam semesta ekpirotik subkelas dari Kosmologi brane (Wikidata P279)",
+    "en": "Ekpyrotic universe subclass of Brane cosmology (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1323473#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "theory-of-everything",
+   "to": "an-exceptionally-simple-theory-of-everything",
+   "type": "inherits",
+   "label": {
+    "id": "Teori segala sesuatu yang luar biasa sederhana contoh dari Teori segala sesuatu (Wikidata P31)",
+    "en": "An Exceptionally Simple Theory of Everything instance of Theory of everything (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1324573#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "string-theory",
+   "to": "superstring-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori adibenang subkelas dari Teori dawai (Wikidata P279)",
+    "en": "Superstring theory subclass of String theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1437042#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "topological-quantum-field-theory",
+   "to": "chern-simons-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Chern–Simons contoh dari Teori medan kuantum topologis (Wikidata P31)",
+    "en": "Chern–Simons theory instance of Topological quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1528019#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "thermodynamics",
+   "to": "landau-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Landau bagian dari Termodinamika (Wikidata P361)",
+    "en": "Landau theory part of Thermodynamics (Wikidata P361)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1626812#P361",
+   "wikidata_properties": [
+    "P361"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "aether-theories",
+   "to": "lorentz-ether-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori eter Lorentz contoh dari Teori-teori eter (Wikidata P31)",
+    "en": "Lorentz ether theory instance of Aether theories (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q1870029#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-gravity",
+   "to": "canonical-quantum-gravity",
+   "type": "inherits",
+   "label": {
+    "id": "Gravitasi kuantum kanonik aspek dari Gravitasi kuantum (Wikidata P1269)",
+    "en": "Canonical quantum gravity facet of Quantum gravity (Wikidata P1269)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q2067074#P1269",
+   "wikidata_properties": [
+    "P1269"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "string-theory",
+   "to": "topological-string-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori dawai topologis bagian dari Teori dawai (Wikidata P361)",
+    "en": "Topological string theory part of String theory (Wikidata P361)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q2159720#P361",
+   "wikidata_properties": [
+    "P361"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "topological-quantum-field-theory",
+   "to": "topological-string-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori dawai topologis bagian dari Teori medan kuantum topologis (Wikidata P361)",
+    "en": "Topological string theory part of Topological quantum field theory (Wikidata P361)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q2159720#P361",
+   "wikidata_properties": [
+    "P361"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "superstring-theory",
+   "to": "type-i-string-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori dawai tipe I subkelas dari Teori adibenang (Wikidata P279)",
+    "en": "Type I string theory subclass of Superstring theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q2276860#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "superstring-theory",
+   "to": "type-ii-string-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori dawai tipe II subkelas dari Teori adibenang (Wikidata P279)",
+    "en": "Type II string theory subclass of Superstring theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q2556395#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "steady-state-model",
+   "to": "de-sitter-universe",
+   "type": "inherits",
+   "label": {
+    "id": "Alam semesta de Sitter contoh dari Teori keadaan tetap (Wikidata P31)",
+    "en": "De Sitter universe instance of Steady-state model (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q3036474#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "classical-field-theory",
+   "to": "f-r-gravity",
+   "type": "inherits",
+   "label": {
+    "id": "Gravitasi F(R) contoh dari Teori medan klasik (Wikidata P31)",
+    "en": "F(R) gravity instance of Classical field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q3266751#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "classical-field-theory",
+   "to": "bimetric-gravity",
+   "type": "inherits",
+   "label": {
+    "id": "Gravitasi bimetrik subkelas dari Teori medan klasik (Wikidata P279)",
+    "en": "Bimetric gravity subclass of Classical field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q3318058#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "gauge-theory",
+   "to": "seiberg-witten-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Seiberg–Witten contoh dari Teori ukuran (Wikidata P31)",
+    "en": "Seiberg–Witten theory instance of Gauge theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q3526765#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "wess-zumino-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model Wess–Zumino contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "Wess–Zumino model instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q3859871#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "many-minds-interpretation",
+   "type": "inherits",
+   "label": {
+    "id": "Interpretasi banyak pikiran subkelas dari Tafsir mekanika kuantum (Wikidata P279)",
+    "en": "Many-minds interpretation subclass of Tafsir mekanika kuantum (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q3932268#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "objective-collapse-theory",
+   "to": "ghirardi-rimini-weber-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Ghirardi–Rimini–Weber contoh dari Teori keruntuhan objektif (Wikidata P31)",
+    "en": "Ghirardi–Rimini–Weber theory instance of Objective-collapse theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q3984071#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "effective-field-theory",
+   "to": "chiral-perturbation-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori gangguan kiral contoh dari Teori medan efektif (Wikidata P31)",
+    "en": "Chiral perturbation theory instance of Effective field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q3984130#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "331-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model 331 subkelas dari Teori medan kuantum (Wikidata P279)",
+    "en": "331 model subclass of Quantum field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q4635135#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "topological-quantum-field-theory",
+   "to": "bf-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model BF contoh dari Teori medan kuantum topologis (Wikidata P31)",
+    "en": "BF model instance of Topological quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q4835538#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "barrett-crane-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model Barrett–Crane contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "Barrett–Crane model instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q4863456#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "conformal-field-theory",
+   "to": "boundary-conformal-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan konformal berbatas subkelas dari Teori medan konformal (Wikidata P279)",
+    "en": "Boundary conformal field theory subclass of Conformal field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q4949964#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "cghs-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model CGHS contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "CGHS model instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5010970#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "non-linear-sigma-model",
+   "to": "chiral-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model kiral subkelas dari Model sigma nonlinear (Wikidata P279)",
+    "en": "Chiral model subclass of Non-linear sigma model (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5101832#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "cyclic-model",
+   "to": "conformal-cyclic-cosmology",
+   "type": "inherits",
+   "label": {
+    "id": "Kosmologi siklik konformal contoh dari Model siklik (Wikidata P31)",
+    "en": "Conformal cyclic cosmology instance of Cyclic model (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5160249#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "supergravity",
+   "to": "conformal-supergravity",
+   "type": "inherits",
+   "label": {
+    "id": "Supergravitasi konformal subkelas dari Supergravitasi (Wikidata P279)",
+    "en": "Conformal supergravity subclass of Supergravity (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5160254#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "conformal-gravity",
+   "type": "inherits",
+   "label": {
+    "id": "Gravitasi konformal subkelas dari Teori medan kuantum (Wikidata P279)",
+    "en": "Conformal gravity subclass of Quantum field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5160256#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "consistent-histories",
+   "type": "inherits",
+   "label": {
+    "id": "Sejarah konsisten contoh dari Tafsir mekanika kuantum (Wikidata P31)",
+    "en": "Consistent histories instance of Tafsir mekanika kuantum (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5163228#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "constructive-quantum-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan kuantum konstruktif subkelas dari Teori medan kuantum (Wikidata P279)",
+    "en": "Constructive quantum field theory subclass of Quantum field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5164498#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "classical-field-theory",
+   "to": "covariant-classical-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan klasik kovarian subkelas dari Teori medan klasik (Wikidata P279)",
+    "en": "Covariant classical field theory subclass of Classical field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5178902#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "lattice-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan kisi bagian dari Teori medan kuantum (Wikidata P361)",
+    "en": "Lattice field theory part of Quantum field theory (Wikidata P361)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5370778#P361",
+   "wikidata_properties": [
+    "P361"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-chromodynamics",
+   "to": "lattice-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan kisi bagian dari Kromodinamika kuantum (Wikidata P361)",
+    "en": "Lattice field theory part of Quantum chromodynamics (Wikidata P361)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5370778#P361",
+   "wikidata_properties": [
+    "P361"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "grand-unified-theory",
+   "to": "pati-salam-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model Pati–Salam contoh dari Teori manunggal akbar (Wikidata P31)",
+    "en": "Pati–Salam model instance of Grand Unified Theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5371927#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "grand-unified-theory",
+   "to": "flipped-su-5",
+   "type": "inherits",
+   "label": {
+    "id": "SU(5) terbalik contoh dari Teori manunggal akbar (Wikidata P31)",
+    "en": "Flipped SU(5) instance of Grand Unified Theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5459694#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "supergravity",
+   "to": "gauged-supergravity",
+   "type": "inherits",
+   "label": {
+    "id": "Supergravitasi tergauge subkelas dari Supergravitasi (Wikidata P279)",
+    "en": "Gauged supergravity subclass of Supergravity (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5527637#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "grand-unified-theory",
+   "to": "georgi-glashow-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model Georgi–Glashow contoh dari Teori manunggal akbar (Wikidata P31)",
+    "en": "Georgi–Glashow model instance of Grand Unified Theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q5548482#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "quartic-interaction",
+   "type": "inherits",
+   "label": {
+    "id": "Interaksi kuartik subkelas dari Teori medan kuantum (Wikidata P279)",
+    "en": "Quartic interaction subclass of Quantum field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q6497970#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "two-dimensional-conformal-field-theory",
+   "to": "liouville-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan Liouville contoh dari Teori medan konformal dua dimensi (Wikidata P31)",
+    "en": "Liouville field theory instance of Two-dimensional conformal field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q6556124#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "superstring-theory",
+   "to": "little-string-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori dawai kecil subkelas dari Teori adibenang (Wikidata P279)",
+    "en": "Little string theory subclass of Superstring theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q6652793#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "conformal-field-theory",
+   "to": "logarithmic-conformal-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan konformal logaritmik subkelas dari Teori medan konformal (Wikidata P279)",
+    "en": "Logarithmic conformal field theory subclass of Conformal field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q6667304#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "loop-quantum-gravity",
+   "to": "loop-quantum-cosmology",
+   "type": "inherits",
+   "label": {
+    "id": "Kosmologi kuantum simpal aspek dari Gravitasi kuantum simpal (Wikidata P1269)",
+    "en": "Loop quantum cosmology facet of Loop quantum gravity (Wikidata P1269)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q6675857#P1269",
+   "wikidata_properties": [
+    "P1269"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "classical-field-theory",
+   "to": "lovelock-theory-of-gravity",
+   "type": "inherits",
+   "label": {
+    "id": "Teori gravitasi Lovelock contoh dari Teori medan klasik (Wikidata P31)",
+    "en": "Lovelock theory of gravity instance of Classical field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q6692247#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "supergravity",
+   "to": "n-8-supergravity",
+   "type": "inherits",
+   "label": {
+    "id": "Supergravitasi N = 8 subkelas dari Supergravitasi (Wikidata P279)",
+    "en": "N = 8 supergravity subclass of Supergravity (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q6952041#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "classical-field-theory",
+   "to": "newton-cartan-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Newton–Cartan contoh dari Teori medan klasik (Wikidata P31)",
+    "en": "Newton–Cartan theory instance of Classical field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q7020561#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "string-theory",
+   "to": "non-critical-string-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori dawai nonkritis subkelas dari Teori dawai (Wikidata P279)",
+    "en": "Non-critical string theory subclass of String theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q7048887#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "noncommutative-quantum-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan kuantum nonkomutatif subkelas dari Teori medan kuantum (Wikidata P279)",
+    "en": "Noncommutative quantum field theory subclass of Quantum field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q7049223#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "objective-collapse-theory",
+   "to": "penrose-interpretation",
+   "type": "inherits",
+   "label": {
+    "id": "Dekoherensi kuantum terinduksi gravitasi subkelas dari Teori keruntuhan objektif (Wikidata P279)",
+    "en": "Penrose interpretation subclass of Objective-collapse theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q7164652#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "qbism",
+   "type": "inherits",
+   "label": {
+    "id": "QBism subkelas dari Tafsir mekanika kuantum (Wikidata P279)",
+    "en": "QBism subclass of Tafsir mekanika kuantum (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q7268978#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "two-dimensional-conformal-field-theory",
+   "to": "rational-conformal-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan konformal rasional subkelas dari Teori medan konformal dua dimensi (Wikidata P279)",
+    "en": "Rational conformal field theory subclass of Two-dimensional conformal field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q7295756#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "grand-unified-theory",
+   "to": "so-10",
+   "type": "inherits",
+   "label": {
+    "id": "SO(10) subkelas dari Teori manunggal akbar (Wikidata P279)",
+    "en": "SO(10) subclass of Grand Unified Theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q7391961#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "stochastic-quantum-mechanics",
+   "type": "inherits",
+   "label": {
+    "id": "Mekanika kuantum stokastik contoh dari Tafsir mekanika kuantum (Wikidata P31)",
+    "en": "Stochastic quantum mechanics instance of Tafsir mekanika kuantum (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q7617820#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "thermal-quantum-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan kuantum termal contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "Thermal quantum field theory instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q7783068#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "little-higgs",
+   "type": "inherits",
+   "label": {
+    "id": "Higgs kecil subkelas dari Teori medan kuantum (Wikidata P279)",
+    "en": "Little Higgs subclass of Quantum field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q10348465#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "thermodynamics",
+   "to": "quantum-thermodynamics",
+   "type": "inherits",
+   "label": {
+    "id": "Termodinamika kuantum subkelas dari Termodinamika; Termodinamika kuantum dikaji dalam Termodinamika (Wikidata P279, P2579)",
+    "en": "Quantum thermodynamics subclass of Thermodynamics; Quantum thermodynamics studied in Thermodynamics (Wikidata P279, P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q12212546#P279",
+   "wikidata_properties": [
+    "P279",
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-mechanics",
+   "to": "quantum-thermodynamics",
+   "type": "inherits",
+   "label": {
+    "id": "Termodinamika kuantum subkelas dari Mekanika kuantum; Termodinamika kuantum aspek dari Mekanika kuantum (Wikidata P279, P1269)",
+    "en": "Quantum thermodynamics subclass of Quantum mechanics; Quantum thermodynamics facet of Quantum mechanics (Wikidata P279, P1269)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q12212546#P279",
+   "wikidata_properties": [
+    "P279",
+    "P1269"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "yang-mills-theory",
+   "to": "n-4-supersymmetric-yang-mills-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Yang–Mills supersimetris N = 4 subkelas dari Teori Yang–Mills (Wikidata P279)",
+    "en": "N = 4 supersymmetric Yang–Mills theory subclass of Yang–Mills theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q14942749#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "conformal-field-theory",
+   "to": "n-4-supersymmetric-yang-mills-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Yang–Mills supersimetris N = 4 subkelas dari Teori medan konformal (Wikidata P279)",
+    "en": "N = 4 supersymmetric Yang–Mills theory subclass of Conformal field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q14942749#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "rational-conformal-field-theory",
+   "to": "minimal-model-physics",
+   "type": "inherits",
+   "label": {
+    "id": "Model minimal (fisika) subkelas dari Teori medan konformal rasional (Wikidata P279)",
+    "en": "Minimal model (physics) subclass of Rational conformal field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q15427593#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "topological-string-theory",
+   "to": "twistor-string-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori dawai twistor subkelas dari Teori dawai topologis (Wikidata P279)",
+    "en": "Twistor string theory subclass of Topological string theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q16937337#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "group-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan grup contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "Group field theory instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q17019528#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "relational-quantum-mechanics",
+   "type": "inherits",
+   "label": {
+    "id": "Mekanika kuantum relasional contoh dari Tafsir mekanika kuantum (Wikidata P31)",
+    "en": "Relational quantum mechanics instance of Tafsir mekanika kuantum (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q17105475#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "soler-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model Soler contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "Soler model instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q17105946#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "tafsir",
+   "to": "consciousness-causes-collapse",
+   "type": "inherits",
+   "label": {
+    "id": "Kesadaran menyebabkan keruntuhan contoh dari Tafsir mekanika kuantum (Wikidata P31)",
+    "en": "Consciousness causes collapse instance of Tafsir mekanika kuantum (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q17162362#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "6d-2-0-superconformal-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan superkonformal 6D (2,0) contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "6D (2,0) superconformal field theory instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q17338610#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "statfis",
+   "to": "kirkwood-buff-solution-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori larutan Kirkwood–Buff dikaji dalam Fisika statistik (Wikidata P2579)",
+    "en": "Kirkwood–Buff solution theory studied in Fisika statistik (Wikidata P2579)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q21421297#P2579",
+   "wikidata_properties": [
+    "P2579"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "classical-field-theory",
+   "to": "hamiltonian-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan Hamilton subkelas dari Teori medan klasik (Wikidata P279)",
+    "en": "Hamiltonian field theory subclass of Classical field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q25304038#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "f-r-gravity",
+   "to": "starobinsky-inflation",
+   "type": "inherits",
+   "label": {
+    "id": "Inflasi Starobinsky subkelas dari Gravitasi F(R) (Wikidata P279)",
+    "en": "Starobinsky inflation subclass of F(R) gravity (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q28403780#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "conformal-field-theory",
+   "to": "two-dimensional-conformal-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan konformal dua dimensi subkelas dari Teori medan konformal (Wikidata P279)",
+    "en": "Two-dimensional conformal field theory subclass of Conformal field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q28456139#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "classical-field-theory",
+   "to": "double-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan ganda subkelas dari Teori medan klasik (Wikidata P279)",
+    "en": "Double field theory subclass of Classical field theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q42320343#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "effective-field-theory",
+   "to": "non-relativistic-quantum-electrodynamics",
+   "type": "inherits",
+   "label": {
+    "id": "Elektrodinamika kuantum nonrelativistik contoh dari Teori medan efektif (Wikidata P31)",
+    "en": "Non-relativistic quantum electrodynamics instance of Effective field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q48837994#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "objective-collapse-theory",
+   "to": "diosi-penrose-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model Diósi–Penrose contoh dari Teori keruntuhan objektif (Wikidata P31)",
+    "en": "Diósi–Penrose model instance of Objective-collapse theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q97357632#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "objective-collapse-theory",
+   "to": "continuous-spontaneous-localization-model",
+   "type": "inherits",
+   "label": {
+    "id": "Model lokalisasi spontan kontinu contoh dari Teori keruntuhan objektif (Wikidata P31)",
+    "en": "Continuous spontaneous localization model instance of Objective-collapse theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q97357879#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "yang-mills-theory",
+   "to": "two-dimensional-yang-mills-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Yang–Mills dua dimensi subkelas dari Teori Yang–Mills (Wikidata P279)",
+    "en": "Two-dimensional Yang–Mills theory subclass of Yang–Mills theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q105474755#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "gauge-theory",
+   "to": "scalar-chromodynamics",
+   "type": "inherits",
+   "label": {
+    "id": "Kromodinamika skalar subkelas dari Teori ukuran (Wikidata P279)",
+    "en": "Scalar chromodynamics subclass of Gauge theory (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q113213194#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-field-theory",
+   "to": "four-dimensional-chern-simons-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori Chern–Simons empat dimensi contoh dari Teori medan kuantum (Wikidata P31)",
+    "en": "Four-dimensional Chern–Simons theory instance of Quantum field theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q117190901#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "supergravity",
+   "to": "4d-n-1-supergravity",
+   "type": "inherits",
+   "label": {
+    "id": "Supergravitasi 4D N = 1 subkelas dari Supergravitasi (Wikidata P279)",
+    "en": "4D N = 1 supergravity subclass of Supergravity (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q126271231#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "supergravity",
+   "to": "eleven-dimensional-supergravity",
+   "type": "inherits",
+   "label": {
+    "id": "Supergravitasi sebelas dimensi subkelas dari Supergravitasi (Wikidata P279)",
+    "en": "Eleven-dimensional supergravity subclass of Supergravity (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q128602199#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "supergravity",
+   "to": "type-iia-supergravity",
+   "type": "inherits",
+   "label": {
+    "id": "Supergravitasi tipe IIA subkelas dari Supergravitasi (Wikidata P279)",
+    "en": "Type IIA supergravity subclass of Supergravity (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q129677411#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "supergravity",
+   "to": "type-iib-supergravity",
+   "type": "inherits",
+   "label": {
+    "id": "Supergravitasi tipe IIB subkelas dari Supergravitasi (Wikidata P279)",
+    "en": "Type IIB supergravity subclass of Supergravity (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q130049996#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "gauge-theory",
+   "to": "poincare-gauge-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori gauge Poincaré contoh dari Teori ukuran (Wikidata P31)",
+    "en": "Poincaré gauge theory instance of Gauge theory (Wikidata P31)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q136296967#P31",
+   "wikidata_properties": [
+    "P31"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "eleven-dimensional-supergravity",
+   "to": "exceptional-field-theory",
+   "type": "inherits",
+   "label": {
+    "id": "Teori medan eksepsional subkelas dari Supergravitasi sebelas dimensi (Wikidata P279)",
+    "en": "Exceptional field theory subclass of Eleven-dimensional supergravity (Wikidata P279)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q136306637#P279",
+   "wikidata_properties": [
+    "P279"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  },
+  {
+   "from": "quantum-gravity",
+   "to": "quadratic-gravity",
+   "type": "inherits",
+   "label": {
+    "id": "Gravitasi kuadratik aspek dari Gravitasi kuantum (Wikidata P1269)",
+    "en": "Quadratic gravity facet of Quantum gravity (Wikidata P1269)"
+   },
+   "source_url": "https://www.wikidata.org/wiki/Q136823010#P1269",
+   "wikidata_properties": [
+    "P1269"
+   ],
+   "curation": {
+    "type": "dipetakan mekanis dari properti Wikidata; wajib ditinjau"
+   }
+  }
+ ]
+}
