@@ -1,0 +1,246 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "Kandidat isi graf dari situs publik non-Wikipedia (nobelprize.org, aps.org, home.cern, physics.nist.gov, plato.stanford.edu), dibuka lewat MCP kitesurf 2026-12-12. Untuk jalur impor F-16 (usulan + tinjauan); semua klaim harus origin=web, review_status=unverified, sumber = source_url per baris. Teks id adalah draf terjemahan AI. Lihat README.md.",
+ "theories": [
+  {
+   "slug": "quantum-mechanics",
+   "branch": "mekanika-kuantum",
+   "name": {
+    "id": "Mekanika kuantum",
+    "en": "Quantum mechanics"
+   },
+   "category": "core",
+   "summary": {
+    "id": "Kerangka matematis untuk meramalkan perilaku partikel mikroskopis (atau alat ukur yang dipakai untuk menyelidikinya), dengan daya dan ketelitian yang tak tertandingi teori mana pun. Formalismenya dipahami dengan baik, tetapi dunia macam apa yang ia gambarkan masih diperdebatkan fisikawan dan filsuf.",
+    "en": "A mathematical machine for predicting the behaviour of microscopic particles (or of the instruments used to probe them), unmatched by any earlier theory in power and precision. Its formalism is well understood, but what kind of world it describes remains controversial among physicists and philosophers."
+   },
+   "summary_before": {
+    "id": "Cabang fisika yang menjelaskan alam dalam skala atom",
+    "en": "Fundamental theory in physics describing the properties of nature on an atomic scale"
+   },
+   "source_url": "https://plato.stanford.edu/entries/qm/",
+   "source_pubinfo": "First published Wed Nov 29, 2000; substantive revision Sat Jan 18, 2025",
+   "accessed": "2026-12-12",
+   "curation": {
+    "summary_en": "parafrase pembuka entri SEP; tanpa fakta tambahan; bukan salinan verbatim (hak cipta SEP)",
+    "summary_id": "draf terjemahan AI dari teks en; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "copenhagen-interpretation",
+   "branch": "mekanika-kuantum",
+   "name": {
+    "id": "Interpretasi Kopenhagen",
+    "en": "Copenhagen interpretation"
+   },
+   "category": "extension",
+   "summary": {
+    "id": "Upaya umum pertama memahami dunia atom sebagaimana digambarkan mekanika kuantum. Bapak pendirinya terutama Niels Bohr, dengan sumbangan penting Werner Heisenberg, Max Born, dan lainnya; Bohr dan Heisenberg sendiri tak pernah sepenuhnya sepakat tentang cara memahami formalismenya.",
+    "en": "The first general attempt to understand the world of atoms as represented by quantum mechanics. Its founding father was mainly Niels Bohr, with important contributions from Werner Heisenberg, Max Born and others; Bohr and Heisenberg never fully agreed on how to understand the formalism."
+   },
+   "summary_before": {
+    "id": "Interpretasi probabilistik mekanika kuantum yang melibatkan keruntuhan fungsi gelombang",
+    "en": "Probabilistic interpretation of quantum mechanics involving wavefunction collapse"
+   },
+   "source_url": "https://plato.stanford.edu/entries/qm-copenhagen/",
+   "source_pubinfo": "First published Fri May 3, 2002; substantive revision Fri May 31, 2024",
+   "accessed": "2026-12-12",
+   "curation": {
+    "summary_en": "parafrase pembuka entri SEP; tanpa fakta tambahan; bukan salinan verbatim (hak cipta SEP)",
+    "summary_id": "draf terjemahan AI dari teks en; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "de-broglie-bohm-theory",
+   "branch": "mekanika-kuantum",
+   "name": {
+    "id": "Teori de Broglie–Bohm",
+    "en": "De Broglie–Bohm theory"
+   },
+   "category": "extension",
+   "summary": {
+    "id": "Versi teori kuantum yang ditemukan Louis de Broglie pada 1927 dan ditemukan ulang David Bohm pada 1952; contoh paling sederhana tafsir variabel tersembunyi. Fungsi gelombang berevolusi menurut persamaan Schrödinger, sedangkan posisi aktual partikel bergerak deterministik menurut \"persamaan pemandu\".",
+    "en": "A version of quantum theory discovered by Louis de Broglie in 1927 and rediscovered by David Bohm in 1952; the simplest example of a hidden-variables interpretation. The wave function evolves by Schrödinger’s equation, while the actual particle positions move deterministically according to the “guiding equation”."
+   },
+   "summary_before": {
+    "id": "Interpretasi mekanika kuantum",
+    "en": "Interpretation of quantum mechanics"
+   },
+   "source_url": "https://plato.stanford.edu/entries/qm-bohm/",
+   "source_pubinfo": "First published Fri Oct 26, 2001; substantive revision Sat Sep 20, 2025",
+   "accessed": "2026-12-12",
+   "curation": {
+    "summary_en": "parafrase pembuka entri SEP; tanpa fakta tambahan; bukan salinan verbatim (hak cipta SEP)",
+    "summary_id": "draf terjemahan AI dari teks en; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "consistent-histories",
+   "branch": "mekanika-kuantum",
+   "name": {
+    "id": "Sejarah konsisten",
+    "en": "Consistent histories"
+   },
+   "category": "extension",
+   "summary": {
+    "id": "Disebut juga sejarah terdekoherensi. Pengukuran tidak lagi berperan mendasar; seluruh evolusi waktu kuantum bersifat probabilistik (aturan Born), asalkan deskripsi memakai ruang sampel yang terdefinisi baik (\"kerangka\"). Pendekatan ini menyelesaikan banyak paradoks dan bersifat lokal, tetapi tidak mengenal satu keadaan yang benar secara universal pada tiap saat.",
+    "en": "Also known as decoherent histories. Measurement no longer plays a fundamental role; all quantum time dependence is probabilistic (Born rule), provided the description uses a well-defined sample space (a “framework”). The approach resolves many paradoxes and is local, but implies no single universally true state of affairs at each instant."
+   },
+   "summary_before": {
+    "id": "Interpretasi mekanika kuantum berdasarkan kriteria konsistensi yang memberi peluang pada berbagai sejarah alternatif suatu sistem",
+    "en": "Interpretation of quantum mechanics based on a consistency criterion that assigns probabilities to various alternative histories of a system"
+   },
+   "source_url": "https://plato.stanford.edu/entries/qm-consistent-histories/",
+   "source_pubinfo": "First published Thu Aug 7, 2014; substantive revision Wed Jun 19, 2024",
+   "accessed": "2026-12-12",
+   "curation": {
+    "summary_en": "parafrase pembuka entri SEP; tanpa fakta tambahan; bukan salinan verbatim (hak cipta SEP)",
+    "summary_id": "draf terjemahan AI dari teks en; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "many-worlds-interpretation",
+   "branch": "mekanika-kuantum",
+   "name": {
+    "id": "Interpretasi banyak-dunia",
+    "en": "Many-worlds interpretation"
+   },
+   "category": "extension",
+   "summary": {
+    "id": "Menyatakan ada banyak dunia paralel yang ada dalam ruang dan waktu yang sama dengan dunia kita. Dengan mengakuinya, keacakan mendasar dan aksi jarak jauh dapat dihapus dari teori kuantum, dan masalah pengukuran terselesaikan.",
+    "en": "Holds that numerous parallel worlds exist in the same space and time as our own. Recognising them removes fundamental randomness and action at a distance from quantum theory and provides a solution to the measurement problem."
+   },
+   "summary_before": {
+    "id": "Interpretasi mekanika kuantum yang menyangkal keruntuhan fungsi gelombang",
+    "en": "Interpretation of quantum mechanics which denies the collapse of the wavefunction"
+   },
+   "source_url": "https://plato.stanford.edu/entries/qm-manyworlds/",
+   "source_pubinfo": "First published Sun Mar 24, 2002; substantive revision Wed Jun 17, 2026",
+   "accessed": "2026-12-12",
+   "curation": {
+    "summary_en": "parafrase pembuka entri SEP; tanpa fakta tambahan; bukan salinan verbatim (hak cipta SEP)",
+    "summary_id": "draf terjemahan AI dari teks en; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "objective-collapse-theory",
+   "branch": "mekanika-kuantum",
+   "name": {
+    "id": "Teori keruntuhan objektif",
+    "en": "Objective-collapse theory"
+   },
+   "category": "extension",
+   "summary": {
+    "id": "Teori keruntuhan (program reduksi dinamis) menjawab masalah pengukuran dengan menambahkan suku stokastik dan nonlinear pada persamaan dinamika standar, sehingga satu dinamika menjelaskan perilaku sistem mikroskopis sekaligus reduksi paket gelombang dan perilaku klasik benda makroskopis.",
+    "en": "Collapse theories (the dynamical reduction program) respond to the measurement problem by adding stochastic and nonlinear terms to the standard dynamical equation, so that a single dynamics accounts for microscopic behaviour as well as wave-packet reduction and the classical behaviour of macroscopic systems."
+   },
+   "summary_before": {
+    "id": "Teori yang menyatakan keruntuhan fungsi gelombang terjadi dalam kondisi objektif yang terdefinisi jelas",
+    "en": "Theory according to which wavefunction collapse happens under well-defined, objective conditions"
+   },
+   "source_url": "https://plato.stanford.edu/entries/qm-collapse/",
+   "source_pubinfo": "First published Thu Mar 7, 2002; substantive revision Tue Sep 30, 2025",
+   "accessed": "2026-12-12",
+   "curation": {
+    "summary_en": "parafrase pembuka entri SEP; tanpa fakta tambahan; bukan salinan verbatim (hak cipta SEP)",
+    "summary_id": "draf terjemahan AI dari teks en; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "qbism",
+   "branch": "mekanika-kuantum",
+   "name": {
+    "id": "QBism",
+    "en": "QBism"
+   },
+   "category": "extension",
+   "summary": {
+    "id": "Bentuk Bayesianisme kuantum yang memandang teori kuantum bukan sebagai gambaran dunia fisik, melainkan sebagai urusan pengamatan, keyakinan, dan interaksi agen dengan dunia; bagian dari tradisi yang sudah ada sejak 1920-an.",
+    "en": "A form of quantum-Bayesianism that views quantum theory not as describing the physical world but as concerned with an agent’s observations, beliefs about and interactions with the world; part of a tradition going back to the 1920s."
+   },
+   "summary_before": {
+    "id": "Interpretasi mekanika kuantum yang menjadikan tindakan dan pengalaman seorang agen sebagai pokok perhatian mekanika kuantum, dengan aturan Born sebagai tambahan normatif bagi pengambilan keputusan yang baik",
+    "en": "Interpretation of quantum mechanics that takes an agent’s actions and experiences as the central concerns of quantum mechanics, in which the Born rule is a normative addition to good decision-making"
+   },
+   "source_url": "https://plato.stanford.edu/entries/quantum-bayesian/",
+   "source_pubinfo": "First published Thu Dec 8, 2016; substantive revision Tue Sep 8, 2026",
+   "accessed": "2026-12-12",
+   "curation": {
+    "summary_en": "parafrase pembuka entri SEP; tanpa fakta tambahan; bukan salinan verbatim (hak cipta SEP)",
+    "summary_id": "draf terjemahan AI dari teks en; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "quantum-gravity",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Gravitasi kuantum",
+    "en": "Quantum gravity"
+   },
+   "category": "extension",
+   "summary": {
+    "id": "Teori fisika yang masih \"dalam pembangunan\" setelah lebih dari 100 tahun, untuk memadukan prinsip relativitas umum dan teori kuantum serta menggambarkan struktur mikro ruang-waktu pada skala Planck, tempat c, ħ, dan G membentuk satuan massa, panjang, dan waktu. Skala itu begitu jauh sehingga uji empiris hampir mustahil; pada kebanyakan teori, medan gravitasi sendiri dikuantisasi.",
+    "en": "A physical theory still “under construction” after over 100 years, meant to incorporate the principles of general relativity and quantum theory and describe the microstructure of spacetime at the Planck scale, where c, ħ and G combine into units of mass, length and time. That scale is so remote that empirical testing is near-impossible; in most theories the gravitational field itself is quantized."
+   },
+   "summary_before": {
+    "id": "Sebuah bidang bahasan di dalam fisika teoretis",
+    "en": "Field of theoretical physics"
+   },
+   "source_url": "https://plato.stanford.edu/entries/quantum-gravity/",
+   "source_pubinfo": "First published Mon Dec 26, 2005; substantive revision Mon Feb 26, 2024",
+   "accessed": "2026-12-12",
+   "curation": {
+    "summary_en": "parafrase pembuka entri SEP; tanpa fakta tambahan; bukan salinan verbatim (hak cipta SEP)",
+    "summary_id": "draf terjemahan AI dari teks en; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "quantum-field-theory",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Teori medan kuantum",
+    "en": "Quantum field theory"
+   },
+   "category": "extension",
+   "summary": {
+    "id": "Kerangka matematis dan konseptual fisika energi tinggi (fisika partikel) masa kini, juga dipakai di fisika zat mampat dan mekanika statistik. Secara informal, perluasan mekanika kuantum dari partikel ke medan, yaitu sistem dengan derajat kebebasan tak berhingga.",
+    "en": "The mathematical and conceptual framework of contemporary high-energy (particle) physics, also used in condensed matter physics and statistical mechanics. Informally, the extension of quantum mechanics from particles to fields, systems with an infinite number of degrees of freedom."
+   },
+   "summary_before": {
+    "id": "Kerangka teoretis yang memadukan teori medan klasik, relativitas khusus, dan mekanika kuantum",
+    "en": "Theoretical framework combining classical field theory, special relativity, and quantum mechanics"
+   },
+   "source_url": "https://plato.stanford.edu/entries/quantum-field-theory/",
+   "source_pubinfo": "First published Thu Jun 22, 2006; substantive revision Wed Sep 9, 2026",
+   "accessed": "2026-12-12",
+   "curation": {
+    "summary_en": "parafrase pembuka entri SEP; tanpa fakta tambahan; bukan salinan verbatim (hak cipta SEP)",
+    "summary_id": "draf terjemahan AI dari teks en; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "relational-quantum-mechanics",
+   "branch": "mekanika-kuantum",
+   "name": {
+    "id": "Mekanika kuantum relasional",
+    "en": "Relational quantum mechanics"
+   },
+   "category": "extension",
+   "summary": {
+    "id": "Tafsir yang diperkenalkan Carlo Rovelli pada 1996 dengan gravitasi kuantum sebagai motivasi jauh. Ia menyempurnakan tafsir buku teks: peran \"pengamat Kopenhagen\" tidak terbatas pada dunia klasik, tetapi bisa dimainkan sistem fisik apa pun, dan gejala kuantum dibaca sebagai ajakan memperbarui kerangka konsep tentang realitas.",
+    "en": "An interpretation introduced by Carlo Rovelli in 1996, with quantum gravity as a remote motivation. It refines the textbook interpretation: the role of the “Copenhagen observer” is not limited to the classical world but can be played by any physical system, and quantum phenomena are read as an invitation to update our conceptual framework for reality."
+   },
+   "summary_before": {
+    "id": "Interpretasi mekanika kuantum yang memperlakukan keadaan sistem kuantum sebagai relasi antara pengamat dan sistem",
+    "en": "Interpretation of quantum mechanics which treats the state of a quantum system as the relation between the observer and the system"
+   },
+   "source_url": "https://plato.stanford.edu/entries/qm-relational/",
+   "source_pubinfo": "First published Mon Feb 4, 2002; substantive revision Tue Feb 4, 2025",
+   "accessed": "2026-12-12",
+   "curation": {
+    "summary_en": "parafrase pembuka entri SEP; tanpa fakta tambahan; bukan salinan verbatim (hak cipta SEP)",
+    "summary_id": "draf terjemahan AI dari teks en; wajib ditinjau"
+   }
+  }
+ ]
+}
