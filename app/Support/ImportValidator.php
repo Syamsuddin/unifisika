@@ -8,6 +8,7 @@ use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Theory;
 use App\Models\Variable;
+use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 /**
@@ -29,6 +30,9 @@ class ImportValidator
 
     /** Kunci format yang belum punya jalur tulis; isinya ditolak agar tidak hilang diam-diam. */
     public const UNSUPPORTED = ['people', 'sources'];
+
+    /** Batas URL sumber per baris impor; sama dengan batas rujukan form usulan (ProposalStoreRequest). */
+    public const MAX_SOURCE_URLS = 10;
 
     public const NODE_KINDS = ['theory', 'experiment', 'problem'];
 
@@ -278,6 +282,55 @@ class ImportValidator
                 $this->errors[] = "{$table}[{$i}].{$field}: {$message}";
             }
         }
+
+        $this->checkSourceUrls($table, $i, $row);
+    }
+
+    /**
+     * `source_url` dan `source_urls_extra` bukan kolom docs/07: tidak ditulis ke entitas, tetapi menjadi
+     * `proposals.source_refs` saat konfirmasi impor (F-16). Bila ada, harus URL http/https seperti rujukan form usulan.
+     */
+    private function checkSourceUrls(string $table, int $i, array $row): void
+    {
+        $urls = [];
+        if (($row['source_url'] ?? null) !== null && $row['source_url'] !== '') {
+            $urls['source_url'] = $row['source_url'];
+        }
+        $extra = $row['source_urls_extra'] ?? null;
+        if ($extra !== null) {
+            if (! is_array($extra) || ! array_is_list($extra)) {
+                $this->errors[] = "{$table}[{$i}].source_urls_extra: harus berupa daftar URL.";
+
+                return;
+            }
+            foreach ($extra as $k => $url) {
+                $urls["source_urls_extra[{$k}]"] = $url;
+            }
+        }
+        if (count($urls) > self::MAX_SOURCE_URLS) {
+            $this->errors[] = "{$table}[{$i}]: paling banyak ".self::MAX_SOURCE_URLS.' URL sumber per baris.';
+
+            return;
+        }
+        foreach ($urls as $key => $url) {
+            if (! self::isSourceUrl($url)) {
+                $this->errors[] = "{$table}[{$i}].{$key}: harus URL http atau https maksimum 500 karakter.";
+            }
+        }
+    }
+
+    /**
+     * Aturan `url:http,https` seperti rujukan form usulan, diperiksa pada bentuk percent-encoded agar URL
+     * berkarakter non-ASCII (mis. tanda pisah en di judul artikel) tetap sah; skema selain http/https ditolak.
+     */
+    public static function isSourceUrl(mixed $url): bool
+    {
+        if (! is_string($url) || mb_strlen($url) > 500) {
+            return false;
+        }
+        $encoded = preg_replace_callback('/[^\x21-\x7E]/u', fn (array $m) => rawurlencode($m[0]), $url);
+
+        return is_string($encoded) && Str::isUrl($encoded, ['http', 'https']);
     }
 
     private function checkValue(string $type, mixed $param, mixed $value): ?string

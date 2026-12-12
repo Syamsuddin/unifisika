@@ -266,7 +266,7 @@ Tabel bawaan Laravel (`jobs`, `failed_jobs`, `sessions`, `cache`, `password_rese
 | subject_type | varchar(40) | NOT NULL |  |
 | subject_id | bigint | NULL | NULL untuk create |
 | payload | json | NOT NULL | bentuk sesuai unifisika.import.v1 |
-| source_refs | json | NULL | daftar {title,url} |
+| source_refs | json | NULL | daftar {title,url}; impor JSON F-16 mengisinya dari `source_url` + `source_urls_extra` baris (title = host; ditambahkan 2026-12-12), batch AI tidak |
 | status | enum('pending','approved','rejected') | DEFAULT 'pending', INDEX |  |
 | reviewer_id | bigint | FK users SET NULL |  |
 | review_note | varchar(500) | NULL | wajib saat rejected |

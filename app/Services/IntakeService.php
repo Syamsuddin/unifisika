@@ -369,7 +369,8 @@ class IntakeService
 
     /**
      * Satu usulan `pending` per baris baru atau berubah dalam batch (impor F-16 dan batch AI F-15). Tidak menulis
-     * entitas; pengusul = admin pemicu batch.
+     * entitas; pengusul = admin pemicu batch. Untuk impor JSON, `source_url` dan `source_urls_extra` baris menjadi
+     * `source_refs` usulan agar tampil di layar tinjauan; batch AI tidak membawa rujukan (LLM tidak menulis sumber).
      *
      * @param  list<array{table: string, index: int, action: string}>  $changes
      */
@@ -378,7 +379,9 @@ class IntakeService
         $types = array_flip(Proposal::SUBJECT_TABLES);
         foreach ($changes as $change) {
             $table = $change['table'];
-            $row = $this->proposalRow($table, $payload[$table][$change['index']], $change['action']);
+            $source = $payload[$table][$change['index']];
+            $row = $this->proposalRow($table, $source, $change['action']);
+            $refs = $batch->type === 'json' ? self::sourceRefs($source) : [];
             Proposal::create([
                 'batch_id' => $batch->id,
                 'user_id' => $user?->id,
@@ -386,9 +389,27 @@ class IntakeService
                 'subject_type' => $types[$table],
                 'subject_id' => $change['action'] === 'update' && ($subject = $this->find($table, $row)) instanceof Model ? $subject->getKey() : null,
                 'payload' => ['schema' => ImportValidator::SCHEMA, $table => [$row]],
+                'source_refs' => $refs === [] ? null : $refs,
                 'status' => 'pending',
             ]);
         }
+    }
+
+    /**
+     * Rujukan `{title, url}` (bentuk `proposals.source_refs`, docs/07) dari `source_url` + `source_urls_extra` sebuah
+     * baris impor yang sudah lolos validator. Judul = nama host; URL ganda dibuang.
+     *
+     * @return list<array{title: string, url: string}>
+     */
+    public static function sourceRefs(array $row): array
+    {
+        $urls = array_merge([$row['source_url'] ?? null], is_array($row['source_urls_extra'] ?? null) ? $row['source_urls_extra'] : []);
+        $urls = array_values(array_unique(array_filter($urls, ImportValidator::isSourceUrl(...))));
+
+        return array_map(fn (string $url) => [
+            'title' => mb_substr(preg_replace('/^www\./i', '', (string) parse_url($url, PHP_URL_HOST)), 0, 300),
+            'url' => $url,
+        ], array_slice($urls, 0, ImportValidator::MAX_SOURCE_URLS));
     }
 
     /**
