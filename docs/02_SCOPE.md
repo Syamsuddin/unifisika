@@ -30,6 +30,7 @@
 - [ASUMSI] API v1 terbuka tanpa kunci, dibatasi 60 permintaan/menit per IP (keputusan akses mengikuti rekomendasi; belum dijawab eksplisit)
 - [ASUMSI] Server MCP masuk blueprint sekarang sebagai paket Node di folder mcp/ yang berjalan di mesin pemakai (mengikuti rekomendasi)
 - [ASUMSI] SDK dan transport server MCP: SDK resmi v2 dengan transport stdio, dipilih saat slice F-24 (2026-12-10) setelah memeriksa dokumentasi terbaru; rincian versi di docs/09_STACK.md
+- [ASUMSI] Server MCP juga dilayani lewat Streamable HTTP di VPS (`/mcp`) agar bisa dipakai dari claude.ai web, tanpa autentikasi dan berbagi batas laju `/api/v1` (keputusan pemilik 2026-12-12); rincian di docs/08_ARCHITECTURE.md
 - [ASUMSI] Graf 3D: mode sumbu tegak bawaan = Indeks ToE; pustaka 3d-force-graph (API fx/fy/fz, onNodeClick, cameraPosition diperiksa ke dokumentasi pada 2026-12-04 dan 2026-12-10; versi dikunci 1.80.3 saat F-25, docs/09)
 - [ASUMSI] Lisensi isi basis data untuk publik: MIT, diisi lewat `UNIFISIKA_DATA_LICENSE=MIT` dan tampil di `meta.license` API v1 (keputusan pemilik 2026-12-11)
 - [ASUMSI] Lisensi kode sumber (aplikasi dan paket mcp/): MIT, berkas `LICENSE` di akar dan `mcp/LICENSE`; menggantikan GPL-3.0-only (keputusan pemilik 2026-12-12)

@@ -27,7 +27,7 @@
 | F-21 | Asal-usul, sumber, riwayat | `claims` per isian, `sources`, `revisions`, kembalikan revisi | MVP | 1 |
 | F-22 | Indeks ToE | Skor 0–1 capaian menuju ToE untuk satu teori, himpunan pilihan, atau fisika mapan (garis dasar); profil syarat; indikator kelengkapan kurasi | MVP | 3 |
 | F-23 | API baca publik v1 | Delapan titik `GET /api/v1/*` hanya baca, tanpa kunci; setiap respons membawa status tinjauan dan sumber | MVP | 3 |
-| F-24 | Server MCP (alat untuk asisten AI) | Paket `mcp/` di sisi pemakai: delapan alat baca yang memetakan 1:1 ke API v1 | MVP | 3 |
+| F-24 | Server MCP (alat untuk asisten AI) | Paket `mcp/`: delapan alat baca yang memetakan 1:1 ke API v1; stdio di sisi pemakai dan Streamable HTTP di `/mcp` untuk claude.ai (Mode Pembaruan 2026-12-12) | MVP | 3 |
 | F-25 | Graf 3D | Graf gaya-pegas tiga dimensi yang bisa diputar; sumbu tegak bermakna: Indeks ToE (bawaan), tahun, atau bebas; klik simpul membuka kartu | MVP | 3 |
 
 ## User story
