@@ -24,8 +24,9 @@ domain di atas, tidak ada tabrakan slug, dan berkas pembaruan tidak mengubah tek
 - Yang merupakan penilaian kurator (AI), bukan isi sumber: `pillar` eksperimen, `severity` masalah terbuka, jenis tautan
   (`outcome`, `role`), dan nama `id` konstanta. Semuanya ditandai di `curation`.
 - `map_col`/`map_row` sengaja kosong; penempatan di peta diserahkan ke kurator.
-- Kunci tambahan (`source_url`, `source_urls_extra`, `accessed`, `curation`, `summary_before`, `source_pubinfo`) tidak punya
-  kolom di docs/07: diabaikan validator, tetap utuh untuk kurasi.
+- `source_url` dan `source_urls_extra` diperiksa validator (http/https) dan menjadi rujukan usulan (`proposals.source_refs`)
+  yang tampil di layar tinjauan. Kunci tambahan lain (`accessed`, `curation`, `summary_before`, `source_pubinfo`) tidak
+  punya kolom di docs/07: diabaikan validator, tetap utuh di berkas ini untuk kurasi.
 
 ## Yang belum terverifikasi
 - `penzias-wilson-cmb`: `year_label` dikosongkan. Judul APS News berbunyi "June 1963", sedangkan rujukan lain (belum dibuka)

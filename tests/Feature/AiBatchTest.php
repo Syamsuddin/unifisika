@@ -140,6 +140,15 @@ describe('menjalankan batch', function () {
             ->and(aiWrites())->toBe($before);
     });
 
+    it('tidak menjadikan URL sumber keluaran LLM sebagai rujukan usulan', function () {
+        aiRespond(['schema' => 'unifisika.import.v1', 'theories' => [aiTheoryRow('draf-sumber-uji', ['source_url' => 'https://example.org/karangan-uji'])]]);
+
+        aiRun($this->admin, ['count' => 1])->assertRedirect();
+
+        expect(IntakeBatch::sole()->status)->toBe('done')
+            ->and(Proposal::sole()->source_refs)->toBeNull();
+    });
+
     it('mengirim permintaan berupa data: tabel, rumpun, jumlah, spesifikasi kolom, slug yang ada, dan skema keluaran', function () {
         Theory::create(['branch_id' => Branch::orderBy('id')->value('id'), 'slug' => 'teori-ada-uji', 'name' => ['id' => 'Teori ada uji'], 'summary' => ['id' => 'Ringkasan uji.'], 'category' => 'extension']);
 

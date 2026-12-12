@@ -291,6 +291,58 @@ describe('konfirmasi', function () {
                     ['field' => 'precision', 'before' => null, 'after' => '1 bagian', 'changed' => true],
                 ]));
     });
+
+    it('menjadikan source_url dan source_urls_extra baris sebagai rujukan usulan yang tampil di layar tinjauan', function () {
+        imSeedGraph();
+        $before = imWrites();
+
+        imConfirm($this->admin, imPayload([
+            'experiments' => [[
+                'slug' => 'eksperimen-sumber-uji', 'name' => ['id' => 'Eksperimen sumber uji'],
+                'source_url' => 'https://www.example.org/rujukan-uji',
+                'source_urls_extra' => ['https://example.net/pendamping-uji', 'https://www.example.org/rujukan-uji'],
+            ]],
+            'experiment_theory' => [['experiment' => 'eksperimen-uji', 'theory' => 'teori-b-uji', 'outcome' => 'tests', 'source_url' => 'http://example.com/tautan-uji']],
+            'problem_theory' => [['problem' => 'masalah-uji', 'theory' => 'teori-b-uji', 'role' => 'addresses']],
+        ]))->assertRedirect('/admin/impor');
+
+        [$experiment, $link, $plain] = Proposal::orderBy('id')->get();
+        expect(imWrites())->toBe($before)
+            ->and($experiment->source_refs)->toEqual([
+                ['title' => 'example.org', 'url' => 'https://www.example.org/rujukan-uji'],
+                ['title' => 'example.net', 'url' => 'https://example.net/pendamping-uji'],
+            ])
+            ->and($link->source_refs)->toEqual([['title' => 'example.com', 'url' => 'http://example.com/tautan-uji']])
+            ->and($plain->source_refs)->toBeNull()
+            ->and($experiment->payload['experiments'][0])->not->toHaveKeys(['source_url', 'source_urls_extra']);
+
+        $this->actingAs($this->curator)->get("/kurasi/tinjauan/{$experiment->id}")->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('proposal.source_refs', [
+                ['title' => 'example.org', 'url' => 'https://www.example.org/rujukan-uji'],
+                ['title' => 'example.net', 'url' => 'https://example.net/pendamping-uji'],
+            ]));
+    });
+
+    it('menolak URL sumber yang bukan http/https, daftar tambahan yang bukan daftar, atau lebih dari sepuluh URL', function () {
+        $row = fn (array $extra) => ['slug' => 'eksperimen-url-uji-'.substr(md5(json_encode($extra)), 0, 8), 'name' => ['id' => 'Eksperimen URL uji'], ...$extra];
+
+        $errors = app(ImportValidator::class)->validate(imPayload(['experiments' => [
+            $row(['source_url' => 'javascript:alert(1)']),
+            $row(['source_url' => 'bukan url']),
+            $row(['source_urls_extra' => 'https://example.org/satu']),
+            $row(['source_urls_extra' => ['ftp://example.org/berkas']]),
+            $row(['source_url' => 'https://example.org/0', 'source_urls_extra' => array_map(fn ($i) => "https://example.org/{$i}", range(1, 10))]),
+            $row(['source_url' => 'https://example.org/wiki/A–B_uji', 'source_urls_extra' => ['http://example.org/c?d=1']]),
+        ]]), Branch::pluck('slug')->all());
+
+        expect($errors)->toBe([
+            'experiments[0].source_url: harus URL http atau https maksimum 500 karakter.',
+            'experiments[1].source_url: harus URL http atau https maksimum 500 karakter.',
+            'experiments[2].source_urls_extra: harus berupa daftar URL.',
+            'experiments[3].source_urls_extra[0]: harus URL http atau https maksimum 500 karakter.',
+            'experiments[4]: paling banyak 10 URL sumber per baris.',
+        ]);
+    });
 });
 
 describe('ekspor', function () {
