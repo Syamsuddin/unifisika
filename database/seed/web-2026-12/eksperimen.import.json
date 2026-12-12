@@ -1,0 +1,744 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "Kandidat isi graf dari situs publik non-Wikipedia (nobelprize.org, aps.org, home.cern, physics.nist.gov, plato.stanford.edu), dibuka lewat MCP kitesurf 2026-12-12. Untuk jalur impor F-16 (usulan + tinjauan); semua klaim harus origin=web, review_status=unverified, sumber = source_url per baris. Teks id adalah draf terjemahan AI. Lihat README.md.",
+ "experiments": [
+  {
+   "slug": "penzias-wilson-cmb",
+   "name": {
+    "id": "Penzias–Wilson: radiasi latar gelombang mikro kosmik",
+    "en": "Penzias–Wilson: cosmic microwave background"
+   },
+   "summary": {
+    "id": "Dengan penerima yang sangat peka di Bell Telephone Laboratories, Holmdel, Penzias dan Wilson mempelajari radiasi gelombang mikro kosmik pada panjang gelombang 7 cm dan menemukan intensitas yang ternyata cukup tinggi.",
+    "en": "Using a very sensitive receiver at Bell Telephone Laboratories, Holmdel, Penzias and Wilson studied cosmic microwave radiation at a wavelength of 7 cm and, to their surprise, found a comparatively high intensity."
+   },
+   "result": {
+    "id": "Penemuan radiasi latar gelombang mikro kosmik, sering disebut gema Big Bang (Nobel Fisika 1978).",
+    "en": "Discovery of the cosmic microwave background radiation, often called the echo of the Big Bang (Nobel Prize in Physics 1978)."
+   },
+   "pillar": "gr",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1978/press-release/",
+   "source_urls_extra": [
+    "https://www.aps.org/apsnews/2002/07/discovery-cosmic-microwave-background"
+   ],
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dikosongkan: judul APS News berbunyi \"June 1963\", sedangkan rujukan lain (belum dibuka) menyebut 1964–1965; isi setelah dicek ke makalah asli"
+   }
+  },
+  {
+   "slug": "cobe-cmb",
+   "name": {
+    "id": "COBE: spektrum dan anisotropi latar gelombang mikro",
+    "en": "COBE: spectrum and anisotropy of the microwave background"
+   },
+   "summary": {
+    "id": "Satelit COBE milik NASA, diluncurkan 18 November 1989, mengukur radiasi latar gelombang mikro kosmik.",
+    "en": "NASA's COBE satellite, launched on 18 November 1989, measured the cosmic microwave background radiation."
+   },
+   "result": {
+    "id": "Radiasi itu berbentuk spektrum benda hitam dan menunjukkan anisotropi. Hasil ini memperkuat skenario Big Bang, satu-satunya skenario yang meramalkan radiasi semacam itu (Nobel 2006).",
+    "en": "The radiation has the blackbody form and shows anisotropy; the results gave increased support to the Big Bang scenario, the only one that predicts this kind of radiation (Nobel 2006)."
+   },
+   "pillar": "gr",
+   "year_label": "1989",
+   "source_url": "https://www.nobelprize.org/prizes/physics/2006/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "cronin-fitch-cp",
+   "name": {
+    "id": "Cronin–Fitch: pelanggaran CP",
+    "en": "Cronin–Fitch: CP violation"
+   },
+   "summary": {
+    "id": "Di Alternating Gradient Synchrotron, Brookhaven, tim yang dipimpin James Cronin dan Val Fitch menembakkan proton ke sasaran berilium untuk menghasilkan meson K netral, lalu menguji apakah K2 bisa meluruh menjadi dua pion, hal yang terlarang bila simetri CP berlaku.",
+    "en": "At Brookhaven's Alternating Gradient Synchrotron, a team led by James Cronin and Val Fitch slammed protons into a beryllium target to make neutral K mesons and tested whether K2 could decay into two pions, which is forbidden if CP symmetry holds."
+   },
+   "result": {
+    "id": "Simetri CP ternyata dilanggar pada peluruhan meson K netral; kesimpulannya, materi dan antimateri tidak sepenuhnya setara (Nobel 1980).",
+    "en": "CP symmetry was found to be violated in the decay of neutral K mesons, leading to the conclusion that matter and antimatter are not quite equivalent (Nobel 1980)."
+   },
+   "pillar": "qm",
+   "year_label": "1964",
+   "source_url": "https://physics.aps.org/articles/v6/122",
+   "source_urls_extra": [
+    "https://www.nobelprize.org/prizes/physics/1980/press-release/"
+   ],
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "neutrino-muon",
+   "name": {
+    "id": "Neutrino muon (Lederman–Schwartz–Steinberger)",
+    "en": "Muon neutrino (Lederman–Schwartz–Steinberger)"
+   },
+   "summary": {
+    "id": "Tim Columbia University memakai berkas neutrino dari Alternating Gradient Synchrotron di Brookhaven untuk mempelajari reaksi neutrino.",
+    "en": "The Columbia University team used a neutrino beam from Brookhaven's Alternating Gradient Synchrotron to study neutrino reactions."
+   },
+   "result": {
+    "id": "Penemuan neutrino muon, yang menunjukkan bahwa lepton tersusun dalam doblet (Nobel 1988).",
+    "en": "Discovery of the muon neutrino, demonstrating the doublet structure of the leptons (Nobel 1988)."
+   },
+   "pillar": "qm",
+   "year_label": "awal 1960-an",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1988/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber (\"at the beginning of the 1960s\")"
+   }
+  },
+  {
+   "slug": "j-psi",
+   "name": {
+    "id": "Partikel J/ψ",
+    "en": "The J/ψ particle"
+   },
+   "summary": {
+    "id": "Tim Richter di SLAC dan tim Ting di Brookhaven secara terpisah menemukan partikel berat yang sama pada November 1974; tim Richter menamainya psi, tim Ting menamainya J.",
+    "en": "Richter's team at SLAC and Ting's team at Brookhaven independently found the same heavy particle in November 1974; Richter's team named it psi, Ting's team J."
+   },
+   "result": {
+    "id": "Partikel itu hidup sekitar seribu kali lebih lama dari dugaan; menurut banyak peneliti, kuark keempat kemungkinan besar diperlukan untuk memahami strukturnya (Nobel 1976).",
+    "en": "The particle lived about a thousand times longer than expected; in the opinion of many researchers, a fourth quark is very likely needed to understand its structure (Nobel 1976)."
+   },
+   "pillar": "qm",
+   "year_label": "1974",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1976/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "w-z-cern",
+   "name": {
+    "id": "Penemuan boson W dan Z",
+    "en": "Discovery of the W and Z bosons"
+   },
+   "summary": {
+    "id": "CERN mengubah akselerator besar menjadi cincin penyimpan proton–antiproton (gagasan Rubbia, memakai penemuan van der Meer); tumbukan pertama teramati pada 1981.",
+    "en": "CERN converted a large accelerator into a proton–antiproton storage ring (Rubbia's idea, using van der Meer's invention); the first collisions were observed in 1981."
+   },
+   "result": {
+    "id": "Partikel W dan Z, pembawa interaksi lemah yang diramalkan teori, ditemukan dan diumumkan pada 1983 (Nobel 1984).",
+    "en": "The W and Z particles, the predicted carriers of the weak interaction, were discovered and announced in 1983 (Nobel 1984)."
+   },
+   "pillar": "qm",
+   "year_label": "1983",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1984/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "slac-mit-dis",
+   "name": {
+    "id": "Hamburan tak elastis dalam SLAC–MIT",
+    "en": "SLAC–MIT deep inelastic scattering"
+   },
+   "summary": {
+    "id": "Elektron dari akselerator linear SLAC sepanjang dua mil ditembakkan ke proton dan neutron terikat; kolaborasi SLAC–MIT dimulai awal 1967.",
+    "en": "Electrons from SLAC's two-mile linear accelerator were scattered off protons and bound neutrons; the SLAC–MIT collaboration began in early 1967."
+   },
+   "result": {
+    "id": "Jejak pertama kuark di dalam proton dan neutron; sangat penting bagi perkembangan model kuark (Nobel 1990).",
+    "en": "The first traces of quarks inside protons and neutrons; of essential importance for the development of the quark model (Nobel 1990)."
+   },
+   "pillar": "qm",
+   "year_label": "sejak 1967",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1990/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber (awal kolaborasi; tahun hasil utama tidak disebut)"
+   }
+  },
+  {
+   "slug": "cowan-reines",
+   "name": {
+    "id": "Deteksi neutrino Cowan–Reines",
+    "en": "Cowan–Reines neutrino detection"
+   },
+   "summary": {
+    "id": "Pada 1953 Reines dan Cowan mengusulkan eksperimen di reaktor untuk menangkap neutrino, partikel yang hampir tak bereaksi dengan materi sehingga butuh volume detektor sangat besar.",
+    "en": "In 1953 Reines and Cowan proposed a reactor experiment to capture neutrinos, which hardly react with matter and so require very large detector volumes."
+   },
+   "result": {
+    "id": "Pengamatan neutrino pertama: keberadaan antineutrino elektron dibuktikan secara eksperimen (dilaporkan di Nature, 1956; Nobel 1995).",
+    "en": "First observation of neutrinos: the existence of the electron antineutrino was demonstrated experimentally (reported in Nature, 1956; Nobel 1995)."
+   },
+   "pillar": "qm",
+   "year_label": "1956",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1995/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber (rujukan \"Nature, 1 September 1956\")"
+   }
+  },
+  {
+   "slug": "perl-tau",
+   "name": {
+    "id": "Penemuan lepton tau",
+    "en": "Discovery of the tau lepton"
+   },
+   "summary": {
+    "id": "Lewat serangkaian eksperimen di SLAC, termasuk penumbuk elektron–positron SPEAR, Perl dan rekan mencari lepton bermuatan baru.",
+    "en": "In a series of experiments at SLAC, including the SPEAR electron–positron collider, Perl and colleagues searched for new charged leptons."
+   },
+   "result": {
+    "id": "Ditemukan tau, kerabat elektron yang sekitar 3.500 kali lebih berat; ini membuka keluarga partikel ketiga (Nobel 1995).",
+    "en": "Discovery of the tau, a relative of the electron some 3,500 times heavier, opening a third family of particles (Nobel 1995)."
+   },
+   "pillar": "qm",
+   "year_label": "1974–1977",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1995/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "homestake-davis",
+   "name": {
+    "id": "Detektor neutrino Matahari Davis",
+    "en": "Davis's solar neutrino detector"
+   },
+   "summary": {
+    "id": "Raymond Davis Jr membangun detektor baru berupa tangki raksasa berisi 600 ton cairan yang ditempatkan di dalam tambang.",
+    "en": "Raymond Davis Jr built a completely new detector, a gigantic tank filled with 600 tonnes of fluid, placed in a mine."
+   },
+   "result": {
+    "id": "Selama 30 tahun ia menangkap total 2.000 neutrino dari Matahari dan membuktikan bahwa fusi menyediakan energi Matahari (Nobel 2002).",
+    "en": "Over 30 years he captured a total of 2,000 neutrinos from the Sun, proving that fusion provides the Sun’s energy (Nobel 2002)."
+   },
+   "pillar": "qm",
+   "source_url": "https://www.nobelprize.org/prizes/physics/2002/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dikosongkan: tahun tidak disebut di sumber yang dibuka"
+   }
+  },
+  {
+   "slug": "kamiokande-sn1987a",
+   "name": {
+    "id": "Kamiokande dan neutrino supernova 1987",
+    "en": "Kamiokande and the 1987 supernova neutrinos"
+   },
+   "summary": {
+    "id": "Kelompok yang dipimpin Masatoshi Koshiba memakai detektor raksasa Kamiokande dan mengonfirmasi hasil Davis.",
+    "en": "A group led by Masatoshi Koshiba used the gigantic Kamiokande detector and confirmed Davis's results."
+   },
+   "result": {
+    "id": "Pada 23 Februari 1987 detektor itu menangkap neutrino dari ledakan supernova yang jauh; karya ini melahirkan astronomi neutrino (Nobel 2002).",
+    "en": "On 23 February 1987 it detected neutrinos from a distant supernova explosion; the work founded neutrino astronomy (Nobel 2002)."
+   },
+   "pillar": "qm",
+   "year_label": "1987",
+   "source_url": "https://www.nobelprize.org/prizes/physics/2002/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "osilasi-neutrino",
+   "name": {
+    "id": "Osilasi neutrino (Super-Kamiokande dan SNO)",
+    "en": "Neutrino oscillations (Super-Kamiokande and SNO)"
+   },
+   "summary": {
+    "id": "Hingga dua pertiga neutrino yang diramalkan tidak terukur di Bumi. Super-Kamiokande (Jepang) mendapati neutrino atmosfer berganti identitas dalam perjalanannya; Sudbury Neutrino Observatory (Kanada) menangkap neutrino Matahari yang tiba dengan identitas lain.",
+    "en": "Up to two thirds of the predicted neutrinos were missing in measurements on Earth. Super-Kamiokande (Japan) found atmospheric neutrinos switching identity on their way; the Sudbury Neutrino Observatory (Canada) captured solar neutrinos arriving with a different identity."
+   },
+   "result": {
+    "id": "Neutrino berganti identitas, jadi pasti bermassa. Model Standar, yang mensyaratkan neutrino tak bermassa, tidak bisa menjadi teori yang lengkap (Nobel 2015).",
+    "en": "Neutrinos change identity, so they must have mass; the Standard Model, which requires massless neutrinos, cannot be the complete theory (Nobel 2015)."
+   },
+   "pillar": "qm",
+   "year_label": "sekitar 2000",
+   "source_url": "https://www.nobelprize.org/prizes/physics/2015/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber (\"around the turn of the millennium\")"
+   }
+  },
+  {
+   "slug": "supernova-percepatan",
+   "name": {
+    "id": "Supernova jauh dan percepatan ekspansi",
+    "en": "Distant supernovae and accelerating expansion"
+   },
+   "summary": {
+    "id": "Dua tim peneliti (dipimpin Perlmutter dan Schmidt, dengan peran penting Riess) memetakan alam semesta lewat supernova tipe Ia yang paling jauh.",
+    "en": "Two research teams (led by Perlmutter and by Schmidt, with Riess playing a crucial role) mapped the Universe using the most distant type Ia supernovae."
+   },
+   "result": {
+    "id": "Lebih dari 50 supernova jauh tampak lebih redup dari dugaan: ekspansi alam semesta makin cepat, diduga didorong energi gelap (Nobel 2011).",
+    "en": "Over 50 distant supernovae were fainter than expected: the expansion of the Universe is accelerating, thought to be driven by dark energy (Nobel 2011)."
+   },
+   "pillar": "gr",
+   "year_label": "1998",
+   "source_url": "https://www.nobelprize.org/prizes/physics/2011/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "higgs-lhc",
+   "name": {
+    "id": "Penemuan partikel Higgs (ATLAS dan CMS)",
+    "en": "Discovery of the Higgs particle (ATLAS and CMS)"
+   },
+   "summary": {
+    "id": "Eksperimen ATLAS dan CMS di Large Hadron Collider, CERN, mencari partikel yang diramalkan teori tentang cara partikel memperoleh massa.",
+    "en": "The ATLAS and CMS experiments at CERN's Large Hadron Collider searched for the particle predicted by the theory of how particles acquire mass."
+   },
+   "result": {
+    "id": "Pada 4 Juli 2012 partikel Higgs ditemukan di CERN, mengonfirmasi mekanisme yang diusulkan pada 1964 (Nobel 2013).",
+    "en": "On 4 July 2012 a Higgs particle was discovered at CERN, confirming the mechanism proposed in 1964 (Nobel 2013)."
+   },
+   "pillar": "qm",
+   "year_label": "2012",
+   "source_url": "https://www.nobelprize.org/prizes/physics/2013/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "kondensat-bose-einstein",
+   "name": {
+    "id": "Kondensat Bose–Einstein dalam gas atom",
+    "en": "Bose–Einstein condensate in atomic gases"
+   },
+   "summary": {
+    "id": "Cornell, Wieman, dan Ketterle mendinginkan gas encer atom alkali hingga suhu yang sangat rendah.",
+    "en": "Cornell, Wieman and Ketterle cooled dilute gases of alkali atoms to extremely low temperatures."
+   },
+   "result": {
+    "id": "Kondensasi Bose–Einstein tercapai: atom-atom berkumpul di keadaan energi terendah, wujud materi baru yang diramalkan Einstein setelah perhitungan Bose tahun 1924 (Nobel 2001).",
+    "en": "Bose–Einstein condensation was achieved: the atoms gathered in the lowest energy state, a new state of matter predicted by Einstein after Bose's 1924 calculations (Nobel 2001)."
+   },
+   "pillar": "qm",
+   "year_label": "1995",
+   "source_url": "https://www.nobelprize.org/prizes/physics/2001/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "efek-hall-kuantum",
+   "name": {
+    "id": "Efek Hall kuantum",
+    "en": "Quantized Hall effect"
+   },
+   "summary": {
+    "id": "Klaus von Klitzing melakukan eksperimen penentu pada musim semi 1980 di laboratorium magnet medan tinggi di Grenoble.",
+    "en": "Klaus von Klitzing carried out the crucial experiment in spring 1980 at the high-magnetic-field laboratory in Grenoble."
+   },
+   "result": {
+    "id": "Konduktivitas Hall membentuk dataran bertingkat pada kelipatan bilangan bulat, dengan simpangan kurang dari 0,000 000 1 (Nobel 1985).",
+    "en": "The Hall conductivity shows step-like plateaux at integer values, deviating by less than 0.000 000 1 (Nobel 1985)."
+   },
+   "pillar": "qm",
+   "year_label": "1980",
+   "precision": "< 1×10⁻⁷",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1985/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "sagittarius-a-bintang",
+   "name": {
+    "id": "Orbit bintang di sekitar Sagittarius A*",
+    "en": "Stellar orbits around Sagittarius A*"
+   },
+   "summary": {
+    "id": "Kelompok yang dipimpin Reinhard Genzel dan Andrea Ghez memetakan orbit bintang paling terang di dekat pusat Bima Sakti dengan ketelitian yang terus meningkat.",
+    "en": "Groups led by Reinhard Genzel and Andrea Ghez mapped, with increasing precision, the orbits of the brightest stars near the centre of the Milky Way."
+   },
+   "result": {
+    "id": "Sebuah objek tak terlihat yang sangat berat mengendalikan orbit bintang-bintang itu (Nobel 2020).",
+    "en": "An invisible and extremely heavy object governs the orbits of the stars (Nobel 2020)."
+   },
+   "pillar": "gr",
+   "year_label": "sejak awal 1990-an",
+   "source_url": "https://www.nobelprize.org/prizes/physics/2020/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "millikan-tetes-minyak",
+   "name": {
+    "id": "Tetes minyak Millikan",
+    "en": "Millikan's oil drop"
+   },
+   "summary": {
+    "id": "Millikan, dibantu mahasiswanya Harvey Fletcher, mengukur muatan pada tetes minyak satu per satu yang bergerak di bawah gravitasi dan medan listrik; tetes air menguap terlalu cepat.",
+    "en": "Millikan, helped by his graduate student Harvey Fletcher, measured the charge on individual oil droplets moving under gravity and an electric field; water droplets evaporated too quickly."
+   },
+   "result": {
+    "id": "Satuan dasar muatan listrik terukur (dilaporkan Agustus 1913), sekaligus menunjukkan bahwa listrik muncul dalam satuan-satuan (Nobel 1923).",
+    "en": "The fundamental unit of electric charge was measured (reported in August 1913), showing that electricity comes in units (Nobel 1923)."
+   },
+   "pillar": "qm",
+   "year_label": "1909–1913",
+   "source_url": "https://www.aps.org/apsnews/2006/08/robert-millikan-oil-drop-results",
+   "source_urls_extra": [
+    "https://www.nobelprize.org/prizes/physics/1923/ceremony-speech/"
+   ],
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "franck-hertz",
+   "name": {
+    "id": "Eksperimen Franck–Hertz",
+    "en": "Franck–Hertz experiment"
+   },
+   "summary": {
+    "id": "Franck dan Hertz mempelajari hukum yang mengatur tumbukan elektron dengan atom.",
+    "en": "Franck and Hertz studied the laws governing the impact of an electron upon an atom."
+   },
+   "result": {
+    "id": "Metode mereka membuktikan secara eksperimen hipotesis atom Bohr tahun 1913 (Nobel 1925).",
+    "en": "Their methods verified experimentally Bohr's 1913 hypotheses on the atom (Nobel 1925)."
+   },
+   "pillar": "qm",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1925/ceremony-speech/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dikosongkan: tahun tidak disebut di sumber yang dibuka"
+   }
+  },
+  {
+   "slug": "chadwick-neutron",
+   "name": {
+    "id": "Penemuan neutron",
+    "en": "Discovery of the neutron"
+   },
+   "summary": {
+    "id": "Chadwick menyelidiki radiasi aneh dari berilium yang ditembaki inti helium (ditemukan Bothe dan Becker pada 1930) serta radiasi serupa dari unsur lain.",
+    "en": "Chadwick investigated the strange radiation from beryllium bombarded with helium nuclei (found by Bothe and Becker in 1930) and similar radiation from other elements."
+   },
+   "result": {
+    "id": "Neutron terbukti ada: partikel berat tanpa muatan listrik, kira-kira seberat inti hidrogen, seperti yang diduga Rutherford pada 1920 (Nobel 1935).",
+    "en": "The neutron was proven to exist: a heavy particle without electric charge, about as heavy as a hydrogen nucleus, as Rutherford had suggested in 1920 (Nobel 1935)."
+   },
+   "pillar": "qm",
+   "year_label": "1932",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1935/ceremony-speech/",
+   "source_urls_extra": [
+    "https://www.nobelprize.org/prizes/physics/1990/press-release/"
+   ],
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "tahun 1932 dari rilis pers Nobel 1990"
+   }
+  },
+  {
+   "slug": "helium-cair-onnes",
+   "name": {
+    "id": "Helium cair Kamerlingh Onnes",
+    "en": "Kamerlingh Onnes's liquid helium"
+   },
+   "summary": {
+    "id": "Laboratorium Kamerlingh Onnes di Leiden mengembangkan peralatan untuk mencapai suhu sangat rendah; helium adalah satu-satunya gas yang belum bisa dikondensasi.",
+    "en": "Kamerlingh Onnes's Leiden laboratory developed apparatus to reach very low temperatures; helium was the only known gas that could not yet be condensed."
+   },
+   "result": {
+    "id": "Helium cair dibuat untuk pertama kalinya pada 1908, membuka penelitian sifat materi pada suhu helium, termasuk hambatan listrik (Nobel 1913).",
+    "en": "Liquid helium was prepared for the first time in 1908, opening research on the properties of matter at helium temperatures, including electrical resistance (Nobel 1913)."
+   },
+   "pillar": "qm",
+   "year_label": "1908",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1913/ceremony-speech/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  },
+  {
+   "slug": "superfluida-kapitsa",
+   "name": {
+    "id": "Superfluida helium Kapitsa",
+    "en": "Kapitsa's superfluid helium"
+   },
+   "summary": {
+    "id": "Pada 1934 Kapitsa membuat alat baru yang menghasilkan helium cair dalam jumlah besar, lalu mempelajari He II, wujud helium cair di bawah sekitar 2,3 derajat di atas nol mutlak.",
+    "en": "In 1934 Kapitsa built a new device that produced liquid helium in large quantities, then studied He II, the form liquid helium takes below about 2.3 degrees above absolute zero."
+   },
+   "result": {
+    "id": "He II hampir tak berviskositas sehingga lebih tepat disebut superfluida, dan berada dalam keadaan kuantum makroskopis (Nobel 1978).",
+    "en": "He II has negligible or vanishing viscosity, so it is better called a 'superfluid', and is in a macroscopic quantum state (Nobel 1978)."
+   },
+   "pillar": "qm",
+   "year_label": "1938",
+   "source_url": "https://www.nobelprize.org/prizes/physics/1978/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "pillar": "tebakan kurator dari bidang eksperimen; wajib ditinjau",
+    "year_label": "dari teks sumber"
+   }
+  }
+ ],
+ "experiment_theory": [
+  {
+   "experiment": "penzias-wilson-cmb",
+   "theory": "big-bang",
+   "outcome": "tests",
+   "label": {
+    "id": "Gema Big Bang",
+    "en": "Echo of the Big Bang"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/1978/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "cobe-cmb",
+   "theory": "big-bang",
+   "outcome": "tests",
+   "label": {
+    "id": "Hanya skenario Big Bang yang meramalkan radiasi ini",
+    "en": "Only the Big Bang scenario predicts this radiation"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/2006/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "cobe-cmb",
+   "theory": "planck-s-law",
+   "outcome": "tests",
+   "label": {
+    "id": "Spektrum berbentuk benda hitam",
+    "en": "Spectrum has the blackbody form"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/2006/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "cronin-fitch-cp",
+   "theory": "standar",
+   "outcome": "motivates",
+   "label": {
+    "id": "Pelanggaran CP butuh keluarga partikel ketiga",
+    "en": "CP violation needs a third particle family"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/1995/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "neutrino-muon",
+   "theory": "standar",
+   "outcome": "tests",
+   "label": {
+    "id": "Lepton tersusun dalam doblet",
+    "en": "Leptons come in doublets"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/1988/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "j-psi",
+   "theory": "standar",
+   "outcome": "motivates",
+   "label": {
+    "id": "Kemungkinan perlu kuark keempat",
+    "en": "A fourth quark is likely needed"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/1976/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "w-z-cern",
+   "theory": "standar",
+   "outcome": "tests",
+   "label": {
+    "id": "Pembawa gaya lemah yang diramalkan",
+    "en": "Predicted carriers of the weak force"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/1984/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "slac-mit-dis",
+   "theory": "standar",
+   "outcome": "tests",
+   "label": {
+    "id": "Jejak kuark di dalam nukleon",
+    "en": "Traces of quarks inside nucleons"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/1990/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "cowan-reines",
+   "theory": "fermi-s-interaction",
+   "outcome": "tests",
+   "label": {
+    "id": "Neutrino dalam teori gaya lemah Fermi kini terdeteksi",
+    "en": "The neutrino of Fermi's weak-force theory is detected"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/1995/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "perl-tau",
+   "theory": "standar",
+   "outcome": "motivates",
+   "label": {
+    "id": "Keluarga ketiga melengkapi model",
+    "en": "A third family completes the model"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/1995/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "osilasi-neutrino",
+   "theory": "standar",
+   "outcome": "tests",
+   "label": {
+    "id": "Model Standar mensyaratkan neutrino tak bermassa",
+    "en": "The Standard Model requires massless neutrinos"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/2015/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "higgs-lhc",
+   "theory": "higgs-mechanism",
+   "outcome": "tests",
+   "label": {
+    "id": "Partikel yang diramalkan ditemukan",
+    "en": "The predicted particle is found"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/2013/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "higgs-lhc",
+   "theory": "standar",
+   "outcome": "tests",
+   "label": {
+    "id": "Asal-usul massa partikel subatom",
+    "en": "Origin of the mass of subatomic particles"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/2013/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "kondensat-bose-einstein",
+   "theory": "bose-einstein-statistics",
+   "outcome": "tests",
+   "label": {
+    "id": "Ramalan Bose dan Einstein terwujud",
+    "en": "Bose and Einstein's prediction realised"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/2001/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "sagittarius-a-bintang",
+   "theory": "lubanghitam",
+   "outcome": "tests",
+   "label": {
+    "id": "Objek tak terlihat yang sangat berat di pusat galaksi",
+    "en": "Invisible, extremely heavy object at the galactic centre"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/2020/press-release/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "experiment": "franck-hertz",
+   "theory": "bohr",
+   "outcome": "tests",
+   "label": {
+    "id": "Hipotesis Bohr 1913 terbukti",
+    "en": "Bohr's 1913 hypotheses verified"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/1925/ceremony-speech/",
+   "curation": "jenis tautan adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  }
+ ]
+}

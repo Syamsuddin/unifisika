@@ -1,0 +1,226 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "Kandidat isi graf dari situs publik non-Wikipedia (nobelprize.org, aps.org, home.cern, physics.nist.gov, plato.stanford.edu), dibuka lewat MCP kitesurf 2026-12-12. Untuk jalur impor F-16 (usulan + tinjauan); semua klaim harus origin=web, review_status=unverified, sumber = source_url per baris. Teks id adalah draf terjemahan AI. Lihat README.md.",
+ "variables": [
+  {
+   "slug": "mP",
+   "symbol": "m_P",
+   "name": {
+    "id": "Massa Planck",
+    "en": "Planck mass"
+   },
+   "unit": "kg",
+   "dimension": "M",
+   "value": "2,176 434(24)×10⁻⁸ kg",
+   "kind": "constant",
+   "is_generic": false,
+   "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+   "accessed": "2026-12-12",
+   "curation": {
+    "value": "nilai dan ketidakpastian (dalam kurung, pada digit terakhir) dari CODATA 2022",
+    "name": "nama en dari daftar CODATA; nama id draf terjemahan AI; wajib ditinjau",
+    "dimension": "diturunkan dari satuan SI CODATA"
+   }
+  },
+  {
+   "slug": "tP",
+   "symbol": "t_P",
+   "name": {
+    "id": "Waktu Planck",
+    "en": "Planck time"
+   },
+   "unit": "s",
+   "dimension": "T",
+   "value": "5,391 247(60)×10⁻⁴⁴ s",
+   "kind": "constant",
+   "is_generic": false,
+   "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+   "accessed": "2026-12-12",
+   "curation": {
+    "value": "nilai dan ketidakpastian (dalam kurung, pada digit terakhir) dari CODATA 2022",
+    "name": "nama en dari daftar CODATA; nama id draf terjemahan AI; wajib ditinjau",
+    "dimension": "diturunkan dari satuan SI CODATA"
+   }
+  },
+  {
+   "slug": "TPl",
+   "symbol": "T_P",
+   "name": {
+    "id": "Suhu Planck",
+    "en": "Planck temperature"
+   },
+   "unit": "K",
+   "dimension": "Θ",
+   "value": "1,416 784(16)×10³² K",
+   "kind": "constant",
+   "is_generic": false,
+   "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+   "accessed": "2026-12-12",
+   "curation": {
+    "value": "nilai dan ketidakpastian (dalam kurung, pada digit terakhir) dari CODATA 2022",
+    "name": "nama en dari daftar CODATA; nama id draf terjemahan AI; wajib ditinjau",
+    "dimension": "diturunkan dari satuan SI CODATA"
+   }
+  },
+  {
+   "slug": "mpr",
+   "symbol": "m_p",
+   "name": {
+    "id": "Massa proton",
+    "en": "Proton mass"
+   },
+   "unit": "kg",
+   "dimension": "M",
+   "value": "1,672 621 925 95(52)×10⁻²⁷ kg",
+   "kind": "constant",
+   "is_generic": false,
+   "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+   "accessed": "2026-12-12",
+   "curation": {
+    "value": "nilai dan ketidakpastian (dalam kurung, pada digit terakhir) dari CODATA 2022",
+    "name": "nama en dari daftar CODATA; nama id draf terjemahan AI; wajib ditinjau",
+    "dimension": "diturunkan dari satuan SI CODATA"
+   }
+  },
+  {
+   "slug": "mn",
+   "symbol": "m_n",
+   "name": {
+    "id": "Massa neutron",
+    "en": "Neutron mass"
+   },
+   "unit": "kg",
+   "dimension": "M",
+   "value": "1,674 927 500 56(85)×10⁻²⁷ kg",
+   "kind": "constant",
+   "is_generic": false,
+   "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+   "accessed": "2026-12-12",
+   "curation": {
+    "value": "nilai dan ketidakpastian (dalam kurung, pada digit terakhir) dari CODATA 2022",
+    "name": "nama en dari daftar CODATA; nama id draf terjemahan AI; wajib ditinjau",
+    "dimension": "diturunkan dari satuan SI CODATA"
+   }
+  },
+  {
+   "slug": "mpme",
+   "symbol": "m_p/mₑ",
+   "name": {
+    "id": "Rasio massa proton–elektron",
+    "en": "Proton–electron mass ratio"
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "value": "1836,152 673 426(32)",
+   "kind": "constant",
+   "is_generic": false,
+   "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+   "accessed": "2026-12-12",
+   "curation": {
+    "value": "nilai dan ketidakpastian (dalam kurung, pada digit terakhir) dari CODATA 2022",
+    "name": "nama en dari daftar CODATA; nama id draf terjemahan AI; wajib ditinjau",
+    "dimension": "diturunkan dari satuan SI CODATA"
+   }
+  },
+  {
+   "slug": "NA",
+   "symbol": "N_A",
+   "name": {
+    "id": "Tetapan Avogadro",
+    "en": "Avogadro constant"
+   },
+   "unit": "mol⁻¹",
+   "dimension": "N⁻¹",
+   "value": "6,022 140 76×10²³ mol⁻¹ (tepat)",
+   "kind": "constant",
+   "is_generic": false,
+   "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+   "accessed": "2026-12-12",
+   "curation": {
+    "value": "nilai dan ketidakpastian (dalam kurung, pada digit terakhir) dari CODATA 2022",
+    "name": "nama en dari daftar CODATA; nama id draf terjemahan AI; wajib ditinjau",
+    "dimension": "diturunkan dari satuan SI CODATA"
+   }
+  },
+  {
+   "slug": "sigSB",
+   "symbol": "σ",
+   "name": {
+    "id": "Tetapan Stefan–Boltzmann",
+    "en": "Stefan–Boltzmann constant"
+   },
+   "unit": "W m⁻² K⁻⁴",
+   "dimension": "M T⁻³ Θ⁻⁴",
+   "value": "5,670 374 419…×10⁻⁸ W m⁻² K⁻⁴ (tepat)",
+   "kind": "constant",
+   "is_generic": false,
+   "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+   "accessed": "2026-12-12",
+   "curation": {
+    "value": "nilai dan ketidakpastian (dalam kurung, pada digit terakhir) dari CODATA 2022",
+    "name": "nama en dari daftar CODATA; nama id draf terjemahan AI; wajib ditinjau",
+    "dimension": "diturunkan dari satuan SI CODATA"
+   }
+  },
+  {
+   "slug": "GF",
+   "symbol": "G_F",
+   "name": {
+    "id": "Tetapan kopling Fermi",
+    "en": "Fermi coupling constant"
+   },
+   "unit": "GeV⁻² (sebagai G_F/(ħc)³)",
+   "dimension": "M⁻² L⁻⁴ T⁴",
+   "value": "G_F/(ħc)³ = 1,166 3787(6)×10⁻⁵ GeV⁻²",
+   "kind": "constant",
+   "is_generic": false,
+   "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+   "accessed": "2026-12-12",
+   "curation": {
+    "value": "nilai dan ketidakpastian (dalam kurung, pada digit terakhir) dari CODATA 2022",
+    "name": "nama en dari daftar CODATA; nama id draf terjemahan AI; wajib ditinjau",
+    "dimension": "diturunkan dari satuan SI CODATA"
+   }
+  },
+  {
+   "slug": "sw2",
+   "symbol": "sin²θ_W",
+   "name": {
+    "id": "Sudut pencampuran lemah",
+    "en": "Weak mixing angle"
+   },
+   "unit": "tanpa satuan",
+   "dimension": "1",
+   "value": "0,223 05(23)",
+   "kind": "constant",
+   "is_generic": false,
+   "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+   "accessed": "2026-12-12",
+   "curation": {
+    "value": "nilai dan ketidakpastian (dalam kurung, pada digit terakhir) dari CODATA 2022",
+    "name": "nama en dari daftar CODATA; nama id draf terjemahan AI; wajib ditinjau",
+    "dimension": "diturunkan dari satuan SI CODATA"
+   }
+  },
+  {
+   "slug": "a0",
+   "symbol": "a₀",
+   "name": {
+    "id": "Jari-jari Bohr",
+    "en": "Bohr radius"
+   },
+   "unit": "m",
+   "dimension": "L",
+   "value": "5,291 772 105 44(82)×10⁻¹¹ m",
+   "kind": "constant",
+   "is_generic": false,
+   "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+   "accessed": "2026-12-12",
+   "curation": {
+    "value": "nilai dan ketidakpastian (dalam kurung, pada digit terakhir) dari CODATA 2022",
+    "name": "nama en dari daftar CODATA; nama id draf terjemahan AI; wajib ditinjau",
+    "dimension": "diturunkan dari satuan SI CODATA"
+   }
+  }
+ ]
+}

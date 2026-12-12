@@ -1,0 +1,443 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "Kandidat isi graf dari situs publik non-Wikipedia (nobelprize.org, aps.org, home.cern, physics.nist.gov, plato.stanford.edu), dibuka lewat MCP kitesurf 2026-12-12. Untuk jalur impor F-16 (usulan + tinjauan); semua klaim harus origin=web, review_status=unverified, sumber = source_url per baris. Teks id adalah draf terjemahan AI. Lihat README.md.",
+ "experiments": [
+  {
+   "slug": "mm",
+   "name": {
+    "id": "Michelson–Morley",
+    "en": "Michelson–Morley"
+   },
+   "summary": {
+    "id": "Interferometer gagal mendeteksi gerak bumi terhadap \"eter\".",
+    "en": "An interferometer failed to detect the Earth’s motion relative to the \"ether\"."
+   },
+   "result": {
+    "id": "Kecepatan cahaya ternyata sama ke segala arah.",
+    "en": "The speed of light turned out to be the same in all directions."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "gerhana",
+   "name": {
+    "id": "Gerhana 1919",
+    "en": "1919 eclipse"
+   },
+   "summary": {
+    "id": "Posisi bintang di dekat Matahari saat gerhana total (Sobral dan Príncipe) cocok dengan prediksi relativitas umum.",
+    "en": "Star positions near the Sun during a total eclipse (Sobral and Príncipe) matched the prediction of general relativity."
+   },
+   "result": {
+    "id": "Hasilnya membuat Einstein terkenal di seluruh dunia; pengukuran modern jauh lebih teliti.",
+    "en": "The result made Einstein famous worldwide; modern measurements are far more precise."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "merkurius",
+   "name": {
+    "id": "Perihelion Merkurius",
+    "en": "Perihelion of Mercury"
+   },
+   "summary": {
+    "id": "Relativitas umum menjelaskan sisa presesi orbit Merkurius sekitar 43″ per abad yang tak terjelaskan Newton.",
+    "en": "General relativity explains the residual precession of Mercury’s orbit, about 43″ per century, that Newton could not account for."
+   },
+   "result": {
+    "id": "Einstein menghitungnya pada November 1915 dan hasilnya cocok tanpa parameter tambahan.",
+    "en": "Einstein computed it in November 1915 and the result matched without extra parameters."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "poundrebka",
+   "name": {
+    "id": "Pound–Rebka",
+    "en": "Pound–Rebka"
+   },
+   "summary": {
+    "id": "Pergeseran frekuensi sinar gamma di menara setinggi 22,5 m di Harvard sesuai prediksi.",
+    "en": "The frequency shift of gamma rays in a 22.5 m tower at Harvard matched the prediction."
+   },
+   "result": {
+    "id": "Efek waktu gravitasi terukur bahkan pada beda tinggi beberapa lantai.",
+    "en": "The gravitational effect on time is measurable even over a height of a few floors."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "hubble",
+   "name": {
+    "id": "Alam semesta mengembang",
+    "en": "Expanding universe"
+   },
+   "summary": {
+    "id": "Galaksi menjauh dengan kecepatan sebanding jaraknya.",
+    "en": "Galaxies recede at speeds proportional to their distance."
+   },
+   "result": {
+    "id": "Mendukung solusi Friedmann–Lemaître; Einstein kemudian membuang Λ (yang kembali lagi pada 1998).",
+    "en": "Supports the Friedmann–Lemaître solutions; Einstein later dropped Λ (which returned in 1998)."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "hulse",
+   "name": {
+    "id": "Pulsar biner",
+    "en": "Binary pulsar"
+   },
+   "summary": {
+    "id": "Orbit pulsar biner menyusut tepat sesuai energi yang terpancar sebagai gelombang gravitasi (Nobel 1993).",
+    "en": "The orbit of a binary pulsar shrinks exactly as expected from the energy radiated as gravitational waves (Nobel 1993)."
+   },
+   "result": {
+    "id": "Pengamatan puluhan tahun cocok dengan kurva prediksi.",
+    "en": "Decades of observations match the predicted curve."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "shapiro",
+   "name": {
+    "id": "Tunda waktu Shapiro",
+    "en": "Shapiro time delay"
+   },
+   "summary": {
+    "id": "Sinyal radar yang melintas dekat Matahari tiba sedikit terlambat.",
+    "en": "Radar signals passing close to the Sun arrive slightly late."
+   },
+   "result": {
+    "id": "Cahaya menempuh ruang-waktu yang lengkung, jadi perjalanannya lebih lama.",
+    "en": "Light travels through curved spacetime, so the trip takes longer."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "eht",
+   "name": {
+    "id": "Foto lubang hitam",
+    "en": "Black hole image"
+   },
+   "summary": {
+    "id": "Bayangan lubang hitam M87* berhasil dicitrakan; Sagittarius A* menyusul pada 2022.",
+    "en": "The shadow of the black hole M87* was imaged; Sagittarius A* followed in 2022."
+   },
+   "result": {
+    "id": "Ukuran bayangan cocok dengan prediksi relativitas umum.",
+    "en": "The size of the shadow matches the prediction of general relativity."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "gps",
+   "name": {
+    "id": "Koreksi jam GPS",
+    "en": "GPS clock correction"
+   },
+   "summary": {
+    "id": "Jam satelit maju sekitar 45 µs/hari karena gravitasi lebih lemah dan mundur sekitar 7 µs/hari karena kecepatan; selisih bersih sekitar 38 µs/hari harus dikoreksi.",
+    "en": "Satellite clocks run about 45 µs/day fast because gravity is weaker and about 7 µs/day slow because of their speed; the net difference of about 38 µs/day must be corrected."
+   },
+   "result": {
+    "id": "Tanpa koreksi, kesalahan posisi akan bertambah sekitar 10 km per hari.",
+    "en": "Without correction, the position error would grow by about 10 km per day."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "ligo",
+   "name": {
+    "id": "LIGO GW150914",
+    "en": "LIGO GW150914"
+   },
+   "summary": {
+    "id": "Deteksi langsung pertama gelombang gravitasi dari tabrakan dua lubang hitam (diumumkan 2016, Nobel 2017).",
+    "en": "First direct detection of gravitational waves, from the merger of two black holes (announced 2016, Nobel 2017)."
+   },
+   "result": {
+    "id": "Detektor mengukur perubahan panjang jauh lebih kecil dari ukuran proton.",
+    "en": "The detector measured length changes far smaller than a proton."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "bendahitam",
+   "name": {
+    "id": "Radiasi benda hitam",
+    "en": "Blackbody radiation"
+   },
+   "summary": {
+    "id": "Spektrum cahaya dari benda panas yang menyerap sempurna.",
+    "en": "The light spectrum of a hot body that absorbs perfectly."
+   },
+   "result": {
+    "id": "Data menunjukkan spektrum memuncak lalu turun, bertentangan dengan ramalan klasik.",
+    "en": "The data show a spectrum that peaks and then falls, contradicting the classical prediction."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "fotolistrik",
+   "name": {
+    "id": "Efek fotolistrik",
+    "en": "Photoelectric effect"
+   },
+   "summary": {
+    "id": "Cahaya melepaskan elektron dari permukaan logam.",
+    "en": "Light releases electrons from a metal surface."
+   },
+   "result": {
+    "id": "Ternyata energi elektron bergantung pada frekuensi cahaya, bukan kecerahannya; di bawah frekuensi ambang tak ada elektron sama sekali.",
+    "en": "The electrons’ energy depends on the light’s frequency, not its brightness; below a threshold frequency no electrons are emitted at all."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "spektrum",
+   "name": {
+    "id": "Garis spektrum atom",
+    "en": "Atomic spectral lines"
+   },
+   "summary": {
+    "id": "Atom memancarkan cahaya hanya pada panjang gelombang tertentu.",
+    "en": "Atoms emit light only at particular wavelengths."
+   },
+   "result": {
+    "id": "Rydberg menemukan rumus empiris yang cocok, tanpa tahu sebabnya.",
+    "en": "Rydberg found an empirical formula that fit, without knowing why."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "rutherford",
+   "name": {
+    "id": "Inti atom Rutherford",
+    "en": "Rutherford’s atomic nucleus"
+   },
+   "summary": {
+    "id": "Hamburan partikel alfa menunjukkan muatan positif terpusat di inti yang sangat kecil.",
+    "en": "Alpha-particle scattering showed that positive charge is concentrated in a very small nucleus."
+   },
+   "result": {
+    "id": "Sesekali partikel alfa terpental balik, jadi pasti ada inti yang padat.",
+    "en": "Occasionally an alpha particle bounced back, so there must be a dense nucleus."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "sterngerlach",
+   "name": {
+    "id": "Stern–Gerlach",
+    "en": "Stern–Gerlach"
+   },
+   "summary": {
+    "id": "Berkas atom perak dalam medan magnet tak seragam terbelah menjadi dua, bukan menyebar.",
+    "en": "A beam of silver atoms in a non-uniform magnetic field split into two instead of spreading out."
+   },
+   "result": {
+    "id": "Ada sifat magnetik yang hanya punya dua nilai, kelak dikenali sebagai spin.",
+    "en": "There is a magnetic property with only two values, later recognised as spin."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "compton",
+   "name": {
+    "id": "Efek Compton",
+    "en": "Compton effect"
+   },
+   "summary": {
+    "id": "Sinar-X yang dihamburkan elektron bertambah panjang gelombangnya.",
+    "en": "X-rays scattered by electrons have a longer wavelength."
+   },
+   "result": {
+    "id": "Tumbukan foton–elektron mematuhi kekekalan energi dan momentum seperti bola biliar.",
+    "en": "Photon–electron collisions obey conservation of energy and momentum like billiard balls."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "davisson",
+   "name": {
+    "id": "Difraksi elektron",
+    "en": "Electron diffraction"
+   },
+   "summary": {
+    "id": "Elektron yang ditembakkan ke kristal membentuk pola difraksi.",
+    "en": "Electrons fired at a crystal form a diffraction pattern."
+   },
+   "result": {
+    "id": "Panjang gelombang terukur cocok dengan λ = h/p.",
+    "en": "The measured wavelength matches λ = h/p."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "positron",
+   "name": {
+    "id": "Penemuan positron",
+    "en": "Discovery of the positron"
+   },
+   "summary": {
+    "id": "Partikel bermassa elektron tetapi bermuatan positif terdeteksi di kamar kabut.",
+    "en": "A particle with the electron’s mass but positive charge was detected in a cloud chamber."
+   },
+   "result": {
+    "id": "Antimateri benar-benar ada.",
+    "en": "Antimatter really exists."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "laser",
+   "name": {
+    "id": "Laser",
+    "en": "Laser"
+   },
+   "summary": {
+    "id": "Cahaya koheren hasil emisi terstimulasi.",
+    "en": "Coherent light from stimulated emission."
+   },
+   "result": {
+    "id": "Foton memicu atom tereksitasi memancarkan foton kembar; foton sebagai boson suka menumpuk.",
+    "en": "A photon triggers an excited atom to emit a twin photon; photons, being bosons, like to pile up."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "semikonduktor",
+   "name": {
+    "id": "Semikonduktor & transistor",
+    "en": "Semiconductors & the transistor"
+   },
+   "summary": {
+    "id": "Teori pita energi menjelaskan konduktor, isolator, dan semikonduktor; lahirlah transistor.",
+    "en": "Band theory explains conductors, insulators and semiconductors; the transistor was born."
+   },
+   "result": {
+    "id": "Elektron dalam kristal menempati pita energi; celah pita menentukan sifat listriknya.",
+    "en": "Electrons in a crystal occupy energy bands; the band gap determines electrical properties."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "lamb",
+   "name": {
+    "id": "Pergeseran Lamb & g−2",
+    "en": "Lamb shift & g−2"
+   },
+   "summary": {
+    "id": "Penyimpangan kecil tingkat energi hidrogen dan momen magnet elektron.",
+    "en": "Small deviations in hydrogen energy levels and in the electron’s magnetic moment."
+   },
+   "result": {
+    "id": "Ramalan QED cocok dengan pengukuran sampai ketelitian luar biasa, termasuk yang paling teliti dalam sains.",
+    "en": "QED predictions match measurements to extraordinary precision, among the most precise in science."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "aspect",
+   "name": {
+    "id": "Uji ketidaksamaan Bell",
+    "en": "Bell inequality tests"
+   },
+   "summary": {
+    "id": "Eksperimen berulang kali melanggar ketidaksamaan Bell; uji tanpa celah tercapai pada 2015.",
+    "en": "Experiments repeatedly violated Bell’s inequality; loophole-free tests were achieved in 2015."
+   },
+   "result": {
+    "id": "Alam tidak bisa dijelaskan oleh variabel tersembunyi lokal. Nobel 2022.",
+    "en": "Nature cannot be explained by local hidden variables. Nobel 2022."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  },
+  {
+   "slug": "stm",
+   "name": {
+    "id": "Mikroskop terowongan",
+    "en": "Scanning tunnelling microscope"
+   },
+   "summary": {
+    "id": "Arus terowongan antara jarum tajam dan permukaan memetakan atom satu per satu.",
+    "en": "The tunnelling current between a sharp tip and a surface maps atoms one by one."
+   },
+   "result": {
+    "id": "Arus sangat peka terhadap jarak sehingga resolusinya mencapai skala atom. Nobel 1986.",
+    "en": "The current is extremely sensitive to distance, so the resolution reaches the atomic scale. Nobel 1986."
+   },
+   "curation": {
+    "en": "draf terjemahan AI dari teks id yang sudah ada; tanpa fakta tambahan; wajib ditinjau",
+    "source_url": "tidak ada: hanya melengkapi kolom en, tidak mengubah isi"
+   }
+  }
+ ]
+}

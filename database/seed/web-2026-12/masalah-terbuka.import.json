@@ -1,0 +1,235 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "Kandidat isi graf dari situs publik non-Wikipedia (nobelprize.org, aps.org, home.cern, physics.nist.gov, plato.stanford.edu), dibuka lewat MCP kitesurf 2026-12-12. Untuk jalur impor F-16 (usulan + tinjauan); semua klaim harus origin=web, review_status=unverified, sumber = source_url per baris. Teks id adalah draf terjemahan AI. Lihat README.md.",
+ "open_problems": [
+  {
+   "slug": "materi-gelap",
+   "name": {
+    "id": "Materi gelap",
+    "en": "Dark matter"
+   },
+   "description": {
+    "id": "Galaksi berputar begitu cepat sehingga gravitasi materi yang terlihat tak mungkin menahannya; ada sesuatu yang tak terlihat yang menambah massa. Materi gelap tidak berinteraksi elektromagnetik, kira-kira enam kali lebih berat dari materi biasa (sekitar 27% isi alam semesta), dan hanya diketahui dari efek gravitasinya. Model Standar saja tidak menjelaskannya.",
+    "en": "Galaxies rotate so fast that the gravity of their observable matter could not hold them together; something unseen seems to give them extra mass. Dark matter does not interact with the electromagnetic force, outweighs visible matter roughly six to one (about 27% of the universe), and has been inferred only from its gravitational effects. The Standard Model alone does not explain it."
+   },
+   "severity": "high",
+   "status": "open",
+   "source_url": "https://home.cern/science/physics/dark-matter",
+   "source_urls_extra": [
+    "https://home.cern/science/physics/supersymmetry/"
+   ],
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "severity": "penilaian kurator (AI) dari kata-kata sumber; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "energi-gelap",
+   "name": {
+    "id": "Energi gelap",
+    "en": "Dark energy"
+   },
+   "description": {
+    "id": "Ekspansi alam semesta makin cepat, diduga didorong energi gelap yang tampaknya terkait dengan ruang hampa dan tersebar merata dalam ruang dan waktu. Energi gelap mengisi sekitar 68% alam semesta, tetapi hakikatnya masih teka-teki, mungkin yang terbesar dalam fisika saat ini.",
+    "en": "The expansion of the Universe is accelerating, thought to be driven by dark energy, which appears to be associated with the vacuum of space and is distributed evenly in space and time. It makes up approximately 68% of the universe, yet what it is remains an enigma, perhaps the greatest in physics today."
+   },
+   "severity": "high",
+   "status": "open",
+   "source_url": "https://home.cern/science/physics/dark-matter",
+   "source_urls_extra": [
+    "https://www.nobelprize.org/prizes/physics/2011/press-release/"
+   ],
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "severity": "penilaian kurator (AI) dari kata-kata sumber; wajib ditinjau",
+    "catatan": "CERN menyebut sekitar 68%; rilis pers Nobel 2011 menyebut \"about three quarters\"; dipakai angka CERN yang lebih baru"
+   }
+  },
+  {
+   "slug": "asimetri-materi-antimateri",
+   "name": {
+    "id": "Asimetri materi–antimateri",
+    "en": "Matter–antimatter asymmetry"
+   },
+   "description": {
+    "id": "Bila materi dan antimateri selalu tercipta dan musnah berpasangan, alam semesta kini mestinya berisi keduanya dalam jumlah sama. Penjelasan terbaik saat ini: setelah Big Bang, suatu mekanisme yang belum diketahui menyisakan sedikit kelebihan materi, kira-kira satu partikel per satu miliar antipartikel.",
+    "en": "If matter and antimatter are always created and destroyed together, today's universe should contain equal amounts of both. The current best explanation is that after the Big Bang some unknown mechanism created a tiny excess of matter, approximately one extra particle per billion antiparticles."
+   },
+   "severity": "high",
+   "status": "open",
+   "source_url": "https://home.cern/science/physics/antimatter/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "severity": "penilaian kurator (AI) dari kata-kata sumber; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "massa-neutrino",
+   "name": {
+    "id": "Massa neutrino",
+    "en": "Neutrino mass"
+   },
+   "description": {
+    "id": "Osilasi neutrino menunjukkan bahwa neutrino bermassa, sekecil apa pun, padahal Model Standar mensyaratkan neutrino tak bermassa. Karena itu Model Standar tidak bisa menjadi teori lengkap tentang penyusun dasar alam semesta.",
+    "en": "Neutrino oscillations show that neutrinos have some mass, however small, whereas the Standard Model requires them to be massless; the Standard Model therefore cannot be the complete theory of the fundamental constituents of the universe."
+   },
+   "severity": "medium",
+   "status": "open",
+   "source_url": "https://www.nobelprize.org/prizes/physics/2015/press-release/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "severity": "penilaian kurator (AI) dari kata-kata sumber; wajib ditinjau"
+   }
+  },
+  {
+   "slug": "massa-higgs-ringan",
+   "name": {
+    "id": "Mengapa boson Higgs ringan",
+    "en": "Why the Higgs boson is light"
+   },
+   "description": {
+    "id": "Interaksi boson Higgs dengan partikel Model Standar cenderung membuatnya sangat berat, tetapi kenyataannya ia ringan. CERN menyebutnya masalah besar Model Standar; supersimetri adalah salah satu usulan penyelesaiannya.",
+    "en": "Interactions between the Higgs boson and Standard Model particles would tend to make it very heavy, yet it is light. CERN calls this a major problem of the Standard Model; supersymmetry is one proposed fix."
+   },
+   "severity": "medium",
+   "status": "open",
+   "source_url": "https://home.cern/science/physics/supersymmetry/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "severity": "penilaian kurator (AI) dari kata-kata sumber; wajib ditinjau",
+    "catatan": "nama \"masalah hierarki\" tidak dipakai karena tidak muncul di sumber"
+   }
+  },
+  {
+   "slug": "gravitasi-lemah",
+   "name": {
+    "id": "Mengapa gravitasi begitu lemah",
+    "en": "Why gravity is so weak"
+   },
+   "description": {
+    "id": "Gravitasi jauh lebih lemah daripada gaya dasar lainnya. Salah satu kemungkinan: kita tidak merasakan efek penuhnya karena sebagian menyebar ke dimensi ekstra.",
+    "en": "Gravity is much weaker than the other fundamental forces. One possibility is that we don't feel its full effect because part of it spreads to extra dimensions."
+   },
+   "severity": "medium",
+   "status": "open",
+   "source_url": "https://home.cern/science/physics/extra-dimensions-gravitons-and-tiny-black-holes/",
+   "accessed": "2026-12-12",
+   "curation": {
+    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "id": "draf terjemahan AI dari teks en; wajib ditinjau",
+    "severity": "penilaian kurator (AI) dari kata-kata sumber; wajib ditinjau"
+   }
+  }
+ ],
+ "problem_theory": [
+  {
+   "problem": "materi-gelap",
+   "theory": "standar",
+   "role": "involves",
+   "label": {
+    "id": "Tidak menjelaskan materi gelap",
+    "en": "Does not explain dark matter"
+   },
+   "source_url": "https://home.cern/science/physics/supersymmetry/",
+   "curation": "peran adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "problem": "materi-gelap",
+   "theory": "supersymmetry",
+   "role": "addresses",
+   "label": {
+    "id": "Partikel supersimetris sebagai kandidat",
+    "en": "Supersymmetric particles as candidates"
+   },
+   "source_url": "https://home.cern/science/physics/dark-matter",
+   "curation": "peran adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "problem": "energi-gelap",
+   "theory": "hubble-s-law",
+   "role": "involves",
+   "label": {
+    "id": "Laju ekspansi diukur lewat hukum Hubble",
+    "en": "Expansion rate measured via the Hubble law"
+   },
+   "source_url": "https://home.cern/science/physics/dark-matter",
+   "curation": "peran adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "problem": "asimetri-materi-antimateri",
+   "theory": "big-bang",
+   "role": "involves",
+   "label": {
+    "id": "Materi dan antimateri mestinya tercipta sama banyak",
+    "en": "Matter and antimatter should have been made equally"
+   },
+   "source_url": "https://home.cern/science/physics/antimatter/",
+   "curation": "peran adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "problem": "massa-neutrino",
+   "theory": "standar",
+   "role": "involves",
+   "label": {
+    "id": "Mensyaratkan neutrino tak bermassa",
+    "en": "Requires massless neutrinos"
+   },
+   "source_url": "https://www.nobelprize.org/prizes/physics/2015/press-release/",
+   "curation": "peran adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "problem": "massa-higgs-ringan",
+   "theory": "standar",
+   "role": "involves",
+   "label": {
+    "id": "Koreksi cenderung membuat Higgs berat",
+    "en": "Corrections tend to make the Higgs heavy"
+   },
+   "source_url": "https://home.cern/science/physics/supersymmetry/",
+   "curation": "peran adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "problem": "massa-higgs-ringan",
+   "theory": "higgs-mechanism",
+   "role": "involves",
+   "label": {
+    "id": "Massa boson Higgs",
+    "en": "Mass of the Higgs boson"
+   },
+   "source_url": "https://home.cern/science/physics/supersymmetry/",
+   "curation": "peran adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "problem": "massa-higgs-ringan",
+   "theory": "supersymmetry",
+   "role": "addresses",
+   "label": {
+    "id": "Partikel mitra membatalkan sumbangan massa",
+    "en": "Partner particles cancel the mass contributions"
+   },
+   "source_url": "https://home.cern/science/physics/supersymmetry/",
+   "curation": "peran adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  },
+  {
+   "problem": "gravitasi-lemah",
+   "theory": "large-extra-dimensions",
+   "role": "addresses",
+   "label": {
+    "id": "Gravitasi menyebar ke dimensi ekstra",
+    "en": "Gravity spreads into extra dimensions"
+   },
+   "source_url": "https://home.cern/science/physics/extra-dimensions-gravitons-and-tiny-black-holes/",
+   "curation": "peran adalah penilaian kurator (AI) dari teks sumber; wajib ditinjau"
+  }
+ ]
+}
