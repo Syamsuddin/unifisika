@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "description": "MCP server exposing the UNIFISIKA read-only API v1 as eight tools for AI assistants.",
     "private": true,
+    "license": "MIT",
     "type": "module",
     "bin": {
         "unifisika-mcp": "src/index.js"
