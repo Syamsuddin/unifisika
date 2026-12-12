@@ -2,7 +2,7 @@
 
 | Lapisan | Teknologi | Versi |
 |---|---|---|
-| Bahasa | PHP | ≥ 8.3 |
+| Bahasa | PHP | ≥ 8.4.1 (komponen Symfony 8 di `composer.lock`; produksi: php8.4-fpm dari PPA ondrej, keputusan pemilik 2026-12-12) |
 | Framework | Laravel | stabil terbaru saat inisialisasi [ASUMSI]; kunci di `composer.lock` |
 | Database | MySQL | 8.x |
 | Jembatan UI | Inertia.js (adapter Laravel + Vue 3) | stabil terbaru; kunci di lock |
