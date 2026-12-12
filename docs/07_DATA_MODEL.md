@@ -232,7 +232,7 @@ Tabel bawaan Laravel (`jobs`, `failed_jobs`, `sessions`, `cache`, `password_rese
 | Kolom | Tipe | Constraint | Catatan |
 |---|---|---|---|
 | id | bigint | PK |  |
-| subject_type | varchar(40) | NOT NULL | morph: theory, person, variable, experiment, open_problem, relation, candidate_score |
+| subject_type | varchar(40) | NOT NULL | morph: theory, person, variable, experiment, open_problem, relation, candidate_score, regime |
 | subject_id | bigint | NOT NULL |  |
 | field | varchar(60) | NOT NULL | nama kolom; `*` = seluruh baris |
 | locale | enum('id','en') | NULL | NULL untuk kolom tak-terjemah |
@@ -307,7 +307,7 @@ Tabel bawaan Laravel (`jobs`, `failed_jobs`, `sessions`, `cache`, `password_rese
 ## Format `unifisika.import.v1`
 Objek dengan kunci: `schema`, `theories[]`, `experiments[]`, `open_problems[]`, `people[]`, `variables[]`, `theory_variables[]`, `relations[]`, `experiment_theory[]`, `problem_theory[]`, `regimes[]`, `sources[]`. Rujukan antarbaris memakai `slug`, bukan id. Kolom tiap baris = nama kolom tabelnya. Contoh hidup: berkas seed.
 
-`regimes[]` (F-10, ditambahkan 2026-12-11): kolom `theory` (slug teori), `axis`, `min_exp`, `max_exp`, `tested`, `fuzzy`, `note`. Kunci baris = (`theory`, `axis`, `tested`): lewat format ini satu teori punya paling banyak satu wilayah teruji dan satu wilayah ekstrapolasi per sumbu; baris berkunci sama dengan isi basis data menjadi koreksi. Rezim tidak punya klaim sendiri (lihat `claims.subject_type`): saat usulan rezim disahkan, status tinjauan dan sumber pilihan kurator ditulis ke klaim seluruh baris teorinya, sama seperti simpan form teori.
+`regimes[]` (F-10, ditambahkan 2026-12-11): kolom `theory` (slug teori), `axis`, `min_exp`, `max_exp`, `tested`, `fuzzy`, `note`. Kunci baris = (`theory`, `axis`, `tested`): lewat format ini satu teori punya paling banyak satu wilayah teruji dan satu wilayah ekstrapolasi per sumbu; baris berkunci sama dengan isi basis data menjadi koreksi. Tiap rezim punya klaim seluruh baris sendiri (`claims.subject_type='regime'`, ditambahkan 2026-12-12): sahkan usulan rezim menulis klaim rezim itu, bukan klaim teorinya; form teori admin memberi status tinjauan dan sumber per baris rezim. Rezim tanpa klaim dibaca `unverified`. Riwayat rezim dicatat sebagai revisi teorinya (snapshot teori memuat rezim beserta klaimnya).
 
 ## Data sensitif
 `users.email`, `users.password`, `social_accounts.provider_id`. Aturan: docs/21_SECURITY_RULES.md.

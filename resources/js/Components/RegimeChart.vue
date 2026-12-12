@@ -9,7 +9,7 @@ import Badge from './Badge.vue';
 // berlabel. Koordinat SVG memakai persen sehingga pola garis tidak ikut terskala.
 const props = defineProps({
     domain: { type: Object, required: true }, // { min, max } log10
-    bands: { type: Array, required: true }, // [{ theory, regimes: [{ id, min_exp, max_exp, tested, fuzzy }] }]
+    bands: { type: Array, required: true }, // [{ theory, regimes: [{ id, min_exp, max_exp, tested, fuzzy, review_status }] }]
     gaps: { type: Array, required: true }, // [{ min, max }]
 });
 defineEmits(['select']);
@@ -74,6 +74,7 @@ function regimeTitle(regime) {
         rangeText(regime.min_exp, regime.max_exp),
         t(regime.tested ? 'regime.tested' : 'regime.extrapolated'),
         t(regime.fuzzy ? 'regime.fuzzy' : 'regime.sharp'),
+        t(`review.${regime.review_status}`),
     ].join(' · ');
 }
 </script>

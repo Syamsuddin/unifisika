@@ -837,9 +837,10 @@ class IntakeService
             $counts['theory_variable']++;
         }
 
-        // Rezim tidak punya klaim sendiri: dicakup klaim seluruh baris teorinya (origin=ai, unverified) di atas.
+        // Rezim punya klaim sendiri (docs/07 claims `regime`): origin=ai, unverified seperti isi awal lain. Riwayatnya
+        // ikut snapshot teori, jadi tidak ada revisi terpisah.
         foreach ($payload['regimes'] ?? [] as $row) {
-            Regime::create([
+            $regime = Regime::create([
                 'theory_id' => $ids['theories'][$row['theory']],
                 'axis' => $row['axis'],
                 'min_exp' => $row['min_exp'],
@@ -847,6 +848,13 @@ class IntakeService
                 'tested' => $row['tested'],
                 'fuzzy' => $row['fuzzy'] ?? true,
                 'note' => $this->optionalTr($row['note'] ?? null),
+            ]);
+            Claim::create([
+                'subject_type' => $regime->getMorphClass(),
+                'subject_id' => $regime->getKey(),
+                'field' => Claim::WHOLE_ROW,
+                'locale' => null,
+                'origin' => 'ai',
             ]);
             $counts['regimes']++;
         }

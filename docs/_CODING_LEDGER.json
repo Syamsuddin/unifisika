@@ -199,9 +199,9 @@
     {
       "mulai": "2026-12-11T08:02:45+07:00",
       "selesai": null,
-      "step": 7,
-      "detik": 1244,
-      "tok_est": 120758
+      "step": 9,
+      "detik": 2016,
+      "tok_est": 219649
     }
   ],
   "step_berjalan": null,
@@ -4401,13 +4401,102 @@
         "Klaim per rezim (status tinjauan per pita) sebagai alternatif klaim teori"
       ],
       "selesai": "2026-12-11T08:30:35+07:00"
+    },
+    {
+      "fitur": "F-10 status tinjauan per rezim",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-12T14:06:07+08:00",
+      "rencana": [
+        "docs/07_DATA_MODEL.md",
+        "docs/08_ARCHITECTURE.md",
+        "docs/23_ACCEPTANCE_CRITERIA.md",
+        "docs/_archive/23-F-10-jalur-masuk.md",
+        "docs/_archive/23-F-10-klaim-rezim.md",
+        "docs/_MANIFEST.json",
+        "app/Providers/AppServiceProvider.php",
+        "app/Models/Regime.php",
+        "app/Services/ReviewService.php",
+        "app/Services/IntakeService.php",
+        "app/Services/AnalysisService.php",
+        "app/Services/GraphQueryService.php",
+        "app/Http/Requests/TheoryStoreRequest.php",
+        "app/Http/Controllers/Admin/TheoryController.php",
+        "resources/js/Pages/Admin/TheoryForm.vue",
+        "resources/js/Pages/Analysis/Regimes.vue",
+        "resources/js/Components/RegimeChart.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "lang/id/admin.php",
+        "lang/en/admin.php",
+        "tests/Feature/ImportTest.php",
+        "tests/Feature/AiBatchTest.php",
+        "tests/Feature/AdminCrudTest.php",
+        "tests/Feature/RegimeGapTest.php",
+        "tests/Feature/ApiV1Test.php",
+        "tests/Feature/ClaimTest.php"
+      ],
+      "total_step": 0,
+      "step": [
+        {
+          "no": 1,
+          "nama": "1-2 Dokumen + model/morph",
+          "mulai": "2026-12-12T14:06:54+08:00",
+          "selesai": "2026-12-12T14:08:10+08:00",
+          "detik": 77,
+          "tok_est": 55992,
+          "muat": [
+            "app/Models/Regime.php",
+            "app/Providers/AppServiceProvider.php",
+            "app/Services/ReviewService.php",
+            "app/Services/IntakeService.php",
+            "app/Services/AnalysisService.php",
+            "app/Services/GraphQueryService.php",
+            "docs/07_DATA_MODEL.md",
+            "docs/08_ARCHITECTURE.md"
+          ]
+        },
+        {
+          "no": 2,
+          "nama": "3 Validasi + UI + i18n",
+          "mulai": "2026-12-12T14:08:10+08:00",
+          "selesai": "2026-12-12T14:19:45+08:00",
+          "detik": 695,
+          "tok_est": 42899,
+          "muat": [
+            "app/Http/Requests/TheoryStoreRequest.php",
+            "resources/js/Pages/Admin/TheoryForm.vue",
+            "resources/js/Pages/Analysis/Regimes.vue",
+            "resources/js/Components/RegimeChart.vue",
+            "tests/Feature/AdminCrudTest.php",
+            "tests/Feature/ImportTest.php",
+            "tests/Feature/ClaimTest.php"
+          ]
+        }
+      ],
+      "detik": 772,
+      "tok_est": 98891,
+      "asumsi": [
+        "Riwayat rezim tetap lewat revisi teori (snapshot memuat id+klaim rezim)",
+        "Form admin menulis ulang klaim rezim hanya bila isi/status/sumber berubah",
+        "review_status teori tidak ikut klaim rezim"
+      ],
+      "dokumen_diperbarui": [
+        "docs/07_DATA_MODEL.md (claims.subject_type + regime)",
+        "docs/08_ARCHITECTURE.md (regimes[].review_status di API)",
+        "docs/_archive/23-F-10-klaim-rezim.md"
+      ],
+      "ditunda": [
+        "Kartu teori: bagian rezim masih teks kosong tetap",
+        "Pemeriksaan peramban form admin dan peta rezim"
+      ],
+      "selesai": "2026-12-12T14:19:45+08:00"
     }
   ],
   "akumulasi": {
-    "detik": 75300,
-    "tok_est": 1958918,
+    "detik": 76072,
+    "tok_est": 2057809,
     "tok_terukur": 0,
-    "step": 163,
-    "fitur": 30
+    "step": 165,
+    "fitur": 31
   }
 }

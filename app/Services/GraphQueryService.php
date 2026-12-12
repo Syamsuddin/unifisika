@@ -147,7 +147,7 @@ class GraphQueryService
     {
         $node = $this->theoryNode($slug, $locale);
         $theory = Theory::with([
-            'equations', 'regimes', 'people', 'variables', 'experiments', 'problems', 'claims.source',
+            'equations', 'regimes.claims', 'people', 'variables', 'experiments', 'problems', 'claims.source',
         ])->where('slug', $slug)->firstOrFail();
 
         $item = $this->theoryItem($node, $locale);
@@ -202,7 +202,7 @@ class GraphQueryService
                 'max_exp' => (float) $r->max_exp,
                 'tested' => (bool) $r->tested,
                 'fuzzy' => (bool) $r->fuzzy,
-            ], $r, ['note'], $locale))->all(),
+            ], $r, ['note'], $locale) + ['review_status' => $r->reviewStatus()])->all(),
             'toe_index' => $this->indexSummary($this->toe->forTheory($slug, 'inti', $locale), $locale),
             'claims' => $this->claimRows($claims),
             'sources' => $this->sourceRows($claims),

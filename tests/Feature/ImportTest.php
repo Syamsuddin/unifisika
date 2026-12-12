@@ -9,11 +9,13 @@ use App\Models\Proposal;
 use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Revision;
+use App\Models\Source;
 use App\Models\Theory;
 use App\Models\User;
 use App\Models\Variable;
 use App\Services\GraphService;
 use App\Services\IntakeService;
+use App\Services\ReviewService;
 use App\Support\ImportValidator;
 use Database\Seeders\BranchSeeder;
 use Illuminate\Http\UploadedFile;
@@ -483,30 +485,35 @@ describe('rezim di jalur impor', function () {
             ->and($preview->json('rows'))->toBe([]);
     });
 
-    it('mengesahkan rezim baru: tulis rezim, klaim seluruh baris teorinya ber-origin web, dan revisi teori yang merujuk usulan', function () {
+    it('mengesahkan rezim baru: tulis rezim dan klaim rezim itu ber-origin web; klaim teori tidak berubah; revisi teori merujuk usulan', function () {
         imSeedGraph();
         imConfirm($this->admin, imPayload(['regimes' => [
             imRegimeRow('teori-b-uji', ['axis' => 'speed_c', 'min_exp' => -8, 'max_exp' => -2, 'tested' => false, 'note' => ['id' => 'Catatan usulan uji']]),
         ]]));
         $proposal = Proposal::sole();
         $theory = Theory::where('slug', 'teori-b-uji')->sole();
+        $source = Source::create(['title' => 'Sumber teori uji', 'kind' => 'other']);
+        app(ReviewService::class)->applyTheoryProposal($theory, [], null, ['review_status' => 'verified', 'source_id' => $source->id], $this->admin, 'admin', $proposal->id);
+        $theoryClaim = Claim::where('subject_type', 'theory')->where('subject_id', $theory->id)->sole()->only(['origin', 'review_status', 'source_id', 'reviewed_by']);
         app(GraphService::class)->graph('id');
 
         imApprove($this->curator, $proposal)->assertRedirect('/kurasi/tinjauan');
 
         $regime = Regime::where('theory_id', $theory->id)->sole();
-        $claim = Claim::where('subject_type', 'theory')->where('subject_id', $theory->id)->sole();
-        $revision = Revision::where('subject_type', 'theory')->where('subject_id', $theory->id)->sole();
+        $claim = Claim::where('subject_type', 'regime')->where('subject_id', $regime->id)->sole();
+        $revision = Revision::where('subject_type', 'theory')->where('subject_id', $theory->id)->latest('id')->first();
         expect($regime->only(['axis', 'min_exp', 'max_exp', 'tested', 'fuzzy']))
             ->toBe(['axis' => 'speed_c', 'min_exp' => -8.0, 'max_exp' => -2.0, 'tested' => false, 'fuzzy' => true])
             ->and($regime->note)->toBe(['id' => 'Catatan usulan uji', 'en' => null])
-            ->and($claim->only(['field', 'origin', 'review_status', 'source_id', 'reviewed_by']))
-            ->toBe(['field' => '*', 'origin' => 'web', 'review_status' => 'unverified', 'source_id' => null, 'reviewed_by' => $this->curator->id])
-            ->and(Claim::where('subject_type', 'regime')->exists())->toBeFalse()
+            ->and($claim->only(['field', 'locale', 'origin', 'review_status', 'source_id', 'reviewed_by']))
+            ->toBe(['field' => '*', 'locale' => null, 'origin' => 'web', 'review_status' => 'unverified', 'source_id' => null, 'reviewed_by' => $this->curator->id])
+            ->and(Claim::where('subject_type', 'theory')->where('subject_id', $theory->id)->sole()->only(['origin', 'review_status', 'source_id', 'reviewed_by']))
+            ->toBe($theoryClaim)
             ->and($revision->proposal_id)->toBe($proposal->id)
             ->and($revision->before['regimes'])->toBe([])
             ->and($revision->after['regimes'])->toHaveCount(1)
             ->and($revision->after['regimes'][0]['axis'])->toBe('speed_c')
+            ->and($revision->after['regimes'][0]['claim'])->toEqual(['origin' => 'web', 'review_status' => 'unverified', 'source_id' => null])
             ->and($proposal->fresh()->status)->toBe('approved')
             ->and(Cache::has('graf:id'))->toBeFalse();
     });
@@ -528,14 +535,20 @@ describe('rezim di jalur impor', function () {
             ->and(Revision::where('subject_type', 'theory')->where('subject_id', $theory->id)->value('proposal_id'))->toBe(Proposal::sole()->id);
     });
 
-    it('tidak mengizinkan terverifikasi tanpa sumber saat mengesahkan rezim', function () {
+    it('tidak mengizinkan terverifikasi tanpa sumber saat mengesahkan rezim; dengan sumber, klaim rezim terverifikasi', function () {
         imSeedGraph();
         imConfirm($this->admin, imPayload(['regimes' => [imRegimeRow('teori-b-uji')]]));
         $before = imWrites();
 
         imApprove($this->curator, Proposal::sole(), 'verified')->assertSessionHasErrors('source_id');
-
         expect(imWrites())->toBe($before)->and(Proposal::sole()->status)->toBe('pending');
+
+        $source = Source::create(['title' => 'Sumber rezim uji', 'kind' => 'other']);
+        $this->actingAs($this->curator)->post('/kurasi/tinjauan/'.Proposal::sole()->id.'/sahkan', ['review_status' => 'verified', 'source_id' => $source->id])
+            ->assertRedirect('/kurasi/tinjauan');
+        $regime = Regime::where('theory_id', Theory::where('slug', 'teori-b-uji')->value('id'))->sole();
+        expect($regime->claims()->sole()->only(['review_status', 'source_id']))->toBe(['review_status' => 'verified', 'source_id' => $source->id])
+            ->and(Claim::where('subject_type', 'theory')->where('subject_id', $regime->theory_id)->exists())->toBeFalse();
     });
 
     it('menahan rezim untuk teori yang usulannya belum disahkan atau sudah dihapus, dan baris yang menjadi ambigu', function () {
@@ -587,6 +600,6 @@ describe('rezim di jalur impor', function () {
             ->and($result['counts']['regimes'])->toBe(1)
             ->and($regime->theory->slug)->toBe('teori-awal-uji')
             ->and($regime->only(['min_exp', 'max_exp', 'tested', 'fuzzy']))->toBe(['min_exp' => -2.0, 'max_exp' => 3.5, 'tested' => true, 'fuzzy' => false])
-            ->and(Claim::where('subject_type', 'theory')->where('subject_id', $regime->theory_id)->value('review_status'))->toBe('unverified');
+            ->and($regime->claims()->sole()->only(['field', 'origin', 'review_status']))->toBe(['field' => '*', 'origin' => 'ai', 'review_status' => 'unverified']);
     });
 });

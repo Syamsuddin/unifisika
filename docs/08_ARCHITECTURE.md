@@ -62,7 +62,7 @@ Konvensi:
 |---|---|---|
 | `/api/v1/rumpun` | — | daftar `{slug, name, weight, counts:{theories, established}}` |
 | `/api/v1/teori` | `rumpun`, `status`, `pilar`, `kategori`, `q` (cocok kata pada nama dan ringkasan, kedua locale) | daftar `{slug, name, branch, category, pillar, evidence_status, is_candidate, year_label, summary, review_status, url}` |
-| `/api/v1/teori/{slug}` | — | objek daftar + `problem, idea, postulates, gap, equations[], variables[], people[], experiments[], open_problems[], regimes[], toe_index (profil inti), claims[], sources[]` |
+| `/api/v1/teori/{slug}` | — | objek daftar + `problem, idea, postulates, gap, equations[], variables[], people[], experiments[], open_problems[], regimes[], toe_index (profil inti), claims[], sources[]`; tiap rezim `{axis, min_exp, max_exp, tested, fuzzy, note, review_status}` |
 | `/api/v1/teori/{slug}/relasi` | `kedalaman` 1–3 (default 1) | `{ancestors[], descendants[], limits[], conflicts[], via_variables[]}`; tiap tepi `{type, label, basis, theory:{slug, name}}` |
 | `/api/v1/variabel/{slug}` | — | `{slug, symbol, name, unit, dimension, value, kind, is_generic, evolution, theories:[{slug, name, note}]}` |
 | `/api/v1/masalah` | `rumpun` | daftar `{slug, name, description, severity, status, criterion, theories:[{slug, name, role}], review_status, url}` |

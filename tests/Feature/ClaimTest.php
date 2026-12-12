@@ -192,6 +192,31 @@ describe('riwayat dan kembalikan revisi (docs/23 F-21 butir 3)', function () {
             ->and($theory->claims()->where('field', Claim::WHOLE_ROW)->sole()->review_status)->toBe('unverified');
     });
 
+    it('mengembalikan revisi teori memulihkan rezim beserta id dan klaim masing-masing', function () {
+        // Bilangan sintetis, bukan wilayah berlaku teori mana pun (docs/20).
+        $source = Source::create(['title' => 'Sumber rezim riwayat uji', 'kind' => 'other']);
+        $row = fn (array $o = []) => ['axis' => 'length_m', 'min_exp' => -1, 'max_exp' => 2, 'tested' => true, 'fuzzy' => true, 'note' => null,
+            'review_status' => 'unverified', 'source_id' => null, ...$o];
+        $this->service->saveTheory($this->theory, ($this->theoryData)(['regimes' => [
+            $row(['review_status' => 'verified', 'source_id' => $source->id]),
+            $row(['axis' => 'energy_ev', 'tested' => false]),
+        ]]), $this->unverified, $this->admin);
+        [$kept, $dropped] = $this->theory->regimes()->orderBy('id')->get()->all();
+        $this->service->saveTheory($this->theory->refresh(), ($this->theoryData)(['regimes' => [$row(['id' => $kept->id, 'max_exp' => 9])]]), $this->unverified, $this->admin);
+        $edit = ($this->latest)();
+        expect(Claim::where('subject_type', 'regime')->where('subject_id', $dropped->id)->exists())->toBeFalse();
+
+        $this->actingAs($this->admin)->post("/admin/riwayat/{$edit->id}/kembalikan")->assertSessionHasNoErrors();
+
+        $regimes = $this->theory->regimes()->with('claims')->orderBy('id')->get();
+        expect($regimes->pluck('id')->all())->toBe([$kept->id, $dropped->id])
+            ->and($regimes[0]->max_exp)->toBe(2.0)
+            ->and($regimes[0]->claims->sole()->only(['review_status', 'source_id']))->toBe(['review_status' => 'verified', 'source_id' => $source->id])
+            ->and($regimes[1]->claims->sole()->only(['origin', 'review_status']))->toBe(['origin' => 'admin', 'review_status' => 'unverified'])
+            ->and(Claim::where('subject_type', 'regime')->count())->toBe(2)
+            ->and(($this->latest)()->after['regimes'])->toBe($edit->before['regimes']);
+    });
+
     it('mengembalikan revisi hapus: entitas dibuat ulang dengan id, pivot teori, dan klaim yang sama', function () {
         $person = $this->service->savePerson(null, ['slug' => 'tokoh-hapus', 'name' => 'Tokoh Hapus'], ['review_status' => 'sourced', 'source_id' => null], $this->admin);
         $this->theory->people()->attach($person->id, ['role' => 'critic', 'sort_order' => 3]);

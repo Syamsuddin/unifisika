@@ -414,6 +414,7 @@
             "tested": "Teruji (bukan ekstrapolasi)",
             "fuzzy": "Batas kabur",
             "regime_note": "Catatan wilayah",
+            "regime_review_status": "Status tinjauan wilayah",
             "add_regime": "Tambah wilayah berlaku",
             "people_none": "Belum ada tokoh di basis data. Tokoh dikelola di menu Admin › Tokoh.",
             "person": "Tokoh",
@@ -1074,7 +1075,7 @@
             "delete": "Hapus"
         },
         "approve_hint_link": "Tautan tidak punya status tinjauan sendiri; perubahannya tercatat di riwayat entitas induknya.",
-        "approve_hint_regime": "Wilayah berlaku tidak punya status tinjauan sendiri: status dan sumber di bawah menggantikan status tinjauan teorinya. Terverifikasi wajib memilih sumber.",
+        "approve_hint_regime": "Wilayah berlaku punya status tinjauan sendiri: status dan sumber di bawah ditulis ke wilayah ini saja; status tinjauan teorinya tidak berubah. Terverifikasi wajib memilih sumber.",
         "diff_new_generic": "Usulan baru dengan {n} isian."
     },
     "import": {

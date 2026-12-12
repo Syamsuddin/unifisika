@@ -414,6 +414,7 @@
             "tested": "Tested (not extrapolated)",
             "fuzzy": "Fuzzy bounds",
             "regime_note": "Regime note",
+            "regime_review_status": "Domain review status",
             "add_regime": "Add regime",
             "people_none": "No people in the database yet. People are managed under Admin › People.",
             "person": "Person",
@@ -1074,7 +1075,7 @@
             "delete": "Delete"
         },
         "approve_hint_link": "Links have no review status of their own; the change is recorded in the history of the parent entity.",
-        "approve_hint_regime": "A domain of validity has no review status of its own: the status and source below replace the review status of its theory. Verified requires choosing a source.",
+        "approve_hint_regime": "A domain of validity has its own review status: the status and source below apply to this domain only; the review status of its theory does not change. Verified requires choosing a source.",
         "diff_new_generic": "New proposal with {n} fields."
     },
     "import": {

@@ -435,16 +435,17 @@ describe('batch rezim', function () {
             ->and($changed->fresh()->max_exp)->toBe(3.0);
     });
 
-    it('usulan rezim batch AI yang disahkan menulis rezim dan klaim teorinya origin=ai yang belum terverifikasi', function () {
+    it('usulan rezim batch AI yang disahkan menulis rezim dengan klaimnya sendiri origin=ai yang belum terverifikasi', function () {
         $theory = aiTheory('teori-a-uji');
         aiRun($this->admin, ['table' => 'regimes', 'count' => 1]);
         $proposal = Proposal::sole();
 
         $this->actingAs($this->curator)->post("/kurasi/tinjauan/{$proposal->id}/sahkan", ['review_status' => 'unverified'])->assertRedirect();
 
-        $claim = Claim::where('subject_type', 'theory')->where('subject_id', $theory->id)->sole();
-        expect(Regime::where('theory_id', $theory->id)->count())->toBe(1)
-            ->and($claim->only(['field', 'origin', 'review_status', 'source_id']))->toBe(['field' => '*', 'origin' => 'ai', 'review_status' => 'unverified', 'source_id' => null])
+        $regime = Regime::where('theory_id', $theory->id)->sole();
+        $claim = Claim::where('subject_type', 'regime')->where('subject_id', $regime->id)->sole();
+        expect($claim->only(['field', 'origin', 'review_status', 'source_id']))->toBe(['field' => '*', 'origin' => 'ai', 'review_status' => 'unverified', 'source_id' => null])
+            ->and(Claim::where('subject_type', 'theory')->where('subject_id', $theory->id)->exists())->toBeFalse()
             ->and(Revision::where('subject_type', 'theory')->where('subject_id', $theory->id)->sole()->proposal_id)->toBe($proposal->id)
             ->and($proposal->fresh()->status)->toBe('approved');
     });
