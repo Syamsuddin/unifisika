@@ -5,6 +5,7 @@ Semua perubahan penting pada UNIFISIKA dicatat di sini. Format mengikuti [Keep a
 ## [Unreleased]
 
 ### Diubah
+- **Versi PHP minimum**: `^8.4.1` (sebelumnya `^8.3`), menyelaraskan blueprint dengan `composer.lock` yang memuat Symfony 8.2 (butuh PHP ≥ 8.4.1); produksi memakai php8.4-fpm (keputusan pemilik 2026-12-12). docs/09, docs/10, `composer.json`.
 - **Domain produksi**: `unifisika.hsskab.id` di VPS IDCloudHost (keputusan pemilik 2026-12-12); docs/02, docs/10, dan `docs/_MANIFEST.json` menutup butir terbuka "Nama domain dan penyedia VPS".
 - **Lisensi**: kode sumber (aplikasi dan paket `mcp/`) berpindah dari `GPL-3.0-only` ke `MIT` (keputusan pemilik 2026-12-12); `LICENSE`, `mcp/LICENSE`, `composer.json`, `mcp/package.json`, `CITATION.cff`, dan README diperbarui. Isi basis data sudah MIT sejak 2026-12-11 (`UNIFISIKA_DATA_LICENSE=MIT`, docs/02).
 
