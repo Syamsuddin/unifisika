@@ -66,3 +66,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 /coverage
+
+# Dump MySQL (docs/11 "Backup DB") memuat data pengguna: jangan pernah masuk repo publik (docs/21).
+backup-*.sql
+*.sql.gz
