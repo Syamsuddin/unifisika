@@ -10,7 +10,7 @@ Perintah: docs/11_COMMANDS.md. Alat: Pest. Database tes: MySQL terpisah atau SQL
 | Feature — auth | daftar, verifikasi, masuk, reset, Google callback (Socialite di-mock) |
 | Feature — graf | `/graf.json` memuat semua simpul dan tepi; cache dibuang setelah tulis; locale `en` jatuh ke `id` |
 | Feature — API v1 | tiap titik: bentuk `data` dan `meta` sesuai docs/08; `review_status` dan `url` selalu ada; detail memuat `claims` dan `sources`; `bahasa=en` jatuh ke `id` dengan `fallback`; slug salah → 404 amplop JSON; parameter salah → 422; melewati batas → 429; metode selain GET → 405; tidak ada data pengguna di respons mana pun |
-| MCP (`mcp/`) | tiap alat memanggil titik yang benar dan mengembalikan JSON API tanpa perubahan (API dipalsukan); galat API menjadi galat alat |
+| MCP (`mcp/`) | tiap alat memanggil titik yang benar dan mengembalikan JSON API tanpa perubahan (API dipalsukan); galat API menjadi galat alat; transport HTTP: alat yang sama, hanya `/mcp`, `Host` di luar daftar 403, badan > 256 KB 413, tanpa sesi dan cookie |
 | Unit — GraphService | BFS jalur: ada, tidak ada, simpul sama; jalur variabel |
 | Unit — AnalysisService | head to head (akar bersama, jembatan, zona tabrakan), konflik, gap rezim, tabel skor |
 | Unit — ToeIndexService | fixture ToE lengkap → tepat 1,00; anggota refuted → 0; dua kerangka → faktor 1/√2; syarat berbobot 0 tidak mengubah skor; mengaktifkan syarat lapis 3 yang tak terpenuhi menurunkan skor; capaian author_claim dihitung 0,25; rantai `limit_of` memakai bukti terkecil; garis dasar: R = 1 dan tanda "kurasi belum cukup" di bawah ambang; kepekaan: peringkat per profil |

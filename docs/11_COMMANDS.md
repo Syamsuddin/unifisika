@@ -15,7 +15,7 @@
 | Ekspor data | `php artisan unifisika:export storage/app/export.json` |
 | Backup DB | `mysqldump --single-transaction $DB_DATABASE > backup-$(date +%F).sql` |
 | Cek API | `curl -s $APP_URL/api/v1/rumpun` |
-| Server MCP: pasang, tes, jalankan | `npm --prefix mcp install` · `npm --prefix mcp test` · `npm --prefix mcp start` |
+| Server MCP: pasang, tes, jalankan | `npm --prefix mcp install` · `npm --prefix mcp test` · `npm --prefix mcp start` (stdio) · `npm --prefix mcp run start:http` (HTTP di `/mcp`) |
 | Validasi blueprint | `bash scripts/validate.sh` |
 
 `unifisika:seed-import` hanya untuk isi awal pada database kosong: menulis langsung dengan klaim `origin=ai`, `review_status=unverified`. Impor selanjutnya wajib lewat antrean tinjauan (F-16).

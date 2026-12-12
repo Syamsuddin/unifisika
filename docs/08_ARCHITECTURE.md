@@ -72,7 +72,11 @@ Konvensi:
 Nama field respons = nama kolom docs/07_DATA_MODEL.md kecuali yang didefinisikan di tabel ini. Kolom dwibahasa dikirim sebagai teks pada locale yang diminta, bukan objek.
 
 ## Server MCP (F-24)
-Paket terpisah di `mcp/`, dijalankan di mesin pemakai, memanggil API v1 lewat HTTPS (`UNIFISIKA_API_URL`). Tidak menambah rute server. Transport stdio (klien MCP menjalankan `node mcp/src/index.js` sebagai proses anak); SDK: docs/09_STACK.md. Hasil alat = badan respons API apa adanya; galat API (404/422/429/5xx) menjadi galat alat dengan amplop yang sama.
+Paket terpisah di `mcp/`, memanggil API v1 lewat HTTP(S) (`UNIFISIKA_API_URL`); SDK: docs/09_STACK.md. Dua transport, alat dan aturan yang sama:
+- **stdio** — di mesin pemakai; klien MCP (Claude Desktop, Claude Code) menjalankan `node mcp/src/index.js` sebagai proses anak.
+- **Streamable HTTP** (Mode Pembaruan 2026-12-12, untuk konektor kustom claude.ai) — `node mcp/src/http.js` di VPS sebagai layanan systemd `unifisika-mcp`, mendengar di `127.0.0.1` (`MCP_HTTP_HOST`, `MCP_HTTP_PORT`); nginx meneruskan `https://unifisika.hsskab.id/mcp` ke proses itu. Ini lokasi nginx, bukan rute Laravel, sehingga tidak masuk Peta Rute. Tanpa sesi (satu instans server per permintaan; `GET`/`DELETE` → 405), tanpa autentikasi, tanpa cookie. Hanya jalur `/mcp` (lainnya 404); `Host` di luar `MCP_ALLOWED_HOSTS` → 403 sebelum API dipanggil; badan > 256 KB → 413. Panggilan alat keluar dari IP VPS sehingga semua pemakai berbagi batas laju `/api/v1` (keputusan pemilik 2026-12-12).
+
+Hasil alat = badan respons API apa adanya; galat API (404/422/429/5xx) menjadi galat alat dengan amplop yang sama.
 
 | Alat | Memanggil |
 |---|---|
