@@ -71,7 +71,8 @@ WorkingDirectory=/var/www/unifisika/mcp
 Environment=UNIFISIKA_API_URL=https://unifisika.hsskab.id
 Environment=MCP_HTTP_PORT=8790
 Environment=MCP_ALLOWED_HOSTS=unifisika.hsskab.id
-ExecStart=/usr/bin/node src/http.js
+# absolute path to Node >= 20: use the output of `command -v node` on the server
+ExecStart=/path/to/node src/http.js
 Restart=on-failure
 NoNewPrivileges=true
 
