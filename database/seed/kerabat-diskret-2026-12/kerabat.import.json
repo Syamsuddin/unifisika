@@ -1,0 +1,1217 @@
+{
+  "schema": "unifisika.import.v1",
+  "note": "Lima kerabat ruang-waktu diskret (QCA D'Ariano–Perinotti, quantum graphity, model Wolfram, CDT, himpunan kausal). Disusun kurator AI pada 2026-12-12 dari sumber primer yang dibaca langsung; lihat README.md dan sumber.json. Kunci source_url, source_keys, source_where, curation diabaikan validator.",
+  "theories": [
+    {
+      "slug": "quantum-cellular-automata",
+      "branch": "kandidat-penyatuan",
+      "name": {
+        "id": "Automata seluler kuantum (program D'Ariano–Perinotti)",
+        "en": "Quantum cellular automata (D'Ariano–Perinotti program)"
+      },
+      "summary": {
+        "id": "Teori yang menurunkan persamaan Weyl, Dirac, dan Maxwell bebas sebagai limit skala besar automaton seluler kuantum minimal, tanpa memakai prinsip relativitas.",
+        "en": "Theory deriving the free Weyl, Dirac and Maxwell equations as the large-scale limit of a minimal quantum cellular automaton, without using the relativity principle."
+      },
+      "problem": {
+        "id": "Dapatkah teori medan kuantum bebas diturunkan dari prinsip pemrosesan informasi saja, dengan skala Planck yang diskret, tanpa mengkuantisasi teori klasik?",
+        "en": "Can free quantum field theory be derived from information-processing principles alone, with a discrete Planck scale and without quantizing a classical theory?"
+      },
+      "idea": {
+        "id": "Sistem kuantum tercacah yang berinteraksi secara uniter, lokal, homogen, dan isotropik tersusun pada graf Cayley sebuah grup. Di tiga dimensi syarat uniter hanya punya solusi pada satu dari tiga graf Cayley yang mungkin, yaitu kisi BCC (automaton Weyl); satu-satunya penggandengan lokal dua automaton Weyl memberi automaton Dirac. Untuk bilangan gelombang yang kecil terhadap skala Planck, evolusinya mematuhi persamaan Dirac.",
+        "en": "Countably many quantum systems interacting unitarily, locally, homogeneously and isotropically are arranged on the Cayley graph of a group. In three dimensions the unitarity conditions admit solutions on only one of the three possible Cayley graphs, the BCC lattice (the Weyl automata); the unique local coupling of two Weyl automata gives the Dirac automaton. For wave-vectors small compared with the Planck scale its evolution obeys the Dirac equation."
+      },
+      "postulates": {
+        "id": "Linearitas, unitaritas, lokalitas, homogenitas, dan isotropi interaksi.",
+        "en": "Linearity, unitarity, locality, homogeneity and isotropy of the interactions."
+      },
+      "gap": {
+        "id": "Baru teori bebas: teori berinteraksi belum diturunkan dan gravitasi masih spekulasi. Kovariansi Lorentz hanya dipenuhi pada limit |k| ≪ 1; pada skala ultrarelativistik ia terdeformasi seperti pada relativitas khusus ganda, dan simetri CPT automaton Dirac rusak.",
+        "en": "Only the free theory so far: the interacting theory has not been derived and gravity remains speculation. Lorentz covariance holds only in the limit |k| ≪ 1; at the ultra-relativistic scale it is deformed as in doubly special relativity, and the CPT symmetry of the Dirac automaton is broken."
+      },
+      "year_label": "2014",
+      "category": "extension",
+      "evidence_status": "speculative",
+      "is_candidate": true,
+      "equation_text": "\\omega^{E^{\\pm}}_{\\mathbf{k}}=\\arccos\\left[\\sqrt{1-m^{2}}\\,\\left(c_{x}c_{y}c_{z}\\mp s_{x}s_{y}s_{z}\\right)\\right]",
+      "curation": {
+        "year_label": "tahun terbit Phys. Rev. A; arXiv 2013",
+        "gap": "teori berinteraksi dan gravitasi: dariano-2017 §5; Lorentz dan CPT: dariano-perinotti-2014 §VIII",
+        "name, slug, is_candidate": "mengikuti draf pemilik Unifisika_Draf_Entri_Teori_Idris_dan_Kerabat.json"
+      },
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014",
+        "bisio-2016-light",
+        "dariano-2017"
+      ],
+      "source_where": "abstrak, §II, §IV–V, §VII–VIII"
+    },
+    {
+      "slug": "quantum-graphity",
+      "branch": "kandidat-penyatuan",
+      "name": {
+        "id": "Quantum graphity",
+        "en": "Quantum graphity"
+      },
+      "summary": {
+        "id": "Model bebas-latar yang menjadikan ruang sebagai graf dinamis: derajat kebebasan kuantum hidup di sisi-sisi graf lengkap, lalu lokalitas, geometri berdimensi rendah, dan materi muncul pada fase energi rendah.",
+        "en": "Background-independent model in which space is a dynamical graph: quantum degrees of freedom live on the edges of a complete graph, and locality, low-dimensional geometry and matter emerge in a low-energy phase."
+      },
+      "problem": {
+        "id": "Bagaimana lokalitas dan geometri ruang dapat muncul dari sistem kuantum yang sama sekali tidak memuat geometri?",
+        "en": "How can locality and spatial geometry emerge from a quantum system that contains no geometry at all?"
+      },
+      "idea": {
+        "id": "Tiap pasangan dari N titik membawa derajat kebebasan sisi hidup/mati. Pada energi tinggi graf sangat terhubung dan fisikanya invarian terhadap permutasi semua titik. Hamiltonian yang menghukum valensi selain v₀ dan menghargai lintasan tertutup membuat sistem, saat mendingin, memecah simetri permutasi menjadi kisi teratur berdimensi rendah (geometrogenesis). Kondensasi string-net Levin–Wen dapat memberi teori gauge U(1) emergen pada keadaan dasar.",
+        "en": "Each pair of N vertices carries an on/off edge degree of freedom. At high energy the graph is highly connected and the physics is invariant under permutations of all vertices. A Hamiltonian that penalizes valences other than v₀ and rewards closed paths makes the system, as it cools, break permutation symmetry into an ordered low-dimensional lattice (geometrogenesis). Levin–Wen string-net condensation can give an emergent U(1) gauge theory in the ground state."
+      },
+      "gap": {
+        "id": "Kajiannya masih terbatas pada keadaan stasioner dan sebagian besar klasik; kisi heksagonal sebagai keadaan dasar masih konjektur. Perluasan ke kisi ruang tiga dimensi, peran waktu dan suhu eksternal, serta transisi antarfase belum dipahami. Modelnya bukan kuantisasi persamaan Einstein.",
+        "en": "The analysis is limited to stationary states and is mostly classical; the hexagonal lattice as ground state is still a conjecture. The extension to three-dimensional spatial lattices, the role of time and of the external temperature, and the transition between the phases are not yet understood. The model is not a quantization of the Einstein equations."
+      },
+      "year_label": "2006",
+      "category": "extension",
+      "evidence_status": "speculative",
+      "is_candidate": true,
+      "equation_text": "H_{V}=g_{V}\\sum_{a}e^{\\,p\\left(v_{0}-\\sum_{b}N_{ab}\\right)^{2}}",
+      "curation": {
+        "year_label": "tahun arXiv konopka-2006",
+        "name, is_candidate": "mengikuti draf pemilik Unifisika_Draf_Entri_Teori_Idris_dan_Kerabat.json",
+        "gap": "konopka-2008 §I dan §VI"
+      },
+      "source_url": "https://arxiv.org/abs/0801.0861",
+      "source_keys": [
+        "konopka-2008",
+        "konopka-2006"
+      ],
+      "source_where": "abstrak, §III (pers. 16–31), §VI"
+    },
+    {
+      "slug": "wolfram-model",
+      "branch": "kandidat-penyatuan",
+      "name": {
+        "id": "Model Wolfram (fisika dari aturan tulis ulang hipergraf)",
+        "en": "Wolfram model (physics from hypergraph rewriting rules)"
+      },
+      "summary": {
+        "id": "Formalisme ruang-waktu diskret: ruang berupa hipergraf yang berevolusi lewat aturan penulisan-ulang abstrak, dan struktur konformal ruang-waktu diwakili graf kausal.",
+        "en": "Discrete spacetime formalism in which space is a hypergraph evolving by abstract rewriting rules and the conformal structure of spacetime is represented by a causal graph."
+      },
+      "problem": {
+        "id": "Dapatkah relativitas khusus dan umum muncul pada limit kontinum dari aturan penulisan-ulang hipergraf?",
+        "en": "Can special and general relativity emerge in the continuum limit of hypergraph rewriting rules?"
+      },
+      "idea": {
+        "id": "Invariansi kausal, yaitu semua urutan pembaruan menghasilkan graf kausal yang isomorfik, disetarakan dengan kovariansi umum diskret dan memberi analog diskret kovariansi Lorentz. Dimensi dan kelengkungan Ricci dibaca dari laju pertumbuhan bola pada hipergraf dan kerucut pada graf kausal; kendala paling umum atas tensor Ricci diskret berbentuk persamaan medan Einstein diskret.",
+        "en": "Causal invariance, i.e. all updating orders yielding isomorphic causal graphs, is shown equivalent to a discrete general covariance and gives a discrete analog of Lorentz covariance. Dimension and Ricci curvature are read from the growth rates of balls in the hypergraph and of cones in the causal graph; the most general constraints on the discrete Ricci tensor take the form of discrete Einstein field equations."
+      },
+      "postulates": {
+        "id": "Invariansi kausal aturan pembaruan; untuk persamaan Einstein ditambah pelestarian dimensi asimtotik dan ergodisitas lemah dinamika graf kausal.",
+        "en": "Causal invariance of the update rules; for the Einstein equations, additionally asymptotic dimensionality preservation and weak ergodicity of the causal-graph dynamics."
+      },
+      "gap": {
+        "id": "Penurunan persamaan Einstein bersandar pada asumsi tambahan (pelestarian dimensi asimtotik, ergodisitas lemah). Koreksi orde tinggi atas persamaan Einstein diskret dan relativitas umum pada dimensi yang berubah-ubah masih terbuka.",
+        "en": "The derivation of the Einstein equations rests on additional assumptions (asymptotic dimensionality preservation, weak ergodicity). Higher-order corrections to the discrete Einstein equations and general relativity in variable dimension remain open."
+      },
+      "year_label": "2020",
+      "category": "extension",
+      "evidence_status": "speculative",
+      "is_candidate": true,
+      "equation_text": "N(r)=a\\,r^{n}\\left(1-\\frac{R}{6(n+2)}\\,r^{2}+O\\left(r^{4}\\right)\\right)",
+      "curation": {
+        "year_label": "tahun terbit wolfram-2020 dan gorard-2020-rel; gorard-2020-rel menyebut model ini perumuman model di buku A New Kind of Science",
+        "summary": "seluruh isi dari gorard-2020-rel; wolfram-2020 hanya dicek metadatanya",
+        "name, is_candidate": "mengikuti draf pemilik Unifisika_Draf_Entri_Teori_Idris_dan_Kerabat.json"
+      },
+      "source_url": "https://arxiv.org/abs/2004.14810",
+      "source_keys": [
+        "gorard-2020-rel",
+        "wolfram-2020"
+      ],
+      "source_where": "abstrak, §3.1, §3.3, §4"
+    },
+    {
+      "slug": "causal-dynamical-triangulation",
+      "branch": "kandidat-penyatuan",
+      "name": {
+        "id": "Triangulasi dinamis kausal",
+        "en": "Causal dynamical triangulation"
+      },
+      "summary": {
+        "id": "Teori yang berupaya memberi deskripsi medan kuantum bagi gravitasi",
+        "en": "Theory that tries to give a quantum field description of gravity"
+      },
+      "problem": {
+        "id": "Dapatkah integral lintasan gravitasi didefinisikan secara nonperturbatif dan bebas-latar sehingga menghasilkan alam semesta klasik berdimensi empat?",
+        "en": "Can the gravitational path integral be defined nonperturbatively and background-independently so that it yields a four-dimensional classical universe?"
+      },
+      "idea": {
+        "id": "Jumlahkan geometri simplisial Lorentzian yang tersusun berlapis menurut waktu-proper (triangulasi kausal) dengan aksi Einstein versi Regge; setelah rotasi Wick jumlah itu dievaluasi dengan simulasi Monte Carlo. Pada satu fase muncul alam semesta de Sitter makroskopik berdimensi empat, sedangkan dimensi spektralnya turun menuju sekitar dua pada jarak pendek.",
+        "en": "Sum over Lorentzian simplicial geometries built in layers of proper time (causal triangulations) with the Regge form of the Einstein action; after a Wick rotation the sum is evaluated by Monte Carlo simulation. In one phase a macroscopic four-dimensional de Sitter universe emerges, while its spectral dimension drops to about two at short distances."
+      },
+      "gap": {
+        "id": "Keberadaan limit kontinum belum terbukti: ada bukti kuat transisi fase orde dua, tetapi titik tetap ultraungu yang diramalkan keselamatan asimtotik belum diverifikasi. Penggandengan materi, bukti limit klasik, dan fenomenologi masih terbuka.",
+        "en": "The existence of a continuum limit is not established: there is strong evidence for second-order phase transitions, but the ultraviolet fixed point predicted by asymptotic safety has not been verified. Matter coupling, evidence for the classical limit and phenomenology remain open."
+      },
+      "year_label": "1998",
+      "category": "extension",
+      "evidence_status": "speculative",
+      "is_candidate": false,
+      "curation": {
+        "year_label": "loll-2019 §1: pendekatan ini \"dates back to 1998\"",
+        "gap": "loll-2019 §1 dan §9 (butir i–vi); ajjl-2011 abstrak",
+        "name, summary": "tidak diubah (isi basis data 2026-12-12)"
+      },
+      "source_url": "https://arxiv.org/abs/1905.08669",
+      "source_keys": [
+        "loll-2019",
+        "ajl-2004",
+        "ajl-2005",
+        "agjl-2008",
+        "ajjl-2011"
+      ],
+      "source_where": "loll-2019 §1, §3, §9"
+    },
+    {
+      "slug": "causal-sets",
+      "branch": "kandidat-penyatuan",
+      "name": {
+        "id": "Himpunan kausal",
+        "en": "Causal sets"
+      },
+      "summary": {
+        "id": "Himpunan terurut parsial yang berhingga secara lokal, dipakai untuk memodelkan ruang-waktu Lorentz yang didiskretkan",
+        "en": "Locally finite partially ordered set, used to model discretized Lorentzian spacetime"
+      },
+      "problem": {
+        "id": "Seperti apa struktur ruang-waktu pada skala terkecil bila ia diskret tetapi tidak melanggar invariansi Lorentz lokal?",
+        "en": "What is the structure of spacetime at the smallest scale if it is discrete yet does not violate local Lorentz invariance?"
+      },
+      "idea": {
+        "id": "Ruang-waktu adalah himpunan terurut parsial yang berhingga secara lokal: relasi urutan memuat struktur kausal dan jumlah elemen memuat volume (urutan + bilangan ≈ geometri Lorentzian). Kontinum dihampiri lewat sprinkling Poisson berkerapatan ρ_c, yang tidak memilih kerangka istimewa.",
+        "en": "Spacetime is a locally finite partially ordered set: the order relation carries the causal structure and the number of elements carries the volume (order + number ≈ Lorentzian geometry). The continuum is approximated through a Poisson sprinkling of density ρ_c, which picks out no preferred frame."
+      },
+      "gap": {
+        "id": "Hauptvermutung, yaitu bahwa kontinum yang dihampiri sebuah himpunan kausal unik hingga skala diskretnya, belum terbukti penuh. Dinamika kuantumnya belum lengkap: padanan kuantum kausalitas mikroskopik belum ada, dan poset Kleitman–Rothschild yang tidak mirip manifold mendominasi secara entropik sehingga harus ditekan oleh dinamika.",
+        "en": "The Hauptvermutung, that the continuum approximated by a causal set is unique up to the discreteness scale, has no complete proof. The quantum dynamics is incomplete: a quantum version of microscopic causality is missing, and the non-manifold-like Kleitman–Rothschild posets dominate entropically and must be suppressed by the dynamics."
+      },
+      "year_label": "1987",
+      "category": "extension",
+      "evidence_status": "speculative",
+      "is_candidate": false,
+      "curation": {
+        "year_label": "blms-1987 (data bibliografi dari daftar pustaka surya-2019)",
+        "gap": "surya-2019 §1 dan §3.1",
+        "name, summary": "tidak diubah (isi basis data 2026-12-12)"
+      },
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019",
+        "blms-1987",
+        "bhs-2009"
+      ],
+      "source_where": "surya-2019 abstrak, §1, §3"
+    }
+  ],
+  "open_problems": [
+    {
+      "slug": "lorentz-invariance-of-discrete-spacetime",
+      "name": {
+        "id": "Invariansi Lorentz ruang-waktu diskret",
+        "en": "Lorentz invariance of discrete spacetime"
+      },
+      "description": {
+        "id": "Hipotesis ruang-waktu diskret pada skala Planck berbenturan dengan relativitas khusus yang dirancang untuk kontinum. Jawaban yang diajukan saling berbeda: diskretisasi acak yang tidak memilih kerangka istimewa, simetri Lorentz yang terdeformasi pada energi tinggi, atau kovariansi yang hanya muncul sebagai sifat limit.",
+        "en": "The hypothesis of a discrete spacetime at the Planck scale clashes with special relativity, which is designed for the continuum. The proposed answers differ: a random discreteness that picks out no preferred frame, a Lorentz symmetry deformed at high energy, or a covariance that only arises as a limiting property."
+      },
+      "status": "open",
+      "source_url": "https://arxiv.org/abs/1503.01017",
+      "source_keys": [
+        "bisio-2016-sr",
+        "bhs-2009",
+        "dariano-perinotti-2014",
+        "gorard-2020-rel"
+      ],
+      "source_where": "abstrak masing-masing"
+    },
+    {
+      "slug": "emergence-of-continuum-spacetime",
+      "name": {
+        "id": "Kemunculan ruang-waktu kontinum dari struktur diskret",
+        "en": "Emergence of continuum spacetime from discrete structure"
+      },
+      "description": {
+        "id": "Teori ruang-waktu diskret harus menunjukkan bahwa dinamika mikroskopiknya menghasilkan ruang-waktu mulus berdimensi empat pada skala besar. Persoalannya mencakup keberadaan limit kontinum, penekanan konfigurasi yang tidak mirip manifold, dan keunikan kontinum yang dihampiri.",
+        "en": "A theory of discrete spacetime must show that its microscopic dynamics yields a smooth four-dimensional spacetime at large scales. The issues include the existence of a continuum limit, the suppression of non-manifold-like configurations, and the uniqueness of the approximated continuum."
+      },
+      "status": "open",
+      "source_url": "https://arxiv.org/abs/1905.08669",
+      "source_keys": [
+        "loll-2019",
+        "surya-2019",
+        "konopka-2008",
+        "gorard-2020-rel"
+      ],
+      "source_where": "loll-2019 §1; surya-2019 §1, §3.1; konopka-2008 §VI; gorard-2020-rel §3.3"
+    },
+    {
+      "slug": "uv-fixed-point-of-lattice-quantum-gravity",
+      "name": {
+        "id": "Titik tetap ultraungu gravitasi kuantum kisi",
+        "en": "Ultraviolet fixed point of lattice quantum gravity"
+      },
+      "description": {
+        "id": "Limit kontinum teori kisi memerlukan transisi fase orde dua atau lebih tinggi. CDT menunjukkan bukti kuat transisi semacam itu, tetapi belum diketahui apakah di sana terdapat titik tetap ultraungu grup renormalisasi seperti yang diramalkan keselamatan asimtotik.",
+        "en": "The continuum limit of a lattice theory requires a second- or higher-order phase transition. CDT shows strong evidence for such transitions, but it is not yet known whether an ultraviolet renormalization-group fixed point, as predicted by asymptotic safety, is found there."
+      },
+      "status": "open",
+      "source_url": "https://arxiv.org/abs/1905.08669",
+      "source_keys": [
+        "loll-2019",
+        "ajjl-2011"
+      ],
+      "source_where": "loll-2019 §1, §8, §9; ajjl-2011 abstrak"
+    },
+    {
+      "slug": "quantum-dynamics-of-causal-sets",
+      "name": {
+        "id": "Dinamika kuantum himpunan kausal",
+        "en": "Quantum dynamics of causal sets"
+      },
+      "description": {
+        "id": "Pertumbuhan sekuensial klasik untuk himpunan kausal sudah dirumuskan, tetapi versi kuantumnya, dengan peluang transisi diganti fungsional dekoherensi, belum memiliki padanan kuantum bagi kausalitas mikroskopik.",
+        "en": "Classical sequential growth dynamics for causal sets has been formulated, but its quantum version, in which transition probabilities are replaced by a decoherence functional, still lacks a quantum counterpart of microscopic causality."
+      },
+      "status": "open",
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019",
+        "rideout-sorkin-2000"
+      ],
+      "source_where": "surya-2019 §1; rideout-sorkin-2000 abstrak"
+    },
+    {
+      "slug": "interactions-and-gravity-in-qca-field-theory",
+      "name": {
+        "id": "Interaksi dan gravitasi dalam teori medan automaton seluler kuantum",
+        "en": "Interactions and gravity in quantum-cellular-automaton field theory"
+      },
+      "description": {
+        "id": "Automaton seluler kuantum linear hanya mereproduksi teori medan kuantum bebas. Prinsip tambahan yang menghasilkan teori berinteraksi, dengan penciptaan dan pemusnahan partikel, belum ditemukan, dan tempat gravitasi dalam kerangka ini masih spekulasi.",
+        "en": "Linear quantum cellular automata reproduce only free quantum field theory. The additional principles that would yield the interacting theory, with particle creation and annihilation, have not been found, and the place of gravity in this framework is still speculation."
+      },
+      "status": "open",
+      "source_url": "https://arxiv.org/abs/1701.06309",
+      "source_keys": [
+        "dariano-2017"
+      ],
+      "source_where": "§5"
+    },
+    {
+      "slug": "cosmological-constant-value",
+      "name": {
+        "id": "Nilai konstanta kosmologi",
+        "en": "Value of the cosmological constant"
+      },
+      "description": {
+        "id": "Konstanta kosmologi teramati berorde 10⁻¹²⁰ dalam satuan Planck. Sebuah teori gravitasi kuantum diharapkan menjelaskan nilai ini (syarat S04).",
+        "en": "The observed cosmological constant is of order 10⁻¹²⁰ in Planck units. A theory of quantum gravity is expected to account for this value (criterion S04)."
+      },
+      "status": "open",
+      "curation": {
+        "description": "orde besaran dari surya-2019 pers. (95); kaitan ke syarat S04 dari docs/07"
+      },
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019",
+        "ahmed-2004"
+      ],
+      "source_where": "surya-2019 §6, pers. (92)–(95)"
+    }
+  ],
+  "variables": [
+    {
+      "slug": "dspec",
+      "symbol": "d_s",
+      "name": {
+        "id": "Dimensi spektral",
+        "en": "Spectral dimension"
+      },
+      "unit": "tanpa satuan",
+      "dimension": "1",
+      "kind": "dimensionless",
+      "is_generic": false,
+      "evolution": {
+        "id": "Didefinisikan dari peluang kembali sebuah proses difusi. Pada CDT ia turun dari sekitar 4 pada skala besar ke sekitar 2 pada jarak pendek; gravitasi Hořava–Lifshitz memberi d_s = 1 + D/z dengan perilaku kualitatif yang sama; pada himpunan kausal ia justru naik pada skala kecil.",
+        "en": "Defined from the return probability of a diffusion process. In CDT it drops from about 4 at large scales to about 2 at short distances; Hořava–Lifshitz gravity gives d_s = 1 + D/z with the same qualitative behaviour; in causal sets it instead increases at small scales."
+      },
+      "source_url": "https://arxiv.org/abs/hep-th/0505113",
+      "source_keys": [
+        "ajl-2005",
+        "horava-2009",
+        "eichhorn-mizera-2014"
+      ],
+      "source_where": "abstrak masing-masing; ajl-2005 pers. (5), (12)–(14)"
+    }
+  ],
+  "relations": [
+    {
+      "from": "quantum-cellular-automata",
+      "to": "dirac",
+      "type": "limit_of",
+      "label": {
+        "id": "Persamaan Dirac diperoleh untuk bilangan gelombang dan massa kecil (|k| ≪ 1, m ≪ 1)",
+        "en": "Dirac equation recovered for small wave-vector and mass (|k| ≪ 1, m ≪ 1)"
+      },
+      "basis": "author_claim",
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014"
+      ],
+      "source_where": "§VII, pers. (61)–(63)"
+    },
+    {
+      "from": "quantum-cellular-automata",
+      "to": "maxwell",
+      "type": "limit_of",
+      "label": {
+        "id": "Persamaan Maxwell bebas muncul dari dua automaton Weyl pada limit bilangan gelombang kecil",
+        "en": "Free Maxwell equations emerge from two Weyl automata in the small wave-vector limit"
+      },
+      "basis": "author_claim",
+      "source_url": "https://arxiv.org/abs/1407.6928",
+      "source_keys": [
+        "bisio-2016-light"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "from": "quantum-cellular-automata",
+      "to": "rk",
+      "type": "limit_of",
+      "label": {
+        "id": "Grup Lorentz diperoleh pada rezim energi rendah; pada skala Planck kovariansinya terdistorsi nonlinear",
+        "en": "Lorentz group recovered in the low-energy regime; at the Planck scale the covariance is nonlinearly distorted"
+      },
+      "basis": "author_claim",
+      "source_url": "https://arxiv.org/abs/1503.01017",
+      "source_keys": [
+        "bisio-2016-sr"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "from": "causal-dynamical-triangulation",
+      "to": "de-sitter-universe",
+      "type": "limit_of",
+      "label": {
+        "id": "Alam semesta de Sitter makroskopik muncul dari integral lintasan nonperturbatif",
+        "en": "A macroscopic de Sitter universe emerges from the nonperturbative path integral"
+      },
+      "basis": "author_claim",
+      "source_url": "https://arxiv.org/abs/0807.4481",
+      "source_keys": [
+        "agjl-2008",
+        "ajl-2004"
+      ],
+      "source_where": "abstrak; pers. profil volume cos³"
+    },
+    {
+      "from": "causal-sets",
+      "to": "general-relativity",
+      "type": "limit_of",
+      "label": {
+        "id": "Rerata aksi Benincasa–Dowker atas sprinkling mendekati aksi Einstein–Hilbert pada limit kerapatan tak hingga",
+        "en": "The mean Benincasa–Dowker action over sprinklings approaches the Einstein–Hilbert action in the infinite-density limit"
+      },
+      "basis": "author_claim",
+      "curation": {
+        "type": "hanya aksi, bukan persamaan gerak; peninjau menilai apakah layak disebut limit_of"
+      },
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019",
+        "benincasa-dowker-2010"
+      ],
+      "source_where": "surya-2019 pers. (34)–(35)"
+    },
+    {
+      "from": "wolfram-model",
+      "to": "general-relativity",
+      "type": "limit_of",
+      "label": {
+        "id": "Persamaan medan Einstein diskret diturunkan pada limit kontinum dengan asumsi pelestarian dimensi asimtotik dan ergodisitas lemah",
+        "en": "Discrete Einstein field equations derived in the continuum limit under asymptotic dimensionality preservation and weak ergodicity"
+      },
+      "basis": "author_claim",
+      "source_url": "https://arxiv.org/abs/2004.14810",
+      "source_keys": [
+        "gorard-2020-rel"
+      ],
+      "source_where": "§3.3"
+    },
+    {
+      "from": "wolfram-model",
+      "to": "rk",
+      "type": "limit_of",
+      "label": {
+        "id": "Analog diskret kovariansi Lorentz dideduksi dari invariansi kausal",
+        "en": "A discrete analog of Lorentz covariance is deduced from causal invariance"
+      },
+      "basis": "author_claim",
+      "source_url": "https://arxiv.org/abs/2004.14810",
+      "source_keys": [
+        "gorard-2020-rel"
+      ],
+      "source_where": "abstrak, §2.3–2.4"
+    },
+    {
+      "from": "wolfram-model",
+      "to": "causal-sets",
+      "type": "limit_of",
+      "label": {
+        "id": "Aksi Benincasa–Dowker dan dinamika pertumbuhan sekuensial diperoleh sebagai kasus khusus model Wolfram",
+        "en": "The Benincasa–Dowker action and sequential growth dynamics are recovered as special cases of the Wolfram model"
+      },
+      "basis": "author_claim",
+      "source_url": "https://arxiv.org/abs/2011.12174",
+      "source_keys": [
+        "gorard-2020-causet"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "from": "quantum-graphity",
+      "to": "gauge-theory",
+      "type": "limit_of",
+      "label": {
+        "id": "Teori gauge U(1) emergen pada keadaan dasar lewat kondensasi string-net Levin–Wen",
+        "en": "Emergent U(1) gauge theory in the ground state through Levin–Wen string-net condensation"
+      },
+      "basis": "author_claim",
+      "source_url": "https://arxiv.org/abs/0801.0861",
+      "source_keys": [
+        "konopka-2008"
+      ],
+      "source_where": "abstrak, §IV"
+    },
+    {
+      "from": "causal-sets",
+      "to": "causal-dynamical-triangulation",
+      "type": "conflicts_with",
+      "label": {
+        "id": "Dimensi spektral pada skala kecil: naik pada himpunan kausal, turun menuju sekitar dua pada CDT",
+        "en": "Spectral dimension at small scales: increases in causal sets, drops to about two in CDT"
+      },
+      "source_url": "https://arxiv.org/abs/1311.2530",
+      "source_keys": [
+        "eichhorn-mizera-2014",
+        "ajl-2005"
+      ],
+      "source_where": "abstrak masing-masing"
+    },
+    {
+      "from": "quantum-cellular-automata",
+      "to": "causal-sets",
+      "type": "conflicts_with",
+      "label": {
+        "id": "Relasi dispersi termodifikasi dan kovariansi Lorentz terdeformasi versus diskretisasi tanpa pelanggaran Lorentz",
+        "en": "Modified dispersion relation and deformed Lorentz covariance versus discreteness without Lorentz breaking"
+      },
+      "curation": {
+        "type": "pertentangan disimpulkan kurator AI dari dua sumber; tidak ada makalah yang membandingkan keduanya langsung"
+      },
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014",
+        "bhs-2009"
+      ],
+      "source_where": "dariano-perinotti-2014 §VIII; bhs-2009 abstrak"
+    },
+    {
+      "from": "causal-dynamical-triangulation",
+      "to": "euclidean-quantum-gravity",
+      "type": "conflicts_with",
+      "label": {
+        "id": "Integral lintasan gravitasi Lorentzian dan Euklides memberi hasil yang tidak setara",
+        "en": "Lorentzian and Euclidean gravitational path integrals yield inequivalent results"
+      },
+      "source_url": "https://arxiv.org/abs/1905.08669",
+      "source_keys": [
+        "loll-2019"
+      ],
+      "source_where": "§3"
+    },
+    {
+      "from": "quantum-graphity",
+      "to": "loop-quantum-gravity",
+      "type": "conflicts_with",
+      "label": {
+        "id": "Geometri muncul dari sistem tanpa geometri versus geometri kuantum yang sudah dibangun ke dalam keadaan mikroskopik",
+        "en": "Geometry emerging from a geometry-free system versus quantum geometry built into the microscopic states"
+      },
+      "curation": {
+        "type": "perbedaan pendekatan menurut hamma-2010 (model sekerabat quantum graphity); peninjau menilai apakah layak conflicts_with"
+      },
+      "source_url": "https://arxiv.org/abs/0911.5075",
+      "source_keys": [
+        "hamma-2010"
+      ],
+      "source_where": "§I"
+    },
+    {
+      "from": "quantum-gravity",
+      "to": "quantum-graphity",
+      "type": "inherits",
+      "label": {
+        "id": "Lokalitas dan geometri emergen dari graf kuantum dinamis",
+        "en": "Emergent locality and geometry from a dynamical quantum graph"
+      },
+      "source_url": "https://arxiv.org/abs/0801.0861",
+      "source_keys": [
+        "konopka-2008"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "from": "quantum-gravity",
+      "to": "wolfram-model",
+      "type": "inherits",
+      "label": {
+        "id": "Ruang-waktu diskret dari penulisan-ulang hipergraf",
+        "en": "Discrete spacetime from hypergraph rewriting"
+      },
+      "source_url": "https://arxiv.org/abs/2004.14810",
+      "source_keys": [
+        "gorard-2020-rel"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "from": "komputasi",
+      "to": "quantum-cellular-automata",
+      "type": "inherits",
+      "label": {
+        "id": "Fisika sebagai pemrosesan informasi kuantum: sistem tercacah dengan pembaruan lokal uniter",
+        "en": "Physics as quantum information processing: countable systems with local unitary updates"
+      },
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014"
+      ],
+      "source_where": "§I"
+    },
+    {
+      "from": "grup",
+      "to": "quantum-cellular-automata",
+      "type": "math_prerequisite",
+      "label": {
+        "id": "Sistem tersusun pada graf Cayley sebuah grup",
+        "en": "Systems arranged on the Cayley graph of a group"
+      },
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014"
+      ],
+      "source_where": "§II–III"
+    }
+  ],
+  "problem_theory": [
+    {
+      "problem": "qg",
+      "theory": "causal-dynamical-triangulation",
+      "role": "addresses",
+      "label": {
+        "id": "Integral lintasan gravitasi nonperturbatif atas triangulasi kausal",
+        "en": "Nonperturbative gravitational path integral over causal triangulations"
+      },
+      "source_url": "https://arxiv.org/abs/1108.3932",
+      "source_keys": [
+        "ajjl-2011",
+        "loll-2019"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "problem": "qg",
+      "theory": "causal-sets",
+      "role": "addresses",
+      "label": {
+        "id": "Ruang-waktu diskret berupa himpunan terurut kausal",
+        "en": "Discrete spacetime as a causally ordered set"
+      },
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "problem": "qg",
+      "theory": "wolfram-model",
+      "role": "addresses",
+      "label": {
+        "id": "Diajukan sebagai model dasar fisika relativistik dan gravitasi klasik",
+        "en": "Proposed as a fundamental model for classical relativistic and gravitational physics"
+      },
+      "source_url": "https://arxiv.org/abs/2004.14810",
+      "source_keys": [
+        "gorard-2020-rel"
+      ],
+      "source_where": "§4"
+    },
+    {
+      "problem": "qg",
+      "theory": "quantum-graphity",
+      "role": "involves",
+      "label": {
+        "id": "Model geometri emergen; bukan kuantisasi persamaan Einstein",
+        "en": "Model of emergent geometry; not a quantization of the Einstein equations"
+      },
+      "source_url": "https://arxiv.org/abs/0801.0861",
+      "source_keys": [
+        "konopka-2008"
+      ],
+      "source_where": "§I"
+    },
+    {
+      "problem": "qg",
+      "theory": "quantum-cellular-automata",
+      "role": "involves",
+      "label": {
+        "id": "Gravitasi belum termasuk",
+        "en": "Gravity not yet included"
+      },
+      "source_url": "https://arxiv.org/abs/1701.06309",
+      "source_keys": [
+        "dariano-2017"
+      ],
+      "source_where": "§5"
+    },
+    {
+      "problem": "lorentz-invariance-of-discrete-spacetime",
+      "theory": "causal-sets",
+      "role": "addresses",
+      "label": {
+        "id": "Sprinkling Poisson tidak memilih kerangka istimewa (teorema Bombelli–Henson–Sorkin)",
+        "en": "Poisson sprinkling picks out no preferred frame (Bombelli–Henson–Sorkin theorem)"
+      },
+      "source_url": "https://arxiv.org/abs/gr-qc/0605006",
+      "source_keys": [
+        "bhs-2009"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "problem": "lorentz-invariance-of-discrete-spacetime",
+      "theory": "quantum-cellular-automata",
+      "role": "addresses",
+      "label": {
+        "id": "Perubahan pengamat sebagai perubahan representasi dinamika; grup Lorentz diperoleh pada energi rendah",
+        "en": "Change of observer as a change of representation of the dynamics; the Lorentz group is recovered at low energy"
+      },
+      "source_url": "https://arxiv.org/abs/1503.01017",
+      "source_keys": [
+        "bisio-2016-sr"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "problem": "lorentz-invariance-of-discrete-spacetime",
+      "theory": "wolfram-model",
+      "role": "addresses",
+      "label": {
+        "id": "Invariansi kausal memberi analog diskret kovariansi Lorentz",
+        "en": "Causal invariance gives a discrete analog of Lorentz covariance"
+      },
+      "source_url": "https://arxiv.org/abs/2004.14810",
+      "source_keys": [
+        "gorard-2020-rel"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "problem": "lorentz-invariance-of-discrete-spacetime",
+      "theory": "causal-dynamical-triangulation",
+      "role": "involves",
+      "label": {
+        "id": "Triangulasi berlapis waktu-proper; menurut Loll artefak kisi, bukan foliasi istimewa",
+        "en": "Triangulations layered in proper time; according to Loll a lattice artefact, not a preferred foliation"
+      },
+      "source_url": "https://arxiv.org/abs/1905.08669",
+      "source_keys": [
+        "loll-2019"
+      ],
+      "source_where": "§3"
+    },
+    {
+      "problem": "emergence-of-continuum-spacetime",
+      "theory": "causal-dynamical-triangulation",
+      "role": "addresses",
+      "label": {
+        "id": "Alam semesta de Sitter berdimensi empat muncul dalam simulasi",
+        "en": "A four-dimensional de Sitter universe emerges in simulations"
+      },
+      "source_url": "https://arxiv.org/abs/hep-th/0404156",
+      "source_keys": [
+        "ajl-2004",
+        "agjl-2008"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "problem": "emergence-of-continuum-spacetime",
+      "theory": "quantum-graphity",
+      "role": "addresses",
+      "label": {
+        "id": "Fase energi rendah berupa kisi teratur berdimensi rendah (geometrogenesis)",
+        "en": "Low-energy phase is an ordered low-dimensional lattice (geometrogenesis)"
+      },
+      "source_url": "https://arxiv.org/abs/0801.0861",
+      "source_keys": [
+        "konopka-2008"
+      ],
+      "source_where": "abstrak, §VI"
+    },
+    {
+      "problem": "emergence-of-continuum-spacetime",
+      "theory": "causal-sets",
+      "role": "involves",
+      "label": {
+        "id": "Hauptvermutung belum terbukti; poset Kleitman–Rothschild mendominasi secara entropik",
+        "en": "Hauptvermutung unproven; Kleitman–Rothschild posets dominate entropically"
+      },
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019"
+      ],
+      "source_where": "§1, §3.1"
+    },
+    {
+      "problem": "emergence-of-continuum-spacetime",
+      "theory": "wolfram-model",
+      "role": "involves",
+      "label": {
+        "id": "Limit kontinum mengandaikan pelestarian dimensi asimtotik dan ergodisitas lemah",
+        "en": "Continuum limit assumes asymptotic dimensionality preservation and weak ergodicity"
+      },
+      "source_url": "https://arxiv.org/abs/2004.14810",
+      "source_keys": [
+        "gorard-2020-rel"
+      ],
+      "source_where": "§3.3"
+    },
+    {
+      "problem": "emergence-of-continuum-spacetime",
+      "theory": "quantum-cellular-automata",
+      "role": "involves",
+      "label": {
+        "id": "Graf Cayley diandaikan tertanam kuasi-isometrik di ruang Euklides",
+        "en": "The Cayley graph is assumed quasi-isometrically embedded in Euclidean space"
+      },
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014"
+      ],
+      "source_where": "§VIII"
+    },
+    {
+      "problem": "uv-fixed-point-of-lattice-quantum-gravity",
+      "theory": "causal-dynamical-triangulation",
+      "role": "involves",
+      "label": {
+        "id": "Bukti kuat garis transisi fase orde dua",
+        "en": "Strong evidence for a second-order phase transition line"
+      },
+      "source_url": "https://arxiv.org/abs/1108.3932",
+      "source_keys": [
+        "ajjl-2011"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "problem": "uv-fixed-point-of-lattice-quantum-gravity",
+      "theory": "asymptotic-safety",
+      "role": "involves",
+      "label": {
+        "id": "Titik tetap ultraungu yang diramalkan belum terverifikasi di kisi",
+        "en": "The predicted ultraviolet fixed point has not been verified on the lattice"
+      },
+      "source_url": "https://arxiv.org/abs/1905.08669",
+      "source_keys": [
+        "loll-2019"
+      ],
+      "source_where": "§9 butir (i)"
+    },
+    {
+      "problem": "quantum-dynamics-of-causal-sets",
+      "theory": "causal-sets",
+      "role": "involves",
+      "label": {
+        "id": "Pertumbuhan sekuensial kuantum belum lengkap",
+        "en": "Quantum sequential growth is incomplete"
+      },
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019"
+      ],
+      "source_where": "§1"
+    },
+    {
+      "problem": "interactions-and-gravity-in-qca-field-theory",
+      "theory": "quantum-cellular-automata",
+      "role": "involves",
+      "label": {
+        "id": "Baru teori bebas",
+        "en": "Free theory only"
+      },
+      "source_url": "https://arxiv.org/abs/1701.06309",
+      "source_keys": [
+        "dariano-2017"
+      ],
+      "source_where": "§5"
+    },
+    {
+      "problem": "cosmological-constant-value",
+      "theory": "causal-sets",
+      "role": "addresses",
+      "label": {
+        "id": "Fluktuasi ΔΛ ~ 1/√V memberi orde 10⁻¹²⁰ dalam satuan Planck",
+        "en": "Fluctuations ΔΛ ~ 1/√V give order 10⁻¹²⁰ in Planck units"
+      },
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019",
+        "ahmed-2004"
+      ],
+      "source_where": "surya-2019 pers. (92)–(95)"
+    }
+  ],
+  "theory_variables": [
+    {
+      "node": "causal-dynamical-triangulation",
+      "node_kind": "theory",
+      "variable": "dspec",
+      "note": {
+        "id": "D_S(σ→∞) = 4,02 ± 0,1; D_S(σ→0) = 1,80 ± 0,25",
+        "en": "D_S(σ→∞) = 4.02 ± 0.1; D_S(σ→0) = 1.80 ± 0.25"
+      },
+      "sort_order": 0,
+      "source_url": "https://arxiv.org/abs/hep-th/0505113",
+      "source_keys": [
+        "ajl-2005"
+      ],
+      "source_where": "pers. (13)–(14)"
+    },
+    {
+      "node": "causal-sets",
+      "node_kind": "theory",
+      "variable": "dspec",
+      "note": {
+        "id": "Naik pada skala kecil, berlawanan dengan pendekatan lain",
+        "en": "Increases at small scales, in contrast to other approaches"
+      },
+      "sort_order": 0,
+      "source_url": "https://arxiv.org/abs/1311.2530",
+      "source_keys": [
+        "eichhorn-mizera-2014"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "node": "horava-lifshitz-gravity",
+      "node_kind": "theory",
+      "variable": "dspec",
+      "note": {
+        "id": "d_s = 1 + D/z: 4 pada skala besar (z = 1), 2 pada jarak pendek (z = 3)",
+        "en": "d_s = 1 + D/z: 4 at large scales (z = 1), 2 at short distances (z = 3)"
+      },
+      "sort_order": 0,
+      "source_url": "https://arxiv.org/abs/0902.3657",
+      "source_keys": [
+        "horava-2009"
+      ],
+      "source_where": "abstrak"
+    },
+    {
+      "node": "causal-dynamical-triangulation",
+      "node_kind": "theory",
+      "variable": "S",
+      "note": {
+        "id": "Aksi Einstein versi Regge untuk triangulasi kausal",
+        "en": "Regge form of the Einstein action for causal triangulations"
+      },
+      "sort_order": 1,
+      "source_url": "https://arxiv.org/abs/hep-th/0404156",
+      "source_keys": [
+        "ajl-2004"
+      ],
+      "source_where": "pers. (2)–(3)"
+    },
+    {
+      "node": "causal-sets",
+      "node_kind": "theory",
+      "variable": "S",
+      "note": {
+        "id": "Aksi Benincasa–Dowker dari cacah interval terurut",
+        "en": "Benincasa–Dowker action from counts of order intervals"
+      },
+      "sort_order": 2,
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019"
+      ],
+      "source_where": "pers. (34)"
+    },
+    {
+      "node": "causal-dynamical-triangulation",
+      "node_kind": "theory",
+      "variable": "G",
+      "note": {
+        "id": "k₀ ∝ 1/G: kebalikan kopling gravitasi telanjang",
+        "en": "k₀ ∝ 1/G: inverse bare gravitational coupling"
+      },
+      "sort_order": 2,
+      "source_url": "https://arxiv.org/abs/hep-th/0404156",
+      "source_keys": [
+        "ajl-2004"
+      ],
+      "source_where": "setelah pers. (2)"
+    },
+    {
+      "node": "causal-dynamical-triangulation",
+      "node_kind": "theory",
+      "variable": "Lam",
+      "note": {
+        "id": "k₄ adalah kombinasi linear konstanta kosmologi dan kebalikan kopling gravitasi",
+        "en": "k₄ is a linear combination of the cosmological and inverse gravitational coupling constants"
+      },
+      "sort_order": 3,
+      "source_url": "https://arxiv.org/abs/hep-th/0404156",
+      "source_keys": [
+        "ajl-2004"
+      ],
+      "source_where": "setelah pers. (2)"
+    },
+    {
+      "node": "causal-sets",
+      "node_kind": "theory",
+      "variable": "Lam",
+      "note": {
+        "id": "Ramalan fluktuasi ΔΛ ~ 1/√V",
+        "en": "Predicted fluctuations ΔΛ ~ 1/√V"
+      },
+      "sort_order": 1,
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019",
+        "ahmed-2004"
+      ],
+      "source_where": "surya-2019 pers. (98)"
+    },
+    {
+      "node": "wolfram-model",
+      "node_kind": "theory",
+      "variable": "Lam",
+      "note": {
+        "id": "Masuk lewat aksi Einstein–Hilbert diskret dengan suku 2Λ",
+        "en": "Enters through the discrete Einstein–Hilbert action with a 2Λ term"
+      },
+      "sort_order": 1,
+      "source_url": "https://arxiv.org/abs/2004.14810",
+      "source_keys": [
+        "gorard-2020-rel"
+      ],
+      "source_where": "§3.3"
+    },
+    {
+      "node": "causal-sets",
+      "node_kind": "theory",
+      "variable": "Rs",
+      "note": {
+        "id": "Kelengkungan skalar diskret R(e) dari cacah interval terurut",
+        "en": "Discrete scalar curvature R(e) from counts of order intervals"
+      },
+      "sort_order": 3,
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019"
+      ],
+      "source_where": "pers. (33)"
+    },
+    {
+      "node": "wolfram-model",
+      "node_kind": "theory",
+      "variable": "Rs",
+      "note": {
+        "id": "Dibaca dari koreksi laju pertumbuhan volume bola pada hipergraf",
+        "en": "Read from the correction to the growth rate of ball volumes in the hypergraph"
+      },
+      "sort_order": 0,
+      "source_url": "https://arxiv.org/abs/2004.14810",
+      "source_keys": [
+        "gorard-2020-rel"
+      ],
+      "source_where": "§3.1"
+    },
+    {
+      "node": "causal-sets",
+      "node_kind": "theory",
+      "variable": "lP",
+      "note": {
+        "id": "Skala diskret V_c; pilihan paling wajar adalah volume Planck",
+        "en": "Discreteness scale V_c; the most obvious choice is the Planck volume"
+      },
+      "sort_order": 4,
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019"
+      ],
+      "source_where": "§3"
+    },
+    {
+      "node": "quantum-cellular-automata",
+      "node_kind": "theory",
+      "variable": "lP",
+      "note": {
+        "id": "Langkah kisi a = √d ℓ_P",
+        "en": "Lattice step a = √d ℓ_P"
+      },
+      "sort_order": 2,
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014"
+      ],
+      "source_where": "§VII"
+    },
+    {
+      "node": "quantum-cellular-automata",
+      "node_kind": "theory",
+      "variable": "c",
+      "note": {
+        "id": "c = a/(√d t_P): muncul dari langkah kisi dan langkah waktu",
+        "en": "c = a/(√d t_P): arises from the lattice step and the time step"
+      },
+      "sort_order": 3,
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014"
+      ],
+      "source_where": "§VII"
+    },
+    {
+      "node": "quantum-cellular-automata",
+      "node_kind": "theory",
+      "variable": "k",
+      "note": {
+        "id": "Bilangan gelombang pada zona Brillouin kisi; limit relativistik |k| ≪ 1",
+        "en": "Wave-vector in the Brillouin zone of the lattice; relativistic limit |k| ≪ 1"
+      },
+      "sort_order": 0,
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014"
+      ],
+      "source_where": "§III, §VII"
+    },
+    {
+      "node": "quantum-cellular-automata",
+      "node_kind": "theory",
+      "variable": "omega",
+      "note": {
+        "id": "Relasi dispersi ω(k) automaton",
+        "en": "Dispersion relation ω(k) of the automaton"
+      },
+      "sort_order": 1,
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014"
+      ],
+      "source_where": "pers. (29), (37)"
+    },
+    {
+      "node": "quantum-cellular-automata",
+      "node_kind": "theory",
+      "variable": "H",
+      "note": {
+        "id": "Hamiltonian interpolasi H_I(k), didefinisikan dari langkah uniter diskret",
+        "en": "Interpolating Hamiltonian H_I(k), defined from the discrete unitary step"
+      },
+      "sort_order": 4,
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014"
+      ],
+      "source_where": "pers. (57)"
+    },
+    {
+      "node": "quantum-graphity",
+      "node_kind": "theory",
+      "variable": "H",
+      "note": {
+        "id": "H = H_V + H_B: suku valensi dan suku lintasan tertutup",
+        "en": "H = H_V + H_B: valence term and closed-path term"
+      },
+      "sort_order": 0,
+      "source_url": "https://arxiv.org/abs/0801.0861",
+      "source_keys": [
+        "konopka-2008"
+      ],
+      "source_where": "pers. (29)"
+    },
+    {
+      "node": "quantum-graphity",
+      "node_kind": "theory",
+      "variable": "T",
+      "note": {
+        "id": "Parameter pendinginan geometrogenesis; status fisiknya dipertanyakan bila graf adalah seluruh alam semesta",
+        "en": "Cooling parameter of geometrogenesis; its physical status is questioned if the graph is the entire Universe"
+      },
+      "sort_order": 1,
+      "source_url": "https://arxiv.org/abs/0801.0861",
+      "source_keys": [
+        "konopka-2008"
+      ],
+      "source_where": "§VI"
+    }
+  ],
+  "regimes": [
+    {
+      "theory": "quantum-cellular-automata",
+      "axis": "length_m",
+      "min_exp": -34.8,
+      "max_exp": -34.8,
+      "tested": false,
+      "fuzzy": true,
+      "note": {
+        "id": "Kisi automaton pada skala Planck (langkah kisi a = √d ℓ_P); batas energi rendah memberi persamaan Weyl dan Dirac.",
+        "en": "Automaton lattice at the Planck scale (lattice step a = √d ℓ_P); the low-energy limit gives the Weyl and Dirac equations."
+      },
+      "source_url": "https://arxiv.org/abs/1306.1934",
+      "source_keys": [
+        "dariano-perinotti-2014"
+      ],
+      "source_where": "§VII"
+    },
+    {
+      "theory": "causal-sets",
+      "axis": "length_m",
+      "min_exp": -34.8,
+      "max_exp": -34.8,
+      "tested": false,
+      "fuzzy": true,
+      "note": {
+        "id": "Skala diskret V_c; pilihan paling wajar adalah volume Planck.",
+        "en": "Discreteness scale V_c; the most obvious choice is the Planck volume."
+      },
+      "source_url": "https://arxiv.org/abs/1903.11544",
+      "source_keys": [
+        "surya-2019"
+      ],
+      "source_where": "§3"
+    }
+  ],
+  "people": [],
+  "sources": []
+}

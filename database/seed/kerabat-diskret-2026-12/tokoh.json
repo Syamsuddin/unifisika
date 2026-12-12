@@ -1,0 +1,102 @@
+{
+  "note": "Peran tokoh per teori (theory_person, docs/07) untuk form teori admin; format impor belum mendukung people[]. Peran: founder/contributor (Person::THEORY_ROLES).",
+  "people": [
+    {
+      "name": "Giacomo Mauro D'Ariano",
+      "theory": "quantum-cellular-automata",
+      "role": "founder",
+      "source_key": "dariano-perinotti-2014"
+    },
+    {
+      "name": "Paolo Perinotti",
+      "theory": "quantum-cellular-automata",
+      "role": "contributor",
+      "source_key": "dariano-perinotti-2014"
+    },
+    {
+      "name": "Alessandro Bisio",
+      "theory": "quantum-cellular-automata",
+      "role": "contributor",
+      "source_key": "bisio-2016-light"
+    },
+    {
+      "name": "Tomasz Konopka",
+      "theory": "quantum-graphity",
+      "role": "founder",
+      "source_key": "konopka-2006"
+    },
+    {
+      "name": "Fotini Markopoulou",
+      "theory": "quantum-graphity",
+      "role": "founder",
+      "source_key": "konopka-2006"
+    },
+    {
+      "name": "Lee Smolin",
+      "theory": "quantum-graphity",
+      "role": "founder",
+      "source_key": "konopka-2006"
+    },
+    {
+      "name": "Simone Severini",
+      "theory": "quantum-graphity",
+      "role": "contributor",
+      "source_key": "konopka-2008"
+    },
+    {
+      "name": "Stephen Wolfram",
+      "theory": "wolfram-model",
+      "role": "founder",
+      "source_key": "wolfram-2020"
+    },
+    {
+      "name": "Jonathan Gorard",
+      "theory": "wolfram-model",
+      "role": "contributor",
+      "source_key": "gorard-2020-rel"
+    },
+    {
+      "name": "Jan Ambjørn",
+      "theory": "causal-dynamical-triangulation",
+      "role": "founder",
+      "source_key": "ajl-2004"
+    },
+    {
+      "name": "Jerzy Jurkiewicz",
+      "theory": "causal-dynamical-triangulation",
+      "role": "founder",
+      "source_key": "ajl-2004"
+    },
+    {
+      "name": "Renate Loll",
+      "theory": "causal-dynamical-triangulation",
+      "role": "founder",
+      "source_key": "ajl-2004"
+    },
+    {
+      "name": "Luca Bombelli",
+      "theory": "causal-sets",
+      "role": "founder",
+      "source_key": "blms-1987"
+    },
+    {
+      "name": "Joohan Lee",
+      "theory": "causal-sets",
+      "role": "founder",
+      "source_key": "blms-1987",
+      "note": "nama depan dari draf pemilik; sumber hanya menulis \"J. Lee\""
+    },
+    {
+      "name": "David Meyer",
+      "theory": "causal-sets",
+      "role": "founder",
+      "source_key": "blms-1987"
+    },
+    {
+      "name": "Rafael Sorkin",
+      "theory": "causal-sets",
+      "role": "founder",
+      "source_key": "blms-1987"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "note": "Baris tabel sources (docs/07) untuk Admin > Sumber. Sumber S-TI-* internal (kind other, tanpa url). Paket ini juga merujuk dariano-perinotti-2014 di ../kerabat-diskret-2026-12/sumber.json.",
+  "sources": [
+    {
+      "key": "S-TI-1",
+      "title": "Teori Idris: Postulat Supremasi Informasi dan Kelahiran Ruang-Waktu dari Graf Informasi Spektral (makalah v82)",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "dokumen internal, belum terbit; tidak dibaca kurator"
+    },
+    {
+      "key": "S-TI-2",
+      "title": "Daftar Falsifikasi v38 dan Register STATUS_KLAIM v38",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "v38 tidak ada di disk; repo lokal (commit terakhir 2026-11-26) hanya memuat neraca lama. A8 gugur 7,9σ dicocokkan dengan TIME_LINE.md (27 Okt 2026); B25, B26, B27, C10, D13, D14 hanya dari draf"
+    },
+    {
+      "key": "S-TI-3",
+      "title": "Usulan Revisi Postulat PSI v1.1",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "dokumen internal; tidak dibaca kurator"
+    },
+    {
+      "key": "S-TI-4",
+      "title": "PSI-0 dan kiralitas graf lengkap",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "dokumen internal; tidak dibaca kurator"
+    },
+    {
+      "key": "S-TI-TL",
+      "title": "TIME_LINE.md — garis waktu pekerjaan dan pengujian Teori Idris",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "dibaca 2026-12-12 dari repo lokal \"Teori Idris I\" (baris 1387, 1905)"
+    },
+    {
+      "key": "S-SUNADA",
+      "title": "Crystals that nature might miss creating",
+      "authors": "T. Sunada",
+      "year": 2008,
+      "url": "https://www.ams.org/notices/200802/tx080200208p.pdf",
+      "kind": "paper",
+      "journal_ref": "Notices of the AMS 55(2), 2008",
+      "checked": "tidak dibaca; dari draf"
+    },
+    {
+      "key": "S-QCA-2",
+      "title": "Isotropic quantum walks on lattices and the Weyl equation",
+      "authors": "G. M. D'Ariano, M. Erba, P. Perinotti",
+      "year": 2017,
+      "url": "https://doi.org/10.1103/PhysRevA.96.062101",
+      "kind": "paper",
+      "doi": "10.1103/PhysRevA.96.062101",
+      "checked": "judul dan penulis dicek di Crossref 2026-12-12 (draf menulis judul berbeda); isi tidak dibaca"
+    }
+  ]
+}

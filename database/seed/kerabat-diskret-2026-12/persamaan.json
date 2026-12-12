@@ -1,0 +1,293 @@
+{
+  "note": "Persamaan kunci untuk form teori admin (format impor belum mendukung persamaan). in_import=true: sudah ikut berkas impor sebagai equation_text teori baru.",
+  "equations": [
+    {
+      "theory": "quantum-cellular-automata",
+      "sort_order": 0,
+      "name": {
+        "id": "Relasi dispersi automaton Dirac",
+        "en": "Dispersion relation of the Dirac automaton"
+      },
+      "latex": "\\omega^{E^{\\pm}}_{\\mathbf{k}}=\\arccos\\left[\\sqrt{1-m^{2}}\\,\\left(c_{x}c_{y}c_{z}\\mp s_{x}s_{y}s_{z}\\right)\\right]",
+      "note": {
+        "id": "c_i = cos(k_i/√3), s_i = sin(k_i/√3); m: massa tak berdimensi dengan n² + m² = 1.",
+        "en": "c_i = cos(k_i/√3), s_i = sin(k_i/√3); m: dimensionless mass with n² + m² = 1."
+      },
+      "source_key": "dariano-perinotti-2014",
+      "source_where": "pers. (37)",
+      "in_import": true
+    },
+    {
+      "theory": "quantum-cellular-automata",
+      "sort_order": 1,
+      "name": {
+        "id": "Aturan pembaruan automaton",
+        "en": "Automaton update rule"
+      },
+      "latex": "\\psi_{g}(t+1)=\\sum_{g'\\in G}A_{gg'}\\,\\psi_{g'}(t)",
+      "note": {
+        "id": "A_gg': matriks transisi dari sistem g' ke sistem g; G: himpunan sistem.",
+        "en": "A_gg': transition matrix from system g' to system g; G: the set of systems."
+      },
+      "source_key": "dariano-perinotti-2014",
+      "source_where": "pers. (3)",
+      "in_import": false
+    },
+    {
+      "theory": "quantum-cellular-automata",
+      "sort_order": 2,
+      "name": {
+        "id": "Automaton Dirac",
+        "en": "Dirac automaton"
+      },
+      "latex": "\\tilde{E}^{\\pm}_{\\mathbf{k}}=\\begin{pmatrix}n\\tilde{A}^{\\pm}_{\\mathbf{k}} & imI\\\\ imI & n\\tilde{A}^{\\pm\\dagger}_{\\mathbf{k}}\\end{pmatrix},\\qquad n^{2}+m^{2}=1",
+      "note": {
+        "id": "Ã^±_k: automaton Weyl pada kisi BCC; dua automaton Weyl digandeng secara lokal.",
+        "en": "Ã^±_k: Weyl automaton on the BCC lattice; two Weyl automata coupled locally."
+      },
+      "source_key": "dariano-perinotti-2014",
+      "source_where": "pers. (36)",
+      "in_import": false
+    },
+    {
+      "theory": "quantum-cellular-automata",
+      "sort_order": 3,
+      "name": {
+        "id": "Limit relativistik",
+        "en": "Relativistic limit"
+      },
+      "latex": "H_{D}(\\mathbf{k})=\\frac{1}{\\sqrt{d}}\\,\\boldsymbol{\\alpha}\\cdot\\mathbf{k}+m\\beta",
+      "note": {
+        "id": "Hamiltonian Dirac; berlaku untuk |k| ≪ 1 dan m ≪ 1, dengan d dimensi ruang.",
+        "en": "Dirac Hamiltonian; valid for |k| ≪ 1 and m ≪ 1, with d the space dimension."
+      },
+      "source_key": "dariano-perinotti-2014",
+      "source_where": "pers. (63)",
+      "in_import": false
+    },
+    {
+      "theory": "quantum-graphity",
+      "sort_order": 0,
+      "name": {
+        "id": "Suku valensi",
+        "en": "Valence term"
+      },
+      "latex": "H_{V}=g_{V}\\sum_{a}e^{\\,p\\left(v_{0}-\\sum_{b}N_{ab}\\right)^{2}}",
+      "note": {
+        "id": "N_ab: operator bilangan sisi ab; v₀: valensi yang disukai; g_V: konstanta kopling positif; p: bilangan real.",
+        "en": "N_ab: number operator of edge ab; v₀: preferred valence; g_V: positive coupling constant; p: a real number."
+      },
+      "source_key": "konopka-2008",
+      "source_where": "pers. (17)",
+      "in_import": true
+    },
+    {
+      "theory": "quantum-graphity",
+      "sort_order": 1,
+      "name": {
+        "id": "Ruang Hilbert",
+        "en": "Hilbert space"
+      },
+      "latex": "\\mathcal{H}_{total}=\\bigotimes^{N(N-1)/2}\\mathcal{H}_{edge}\\;\\bigotimes^{N}\\mathcal{H}_{vertex}",
+      "note": {
+        "id": "Satu ruang Hilbert sisi untuk tiap pasangan dari N titik graf lengkap, ditambah ruang Hilbert titik.",
+        "en": "One edge Hilbert space for each pair of the N vertices of the complete graph, plus vertex Hilbert spaces."
+      },
+      "source_key": "konopka-2008",
+      "source_where": "pers. (3)",
+      "in_import": false
+    },
+    {
+      "theory": "quantum-graphity",
+      "sort_order": 2,
+      "name": {
+        "id": "Suku lintasan tertutup",
+        "en": "Closed-path term"
+      },
+      "latex": "H_{B}=\\sum_{a}H_{B_{a}},\\qquad H_{B_{a}}=-g_{B}\\sum_{b}\\delta_{ab}\\,e^{rN_{ab}},\\qquad e^{rN_{ab}}=\\sum_{L=0}^{\\infty}\\frac{r^{L}}{L!}\\,N^{(L)}_{ab}",
+      "note": {
+        "id": "N^(L): pangkat ke-L matriks ketetanggaan kuantum; suku ini menghargai lintasan tertutup.",
+        "en": "N^(L): L-th power of the quantum adjacency matrix; the term rewards closed paths."
+      },
+      "source_key": "konopka-2008",
+      "source_where": "pers. (20)–(22)",
+      "in_import": false
+    },
+    {
+      "theory": "wolfram-model",
+      "sort_order": 0,
+      "name": {
+        "id": "Pertumbuhan volume bola hipergraf",
+        "en": "Hypergraph ball-volume growth"
+      },
+      "latex": "N(r)=a\\,r^{n}\\left(1-\\frac{R}{6(n+2)}\\,r^{2}+O\\left(r^{4}\\right)\\right)",
+      "note": {
+        "id": "N(r): jumlah simpul dalam bola berjari-jari r; n: dimensi; R: skalar Ricci.",
+        "en": "N(r): number of vertices in a ball of radius r; n: dimension; R: Ricci scalar."
+      },
+      "source_key": "gorard-2020-rel",
+      "source_where": "§3.1",
+      "in_import": true
+    },
+    {
+      "theory": "wolfram-model",
+      "sort_order": 1,
+      "name": {
+        "id": "Pertumbuhan volume kerucut graf kausal",
+        "en": "Causal-graph cone-volume growth"
+      },
+      "latex": "C(t)=a\\,t^{n}\\left[1-\\frac{1}{6}R_{jk}t^{j}t^{k}+O\\left(\\lVert\\mathbf{t}\\rVert^{3}\\right)\\right]",
+      "note": {
+        "id": "C(t): jumlah peristiwa pembaruan dalam kerucut; R_jk: tensor Ricci ruang-waktu diskret.",
+        "en": "C(t): number of updating events in the cone; R_jk: discrete spacetime Ricci tensor."
+      },
+      "source_key": "gorard-2020-rel",
+      "source_where": "§3.2",
+      "in_import": false
+    },
+    {
+      "theory": "wolfram-model",
+      "sort_order": 2,
+      "name": {
+        "id": "Persamaan medan Einstein diskret",
+        "en": "Discrete Einstein field equations"
+      },
+      "latex": "R_{ab}-\\frac{1}{2}R\\,g_{ab}+\\Lambda g_{ab}=8\\pi T_{ab}",
+      "note": {
+        "id": "Diperoleh pada limit kontinum dengan asumsi pelestarian dimensi asimtotik dan ergodisitas lemah.",
+        "en": "Obtained in the continuum limit under asymptotic dimensionality preservation and weak ergodicity."
+      },
+      "source_key": "gorard-2020-rel",
+      "source_where": "§3.3",
+      "in_import": false
+    },
+    {
+      "theory": "causal-dynamical-triangulation",
+      "sort_order": 0,
+      "name": {
+        "id": "Jumlah atas triangulasi kausal",
+        "en": "Sum over causal triangulations"
+      },
+      "latex": "Z=\\sum_{T}\\frac{1}{C_{T}}\\,e^{-S_{E}(T)}",
+      "note": {
+        "id": "C_T: faktor simetri kombinatorial; S_E(T): aksi Einstein–Regge Euklides triangulasi T.",
+        "en": "C_T: combinatorial symmetry factor; S_E(T): Euclidean Einstein–Regge action of the triangulation T."
+      },
+      "source_key": "ajl-2005",
+      "source_where": "pers. (9)",
+      "in_import": false
+    },
+    {
+      "theory": "causal-dynamical-triangulation",
+      "sort_order": 1,
+      "name": {
+        "id": "Aksi Einstein–Regge",
+        "en": "Einstein–Regge action"
+      },
+      "latex": "S(T)=-k_{0}N_{0}(T)+k_{4}N_{4}(T)+\\Delta\\left(2N_{14}(T)+N_{23}(T)\\right)",
+      "note": {
+        "id": "N_i: jumlah simpleks berdimensi i; N_14, N_23: jumlah simpleks-empat menurut jenisnya; k₀ ∝ 1/G.",
+        "en": "N_i: number of i-dimensional simplices; N_14, N_23: numbers of four-simplices by type; k₀ ∝ 1/G."
+      },
+      "source_key": "ajl-2004",
+      "source_where": "pers. (3)",
+      "in_import": false
+    },
+    {
+      "theory": "causal-dynamical-triangulation",
+      "sort_order": 2,
+      "name": {
+        "id": "Profil volume de Sitter",
+        "en": "de Sitter volume profile"
+      },
+      "latex": "N_{3}^{cl}(i)=\\frac{N_{4}}{2(1+\\xi)}\\,\\frac{3}{4}\\,\\frac{1}{s_{0}N_{4}^{1/4}}\\cos^{3}\\left(\\frac{i}{s_{0}N_{4}^{1/4}}\\right),\\qquad s_{0}\\approx 0.59",
+      "note": {
+        "id": "N_3(i): volume-tiga pada langkah waktu i; ξ = N_4^(3,2)/N_4^(4,1).",
+        "en": "N_3(i): three-volume at time step i; ξ = N_4^(3,2)/N_4^(4,1)."
+      },
+      "source_key": "agjl-2008",
+      "source_where": "§4",
+      "in_import": false
+    },
+    {
+      "theory": "causal-dynamical-triangulation",
+      "sort_order": 3,
+      "name": {
+        "id": "Dimensi spektral",
+        "en": "Spectral dimension"
+      },
+      "latex": "D_{S}(\\sigma)=-2\\,\\frac{d\\log P_{N}(\\sigma)}{d\\log\\sigma},\\qquad D_{S}(\\sigma)=4.02-\\frac{119}{54+\\sigma}",
+      "note": {
+        "id": "P_N(σ): peluang kembali difusi setelah waktu σ; rumus kedua adalah kecocokan terhadap data simulasi.",
+        "en": "P_N(σ): return probability of diffusion after time σ; the second formula is a fit to the simulation data."
+      },
+      "source_key": "ajl-2005",
+      "source_where": "pers. (8), (12)",
+      "in_import": false
+    },
+    {
+      "theory": "causal-sets",
+      "sort_order": 0,
+      "name": {
+        "id": "Sprinkling Poisson",
+        "en": "Poisson sprinkling"
+      },
+      "latex": "P_{v}(n)=\\frac{(\\rho_{c}v)^{n}}{n!}\\,e^{-\\rho_{c}v},\\qquad\\langle\\mathbf{n}\\rangle=\\rho_{c}v",
+      "note": {
+        "id": "Peluang menemukan n elemen di wilayah ruang-waktu bervolume v; ρ_c = 1/V_c.",
+        "en": "Probability of finding n elements in a spacetime region of volume v; ρ_c = 1/V_c."
+      },
+      "source_key": "surya-2019",
+      "source_where": "pers. (8)–(9)",
+      "in_import": false
+    },
+    {
+      "theory": "causal-sets",
+      "sort_order": 1,
+      "name": {
+        "id": "Aksi Benincasa–Dowker (d = 4)",
+        "en": "Benincasa–Dowker action (d = 4)"
+      },
+      "latex": "S^{(4)}(C)=\\frac{4}{\\sqrt{6}}\\left[n-N_{0}+9N_{1}-16N_{2}+8N_{3}\\right]",
+      "note": {
+        "id": "n: jumlah elemen; N_k: jumlah interval terurut ber-k elemen di C.",
+        "en": "n: number of elements; N_k: number of k-element order intervals in C."
+      },
+      "source_key": "surya-2019",
+      "source_where": "pers. (34)",
+      "in_import": false
+    },
+    {
+      "theory": "causal-sets",
+      "sort_order": 2,
+      "name": {
+        "id": "Limit kontinum aksi",
+        "en": "Continuum limit of the action"
+      },
+      "latex": "\\lim_{\\rho_{c}\\to\\infty}\\hbar\\,\\frac{\\ell_{c}^{2}}{\\ell_{p}^{2}}\\,\\langle\\mathbf{S}^{(4)}(C)\\rangle=\\mathcal{S}_{EH}(g)",
+      "note": {
+        "id": "Rerata atas sprinkling memberi aksi Einstein–Hilbert.",
+        "en": "The mean over sprinklings gives the Einstein–Hilbert action."
+      },
+      "source_key": "surya-2019",
+      "source_where": "pers. (35)",
+      "in_import": false
+    },
+    {
+      "theory": "causal-sets",
+      "sort_order": 3,
+      "name": {
+        "id": "Fluktuasi konstanta kosmologi",
+        "en": "Cosmological-constant fluctuations"
+      },
+      "latex": "\\Delta V\\,\\Delta\\Lambda\\sim 1,\\qquad\\Delta V\\sim\\sqrt{V}\\;\\Rightarrow\\;\\Delta\\Lambda\\sim\\frac{1}{\\sqrt{V}}",
+      "note": {
+        "id": "Dalam satuan Planck; dengan ⟨Λ⟩ = 0 dan V volume alam semesta teramati diperoleh Λ ~ 10⁻¹²⁰.",
+        "en": "In Planck units; with ⟨Λ⟩ = 0 and V the volume of the visible universe one gets Λ ~ 10⁻¹²⁰."
+      },
+      "source_key": "surya-2019",
+      "source_where": "pers. (92)–(95), (98)",
+      "in_import": false
+    }
+  ]
+}

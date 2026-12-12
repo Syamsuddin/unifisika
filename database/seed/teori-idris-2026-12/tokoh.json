@@ -1,0 +1,12 @@
+{
+  "note": "Peran tokoh (theory_person) untuk form teori admin; format impor belum mendukung people[].",
+  "people": [
+    {
+      "name": "Syamsuddin",
+      "theory": "teori-idris-i",
+      "role": "founder",
+      "source_key": "S-TI-1",
+      "note": "penggagas dan pemilik program (draf)"
+    }
+  ]
+}

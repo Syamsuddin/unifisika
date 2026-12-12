@@ -1,0 +1,91 @@
+{
+  "note": "Persamaan untuk form teori admin. in_import=true: sudah ikut berkas impor sebagai equation_text.",
+  "equations": [
+    {
+      "theory": "teori-idris-i",
+      "sort_order": 0,
+      "name": {
+        "id": "Laplacian ternormalisasi-simetris",
+        "en": "Symmetric normalized Laplacian"
+      },
+      "latex": "L_{\\rm sym}=I-D^{-1/2}AD^{-1/2}",
+      "note": {
+        "id": "Definisi.",
+        "en": "Definition."
+      },
+      "source_keys": [
+        "S-TI-1"
+      ],
+      "in_import": true
+    },
+    {
+      "theory": "teori-idris-i",
+      "sort_order": 1,
+      "name": {
+        "id": "Dimensi spektral",
+        "en": "Spectral dimension"
+      },
+      "latex": "d_s(t)=-2\\,\\frac{d\\ln K(t)}{d\\ln t},\\quad K(t)=\\tfrac1N\\mathrm{Tr}\\,e^{-tL}",
+      "note": {
+        "id": "Definisi estimator.",
+        "en": "Definition of the estimator."
+      },
+      "source_keys": [
+        "S-TI-1"
+      ],
+      "in_import": false
+    },
+    {
+      "theory": "teori-idris-i",
+      "sort_order": 2,
+      "name": {
+        "id": "Kiralitas kristal graf lengkap",
+        "en": "Chirality of the complete-graph crystal"
+      },
+      "latex": "\\det_{H_1}(\\pi)=\\mathrm{sgn}(\\pi)^n,\\ \\pi\\in S_n",
+      "note": {
+        "id": "Teorema: kristal K_n kiral jika dan hanya jika n genap. Kebaruan aljabarnya belum terbukti; kiralitas kristal K4 sudah dikenal (Sunada 2008).",
+        "en": "Theorem: the K_n crystal is chiral if and only if n is even. Its algebraic novelty is not established; the chirality of the K4 crystal was already known (Sunada 2008)."
+      },
+      "source_keys": [
+        "S-TI-4",
+        "S-SUNADA"
+      ],
+      "in_import": false
+    },
+    {
+      "theory": "teori-idris-i",
+      "sort_order": 3,
+      "name": {
+        "id": "Menu dimensi jalur grup (Bass–Guivarc'h)",
+        "en": "Dimension menu of the group route (Bass–Guivarc'h)"
+      },
+      "latex": "D=\\sum_k k\\,r_k = 3+2r_2+\\dots",
+      "note": {
+        "id": "Teorema impor; dengan r₁ = 3, D = 4 mustahil.",
+        "en": "Imported theorem; with r₁ = 3, D = 4 is impossible."
+      },
+      "source_keys": [
+        "S-TI-2"
+      ],
+      "in_import": true
+    },
+    {
+      "theory": "teori-idris-i",
+      "sort_order": 4,
+      "name": {
+        "id": "Batas birefringen kristal K4 (D13)",
+        "en": "Birefringence bound of the K4 crystal (D13)"
+      },
+      "latex": "\\eta(\\hat n)=\\frac{\\ell}{\\ell_P}\\frac{S_2(\\hat n)}{\\sqrt2},\\ S_2=\\sum_{i<j}n_i^2n_j^2",
+      "note": {
+        "id": "Ramalan bersyarat; ℓ bebas.",
+        "en": "Conditional prediction; ℓ is free."
+      },
+      "source_keys": [
+        "S-TI-2"
+      ],
+      "in_import": false
+    }
+  ]
+}
