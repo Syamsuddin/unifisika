@@ -1,7 +1,9 @@
 <?php
 
 use App\Models\Branch;
+use App\Models\Claim;
 use App\Models\Regime;
+use App\Models\Source;
 use App\Models\Theory;
 use Database\Seeders\BranchSeeder;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -179,4 +181,16 @@ it('pada seed resmi pita sama dengan rezim teori established/partial di basis da
             expect($props['gaps'])->toBe([])->and($props['domain'])->toBeNull();
         }
     }
+});
+
+it('membawa status tinjauan tiap rezim dari klaimnya sendiri; rezim tanpa klaim dibaca belum diverifikasi', function () {
+    $a = regTheory('teori-a');
+    $plain = regRow($a, -1, 2, true);
+    $sourced = regRow($a, 3, 5, false);
+    Claim::create(['subject_type' => 'regime', 'subject_id' => $sourced->id, 'field' => '*', 'locale' => null, 'origin' => 'admin',
+        'source_id' => Source::create(['title' => 'Sumber uji', 'kind' => 'other'])->id])->forceFill(['review_status' => 'sourced'])->save();
+
+    $regimes = regProps($this)['bands'][0]['regimes'];
+
+    expect(collect($regimes)->pluck('review_status', 'id')->all())->toBe([$plain->id => 'unverified', $sourced->id => 'sourced']);
 });

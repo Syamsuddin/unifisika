@@ -10,6 +10,7 @@ use App\Models\Experiment;
 use App\Models\IntakeBatch;
 use App\Models\OpenProblem;
 use App\Models\Proposal;
+use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Revision;
 use App\Models\Theory;
@@ -18,6 +19,7 @@ use App\Models\Variable;
 use App\Support\ImportValidator;
 use App\Support\Llm\LlmClient;
 use App\Support\Translatable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -43,15 +45,29 @@ class IntakeService
     /** Kolom yang hanya berarti saat teori dibuat (persamaan pertama), tidak dibanding atau ditulis saat koreksi. */
     private const CREATE_ONLY = ['equation_text'];
 
-    /** Tabel yang boleh diminta dari batch AI (F-15): entitas ber-slug, satu tabel per batch. */
-    public const AI_TABLES = ['theories', 'experiments', 'open_problems', 'variables'];
+    /** Tabel yang boleh diminta dari batch AI (F-15): entitas ber-slug atau rezim teori (F-10), satu tabel per batch. */
+    public const AI_TABLES = ['theories', 'experiments', 'open_problems', 'variables', 'regimes'];
 
     public const AI_MAX_COUNT = 20;
+
+    /** Batas jumlah teori sasaran yang dikirim ke satu batch rezim (ukuran prompt dan enum skema keluaran). */
+    public const AI_MAX_TARGETS = 200;
+
+    /**
+     * Arti tiap sumbu rezim untuk prompt batch AI (docs/07 regimes.axis; batas disimpan sebagai log10 nilai dalam
+     * satuan ini). `gravity_phi` ditafsirkan sebagai potensial tak berdimensi |Φ|/c², sejajar `speed_c` = v/c.
+     */
+    public const AI_AXES = [
+        'length_m' => 'length scale, in metres',
+        'energy_ev' => 'energy scale, in electronvolts',
+        'speed_c' => 'speed as a fraction of the speed of light, v/c',
+        'gravity_phi' => 'dimensionless gravitational potential, |Phi|/c^2',
+    ];
 
     /** Kode galat batch AI (`intake_batches.error`), diterjemahkan di halaman batch; tanpa isi respons LLM (docs/14). */
     public const AI_ERRORS = [
         'llm_api_error', 'llm_refusal', 'llm_truncated', 'llm_empty',
-        'llm_invalid_json', 'llm_invalid_shape', 'llm_too_many', 'llm_invalid_rows', 'job_failed',
+        'llm_invalid_json', 'llm_invalid_shape', 'llm_too_many', 'llm_invalid_rows', 'job_failed', 'no_targets',
     ];
 
     private const AI_SYSTEM = <<<'TXT'
@@ -69,6 +85,23 @@ class IntakeService
         - "tr" fields are objects {"id": Indonesian text, "en": English text}; both non-empty.
         - "slug" is lowercase a-z, 0-9 and hyphens; never reuse a slug in request.existing_slugs.
         - "enum" fields use one of the listed values; "ref" fields use request.branch.
+        TXT;
+
+    /** Aturan tambahan saat tabel yang diminta `regimes`: sasaran, sumbu, dan arti batas datang dari permintaan. */
+    private const AI_SYSTEM_REGIMES = <<<'TXT'
+        This request drafts validity ranges ("regimes"): where a theory applies on one scale axis.
+        - "theory" is the slug of an entry in request.theories, not request.branch. Draft only for those theories.
+        - "axis" is a key of request.axes, which states what each axis measures and in which unit.
+        - "min_exp" and "max_exp" are log10 of the lower and upper bound in that unit (3 means 10^3), with
+          max_exp >= min_exp.
+        - "tested" is true for the range confirmed by experiment or observation, and false for a range where the
+          theory is only extrapolated. At most one row per theory, axis and tested value, and none for a
+          combination listed in request.existing_regimes.
+        - "fuzzy" is true when a bound is an order-of-magnitude estimate, false when it is sharp.
+        - "note" names, in one or two sentences, the experiments, observations or scales that fix the bounds, so
+          the reviewer can check them.
+        - Draft a row only when the range is documented in standard references. Skip theories and axes where it
+          is not, for example purely mathematical frameworks.
         TXT;
 
     public function __construct(private ImportValidator $validator) {}
@@ -158,7 +191,8 @@ class IntakeService
 
     /**
      * Isi satu batch AI (dipanggil GenerateDraftsJob). Keluaran LLM di-parse sebagai JSON, dibatasi ke tabel dan
-     * jumlah yang diminta, lalu diperiksa `ImportValidator` lewat preview(). Satu saja yang gagal → batch `failed`
+     * jumlah yang diminta (untuk rezim: juga ke teori sasaran), lalu diperiksa `ImportValidator` lewat preview().
+     * Satu saja yang gagal → batch `failed`
      * tanpa usulan sama sekali (docs/21 §LLM: gagal parse = gagal, tanpa eksekusi sebagian). Lolos → satu usulan
      * `pending` ber-`batch_id` per baris baru atau berubah.
      */
@@ -172,9 +206,16 @@ class IntakeService
 
         ['branch' => $branch, 'table' => $table, 'count' => $count] = $batch->scope;
         $request = $this->aiRequest($branch, $table, (int) $count);
+        if ($table === 'regimes' && $request['theories'] === []) {
+            // Tidak ada teori established/partial di rumpun ini: tidak ada yang bisa didraf, LLM tidak dipanggil.
+            $this->failAiBatch($batch, 'no_targets');
+
+            return;
+        }
+        $system = self::AI_SYSTEM.($table === 'regimes' ? "\n\n".self::AI_SYSTEM_REGIMES : '');
         $started = microtime(true);
         try {
-            $result = $llm->complete(self::AI_SYSTEM, json_encode($request, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), $this->aiSchema($request));
+            $result = $llm->complete($system, json_encode($request, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), $this->aiSchema($request));
         } catch (\Throwable $e) {
             $code = in_array($e->getMessage(), self::AI_ERRORS, true) ? $e->getMessage() : 'llm_api_error';
             $this->failAiBatch($batch, $code, [], ['driver' => $llm->driver(), 'exception' => $e->getPrevious() ? get_class($e->getPrevious()) : get_class($e)]);
@@ -195,6 +236,14 @@ class IntakeService
             return;
         }
         if (! is_array($payload) || array_diff(array_keys($payload), ['schema', $table]) !== [] || ! array_is_list($payload[$table] ?? null)) {
+            $this->failAiBatch($batch, 'llm_invalid_shape');
+
+            return;
+        }
+        // Nilai `theory` yang bukan teks dibiarkan lewat di sini; validator menolaknya per baris di bawah.
+        $drafted = $table === 'regimes' ? array_filter(array_column($payload[$table], 'theory'), 'is_string') : [];
+        if (array_diff($drafted, array_column($request['theories'] ?? [], 'slug')) !== []) {
+            // Draf rezim hanya untuk teori sasaran yang dikirim; teori lain berarti keluaran di luar permintaan.
             $this->failAiBatch($batch, 'llm_invalid_shape');
 
             return;
@@ -233,22 +282,52 @@ class IntakeService
      * Permintaan batch AI: tabel, rumpun, jumlah, spesifikasi kolom, dan slug yang sudah ada (agar tidak dipakai
      * ulang). Isinya data; tidak ada teks pengguna bebas.
      *
+     * Untuk `regimes` (F-10): sasarannya teori rumpun itu yang tampil di peta rezim (`established`/`partial`,
+     * docs/06 P3), beserta arti tiap sumbu dan kunci rezim yang sudah ada di basis data atau masih menunggu
+     * tinjauan, agar batch berikutnya tidak mengulang draf yang sama.
+     *
      * @return array<string, mixed>
      */
     public function aiRequest(string $branch, string $table, int $count): array
     {
         $branchModel = Branch::where('slug', $branch)->first();
-
-        return [
+        $request = [
             'schema' => ImportValidator::SCHEMA,
             'table' => $table,
             'branch' => $branch,
             'branch_name' => $branchModel ? ['id' => $branchModel->name['id'] ?? null, 'en' => $branchModel->name['en'] ?? null] : null,
             'count' => $count,
             'fields' => ImportValidator::spec($table),
-            'existing_slugs' => (self::ENTITY_MODELS[$table])::query()
-                ->when($table === 'theories', fn ($q) => $q->withTrashed())
-                ->orderBy('slug')->limit(2000)->pluck('slug')->all(),
+        ];
+
+        if ($table !== 'regimes') {
+            return $request + [
+                'existing_slugs' => (self::ENTITY_MODELS[$table])::query()
+                    ->when($table === 'theories', fn ($q) => $q->withTrashed())
+                    ->orderBy('slug')->limit(2000)->pluck('slug')->all(),
+            ];
+        }
+
+        $theories = Theory::where('branch_id', $branchModel?->id)
+            ->whereIn('evidence_status', AnalysisService::REGIME_EVIDENCE)
+            ->orderBy('slug')->limit(self::AI_MAX_TARGETS)->get(['id', 'slug', 'name', 'year_label']);
+        $slugs = $theories->pluck('slug', 'id');
+        $key = fn (array $row) => ['theory' => $row['theory'] ?? null, 'axis' => $row['axis'] ?? null, 'tested' => (bool) ($row['tested'] ?? false)];
+        $existing = Regime::whereIn('theory_id', $slugs->keys())->orderBy('theory_id')->orderBy('axis')->orderBy('id')->get()
+            ->map(fn (Regime $r) => $key(['theory' => $slugs[$r->theory_id], 'axis' => $r->axis, 'tested' => $r->tested]));
+        $pending = Proposal::where('subject_type', 'regime')->where('status', 'pending')->orderBy('id')->get()
+            ->map(fn (Proposal $p) => $key($p->row()))
+            ->filter(fn (array $k) => $slugs->contains($k['theory']));
+
+        return $request + [
+            'axes' => self::AI_AXES,
+            'theories' => $theories->map(fn (Theory $t) => array_filter([
+                'slug' => $t->slug,
+                'name' => ['id' => $t->name['id'] ?? null, 'en' => $t->name['en'] ?? null],
+                'year_label' => $t->year_label,
+            ], fn ($v) => $v !== null))->all(),
+            'existing_regimes' => $existing->concat($pending)
+                ->unique(fn (array $k) => $k['theory'].'|'.$k['axis'].'|'.(int) $k['tested'])->values()->all(),
         ];
     }
 
@@ -266,8 +345,9 @@ class IntakeService
             $properties[$field] = match ($spec['type']) {
                 'tr' => ['type' => 'object', 'properties' => ['id' => ['type' => 'string'], 'en' => ['type' => 'string']], 'required' => ['id', 'en'], 'additionalProperties' => false],
                 'enum' => ['type' => 'string', 'enum' => $spec['values']],
-                'ref' => ['type' => 'string', 'enum' => [$request['branch']]],
+                'ref' => ['type' => 'string', 'enum' => $spec['ref'] === 'theories' ? array_column($request['theories'], 'slug') : [$request['branch']]],
                 'int' => ['type' => 'integer'],
+                'num' => ['type' => 'number'],
                 'bool' => ['type' => 'boolean'],
                 default => ['type' => 'string'],
             };
@@ -313,8 +393,10 @@ class IntakeService
 
     /**
      * Ekspor seluruh isi graf yang punya jalur impor (F-16): teori tidak terhapus, eksperimen, masalah terbuka,
-     * variabel, relasi, dan pivot di antara entitas itu. Berkasnya lulus pratinjau impor (docs/23 F-16).
-     * Tokoh, sumber, persamaan, rezim, dan kartu skor tidak termasuk format `unifisika.import.v1` jalur ini.
+     * variabel, relasi, pivot di antara entitas itu, dan rezim teori (F-10). Berkasnya lulus pratinjau impor
+     * (docs/23 F-16), kecuali bila form admin menyimpan lebih dari satu rezim berkunci (teori, sumbu, teruji) sama:
+     * semuanya tetap diekspor dan pratinjau menandainya sebagai baris ganda.
+     * Tokoh, sumber, persamaan, dan kartu skor tidak termasuk format `unifisika.import.v1` jalur ini.
      *
      * @return array<string, mixed>
      */
@@ -354,13 +436,17 @@ class IntakeService
                 'node' => $theorySlugs[$r->theory_id], 'node_kind' => 'theory', 'variable' => $variables[$r->variable_id],
                 'note' => $this->decodePivot($r->note), 'sort_order' => (int) $r->sort_order,
             ]))->all();
+        $payload['regimes'] = Regime::with('theory:id,slug')->whereIn('theory_id', $theorySlugs->keys())
+            ->orderBy('theory_id')->orderBy('axis')->orderBy('id')->get()
+            ->map(fn (Regime $r) => $this->compact($this->currentRow('regimes', $r)))->all();
 
         return $payload;
     }
 
     /**
      * Subjek di basis data yang dirujuk satu baris impor: model entitas (teori termasuk yang terhapus), model
-     * relasi, atau baris pivot. NULL bila belum ada (atau bila entitas yang dirujuknya belum ada).
+     * relasi, model rezim, atau baris pivot. NULL bila belum ada (atau bila entitas yang dirujuknya belum ada).
+     * Rezim dicari lewat kuncinya (teori, sumbu, teruji); bila lebih dari satu cocok, lihat regimeAmbiguous().
      */
     public function find(string $table, array $row): Model|\stdClass|null
     {
@@ -388,7 +474,26 @@ class IntakeService
             'theory_variables' => ($t = $theoryId($row['node'] ?? null)) && ($v = Variable::where('slug', $row['variable'] ?? null)->value('id'))
                 ? DB::table('theory_variable')->where(['theory_id' => $t, 'variable_id' => $v])->first()
                 : null,
+            'regimes' => $this->regimeQuery($row)?->orderBy('id')->first(),
         };
+    }
+
+    /**
+     * Form admin boleh menyimpan beberapa rezim berkunci (teori, sumbu, teruji) sama; baris impor tidak bisa
+     * menunjuk salah satunya. Pratinjau dan sahkan menolak baris seperti itu alih-alih menebak.
+     */
+    public function regimeAmbiguous(array $row): bool
+    {
+        return ($this->regimeQuery($row)?->count() ?? 0) > 1;
+    }
+
+    /** Rezim di basis data yang berkunci sama dengan baris impor; NULL bila teorinya belum ada (atau terhapus). */
+    private function regimeQuery(array $row): ?Builder
+    {
+        $theoryId = is_string($row['theory'] ?? null) ? Theory::where('slug', $row['theory'])->value('id') : null;
+
+        return $theoryId === null ? null : Regime::query()
+            ->where('theory_id', $theoryId)->where('axis', $row['axis'] ?? null)->where('tested', (bool) ($row['tested'] ?? false));
     }
 
     /**
@@ -408,6 +513,7 @@ class IntakeService
                 }
                 $row[$field] = match ($field) {
                     'branch' => $subject->branch?->slug,
+                    'theory' => $subject->theory?->slug,
                     'from' => $subject->from?->slug,
                     'to' => $subject->to?->slug,
                     default => $subject->getAttribute($field),
@@ -441,7 +547,7 @@ class IntakeService
 
     /**
      * Nilai baris dibakukan agar banding tidak melaporkan perubahan semu: hanya kolom format, isian kosong → NULL,
-     * dwibahasa → {id, en|null}, bilangan dan boolean bertipe tetap.
+     * dwibahasa → {id, en|null}, bilangan dan boolean bertipe tetap (batas rezim: lihat number()).
      *
      * @return array<string, mixed>
      */
@@ -458,6 +564,7 @@ class IntakeService
                 $value === null, $value === '' => null,
                 $type === 'tr' => ImportValidator::isBlankTranslation($value) ? null : Translatable::normalize($value, $field),
                 $type === 'int' => is_numeric($value) ? (int) $value : $value,
+                $type === 'num' => is_int($value) || is_float($value) ? self::number($value) : $value,
                 $type === 'bool' => is_bool($value) ? $value : (bool) $value,
                 default => $value,
             };
@@ -466,7 +573,18 @@ class IntakeService
         return $out;
     }
 
-    /** Nama baris untuk daftar pratinjau dan antrean: nama entitas, atau rujukan slug untuk relasi dan pivot. */
+    /**
+     * Batas rezim dibulatkan ke dua desimal seperti kolomnya (docs/07 regimes). Nilai bulat dijadikan integer agar
+     * sama sebelum dan sesudah lewat JSON (berkas ekspor, payload usulan), yang tidak membedakan 2 dari 2.0.
+     */
+    private static function number(int|float $value): int|float
+    {
+        $rounded = round((float) $value, 2);
+
+        return abs($rounded) < 1e15 && $rounded == (int) $rounded ? (int) $rounded : $rounded;
+    }
+
+    /** Nama baris untuk daftar pratinjau dan antrean: nama entitas, atau rujukan slug untuk relasi, pivot, dan rezim. */
     public function label(string $table, array $row): string
     {
         if (isset(self::ENTITY_MODELS[$table])) {
@@ -480,6 +598,7 @@ class IntakeService
             'experiment_theory' => ($row['experiment'] ?? '?').' ↔ '.($row['theory'] ?? '?'),
             'problem_theory' => ($row['problem'] ?? '?').' ↔ '.($row['theory'] ?? '?'),
             'theory_variables' => ($row['node'] ?? '?').' ↔ '.($row['variable'] ?? '?'),
+            'regimes' => ($row['theory'] ?? '?').' · '.($row['axis'] ?? '?'),
             default => '',
         };
     }
@@ -492,6 +611,9 @@ class IntakeService
         if ($table === 'theory_variables' && ($row['node_kind'] ?? null) !== 'theory') {
             // theory_variable hanya untuk teori; pemakaian pada eksperimen/masalah tidak diimpor (docs/16 #4).
             return ['action' => 'skipped', 'changed' => [], 'error' => null];
+        }
+        if ($table === 'regimes' && $this->regimeAmbiguous($row)) {
+            return ['action' => 'error', 'changed' => [], 'error' => __('admin.import_regime_ambiguous')];
         }
         $existing = $this->find($table, $row);
         if ($existing === null) {
@@ -589,7 +711,7 @@ class IntakeService
     {
         $ids = ['theories' => [], 'experiments' => [], 'open_problems' => [], 'variables' => []];
         $counts = array_fill_keys(['theories', 'equations', 'experiments', 'open_problems', 'variables',
-            'relations', 'experiment_theory', 'problem_theory', 'theory_variable', 'theory_variable_skipped'], 0);
+            'relations', 'experiment_theory', 'problem_theory', 'theory_variable', 'theory_variable_skipped', 'regimes'], 0);
 
         foreach ($payload['theories'] ?? [] as $row) {
             $theory = $this->create(Theory::class, [
@@ -713,6 +835,28 @@ class IntakeService
                 'sort_order' => $row['sort_order'] ?? $order[$theoryId],
             ]);
             $counts['theory_variable']++;
+        }
+
+        // Rezim punya klaim sendiri (docs/07 claims `regime`): origin=ai, unverified seperti isi awal lain. Riwayatnya
+        // ikut snapshot teori, jadi tidak ada revisi terpisah.
+        foreach ($payload['regimes'] ?? [] as $row) {
+            $regime = Regime::create([
+                'theory_id' => $ids['theories'][$row['theory']],
+                'axis' => $row['axis'],
+                'min_exp' => $row['min_exp'],
+                'max_exp' => $row['max_exp'],
+                'tested' => $row['tested'],
+                'fuzzy' => $row['fuzzy'] ?? true,
+                'note' => $this->optionalTr($row['note'] ?? null),
+            ]);
+            Claim::create([
+                'subject_type' => $regime->getMorphClass(),
+                'subject_id' => $regime->getKey(),
+                'field' => Claim::WHOLE_ROW,
+                'locale' => null,
+                'origin' => 'ai',
+            ]);
+            $counts['regimes']++;
         }
 
         return $counts;

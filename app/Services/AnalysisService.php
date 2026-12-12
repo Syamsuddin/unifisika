@@ -201,7 +201,7 @@ class AnalysisService
             ->whereIn('evidence_status', self::REGIME_EVIDENCE)
             ->keyBy('slug');
 
-        $rows = Regime::query()->where('axis', $axis)->with('theory:id,slug')
+        $rows = Regime::query()->where('axis', $axis)->with(['theory:id,slug', 'claims'])
             ->orderBy('min_exp')->orderBy('id')->get()
             ->filter(fn (Regime $r) => $r->theory !== null && $theories->has($r->theory->slug));
 
@@ -457,6 +457,7 @@ class AnalysisService
             'fuzzy' => (bool) $r->fuzzy,
             'note' => $note['text'] ?? null,
             'untranslated' => ($note['fallback'] ?? false) ? ['note'] : [],
+            'review_status' => $r->reviewStatus(),
         ];
     }
 

@@ -21,3 +21,9 @@ Semua fitur fase 3 sudah diterima dan diarsipkan (`docs/_archive/23-F-10.md`, `d
 ## Fase 4
 
 Semua fitur fase 4 sudah diterima dan diarsipkan (`docs/_archive/23-F-17.md`, `docs/_archive/23-F-16.md`, `docs/_archive/23-F-15.md`, `docs/_archive/23-F-18.md`).
+
+## Pembaruan (Mode Pembaruan)
+
+Rezim di jalur masuk (memperluas F-16, F-15, F-17 untuk data F-10; disetujui pemilik 2026-12-11) sudah memenuhi kriterianya dan diarsipkan (`docs/_archive/23-F-10-jalur-masuk.md`).
+
+Status tinjauan per rezim (diminta pemilik 2026-12-12) sudah memenuhi kriterianya dan diarsipkan (`docs/_archive/23-F-10-klaim-rezim.md`).

@@ -50,6 +50,12 @@ class TheoryStoreRequest extends FormRequest
             ...self::translationRules('equations.*.note', false),
 
             'regimes' => ['array'],
+            // Baris ber-id memperbarui rezim teori ini (hanya saat mengedit); status tinjauan per rezim (docs/07 claims).
+            'regimes.*.id' => $this->route('theory') instanceof Theory
+                ? ['nullable', 'integer', 'distinct', Rule::exists('regimes', 'id')->where('theory_id', $this->route('theory')->id)]
+                : ['prohibited'],
+            'regimes.*.review_status' => ['required', Rule::in(Claim::REVIEW_STATUSES)],
+            'regimes.*.source_id' => ['nullable', 'integer', 'required_if:regimes.*.review_status,verified', 'exists:sources,id'],
             'regimes.*.axis' => ['required', Rule::in(Regime::AXES)],
             'regimes.*.min_exp' => ['required', 'numeric', 'between:-9999.99,9999.99'],
             'regimes.*.max_exp' => ['required', 'numeric', 'between:-9999.99,9999.99', 'gte:regimes.*.min_exp'],
@@ -76,6 +82,7 @@ class TheoryStoreRequest extends FormRequest
     {
         return [
             'source_id.required_if' => __('admin.verified_requires_source'),
+            'regimes.*.source_id.required_if' => __('admin.verified_requires_source'),
             'evidence_status.in' => $this->boolean('is_candidate') ? __('admin.candidate_speculative') : __('validation.in'),
         ];
     }

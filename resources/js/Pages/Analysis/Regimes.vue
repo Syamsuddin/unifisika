@@ -147,6 +147,9 @@ function selectAxis(axis) {
                                     t(regime.tested ? 'regime.tested' : 'regime.extrapolated')
                                 }}</Badge>
                                 <span class="muted">{{ t(regime.fuzzy ? 'regime.fuzzy' : 'regime.sharp') }}</span>
+                                <Badge v-if="regime.review_status !== 'verified'" :tone="REVIEW_TONE[regime.review_status]">
+                                    {{ t(`review.${regime.review_status}`) }}
+                                </Badge>
                                 <span v-if="regime.note" class="regime__note">{{ regime.note }}</span>
                                 <Badge v-if="regime.untranslated.includes('note')" tone="info">{{ t('content.untranslated') }}</Badge>
                             </li>

@@ -19,7 +19,8 @@ class Proposal extends Model
 
     /**
      * Jenis subjek usulan → tabel `unifisika.import.v1` yang memuat barisnya (F-16). Payload usulan selalu
-     * berisi tepat satu baris di tabel itu; jenis pivot tidak punya `subject_id` (kuncinya komposit).
+     * berisi tepat satu baris di tabel itu; jenis pivot tidak punya `subject_id` (kuncinya komposit). `regime`
+     * (F-10): koreksi membawa id rezimnya; kunci barisnya (teori, sumbu, teruji).
      */
     public const SUBJECT_TABLES = [
         'theory' => 'theories',
@@ -30,6 +31,7 @@ class Proposal extends Model
         'experiment_theory' => 'experiment_theory',
         'problem_theory' => 'problem_theory',
         'theory_variable' => 'theory_variables',
+        'regime' => 'regimes',
     ];
 
     protected function casts(): array

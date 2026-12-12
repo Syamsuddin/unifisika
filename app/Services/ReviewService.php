@@ -9,6 +9,7 @@ use App\Models\Experiment;
 use App\Models\Media;
 use App\Models\OpenProblem;
 use App\Models\Person;
+use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Revision;
 use App\Models\Source;
@@ -54,11 +55,15 @@ class ReviewService
     /** Subjek revisi yang bisa dikembalikan: entitas yang ditulis lewat Service ini (docs/23 F-21 butir 3). */
     public const REVERTIBLE = ['theory', 'relation', 'person', 'variable', 'experiment', 'open_problem'];
 
+    /** Kolom isi rezim (docs/07 regimes) di snapshot teori dan saat memulihkannya. */
+    private const REGIME_FIELDS = ['axis', 'min_exp', 'max_exp', 'tested', 'fuzzy', 'note'];
+
     public function __construct(private GraphService $graph) {}
 
     /**
      * Buat atau perbarui teori beserta isi tabnya (variabel, persamaan, rezim, tokoh). Tab relasi
-     * memakai rute sendiri (addRelation/deleteRelation).
+     * memakai rute sendiri (addRelation/deleteRelation). Rezim disinkronkan per `id` dan tiap baris membawa
+     * status tinjauan dan sumbernya sendiri (klaim `regime`, docs/07).
      *
      * @param  array<string, mixed>  $data  kolom THEORY_FIELDS + variables, equations, regimes, people
      * @param  array{review_status: string, source_id: ?int}  $review
@@ -66,6 +71,9 @@ class ReviewService
     public function saveTheory(?Theory $theory, array $data, array $review, User $actor): Theory
     {
         $this->guardReview($review);
+        foreach (array_values($data['regimes'] ?? []) as $i => $row) {
+            $this->guardReview($this->regimeReview($row), "regimes.{$i}.source_id");
+        }
         $attributes = Arr::only($data, self::THEORY_FIELDS);
         if (($attributes['is_candidate'] ?? false) && ($attributes['evidence_status'] ?? null) !== 'speculative') {
             throw ValidationException::withMessages(['evidence_status' => __('admin.candidate_speculative')]);
@@ -89,7 +97,7 @@ class ReviewService
                 $row['person_id'] => ['role' => $row['role'], 'sort_order' => $row['sort_order'] ?? $i],
             ])->all());
 
-            // Persamaan dan rezim tidak dirujuk dari luar teorinya: ganti seluruhnya dengan isi form.
+            // Persamaan tidak dirujuk dari luar teorinya: ganti seluruhnya dengan isi form.
             $theory->equations()->delete();
             foreach (array_values($data['equations'] ?? []) as $i => $row) {
                 $theory->equations()->create([
@@ -99,14 +107,7 @@ class ReviewService
                     'sort_order' => $row['sort_order'] ?? $i,
                 ]);
             }
-            $theory->regimes()->delete();
-            foreach ($data['regimes'] ?? [] as $row) {
-                $theory->regimes()->create([
-                    ...Arr::only($row, ['axis', 'min_exp', 'max_exp', 'tested']),
-                    'fuzzy' => $row['fuzzy'] ?? true,
-                    'note' => $this->optionalTr($row['note'] ?? null),
-                ]);
-            }
+            $this->syncRegimes($theory, $data['regimes'] ?? [], $actor);
 
             $this->writeClaim($theory, $review, $actor);
             $this->recordRevision($theory, $before, $this->snapshot($theory->refresh()), $actor);
@@ -215,6 +216,48 @@ class ReviewService
         }
 
         return $this->persist($relation ?? new Relation, $attributes, $review, $actor, null, $origin, $proposalId);
+    }
+
+    /**
+     * Sahkan usulan rezim (impor F-16 atau batch AI F-15): buat rezim baru pada teorinya atau ubah rezim yang ada.
+     * Status tinjauan dan sumber pilihan peninjau ditulis ke klaim seluruh baris rezim itu ber-`origin` asal usulan
+     * (docs/07 claims, `regime`); klaim teorinya tidak disentuh. Perubahannya dicatat sebagai revisi teori
+     * (snapshot memuat rezim beserta klaimnya) yang merujuk usulannya.
+     *
+     * @param  array<string, mixed>  $data  kolom regimes yang diusulkan (tanpa `theory`)
+     * @param  array{review_status: string, source_id: ?int}  $review
+     */
+    public function applyRegimeProposal(Theory $theory, ?Regime $regime, array $data, array $review, User $actor, string $origin, int $proposalId): Theory
+    {
+        $this->guardReview($review);
+        $attributes = Arr::only($data, ['axis', 'min_exp', 'max_exp', 'tested', 'fuzzy']);
+        if (array_key_exists('note', $data)) {
+            $attributes['note'] = $this->optionalTr($data['note']);
+        }
+        // docs/07 regimes: CHECK max_exp >= min_exp, ditegakkan di sini agar galatnya pesan, bukan galat basis data.
+        $min = $attributes['min_exp'] ?? $regime?->min_exp;
+        $max = $attributes['max_exp'] ?? $regime?->max_exp;
+        if ($min === null || $max === null || $max < $min) {
+            throw ValidationException::withMessages(['proposal' => __('admin.regime_range')]);
+        }
+
+        $saved = DB::transaction(function () use ($theory, $regime, $attributes, $review, $actor, $origin, $proposalId) {
+            $before = $this->snapshot($theory);
+            if ($regime === null) {
+                $regime = $theory->regimes()->create($attributes);
+            } else {
+                $regime->update($attributes);
+            }
+
+            $this->writeClaim($regime, $review, $actor, $origin);
+            $this->recordRevision($theory, $before, $this->snapshot($theory->refresh()), $actor, $proposalId);
+
+            return $theory;
+        });
+        // Peta rezim tidak ada di /graf.json; cache graf tetap dibuang agar setiap sahkan berperilaku sama.
+        $this->graph->flush();
+
+        return $saved;
     }
 
     /**
@@ -618,7 +661,7 @@ class ReviewService
                 $model->deleted_at = null;
             }
             $model->save();
-            $this->restoreChildren($model, $target);
+            $this->restoreChildren($model, $target, $actor);
             $this->restoreClaim($model, $target['claim'] ?? null, $actor);
             $this->recordRevision($model, $before, $this->snapshot($model->refresh()), $actor);
         });
@@ -652,7 +695,7 @@ class ReviewService
     }
 
     /** Isi tab teori dan pivot ke teori, persis seperti di snapshot; baris yang rujukannya sudah dihapus dilewati. */
-    private function restoreChildren(Model $model, array $target): void
+    private function restoreChildren(Model $model, array $target, User $actor): void
     {
         $theoryIds = fn (array $rows) => Theory::withTrashed()->whereKey(array_column($rows, 'theory_id'))->pluck('id')->all();
 
@@ -676,9 +719,20 @@ class ReviewService
                 }
             }
             if (array_key_exists('regimes', $target)) {
-                $model->regimes()->delete();
+                $model->regimes()->get()->each(function (Regime $regime) {
+                    $regime->claims()->delete();
+                    $regime->delete();
+                });
                 foreach ($target['regimes'] as $row) {
-                    $model->regimes()->create($row);
+                    // Snapshot lama tidak membawa id dan klaim rezim: rezimnya dibuat baru dan dibaca `unverified`.
+                    $regime = new Regime(['theory_id' => $model->getKey(), ...Arr::only($row, self::REGIME_FIELDS)]);
+                    if (isset($row['id'])) {
+                        $regime->id = $row['id'];
+                    }
+                    $regime->save();
+                    if (array_key_exists('claim', $row)) {
+                        $this->restoreClaim($regime, $row['claim'], $actor);
+                    }
                 }
             }
 
@@ -745,8 +799,11 @@ class ReviewService
             ])->all();
             $snapshot['equations'] = $model->equations()->get()
                 ->map(fn ($e) => Arr::only($e->attributesToArray(), ['name', 'latex', 'note', 'sort_order']))->all();
-            $snapshot['regimes'] = $model->regimes()->get()
-                ->map(fn ($r) => Arr::only($r->attributesToArray(), ['axis', 'min_exp', 'max_exp', 'tested', 'fuzzy', 'note']))->all();
+            $snapshot['regimes'] = $model->regimes()->with('claims')->orderBy('id')->get()->map(fn (Regime $r) => [
+                'id' => $r->id,
+                ...Arr::only($r->attributesToArray(), self::REGIME_FIELDS),
+                'claim' => $r->wholeRowClaim()?->only(['origin', 'review_status', 'source_id']),
+            ])->all();
         }
         // Pivot ke teori ikut disimpan: hapus fisik memutusnya lewat CASCADE, kembalikan revisi (F-21) memulihkannya.
         if ($model instanceof Person) {
@@ -809,11 +866,52 @@ class ReviewService
     }
 
     /** docs/07 aturan integritas #1: `verified` wajib bersumber. */
-    private function guardReview(array $review): void
+    private function guardReview(array $review, string $key = 'source_id'): void
     {
         if ($review['review_status'] === 'verified' && empty($review['source_id'])) {
-            throw ValidationException::withMessages(['source_id' => __('admin.verified_requires_source')]);
+            throw ValidationException::withMessages([$key => __('admin.verified_requires_source')]);
         }
+    }
+
+    /** @return array{review_status: string, source_id: ?int} status tinjauan satu baris rezim dari form teori */
+    private function regimeReview(array $row): array
+    {
+        return [
+            'review_status' => $row['review_status'] ?? Claim::REVIEW_STATUSES[0],
+            'source_id' => empty($row['source_id']) ? null : (int) $row['source_id'],
+        ];
+    }
+
+    /**
+     * Rezim form teori (F-05/F-10): baris ber-`id` memperbarui rezim teori ini, baris tanpa `id` membuat rezim baru,
+     * rezim yang tidak dikirim dihapus beserta klaimnya. Klaim rezim (origin=admin) ditulis ulang hanya bila isi
+     * rezim, status tinjauan, atau sumbernya berubah; rezim yang tidak disentuh mempertahankan klaim dan asalnya.
+     *
+     * @param  list<array<string, mixed>>  $rows
+     */
+    private function syncRegimes(Theory $theory, array $rows, User $actor): void
+    {
+        $existing = $theory->regimes()->with('claims')->get()->keyBy('id');
+        foreach ($rows as $row) {
+            $regime = isset($row['id']) ? $existing->pull((int) $row['id']) : null;
+            $regime ??= new Regime(['theory_id' => $theory->id]);
+            $regime->fill([
+                ...Arr::only($row, ['axis', 'min_exp', 'max_exp', 'tested']),
+                'fuzzy' => $row['fuzzy'] ?? true,
+                'note' => $this->optionalTr($row['note'] ?? null),
+            ])->save();
+
+            $review = $this->regimeReview($row);
+            $claim = $regime->wholeRowClaim();
+            if ($claim === null || $regime->wasRecentlyCreated || $regime->wasChanged()
+                || $claim->review_status !== $review['review_status'] || $claim->source_id !== $review['source_id']) {
+                $this->writeClaim($regime, $review, $actor);
+            }
+        }
+        $existing->each(function (Regime $regime) {
+            $regime->claims()->delete();
+            $regime->delete();
+        });
     }
 
     private function writeClaim(Model $subject, array $review, User $actor, string $origin = 'admin'): Claim

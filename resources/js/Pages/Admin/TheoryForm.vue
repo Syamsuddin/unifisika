@@ -58,7 +58,13 @@ const form = useForm({
     source_id: th.claim?.source_id ?? '',
     variables: (th.variables ?? []).map((v) => ({ variable_id: v.variable_id, note: tr(v.note), sort_order: v.sort_order })),
     equations: (th.equations ?? []).map((e) => ({ name: tr(e.name), latex: e.latex, note: tr(e.note), sort_order: e.sort_order })),
-    regimes: (th.regimes ?? []).map((r) => ({ ...r, note: tr(r.note) })),
+    // Tiap rezim membawa status tinjauan dan sumbernya sendiri (klaim `regime`, docs/07).
+    regimes: (th.regimes ?? []).map(({ claim, ...r }) => ({
+        ...r,
+        note: tr(r.note),
+        review_status: claim?.review_status ?? 'unverified',
+        source_id: claim?.source_id ?? '',
+    })),
     people: (th.people ?? []).map((p) => ({ person_id: p.person_id, role: p.role, sort_order: p.sort_order })),
 });
 
@@ -419,6 +425,24 @@ function deleteRelation() {
                             :label="t('admin.theory.regime_note')"
                             :error="err(`regimes.${i}.note.id`)"
                         />
+                        <div class="grid">
+                            <FormField
+                                v-model="row.review_status"
+                                as="select"
+                                :label="t('admin.theory.regime_review_status')"
+                                :options="options.review"
+                                required
+                                :error="err(`regimes.${i}.review_status`)"
+                            />
+                            <FormField
+                                v-model="row.source_id"
+                                as="select"
+                                :label="t('admin.form.source')"
+                                :options="options.sources"
+                                :hint="t('admin.form.source_hint')"
+                                :error="err(`regimes.${i}.source_id`)"
+                            />
+                        </div>
                         <div>
                             <Button variant="danger" @click="removeRow('regimes', i)">{{ t('admin.form.remove_row') }}</Button>
                         </div>
@@ -434,6 +458,8 @@ function deleteRelation() {
                                     tested: false,
                                     fuzzy: true,
                                     note: tr(null),
+                                    review_status: 'unverified',
+                                    source_id: '',
                                 })
                             "
                         >

@@ -4,6 +4,7 @@ use App\Models\Branch;
 use App\Models\Claim;
 use App\Models\Experiment;
 use App\Models\Person;
+use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Revision;
 use App\Models\Source;
@@ -239,7 +240,7 @@ describe('teori: tulis lewat ReviewService', function () {
         $this->actingAs($this->admin)->post('/admin/teori', theoryPayload([
             'variables' => [['variable_id' => $var->id, 'note' => ['id' => 'peran uji', 'en' => null], 'sort_order' => 0]],
             'equations' => [['name' => ['id' => 'Persamaan uji', 'en' => null], 'latex' => 'x + y', 'note' => null, 'sort_order' => 0]],
-            'regimes' => [['axis' => 'length_m', 'min_exp' => -2, 'max_exp' => 5.5, 'tested' => true, 'fuzzy' => false, 'note' => null]],
+            'regimes' => [['axis' => 'length_m', 'min_exp' => -2, 'max_exp' => 5.5, 'tested' => true, 'fuzzy' => false, 'note' => null, 'review_status' => 'sourced', 'source_id' => null]],
             'people' => [['person_id' => $person->id, 'role' => 'founder', 'sort_order' => 0]],
         ]))->assertRedirect()->assertSessionHasNoErrors();
 
@@ -261,7 +262,10 @@ describe('teori: tulis lewat ReviewService', function () {
             ->and($revision->user_id)->toBe($this->admin->id)
             ->and($revision->after['slug'])->toBe('teori-uji')
             ->and($revision->after['equations'][0]['latex'])->toBe('x + y')
-            ->and($revision->after['claim']['origin'])->toBe('admin');
+            ->and($revision->after['claim']['origin'])->toBe('admin')
+            ->and($revision->after['regimes'][0]['claim'])->toEqual(['origin' => 'admin', 'review_status' => 'sourced', 'source_id' => null])
+            ->and($theory->regimes->first()->claims()->sole()->only(['field', 'origin', 'review_status', 'reviewed_by']))
+            ->toBe(['field' => '*', 'origin' => 'admin', 'review_status' => 'sourced', 'reviewed_by' => $this->admin->id]);
     });
 
     it('memperbarui teori: revisi menyimpan sebelum dan sesudah; persamaan diganti isi form; graf ikut berubah', function () {
@@ -632,5 +636,96 @@ describe('tokoh, variabel, eksperimen: tulis lewat ReviewService', function () {
             ->assertUnprocessable()->assertJsonValidationErrors(['pillar', 'theories.0.theory_id', 'theories.0.outcome']);
         $this->actingAs($this->admin)->postJson('/admin/tokoh', personPayload(['name' => '']))
             ->assertUnprocessable()->assertJsonValidationErrors('name');
+    });
+});
+
+// F-10: status tinjauan per rezim (Mode Pembaruan 2026-12-12). Bilangan sintetis, bukan wilayah berlaku teori mana pun.
+describe('teori: status tinjauan per rezim di form admin', function () {
+    function regimeFormRow(array $overrides = []): array
+    {
+        return ['axis' => 'length_m', 'min_exp' => -1, 'max_exp' => 2, 'tested' => true, 'fuzzy' => true, 'note' => null,
+            'review_status' => 'unverified', 'source_id' => null, ...$overrides];
+    }
+
+    /** Rezim dengan klaim yang tidak berasal dari admin, untuk melihat apakah form menimpanya. */
+    function aiRegime(Theory $theory, array $attributes): Regime
+    {
+        $regime = $theory->regimes()->create($attributes);
+        Claim::create(['subject_type' => 'regime', 'subject_id' => $regime->id, 'field' => '*', 'locale' => null, 'origin' => 'ai']);
+
+        return $regime;
+    }
+
+    it('mempertahankan klaim rezim yang tidak berubah, menulis ulang yang berubah, membuat yang baru, dan menghapus yang dibuang', function () {
+        $theory = makeTheory('teori-rezim-uji');
+        $source = Source::create(['title' => 'Sumber rezim uji', 'kind' => 'other']);
+        $keep = aiRegime($theory, ['axis' => 'length_m', 'min_exp' => -1, 'max_exp' => 2, 'tested' => true]);
+        $change = aiRegime($theory, ['axis' => 'energy_ev', 'min_exp' => 0, 'max_exp' => 1, 'tested' => false]);
+        $drop = aiRegime($theory, ['axis' => 'speed_c', 'min_exp' => -3, 'max_exp' => 0, 'tested' => true]);
+        $dropClaim = $drop->claims()->sole()->id;
+
+        $this->actingAs($this->admin)->put("/admin/teori/{$theory->id}", theoryPayload([
+            'slug' => 'teori-rezim-uji',
+            'regimes' => [
+                regimeFormRow(['id' => $keep->id]),
+                regimeFormRow(['id' => $change->id, 'axis' => 'energy_ev', 'min_exp' => 0, 'max_exp' => 1, 'tested' => false, 'review_status' => 'verified', 'source_id' => $source->id]),
+                regimeFormRow(['axis' => 'gravity_phi', 'min_exp' => -9, 'max_exp' => -5, 'review_status' => 'sourced']),
+            ],
+        ]))->assertRedirect()->assertSessionHasNoErrors();
+
+        $regimes = $theory->regimes()->with('claims')->orderBy('id')->get();
+        expect($regimes->pluck('id')->take(2)->all())->toBe([$keep->id, $change->id])
+            ->and($regimes)->toHaveCount(3)
+            ->and($keep->claims()->sole()->only(['origin', 'review_status']))->toBe(['origin' => 'ai', 'review_status' => 'unverified'])
+            ->and($change->claims()->sole()->only(['origin', 'review_status', 'source_id', 'reviewed_by']))
+            ->toBe(['origin' => 'admin', 'review_status' => 'verified', 'source_id' => $source->id, 'reviewed_by' => $this->admin->id])
+            ->and($regimes[2]->reviewStatus())->toBe('sourced')
+            ->and(Regime::whereKey($drop->id)->exists())->toBeFalse()
+            ->and(Claim::whereKey($dropClaim)->exists())->toBeFalse();
+    });
+
+    it('menulis ulang klaim rezim bila isinya diubah admin walau statusnya sama', function () {
+        $theory = makeTheory('teori-rezim-uji');
+        $regime = aiRegime($theory, ['axis' => 'length_m', 'min_exp' => -1, 'max_exp' => 2, 'tested' => true]);
+
+        $this->actingAs($this->admin)->put("/admin/teori/{$theory->id}", theoryPayload([
+            'slug' => 'teori-rezim-uji',
+            'regimes' => [regimeFormRow(['id' => $regime->id, 'max_exp' => 3])],
+        ]))->assertSessionHasNoErrors();
+
+        expect($regime->fresh()->max_exp)->toBe(3.0)
+            ->and($regime->claims()->sole()->only(['origin', 'review_status']))->toBe(['origin' => 'admin', 'review_status' => 'unverified']);
+    });
+
+    it('menolak rezim terverifikasi tanpa sumber, status kosong, dan id rezim milik teori lain', function () {
+        $theory = makeTheory('teori-rezim-uji');
+        $other = aiRegime(makeTheory('teori-lain-uji'), ['axis' => 'length_m', 'min_exp' => 0, 'max_exp' => 1, 'tested' => true]);
+        $put = fn (array $row) => $this->actingAs($this->admin)->put("/admin/teori/{$theory->id}", theoryPayload(['slug' => 'teori-rezim-uji', 'regimes' => [$row]]));
+
+        $put(regimeFormRow(['review_status' => 'verified']))->assertSessionHasErrors(['regimes.0.source_id' => __('admin.verified_requires_source')]);
+        $put(regimeFormRow(['review_status' => null]))->assertSessionHasErrors('regimes.0.review_status');
+        $put(regimeFormRow(['id' => $other->id]))->assertSessionHasErrors('regimes.0.id');
+
+        expect($theory->regimes()->count())->toBe(0)
+            ->and($other->fresh()->theory_id)->not->toBe($theory->id);
+    });
+
+    it('menolak id rezim saat membuat teori baru', function () {
+        $other = aiRegime(makeTheory('teori-lain-uji'), ['axis' => 'length_m', 'min_exp' => 0, 'max_exp' => 1, 'tested' => true]);
+
+        $this->actingAs($this->admin)->post('/admin/teori', theoryPayload(['regimes' => [regimeFormRow(['id' => $other->id])]]))
+            ->assertSessionHasErrors('regimes.0.id');
+        expect(Theory::where('slug', 'teori-uji')->exists())->toBeFalse();
+    });
+
+    it('form edit membawa id dan klaim tiap rezim', function () {
+        $theory = makeTheory('teori-rezim-uji');
+        $regime = aiRegime($theory, ['axis' => 'length_m', 'min_exp' => -1, 'max_exp' => 2, 'tested' => true]);
+
+        $this->actingAs($this->admin)->get("/admin/teori/{$theory->id}/ubah")->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Admin/TheoryForm')
+                ->where('theory.regimes.0.id', $regime->id)
+                ->where('theory.regimes.0.claim.review_status', 'unverified')
+                ->where('theory.regimes.0.claim.origin', 'ai'));
     });
 });

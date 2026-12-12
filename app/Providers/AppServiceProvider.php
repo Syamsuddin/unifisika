@@ -10,6 +10,7 @@ use App\Models\Equation;
 use App\Models\Experiment;
 use App\Models\OpenProblem;
 use App\Models\Person;
+use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Theory;
 use App\Models\Variable;
@@ -59,6 +60,7 @@ class AppServiceProvider extends ServiceProvider
             'variable' => Variable::class,
             'relation' => Relation::class,
             'candidate_score' => CandidateScore::class,
+            'regime' => Regime::class,
         ]);
 
         // Entitas yang membentuk /graf.json. Tulis pivot lewat DB::table tidak memicu observer: bila tak ada

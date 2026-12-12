@@ -62,6 +62,8 @@ return [
     'import_attr_file' => 'file',
     'import_nothing' => 'No new or changed rows; no proposals were created.',
     'import_theory_trashed' => "slug ':slug' belongs to a deleted theory; restore it from History or change the slug.",
+    'import_regime_ambiguous' => 'this theory has more than one validity range with the same axis and tested status; edit it in the theory form.',
+    'regime_range' => 'The upper bound of a validity range cannot be below its lower bound.',
     'import_confirmed' => '{1} :n proposal added to the review queue.|[2,*] :n proposals added to the review queue.',
     'ai_attr_branch' => 'branch',
     'ai_attr_table' => 'entity type',

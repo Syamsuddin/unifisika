@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\Experiment;
 use App\Models\OpenProblem;
+use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Theory;
 use App\Models\Variable;
@@ -23,7 +24,7 @@ class ImportValidator
     /** Tabel yang ditulis jalur impor ini, berurutan sesuai ketergantungan rujukannya. */
     public const TABLES = [
         'theories', 'experiments', 'open_problems', 'variables',
-        'relations', 'experiment_theory', 'problem_theory', 'theory_variables',
+        'relations', 'experiment_theory', 'problem_theory', 'theory_variables', 'regimes',
     ];
 
     /** Kunci format yang belum punya jalur tulis; isinya ditolak agar tidak hilang diam-diam. */
@@ -34,7 +35,7 @@ class ImportValidator
     /**
      * Spesifikasi kolom per tabel: [jenis, wajib, parameter]. Jenis: slug|str (parameter = panjang
      * maksimum), text, tr (dwibahasa), enum (parameter = nilai sah), ref (parameter = tabel rujukan),
-     * int, bool.
+     * int, num (bilangan bulat atau pecahan; parameter = batas nilai mutlak), bool.
      */
     private const SPECS = [
         'theories' => [
@@ -113,6 +114,16 @@ class ImportValidator
             'note' => ['tr', false],
             'sort_order' => ['int', false],
         ],
+        // Batas berupa log10, decimal(6,2) (docs/07 regimes). Kunci baris: (theory, axis, tested).
+        'regimes' => [
+            'theory' => ['ref', true, 'theories'],
+            'axis' => ['enum', true, Regime::AXES],
+            'min_exp' => ['num', true, 9999.99],
+            'max_exp' => ['num', true, 9999.99],
+            'tested' => ['bool', true],
+            'fuzzy' => ['bool', false],
+            'note' => ['tr', false],
+        ],
     ];
 
     /** @var list<string> */
@@ -178,9 +189,9 @@ class ImportValidator
 
     /**
      * Spesifikasi kolom satu tabel untuk prompt dan skema keluaran batch AI (F-15): jenis, wajib, nilai enum,
-     * tabel rujukan, dan panjang maksimum. Validasi tetap lewat validate().
+     * tabel rujukan, dan panjang maksimum (untuk `num`: batas nilai mutlak). Validasi tetap lewat validate().
      *
-     * @return array<string, array{type: string, required: bool, values?: list<string>, ref?: string, max?: int}>
+     * @return array<string, array{type: string, required: bool, values?: list<string>, ref?: string, max?: int|float}>
      */
     public static function spec(string $table): array
     {
@@ -190,7 +201,7 @@ class ImportValidator
             $out[$field] = ['type' => $type, 'required' => $required] + match ($type) {
                 'enum' => ['values' => array_values($spec[2])],
                 'ref' => ['ref' => $spec[2]],
-                'slug', 'str' => ['max' => $spec[2]],
+                'slug', 'str', 'num' => ['max' => $spec[2]],
                 default => [],
             };
         }
@@ -198,7 +209,7 @@ class ImportValidator
         return $out;
     }
 
-    /** Jenis kolom (slug|str|text|tr|enum|ref|int|bool) untuk satu tabel. */
+    /** Jenis kolom (slug|str|text|tr|enum|ref|int|num|bool) untuk satu tabel. */
     public static function type(string $table, string $field): ?string
     {
         return self::SPECS[$table][$field][0] ?? null;
@@ -280,8 +291,15 @@ class ImportValidator
             'enum' => in_array($value, $param, true) ? null : "nilai '".(is_scalar($value) ? $value : '?')."' tidak sah.",
             'ref' => is_string($value) && isset($this->slugs[$param][$value]) ? null : "rujukan '".(is_scalar($value) ? $value : '?')."' tidak ditemukan di {$param}.",
             'int' => is_int($value) ? null : 'harus bilangan bulat.',
+            'num' => self::isNumber($value) && abs($value) <= $param ? null : "harus bilangan antara -{$param} dan {$param}.",
             'bool' => is_bool($value) ? null : 'harus true atau false.',
         };
+    }
+
+    /** Bilangan JSON (bulat atau pecahan); teks berisi angka bukan bilangan. */
+    private static function isNumber(mixed $value): bool
+    {
+        return is_int($value) || (is_float($value) && is_finite($value));
     }
 
     private function checkTranslation(mixed $value): ?string
@@ -325,6 +343,14 @@ class ImportValidator
             $node = $row['node'] ?? null;
             if ($table !== null && is_string($node) && ! isset($this->slugs[$table][$node])) {
                 $this->errors[] = "theory_variables[{$i}].node: rujukan '{$node}' tidak ditemukan di {$table}.";
+            }
+        }
+
+        $this->checkUnique('regimes', ['theory', 'axis', 'tested'], $payload);
+        foreach ($this->rows($payload, 'regimes') as $i => $row) {
+            // docs/07 regimes: CHECK max_exp >= min_exp.
+            if (is_array($row) && self::isNumber($row['min_exp'] ?? null) && self::isNumber($row['max_exp'] ?? null) && $row['max_exp'] < $row['min_exp']) {
+                $this->errors[] = "regimes[{$i}].max_exp: tidak boleh lebih kecil dari min_exp.";
             }
         }
     }

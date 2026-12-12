@@ -195,7 +195,7 @@ describe('delapan titik mengembalikan bentuk docs/08', function () {
             ->and($data['variables'][0])->toMatchArray(['slug' => 'v1', 'note' => 'peran di b'])
             ->and($data['experiments'][0])->toMatchArray(['slug' => 'eksperimen-x', 'outcome' => 'tests', 'review_status' => 'unverified'])
             ->and($data['open_problems'][0])->toMatchArray(['slug' => 'masalah-p', 'role' => 'involves', 'url' => route('frontier.show', 'masalah-p')])
-            ->and($data['regimes'][0])->toMatchArray(['axis' => 'length_m', 'min_exp' => -2.0, 'max_exp' => 3.0, 'tested' => true])
+            ->and($data['regimes'][0])->toMatchArray(['axis' => 'length_m', 'min_exp' => -2.0, 'max_exp' => 3.0, 'tested' => true, 'review_status' => 'unverified'])
             ->and($data['toe_index'])->toHaveKeys(['profile', 'index', 'components', 'k', 'frameworks'])
             ->and($data['toe_index']['profile'])->toBe('inti')
             ->and($data['claims'])->toBe([[

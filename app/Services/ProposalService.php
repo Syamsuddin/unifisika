@@ -19,8 +19,8 @@ use Illuminate\Validation\ValidationException;
  * Antrean usulan dan tinjauan (F-17, docs/06 P2). Usulan tidak pernah menulis entitas; hanya `approve`
  * yang menulis, lewat ReviewService (klaim + revisi + buang cache graf). Payload berbentuk
  * `unifisika.import.v1` dengan tepat satu baris dan selalu melewati ImportValidator, saat diusulkan maupun
- * saat disahkan. Form pengguna hanya mengusulkan teori; impor JSON (F-16) mengusulkan kedelapan jenis
- * `Proposal::SUBJECT_TABLES`.
+ * saat disahkan. Form pengguna hanya mengusulkan teori; impor JSON (F-16) mengusulkan semua jenis
+ * `Proposal::SUBJECT_TABLES`, batch AI (F-15) entitas ber-slug dan rezim.
  */
 class ProposalService
 {
@@ -147,6 +147,9 @@ class ProposalService
                     $subject, $this->theory($row['from']), $this->theory($row['to']),
                     array_intersect_key($row, array_flip(['type', 'label', 'basis'])), $review, $reviewer, $origin, $proposal->id,
                 ),
+                'regimes' => $this->review->applyRegimeProposal(
+                    $this->theory($row['theory']), $subject, array_diff_key($row, ['theory' => true]), $review, $reviewer, $origin, $proposal->id,
+                ),
                 default => $this->applyLink($table, $row, $reviewer, $proposal->id),
             };
             $proposal->update(['status' => 'approved', 'reviewer_id' => $reviewer->id, 'reviewed_at' => now(), 'review_note' => null]);
@@ -231,6 +234,9 @@ class ProposalService
             throw ValidationException::withMessages(['payload' => implode(' · ', $errors)]);
         }
         $table = $proposal->table();
+        if ($table === 'regimes' && $this->intake->regimeAmbiguous($proposal->row())) {
+            throw ValidationException::withMessages(['proposal' => __('admin.import_regime_ambiguous')]);
+        }
         $subject = $this->intake->find($table, $proposal->row());
         if ($proposal->action === 'create' && $subject !== null) {
             throw ValidationException::withMessages(['proposal' => __('admin.proposal_subject_exists')]);

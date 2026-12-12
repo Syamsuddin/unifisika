@@ -25,6 +25,7 @@ const TABLES = [
     'experiment_theory',
     'problem_theory',
     'theory_variables',
+    'regimes',
 ];
 const ACTIONS = ['create', 'update', 'unchanged', 'skipped'];
 const ROW_LIMIT = 200;
