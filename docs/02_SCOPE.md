@@ -33,8 +33,8 @@
 - [ASUMSI] Graf 3D: mode sumbu tegak bawaan = Indeks ToE; pustaka 3d-force-graph (API fx/fy/fz, onNodeClick, cameraPosition diperiksa ke dokumentasi pada 2026-12-04 dan 2026-12-10; versi dikunci 1.80.3 saat F-25, docs/09)
 - [ASUMSI] Lisensi isi basis data untuk publik: MIT, diisi lewat `UNIFISIKA_DATA_LICENSE=MIT` dan tampil di `meta.license` API v1 (keputusan pemilik 2026-12-11)
 - [ASUMSI] Lisensi kode sumber (aplikasi dan paket mcp/): MIT, berkas `LICENSE` di akar dan `mcp/LICENSE`; menggantikan GPL-3.0-only (keputusan pemilik 2026-12-12)
+- [ASUMSI] Domain produksi: `unifisika.hsskab.id` (`APP_URL=https://unifisika.hsskab.id`); VPS: IDCloudHost (Ubuntu 24.04, alias ODIN `VPS2027`), web-root `/var/www/unifisika` (keputusan pemilik 2026-12-12)
 
 ## Terbuka
-- [TERBUKA] Nama domain dan penyedia VPS
 - [TERBUKA] Layanan penelusuran web untuk agen AI
 - [TERBUKA] Ketersediaan domain dan kemungkinan bentrok merek untuk nama UNIFISIKA (belum diperiksa)

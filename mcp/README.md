@@ -24,7 +24,7 @@ Requires Node.js 20 or newer.
 npm --prefix mcp install
 ```
 
-`UNIFISIKA_API_URL` is the app's base URL (without `/api/v1`), e.g. `http://127.0.0.1:8000` for a local app.
+`UNIFISIKA_API_URL` is the app's base URL (without `/api/v1`): `https://unifisika.hsskab.id` for the production app, or e.g. `http://127.0.0.1:8000` for a local app.
 
 Claude Code:
 

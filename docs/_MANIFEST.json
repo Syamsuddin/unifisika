@@ -2150,14 +2150,14 @@
     "Server MCP masuk blueprint sekarang sebagai paket Node di folder mcp/ yang berjalan di mesin pemakai (mengikuti rekomendasi)",
     "Graf 3D: mode sumbu tegak bawaan = Indeks ToE; pustaka 3d-force-graph (API fx/fy/fz, onNodeClick, cameraPosition diperiksa ke dokumentasi pada 2026-12-04 dan 2026-12-10; versi dikunci 1.80.3 saat F-25, docs/09)",
     "F-06: leluhur/keturunan head to head = induk/anak langsung lewat relasi inherits (from = induk), bukan rantai; skor kandidat di beranda 'belum tersedia' sampai F-22 (keputusan pemilik 2026-12-06)",
-    "Lisensi isi basis data untuk publik: MIT, lewat UNIFISIKA_DATA_LICENSE=MIT (keputusan pemilik 2026-12-11)"
+    "Lisensi isi basis data untuk publik: MIT, lewat UNIFISIKA_DATA_LICENSE=MIT (keputusan pemilik 2026-12-11)",
+    "Domain produksi unifisika.hsskab.id (APP_URL=https://unifisika.hsskab.id); VPS IDCloudHost, web-root /var/www/unifisika (keputusan pemilik 2026-12-12)"
   ],
   "open_questions": [
-    "Nama domain dan penyedia VPS",
     "Layanan penelusuran web untuk agen AI",
     "Pilihan SDK dan transport server MCP (periksa dokumentasi MCP terbaru saat slice dikerjakan)",
     "Ketersediaan domain dan kemungkinan bentrok merek untuk nama UNIFISIKA (belum diperiksa)"
   ],
-  "updated_at": "2026-12-12T09:00:00+08:00",
+  "updated_at": "2026-12-12T20:00:00+08:00",
   "archive_pattern": "23-*.md"
 }
