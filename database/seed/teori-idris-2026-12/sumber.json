@@ -1,5 +1,5 @@
 {
-  "note": "Baris tabel sources (docs/07) untuk Admin > Sumber. Sumber S-TI-* internal (kind other, tanpa url). Paket ini juga merujuk dariano-perinotti-2014 di ../kerabat-diskret-2026-12/sumber.json.",
+  "note": "Baris tabel sources (docs/07) untuk Admin > Sumber. S-TI-* internal (kind other, tanpa url publik). Juga merujuk dariano-perinotti-2014 di ../kerabat-diskret-2026-12/sumber.json.",
   "sources": [
     {
       "key": "S-TI-1",
@@ -8,7 +8,7 @@
       "year": 2026,
       "url": null,
       "kind": "other",
-      "checked": "dokumen internal, belum terbit; tidak dibaca kurator"
+      "checked": "dokumen internal, belum terbit; tidak ada di disk"
     },
     {
       "key": "S-TI-2",
@@ -17,7 +17,7 @@
       "year": 2026,
       "url": null,
       "kind": "other",
-      "checked": "v38 tidak ada di disk; repo lokal (commit terakhir 2026-11-26) hanya memuat neraca lama. A8 gugur 7,9σ dicocokkan dengan TIME_LINE.md (27 Okt 2026); B25, B26, B27, C10, D13, D14 hanya dari draf"
+      "checked": "tidak ada di disk (repo lokal dan graf graphify berhenti 2026-11-26). A7, A8 dicocokkan dengan Teori_Idris_Tinjauan_Menyeluruh.md; entri sesudah 26 Nov hanya dari paket 2"
     },
     {
       "key": "S-TI-3",
@@ -26,7 +26,7 @@
       "year": 2026,
       "url": null,
       "kind": "other",
-      "checked": "dokumen internal; tidak dibaca kurator"
+      "checked": "tidak ada di disk"
     },
     {
       "key": "S-TI-4",
@@ -35,16 +35,43 @@
       "year": 2026,
       "url": null,
       "kind": "other",
-      "checked": "dokumen internal; tidak dibaca kurator"
+      "checked": "tidak ada di disk"
     },
     {
-      "key": "S-TI-TL",
-      "title": "TIME_LINE.md — garis waktu pekerjaan dan pengujian Teori Idris",
+      "key": "S-TI-5",
+      "title": "Telaah graf pengetahuan Teori Idris I — diagnosis stagnasi dan usulan arah (10 Des 2026)",
       "authors": "Syamsuddin",
       "year": 2026,
       "url": null,
       "kind": "other",
-      "checked": "dibaca 2026-12-12 dari repo lokal \"Teori Idris I\" (baris 1387, 1905)"
+      "checked": "tidak ada di disk"
+    },
+    {
+      "key": "S-TI-PSI10",
+      "title": "Teori Idris: Postulat Supremasi Informasi (PSI v1.0, naskah 19 November 2026)",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "makalah/Teori_Idris_Postulat_Supremasi_Informasi.pdf dibaca 2026-12-12 (§2: PSI I–VI, Proposisi 1)"
+    },
+    {
+      "key": "S-TI-TIN",
+      "title": "Tinjauan Teori Idris — capaian, hambatan, falsifikasi, kontribusi",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "docs/Teori_Idris_Tinjauan_Menyeluruh.md dibaca 2026-12-12 (baris 144–145, 176)"
+    },
+    {
+      "key": "S-TI-ARAH",
+      "title": "Dosir Arah Baru: respons aljabar (obstruksi ekuivarians K_skew)",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "docs/PSI-SIG_Dosir_ArahBaru_ResponsAljabar.md §3 dibaca 2026-12-12"
     },
     {
       "key": "S-SUNADA",
@@ -54,7 +81,7 @@
       "url": "https://www.ams.org/notices/200802/tx080200208p.pdf",
       "kind": "paper",
       "journal_ref": "Notices of the AMS 55(2), 2008",
-      "checked": "tidak dibaca; dari draf"
+      "checked": "tidak dibaca; dari paket 2"
     },
     {
       "key": "S-QCA-2",
@@ -64,7 +91,7 @@
       "url": "https://doi.org/10.1103/PhysRevA.96.062101",
       "kind": "paper",
       "doi": "10.1103/PhysRevA.96.062101",
-      "checked": "judul dan penulis dicek di Crossref 2026-12-12 (draf menulis judul berbeda); isi tidak dibaca"
+      "checked": "judul dan penulis dicek di Crossref 2026-12-12 (paket menulis judul berbeda); isi tidak dibaca"
     }
   ]
 }

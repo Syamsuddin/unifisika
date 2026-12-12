@@ -1,6 +1,6 @@
 {
   "schema": "unifisika.import.v1",
-  "note": "Teori Idris I sebagai kandidat, klaimnya yang gugur di rumpun teori-terbantah, dua masalah terbuka, dan tautan ke kerabat. Dipetakan dari Unifisika_Draf_Entri_Teori_Idris_dan_Kerabat.json (draf pemilik, 2026-12-12). Bergantung pada paket kerabat-diskret-2026-12 (quantum-cellular-automata, dspec): impor dan sahkan paket itu dulu. Kunci source_keys, source_where, curation diabaikan validator.",
+  "note": "Teori Idris I sebagai kandidat, klaim gugurnya di teori-terbantah, delapan masalah terbuka, dan tautan ke kerabat. Dipetakan dari draf-pemilik/Unifisika_Paket_2_Teori_Idris.json. Paket 2: impor sesudah paket kerabat-diskret-2026-12 disahkan. Kunci source_keys, source_where, curation diabaikan validator.",
   "theories": [
     {
       "slug": "teori-idris-i",
@@ -11,23 +11,23 @@
       },
       "summary": {
         "id": "Program riset yang menurunkan ruang, waktu, materi, dan energi dari informasi minimal pada graf spektral, dengan pra-registrasi dan neraca falsifikasi terbuka.",
-        "en": "Research programme deriving space, time, matter and energy from minimal information on a spectral graph, with pre-registration and an open falsification ledger."
+        "en": "A research programme deriving space, time, matter and energy from minimal information on a spectral graph, with pre-registration and an open falsification ledger."
       },
       "problem": {
         "id": "Mengapa ruang tiga dimensi, waktu satu arah, dan isi Model Standar muncul dari struktur informasi yang paling sedikit?",
         "en": "Why do three-dimensional space, one-directional time and the content of the Standard Model arise from the least informative structure?"
       },
       "idea": {
-        "id": "Bibit berinformasi minimal adalah graf lengkap K4. Penutup abelian maksimalnya (kristal K4, kisi translasi BCC) memberi ruang tiga dimensi. Waktu diusulkan sebagai arah langkah proses uniter lokal tanpa parameter pada kristal itu (kandidat PSI VI′). Observabel dibaca dari Laplacian ternormalisasi-simetris L_sym dan dimensi spektral d_s.",
-        "en": "The minimally informative seed is the complete graph K4. Its maximal abelian cover (the K4 crystal, with BCC translation lattice) gives three-dimensional space. Time is proposed as the direction of the step of a parameter-free local unitary process on that crystal (candidate PSI VI′). Observables are read from the symmetric normalized Laplacian L_sym and the spectral dimension d_s."
+        "id": "Bibit berinformasi minimal adalah graf lengkap K4. Penutup abelian maksimalnya (kristal K4, kisi translasi BCC) memberi ruang tiga dimensi. Waktu diusulkan sebagai arah langkah proses uniter lokal tanpa parameter pada kristal itu (kandidat PSI VI′), sehingga ruang-waktu efektif 1 + 3: ruang dari grup, waktu dari proses. Observabel dibaca dari Laplacian ternormalisasi-simetris L_sym dan dimensi spektral d_s. Pandangan asal alam semesta yang dipegang: 'terpaksa' (bukan dipilih, bukan acak), yaitu hanya sedikit struktur yang konsisten.",
+        "en": "The minimally informative seed is the complete graph K4. Its maximal abelian cover (the K4 crystal, with BCC translation lattice) gives three-dimensional space. Time is proposed as the direction of the step of a parameter-free local unitary process on that crystal (candidate PSI VI′), so effective spacetime is 1 + 3: space from the group, time from the process. Observables are read from the symmetric normalized Laplacian L_sym and the spectral dimension d_s. View of the origin of the universe held: 'forced' (not chosen, not random), i.e. only few structures are consistent."
       },
       "postulates": {
-        "id": "PSI I: keutamaan informasi relasional. PSI II: graf sederhana, terhubung, tak berlabel; relasi rangkap ditolak karena memuat informasi 'berapa kali'. PSI III: ketahanan siklus. PSI IV: minimalitas; bersama PSI III memberi bibit K4 (Proposisi 1, teorema). PSI V: yang bertahan adalah semua dan hanya arus bersih; memberi dimensi ruang = β1(K4) = 3; belum diturunkan. PSI VI′ (kandidat, bersyarat): waktu = arah langkah proses uniter lokal tanpa parameter; dimensi efektif 1 + 3; belum diterapkan (uji H-RW v1 gugur, v2 sebagian).",
-        "en": "PSI I: primacy of relational information. PSI II: simple, connected, unlabelled graph; multiple relations are rejected because they carry 'how many times' information. PSI III: cycle robustness. PSI IV: minimality; together with PSI III it gives the K4 seed (Proposition 1, theorem). PSI V: what persists is all and only the net current; gives space dimension = β1(K4) = 3; not yet derived. PSI VI′ (candidate, conditional): time = direction of the step of a parameter-free local unitary process; effective dimension 1 + 3; not yet applied (H-RW test v1 failed, v2 partial)."
+        "id": "PSI I: keutamaan informasi relasional (postulat). PSI II: graf sederhana, terhubung, tak berlabel; relasi rangkap ditolak karena memuat informasi 'berapa kali', sehingga bibit berinformasi minimal wajib sederhana (postulat; pembenaran ditambah di v1.1). PSI III: ketahanan siklus (postulat; memberi lantai β1 ≥ 3 sebagai teorema). PSI IV: minimalitas; bersama PSI III memberi bibit K4 (Proposisi 1). PSI V: yang bertahan adalah semua dan hanya arus bersih; memberi dimensi ruang = β1(K4) = 3; setara dengan: memori urutan tidak tumbuh tanpa batas (postulat, belum diturunkan; angka 3 bergantung padanya). PSI VI (v1.0): waktu relasional dengan pencatat stokastik klasik (panah waktu dari pembawa difusif gugur, B23; dipertahankan hanya bila PSI VI′ gugur). PSI VI′ (kandidat v1.1): waktu bukan dimensi pertumbuhan graf keadaan, melainkan arah langkah proses uniter lokal tanpa parameter; dimensi efektif 1 + 3 (usulan bersyarat, belum diterapkan; H-RW v1 gugur B26, v2 sebagian C10). Proposisi 1 (teorema): PSI III ∧ PSI IV ⇒ bibit K4. Proposisi 2 (teorema; bukti umum dan cek numerik K4–K8; kebaruan aljabar belum ditelusuri; kiralitas kristal K4 sudah dikenal, Sunada 2008): untuk π ∈ S_n = Aut(K_n), det_H1(π) = sgn(π)^n; kristal K_n kiral tepat bila n genap; kristal K4 tak punya simetri cermin, dan kiralitas menyingkirkan K3. Proposisi 3 (numerik internal, sampel 25 graf; enumerasi lengkap belum, D14): tiga himpunan prinsip berbeda memberi K4: (1) PSI III + IV; (2) informasi minimal + punya siklus + kiral + minimal; (3) simetri penuh + sederhana/kiral + minimal. Proposisi 4 (teorema impor dan numerik internal; menajamkan PSI V tetapi tidak menurunkannya): menu dimensi jalur grup di atas K4 menurut Bass–Guivarc'h: arus bersih → 3; arus + fase luas kompak → 3; label kompak → 0; arus + pencacah luas tak terbatas → 5, 7, 9; urutan penuh → tak hingga. Dengan ketiga arus dipertahankan, D = 4 mustahil.",
+        "en": "PSI I: primacy of relational information (postulate). PSI II: simple, connected, unlabelled graph; multiple relations are rejected because they carry 'how many times' information, so the minimally informative seed must be simple (postulate; justification added in v1.1). PSI III: cycle robustness (postulate; gives the floor β1 ≥ 3 as a theorem). PSI IV: minimality; together with PSI III it gives the K4 seed (Proposition 1). PSI V: what persists is all and only the net current; gives space dimension = β1(K4) = 3; equivalent to: the order memory does not grow without bound (postulate, not yet derived; the number 3 depends on it). PSI VI (v1.0): relational time with a classical stochastic recorder (the arrow of time from a diffusive carrier failed, B23; kept only if PSI VI′ fails). PSI VI′ (v1.1 candidate): time is not a growth dimension of the state graph but the direction of the step of a parameter-free local unitary process; effective dimension 1 + 3 (conditional proposal, not yet applied; H-RW v1 failed B26, v2 partial C10). Proposition 1 (theorem): PSI III ∧ PSI IV ⇒ K4 seed. Proposition 2 (theorem; general proof and numerical check K4–K8; algebraic novelty not yet traced; chirality of the K4 crystal already known, Sunada 2008): for π ∈ S_n = Aut(K_n), det_H1(π) = sgn(π)^n; the K_n crystal is chiral exactly when n is even; the K4 crystal has no mirror symmetry, and chirality excludes K3. Proposition 3 (internal numerics, sample of 25 graphs; complete enumeration pending, D14): three different sets of principles give K4: (1) PSI III + IV; (2) minimal information + has a cycle + chiral + minimal; (3) full symmetry + simple/chiral + minimal. Proposition 4 (imported theorem and internal numerics; sharpens PSI V but does not derive it): the dimension menu of the group route over K4 by Bass–Guivarc'h: net current → 3; current + compact area phase → 3; compact label → 0; current + unbounded area counter → 5, 7, 9; full order → infinite. With all three currents kept, D = 4 is impossible."
       },
       "gap": {
-        "id": "Angka 3 bergantung pada PSI V yang belum diturunkan. Dimensi 4 tidak lahir dari grup penutup (no-go Bass–Guivarc'h, B27). Orientasi waktu dan pelanggaran CP selama ini bertumpu pada dekorasi K_skew yang terbukti tidak dapat lahir dari graf tak berlabel (obstruksi-ekuivarians). Struktur gauge dan 16 fermion per generasi termuat menurut konstruksi, belum diturunkan dari PSI. Sesudah pra-registrasi pertama (30 Jul 2026), 18 entri baru: 14 gugur, tak satu pun lolos.",
-        "en": "The number 3 depends on PSI V, which has not been derived. Dimension 4 does not arise from the covering group (Bass–Guivarc'h no-go, B27). Time orientation and CP violation have so far rested on the K_skew decoration, which has been shown unable to arise from an unlabelled graph (equivariance obstruction). The gauge structure and 16 fermions per generation are contained by construction, not derived from PSI. Since the first pre-registration (30 Jul 2026), 18 new entries: 14 failed, none passed."
+        "id": "Angka 3 bergantung pada PSI V yang belum diturunkan. Dimensi 4 tidak lahir dari grup penutup (no-go Bass–Guivarc'h, B27); enam keluarga mekanisme seleksi-4D sudah tertutup. Orientasi waktu dan pelanggaran CP selama ini bertumpu pada dekorasi K_skew yang terbukti tidak dapat lahir dari graf tak berlabel (obstruksi-ekuivarians, 8 Sep 2026; K_skew hanya terdefinisi bila urutan lahir simpul ikut menjadi masukan); 19 klaim turunan bertumpu padanya. Struktur gauge dan 16 fermion per generasi termuat menurut konstruksi, belum diturunkan dari PSI. Tiga generasi: empat rute gugur, satu (C3) aktif-berisiko. Sesudah pra-registrasi pertama (30 Jul 2026), 18 entri baru: 14 gugur, 2 aktif, 1 belum diuji, 1 sebagian; tak satu pun lolos.",
+        "en": "The number 3 depends on PSI V, which has not been derived. Dimension 4 does not arise from the covering group (Bass–Guivarc'h no-go, B27); six families of 4D-selection mechanisms are closed. Time orientation and CP violation have so far rested on the K_skew decoration, which has been shown unable to arise from an unlabelled graph (equivariance obstruction, 8 Sep 2026; K_skew is only defined when the birth order of the vertices is an input); 19 derived claims rest on it. The gauge structure and 16 fermions per generation are contained by construction, not derived from PSI. Three generations: four routes failed, one (C3) active-at-risk. Since the first pre-registration (30 Jul 2026), 18 new entries: 14 failed, 2 active, 1 untested, 1 partial; none passed."
       },
       "year_label": "2026",
       "category": "extension",
@@ -35,18 +35,20 @@
       "is_candidate": true,
       "equation_text": "L_{\\rm sym}=I-D^{-1/2}AD^{-1/2}",
       "curation": {
-        "semua kolom id": "Unifisika_Draf_Entri_Teori_Idris_dan_Kerabat.json (draf pemilik, 2026-12-12); status dari neraca v38 dan STATUS_KLAIM v38 menurut draf",
+        "semua kolom id": "draf-pemilik/Unifisika_Paket_2_Teori_Idris.json; status menurut paket dari neraca v38 dan STATUS_KLAIM v38",
+        "postulates": "postulates dan propositions paket digabung menjadi satu paragraf (kolom teks)",
+        "gap": "apa adanya, ditambah satu anak kalimat tentang urutan lahir dari S-TI-ARAH §3 (\"ketergantungan pada urutan-lahir terbukti WAJIB\")",
         "en": "draf terjemahan AI, tanpa menambah fakta",
-        "pra-registrasi 30 Jul 2026": "cocok dengan TIME_LINE.md baris 1387",
-        "is_candidate": "permintaan pemilik; kartu skor S01–S13 belum diisi",
-        "konflik kepentingan": "pemilik program juga peninjau Unifisika; lihat README"
+        "is_candidate": "permintaan pemilik; kartu skor belum diisi; komponen P Indeks ToE jangan diberi nilai positif (catatan_untuk_indeks_ToE paket)"
       },
       "source_keys": [
         "S-TI-1",
         "S-TI-2",
-        "S-TI-3"
+        "S-TI-3",
+        "S-TI-4",
+        "S-TI-ARAH"
       ],
-      "source_where": "draf: theories[0]"
+      "source_where": "paket 2: theories[0]"
     },
     {
       "slug": "konstanta-idris-d",
@@ -60,23 +62,19 @@
         "en": "Claim of Idris Theory I that a single constant 𝔻 = 0.035 is read identically from the sky (1 − n_s, Planck) and from the graph substrate (d_s − 4), so that the primordial spectral index is n_s = 5 − d_s."
       },
       "gap": {
-        "id": "Gugur 7,9σ pada kriteria gagalnya sendiri (A8, 27 Okt 2026): limit estimator dimensi spektral pada torus empat dimensi tepat 4, sehingga 𝔻 = 0,035 adalah artefak ekstrapolasi. Dilema C1 tertolak di kedua cabang.",
-        "en": "Failed at 7.9σ on its own failure criterion (A8, 27 Oct 2026): the limit of the spectral-dimension estimator on the four-dimensional torus is exactly 4, so 𝔻 = 0.035 is an extrapolation artefact. The C1 dilemma is rejected in both branches."
+        "id": "Gugur 7,9σ pada kriteria gagalnya sendiri (A8, 27 Okt 2026): substrat ≈ 0 lawan langit 0,0349 ± 0,0044; limit estimator dimensi spektral pada torus empat dimensi tepat 4, sehingga 𝔻 = 0,035 adalah artefak ekstrapolasi. Prediksi CMB C1 menjadi dilema yang kedua cabangnya tertolak data.",
+        "en": "Failed at 7.9σ on its own failure criterion (A8, 27 Oct 2026): substrate ≈ 0 versus sky 0.0349 ± 0.0044; the limit of the spectral-dimension estimator on the four-dimensional torus is exactly 4, so 𝔻 = 0.035 is an extrapolation artefact. The CMB prediction C1 became a dilemma whose two branches are both rejected by data."
       },
       "year_label": "2026",
       "category": "extension",
       "evidence_status": "refuted",
       "is_candidate": false,
-      "equation_text": "n_s=5-d_s",
-      "curation": {
-        "summary": "definisi dua saksi dari neraca lama (baris A8: langit 1 − n_s, substrat d_∞ − 4)",
-        "gap": "draf (A8, C1) dan TIME_LINE.md baris 1905"
-      },
+      "equation_text": "n_s=5-d_s,\\ \\mathbb D=0{,}035",
       "source_keys": [
         "S-TI-2",
-        "S-TI-TL"
+        "S-TI-TIN"
       ],
-      "source_where": "draf: teori_terbantah_usulan, experiments[2]; TIME_LINE.md 27 Okt 2026"
+      "source_where": "paket 2: neraca A8, C1; Tinjauan baris 15, 144"
     },
     {
       "slug": "idris-dimensi-4-dari-grup-penutup",
@@ -90,8 +88,8 @@
         "en": "Claim of Idris Theory I that four-dimensional spacetime arises from the covering group over the K4 crystal when PSI V holds."
       },
       "gap": {
-        "id": "Gugur (B27, 10 Des 2026). Menurut rumus Bass–Guivarc'h D = Σ k r_k = 3 + 2r₂ + …, dengan r₁ = 3 nilai D = 4 mustahil.",
-        "en": "Failed (B27, 10 Dec 2026). By the Bass–Guivarc'h formula D = Σ k r_k = 3 + 2r₂ + …, with r₁ = 3 the value D = 4 is impossible."
+        "id": "Gugur (B27, 10 Des 2026): no-go Bass–Guivarc'h. Menurut D = Σ k r_k = 3 + 2r₂ + …, dengan r₁ = 3 nilai D = 4 mustahil. Garis SIG lama yang mengejar ruang-waktu empat dimensi juga gugur atau dicabut (A25 no-go; B19, B20, A27 gugur; A28 dicabut; A8 gugur).",
+        "en": "Failed (B27, 10 Dec 2026): Bass–Guivarc'h no-go. By D = Σ k r_k = 3 + 2r₂ + …, with r₁ = 3 the value D = 4 is impossible. The old SIG line pursuing four-dimensional spacetime also failed or was withdrawn (A25 no-go; B19, B20, A27 failed; A28 withdrawn; A8 failed)."
       },
       "year_label": "2026",
       "category": "extension",
@@ -101,7 +99,7 @@
       "source_keys": [
         "S-TI-2"
       ],
-      "source_where": "draf: teori_terbantah_usulan, equations[3], gap"
+      "source_where": "paket 2: neraca B27; claims gap"
     },
     {
       "slug": "idris-energi-gelap-w-d",
@@ -111,8 +109,8 @@
         "en": "Dark energy w = −1 + 𝔻/3"
       },
       "summary": {
-        "id": "Klaim Teori Idris I bahwa parameter persamaan keadaan energi gelap adalah w = −1 + 𝔻/3. Dicabut (A7), bukan dibantah langsung oleh data: masukannya, konstanta 𝔻, gugur pada A8.",
-        "en": "Claim of Idris Theory I that the dark-energy equation-of-state parameter is w = −1 + 𝔻/3. Withdrawn (A7), not directly refuted by data: its input, the constant 𝔻, failed in A8."
+        "id": "Klaim Teori Idris I bahwa parameter persamaan keadaan energi gelap adalah w = −1 + 𝔻/3. Dicabut (A7, 27 Okt 2026), bukan dibantah langsung oleh data: masukannya, konstanta 𝔻, gugur pada A8, dan dengan 𝔻 = 0 hasilnya ΛCDM.",
+        "en": "Claim of Idris Theory I that the dark-energy equation-of-state parameter is w = −1 + 𝔻/3. Withdrawn (A7, 27 Oct 2026), not directly refuted by data: its input, the constant 𝔻, failed in A8, and with 𝔻 = 0 the result is ΛCDM."
       },
       "year_label": "2026",
       "category": "extension",
@@ -120,14 +118,13 @@
       "is_candidate": false,
       "equation_text": "w=-1+\\mathbb{D}/3",
       "curation": {
-        "evidence_status": "enum tidak punya \"dicabut\"; refuted dipakai dengan keterangan di ringkasan",
-        "summary": "alasan pencabutan dari TIME_LINE.md baris 1905 (\"A7 ... kehilangan masukan\")"
+        "evidence_status": "enum tidak punya \"dicabut\"; refuted dipakai dengan keterangan di ringkasan"
       },
       "source_keys": [
         "S-TI-2",
-        "S-TI-TL"
+        "S-TI-TIN"
       ],
-      "source_where": "draf: teori_terbantah_usulan; TIME_LINE.md 27 Okt 2026"
+      "source_where": "paket 2: neraca A7; Tinjauan baris 145"
     },
     {
       "slug": "idris-panah-waktu-pertumbuhan",
@@ -137,8 +134,8 @@
         "en": "Arrow of time from graph growth"
       },
       "summary": {
-        "id": "Klaim Teori Idris I bahwa panah waktu lahir dari pertumbuhan graf. Gugur karena tautologis (B25).",
-        "en": "Claim of Idris Theory I that the arrow of time arises from graph growth. Failed as tautological (B25)."
+        "id": "Klaim Teori Idris I bahwa panah waktu lahir dari pertumbuhan graf atau dari pembawa difusif. Gugur: tautologis (B25, 28 Okt 2026), dan pembawa difusif tidak memberi urutan kausal manifold (B23, 19 Nov 2026).",
+        "en": "Claim of Idris Theory I that the arrow of time arises from graph growth or from a diffusive carrier. Failed: tautological (B25, 28 Oct 2026), and the diffusive carrier does not give a manifold causal order (B23, 19 Nov 2026)."
       },
       "year_label": "2026",
       "category": "extension",
@@ -147,7 +144,7 @@
       "source_keys": [
         "S-TI-2"
       ],
-      "source_where": "draf: teori_terbantah_usulan"
+      "source_where": "paket 2: neraca B23, B25"
     }
   ],
   "experiments": [
@@ -159,8 +156,7 @@
       },
       "source_keys": [
         "S-TI-2"
-      ],
-      "source_where": "draf: experiments[0]"
+      ]
     },
     {
       "slug": "polarisasi-grb-160623a",
@@ -170,8 +166,7 @@
       },
       "source_keys": [
         "S-TI-2"
-      ],
-      "source_where": "draf: experiments[1]"
+      ]
     },
     {
       "slug": "planck-act-dr6-ns",
@@ -181,8 +176,27 @@
       },
       "source_keys": [
         "S-TI-2"
-      ],
-      "source_where": "draf: experiments[2]"
+      ]
+    },
+    {
+      "slug": "pdg-massa-lepton-koide",
+      "name": {
+        "id": "Massa lepton PDG (relasi Koide)",
+        "en": "PDG lepton masses (Koide relation)"
+      },
+      "source_keys": [
+        "S-TI-2"
+      ]
+    },
+    {
+      "slug": "pdg-massa-tiga-famili",
+      "name": {
+        "id": "Massa tiga famili PDG (spasi tunneling)",
+        "en": "PDG masses of three families (tunneling spacing)"
+      },
+      "source_keys": [
+        "S-TI-2"
+      ]
     }
   ],
   "open_problems": [
@@ -193,19 +207,48 @@
         "en": "Grover walk on the K4 crystal and the BCC Weyl walk (U-Weyl-BCC)"
       },
       "description": {
-        "id": "Apakah batas energi rendah jalan kuantum Grover pada kristal K4 tereduksi ke jalan Weyl BCC D'Ariano? Kristal K4 berkisi translasi BCC, dan automaton Weyl D'Ariano–Perinotti juga hidup pada kisi BCC. Titik gugur uji ini belum dipra-registrasi.",
-        "en": "Does the low-energy limit of the Grover quantum walk on the K4 crystal reduce to D'Ariano's BCC Weyl walk? The K4 crystal has a BCC translation lattice, and the D'Ariano–Perinotti Weyl automata also live on the BCC lattice. The failure point of this test has not been pre-registered."
+        "id": "Apakah batas energi rendah jalan kuantum Grover pada kristal K4 tereduksi ke jalan Weyl BCC D'Ariano–Perinotti? Kedua cabang informatif. Kristal K4 berkisi translasi BCC, dan automaton Weyl D'Ariano–Perinotti juga hidup pada kisi BCC. Titik gugur belum dipra-registrasi.",
+        "en": "Does the low-energy limit of the Grover quantum walk on the K4 crystal reduce to the D'Ariano–Perinotti BCC Weyl walk? Both branches are informative. The K4 crystal has a BCC translation lattice, and the D'Ariano–Perinotti Weyl automata also live on the BCC lattice. The failure point has not been pre-registered."
       },
       "status": "open",
-      "curation": {
-        "asal": "draf: relasi teori-idris-i → quantum-cellular-automata bertipe \"limit\" berstatus hipotesis; dijadikan masalah terbuka karena belum diuji"
-      },
       "source_keys": [
         "S-TI-2",
         "S-QCA-2",
         "dariano-perinotti-2014"
       ],
-      "source_where": "draf: open_problems[0], relations[5]"
+      "source_where": "paket 2: open_problems[0]"
+    },
+    {
+      "slug": "idris-c10-h-rw-kotak-besar",
+      "name": {
+        "id": "Dimensi intan kausal jalan Grover pada kotak besar (C10)",
+        "en": "Causal-diamond dimension of the Grover walk in a large box (C10)"
+      },
+      "description": {
+        "id": "Apakah dimensi intan kausal jalan Grover mendatar di [3,85; 4,15] pada kotak L ≳ 300? Aktif-berisiko: H-RW v2 memberi d = 3,805 dan masih naik; uji v2 tidak buta.",
+        "en": "Does the causal-diamond dimension of the Grover walk level off in [3.85; 4.15] in a box with L ≳ 300? Active-at-risk: H-RW v2 gives d = 3.805 and is still rising; the v2 test is not blind."
+      },
+      "status": "open",
+      "source_keys": [
+        "S-TI-2"
+      ],
+      "source_where": "paket 2: open_problems[1]; neraca C10"
+    },
+    {
+      "slug": "idris-u-isotropi-adil",
+      "name": {
+        "id": "Isotropi front dengan pembanding adil (U-Isotropi-Adil)",
+        "en": "Front isotropy with a fair comparator (U-Isotropi-Adil)"
+      },
+      "description": {
+        "id": "Bandingkan isotropi front jalan Grover (1,018) dengan pembanding yang memakai estimator yang sama.",
+        "en": "Compare the front isotropy of the Grover walk (1.018) with a comparator using the same estimator."
+      },
+      "status": "open",
+      "source_keys": [
+        "S-TI-2"
+      ],
+      "source_where": "paket 2: open_problems[2]"
     },
     {
       "slug": "idris-d13-skala-sisi-graf",
@@ -214,19 +257,86 @@
         "en": "Graph edge scale ℓ and the birefringence prediction (D13)"
       },
       "description": {
-        "id": "Teori Idris I meramalkan birefringen vakum η(n̂) = (ℓ/ℓ_P)·S₂(n̂)/√2 dari kristal K4. Polarisasi GRB 160623A membatasi ℓ ≤ 2,5×10⁻¹⁵ ℓ_P pada arah terburuk, tetapi ramalan ini baru dapat gugur bila ℓ diturunkan; saat ini ℓ parameter bebas.",
-        "en": "Idris Theory I predicts vacuum birefringence η(n̂) = (ℓ/ℓ_P)·S₂(n̂)/√2 from the K4 crystal. The polarization of GRB 160623A bounds ℓ ≤ 2.5×10⁻¹⁵ ℓ_P in the worst direction, but the prediction can only fail once ℓ is derived; at present ℓ is a free parameter."
+        "id": "Teori Idris I meramalkan birefringen vakum η(n̂) = (ℓ/ℓ_P)·S₂(n̂)/√2 dari kristal K4. Polarisasi GRB 160623A membatasi ℓ ≤ 2,5×10⁻¹⁵ ℓ_P pada arah terburuk, tetapi ramalan ini baru dapat gugur bila ℓ diturunkan. D13 adalah satu-satunya entri hidup yang berhadapan dengan data, dan ia memuat satu parameter bebas.",
+        "en": "Idris Theory I predicts vacuum birefringence η(n̂) = (ℓ/ℓ_P)·S₂(n̂)/√2 from the K4 crystal. The polarization of GRB 160623A bounds ℓ ≤ 2.5×10⁻¹⁵ ℓ_P in the worst direction, but the prediction can only fail once ℓ is derived. D13 is the only live entry that faces data, and it contains one free parameter."
       },
       "status": "open",
       "source_keys": [
         "S-TI-2"
       ],
-      "source_where": "draf: open_problems[2], equations[4], experiments[1]"
+      "source_where": "paket 2: open_problems[3]; neraca D13; catatan_untuk_indeks_ToE"
+    },
+    {
+      "slug": "idris-psi-v-arus-bersih",
+      "name": {
+        "id": "Menurunkan PSI V (arus bersih)",
+        "en": "Deriving PSI V (net current)"
+      },
+      "description": {
+        "id": "Turunkan, bukan postulatkan, pembatasan memori ke arus bersih. Angka tiga dimensi ruang bergantung pada PSI V.",
+        "en": "Derive, rather than postulate, the restriction of memory to the net current. The number of three space dimensions depends on PSI V."
+      },
+      "status": "open",
+      "source_keys": [
+        "S-TI-2",
+        "S-TI-3"
+      ],
+      "source_where": "paket 2: open_problems[4]"
+    },
+    {
+      "slug": "idris-trilema-kategori-b",
+      "name": {
+        "id": "Asal orientasi tanpa K_skew (trilema kategori-B)",
+        "en": "Origin of orientation without K_skew (category-B trilemma)"
+      },
+      "description": {
+        "id": "Dari mana orientasi (panah waktu, CP) bila graf tak berlabel tidak dapat memuat dekorasi skew-invarian? Dapatkah kiralitas kristal K4 menggantikan K_skew? Teorema Nielsen–Ninomiya menghadang. Belum dirumuskan sebagai uji.",
+        "en": "Where does orientation (arrow of time, CP) come from if an unlabelled graph cannot carry a skew-invariant decoration? Can the chirality of the K4 crystal replace K_skew? The Nielsen–Ninomiya theorem stands in the way. Not yet formulated as a test."
+      },
+      "status": "open",
+      "source_keys": [
+        "S-TI-2",
+        "S-TI-5"
+      ],
+      "source_where": "paket 2: open_problems[5]"
+    },
+    {
+      "slug": "idris-d14-keunikan-k4",
+      "name": {
+        "id": "Keunikan bibit K4 (D14)",
+        "en": "Uniqueness of the K4 seed (D14)"
+      },
+      "description": {
+        "id": "Keunikan K4 di bawah simetri penuh, kiral, dan minimal: enumerasi lengkap graf inti kecil. Sebagian diuji (sampel 25 graf).",
+        "en": "Uniqueness of K4 under full symmetry, chirality and minimality: complete enumeration of small core graphs. Partially tested (sample of 25 graphs)."
+      },
+      "status": "open",
+      "source_keys": [
+        "S-TI-2"
+      ],
+      "source_where": "paket 2: open_problems[6]; neraca D14"
+    },
+    {
+      "slug": "idris-u-literatur-prop2-4",
+      "name": {
+        "id": "Kebaruan Proposisi 2–4 terhadap literatur",
+        "en": "Novelty of Propositions 2–4 against the literature"
+      },
+      "description": {
+        "id": "Telusuri kebaruan Proposisi 2–4 Teori Idris I terhadap literatur. Kiralitas kristal K4 sudah dikenal (Sunada 2008).",
+        "en": "Trace the novelty of Propositions 2–4 of Idris Theory I against the literature. The chirality of the K4 crystal is already known (Sunada 2008)."
+      },
+      "status": "open",
+      "source_keys": [
+        "S-TI-2",
+        "S-SUNADA"
+      ],
+      "source_where": "paket 2: open_problems[7]"
     }
   ],
   "variables": [
     {
-      "slug": "betti1",
+      "slug": "bilangan-betti-pertama",
       "symbol": "β₁",
       "name": {
         "id": "Bilangan Betti pertama",
@@ -237,29 +347,34 @@
       "kind": "dimensionless",
       "is_generic": false,
       "evolution": {
-        "id": "Invarian topologis graf: jumlah siklus bebas. β₁(K4) = 3.",
-        "en": "Topological invariant of a graph: the number of independent cycles. β₁(K4) = 3."
+        "id": "Cacah siklus bebas suatu graf (rank homologi pertama), β₁ = |E| − |V| + c. Untuk K4: β₁ = 6 − 4 + 1 = 3. Dalam Teori Idris, β₁ bibit = dimensi ruang bila PSI V diterima.",
+        "en": "Number of independent cycles of a graph (rank of the first homology), β₁ = |E| − |V| + c. For K4: β₁ = 6 − 4 + 1 = 3. In Idris theory, the β₁ of the seed = space dimension if PSI V is accepted."
       },
       "source_keys": [
-        "S-TI-1"
+        "S-TI-1",
+        "S-TI-PSI10"
       ],
-      "source_where": "draf: variables[1]"
+      "source_where": "paket 2: variables[0]; PSI v1.0 Proposisi 1"
     },
     {
-      "slug": "lgraf",
+      "slug": "panjang-sisi-graf",
       "symbol": "ℓ",
       "name": {
-        "id": "Panjang sisi graf",
-        "en": "Graph edge length"
+        "id": "Panjang sisi graf (Teori Idris)",
+        "en": "Graph edge length (Idris theory)"
       },
       "unit": "m",
       "dimension": "L",
       "kind": "quantity",
       "is_generic": false,
+      "evolution": {
+        "id": "Skala fisik satu sisi kristal K4; parameter bebas. Belum diturunkan; dibatasi data polarisasi GRB 160623A: ℓ ≤ 2,5×10⁻¹⁵ ℓ_P pada arah terburuk (D13).",
+        "en": "Physical scale of one edge of the K4 crystal; a free parameter. Not yet derived; bounded by GRB 160623A polarization data: ℓ ≤ 2.5×10⁻¹⁵ ℓ_P in the worst direction (D13)."
+      },
       "source_keys": [
         "S-TI-2"
       ],
-      "source_where": "draf: variables[2]"
+      "source_where": "paket 2: variables[1]"
     }
   ],
   "relations": [
@@ -274,7 +389,7 @@
       "source_keys": [
         "S-TI-1"
       ],
-      "source_where": "draf: relations[0]"
+      "source_where": "paket 2: relations[0]"
     },
     {
       "from": "teori-idris-i",
@@ -286,8 +401,7 @@
       },
       "source_keys": [
         "S-TI-2"
-      ],
-      "source_where": "draf"
+      ]
     },
     {
       "from": "teori-idris-i",
@@ -299,8 +413,7 @@
       },
       "source_keys": [
         "S-TI-2"
-      ],
-      "source_where": "draf"
+      ]
     },
     {
       "from": "konstanta-idris-d",
@@ -312,22 +425,20 @@
       },
       "source_keys": [
         "S-TI-2",
-        "S-TI-TL"
-      ],
-      "source_where": "TIME_LINE.md baris 1905"
+        "S-TI-TIN"
+      ]
     },
     {
       "from": "teori-idris-i",
       "to": "idris-panah-waktu-pertumbuhan",
       "type": "inherits",
       "label": {
-        "id": "Klaim program yang gugur karena tautologis (B25)",
-        "en": "Programme claim that failed as tautological (B25)"
+        "id": "Klaim program yang gugur (B23, B25)",
+        "en": "Programme claim that failed (B23, B25)"
       },
       "source_keys": [
         "S-TI-2"
-      ],
-      "source_where": "draf"
+      ]
     }
   ],
   "experiment_theory": [
@@ -336,13 +447,14 @@
       "theory": "teori-idris-i",
       "outcome": "tests",
       "label": {
-        "id": "A2: tunda linear ramalan 1,16 s tak teramati (0,83 s); dispersi linear tertekan data, sisa kuadratik di bawah ambang",
-        "en": "A2: the predicted linear delay of 1.16 s is not observed (0.83 s); linear dispersion is suppressed by the data, the quadratic remainder is below threshold"
+        "id": "A2: tunda linear ramalan 1,16 s tak teramati (0,83 s); dispersi linear tertekan data, sisa kuadratik 6,5×10⁻¹⁸ s di bawah ambang. Non-deteksi ini juga diramalkan teori apa pun dengan invariansi Lorentz pada orde linear.",
+        "en": "A2: the predicted linear delay of 1.16 s is not observed (0.83 s); linear dispersion is suppressed by the data, the quadratic remainder of 6.5×10⁻¹⁸ s is below threshold. This non-detection is also predicted by any theory with Lorentz invariance at linear order."
       },
       "source_keys": [
-        "S-TI-2"
+        "S-TI-2",
+        "S-TI-TIN"
       ],
-      "source_where": "draf: experiments[0]"
+      "source_where": "paket 2: experiments[0]; Tinjauan baris 176"
     },
     {
       "experiment": "polarisasi-grb-160623a",
@@ -354,8 +466,7 @@
       },
       "source_keys": [
         "S-TI-2"
-      ],
-      "source_where": "draf: experiments[1]"
+      ]
     },
     {
       "experiment": "planck-act-dr6-ns",
@@ -367,9 +478,32 @@
       },
       "source_keys": [
         "S-TI-2",
-        "S-TI-TL"
-      ],
-      "source_where": "draf: experiments[2]"
+        "S-TI-TIN"
+      ]
+    },
+    {
+      "experiment": "pdg-massa-lepton-koide",
+      "theory": "teori-idris-i",
+      "outcome": "tests",
+      "label": {
+        "id": "A13: Q_obs = 0,666661 lawan 2/3; tetapi Q = 2/3 identitas parametrisasi Z3 (dikenal sejak 1981) dan sudut δ difit",
+        "en": "A13: Q_obs = 0.666661 versus 2/3; but Q = 2/3 is an identity of the Z3 parametrization (known since 1981) and the angle δ is fitted"
+      },
+      "source_keys": [
+        "S-TI-2"
+      ]
+    },
+    {
+      "experiment": "pdg-massa-tiga-famili",
+      "theory": "teori-idris-i",
+      "outcome": "tests",
+      "label": {
+        "id": "B14, B15: ramalan bebas-κ gugur di ketiga famili",
+        "en": "B14, B15: the κ-free prediction fails in all three families"
+      },
+      "source_keys": [
+        "S-TI-2"
+      ]
     }
   ],
   "problem_theory": [
@@ -378,8 +512,92 @@
       "theory": "teori-idris-i",
       "role": "involves",
       "label": {
-        "id": "Uji belum dipra-registrasi",
-        "en": "Test not yet pre-registered"
+        "id": "Masalah terbuka program",
+        "en": "Open problem of the programme"
+      },
+      "source_keys": [
+        "S-TI-2"
+      ]
+    },
+    {
+      "problem": "idris-c10-h-rw-kotak-besar",
+      "theory": "teori-idris-i",
+      "role": "involves",
+      "label": {
+        "id": "Masalah terbuka program",
+        "en": "Open problem of the programme"
+      },
+      "source_keys": [
+        "S-TI-2"
+      ]
+    },
+    {
+      "problem": "idris-u-isotropi-adil",
+      "theory": "teori-idris-i",
+      "role": "involves",
+      "label": {
+        "id": "Masalah terbuka program",
+        "en": "Open problem of the programme"
+      },
+      "source_keys": [
+        "S-TI-2"
+      ]
+    },
+    {
+      "problem": "idris-d13-skala-sisi-graf",
+      "theory": "teori-idris-i",
+      "role": "involves",
+      "label": {
+        "id": "Masalah terbuka program",
+        "en": "Open problem of the programme"
+      },
+      "source_keys": [
+        "S-TI-2"
+      ]
+    },
+    {
+      "problem": "idris-psi-v-arus-bersih",
+      "theory": "teori-idris-i",
+      "role": "involves",
+      "label": {
+        "id": "Masalah terbuka program",
+        "en": "Open problem of the programme"
+      },
+      "source_keys": [
+        "S-TI-2"
+      ]
+    },
+    {
+      "problem": "idris-trilema-kategori-b",
+      "theory": "teori-idris-i",
+      "role": "involves",
+      "label": {
+        "id": "Masalah terbuka program",
+        "en": "Open problem of the programme"
+      },
+      "source_keys": [
+        "S-TI-2"
+      ]
+    },
+    {
+      "problem": "idris-d14-keunikan-k4",
+      "theory": "teori-idris-i",
+      "role": "involves",
+      "label": {
+        "id": "Masalah terbuka program",
+        "en": "Open problem of the programme"
+      },
+      "source_keys": [
+        "S-TI-2"
+      ]
+    },
+    {
+      "problem": "idris-u-literatur-prop2-4",
+      "theory": "teori-idris-i",
+      "role": "involves",
+      "label": {
+        "id": "Masalah terbuka program",
+        "en": "Open problem of the programme"
       },
       "source_keys": [
         "S-TI-2"
@@ -398,43 +616,30 @@
         "S-QCA-2"
       ],
       "source_where": "§IV"
-    },
-    {
-      "problem": "idris-d13-skala-sisi-graf",
-      "theory": "teori-idris-i",
-      "role": "involves",
-      "label": {
-        "id": "Belum diuji: ℓ masih bebas",
-        "en": "Not yet tested: ℓ is still free"
-      },
-      "source_keys": [
-        "S-TI-2"
-      ]
     }
   ],
   "theory_variables": [
     {
       "node": "teori-idris-i",
       "node_kind": "theory",
-      "variable": "dspec",
+      "variable": "dimensi-spektral",
       "sort_order": 0,
       "note": {
-        "id": "Observabel utama: d_s(t) = −2 d ln K/d ln t, K(t) = Tr e^{−tL}/N",
-        "en": "Main observable: d_s(t) = −2 d ln K/d ln t, K(t) = Tr e^{−tL}/N"
+        "id": "Observabel utama; estimator dimensi di seluruh uji",
+        "en": "Main observable; dimension estimator in all tests"
       },
       "source_keys": [
         "S-TI-1"
-      ],
-      "source_where": "draf: equations[1]"
+      ]
     },
     {
       "node": "teori-idris-i",
       "node_kind": "theory",
-      "variable": "betti1",
+      "variable": "bilangan-betti-pertama",
       "sort_order": 1,
       "note": {
-        "id": "β₁(K4) = 3 memberi dimensi ruang bila PSI V berlaku",
-        "en": "β₁(K4) = 3 gives the space dimension if PSI V holds"
+        "id": "Dimensi ruang dari bibit (bersyarat PSI V)",
+        "en": "Space dimension from the seed (conditional on PSI V)"
       },
       "source_keys": [
         "S-TI-1",
@@ -444,11 +649,11 @@
     {
       "node": "teori-idris-i",
       "node_kind": "theory",
-      "variable": "lgraf",
+      "variable": "panjang-sisi-graf",
       "sort_order": 2,
       "note": {
-        "id": "Parameter bebas ramalan birefringen D13",
-        "en": "Free parameter of the D13 birefringence prediction"
+        "id": "Parameter bebas ramalan D13",
+        "en": "Free parameter of the D13 prediction"
       },
       "source_keys": [
         "S-TI-2"
@@ -460,8 +665,8 @@
       "variable": "lP",
       "sort_order": 3,
       "note": {
-        "id": "Kalibrasi skala ℓ; belum diturunkan",
-        "en": "Calibration of the scale ℓ; not yet derived"
+        "id": "Satuan kalibrasi ℓ",
+        "en": "Calibration unit for ℓ"
       },
       "source_keys": [
         "S-TI-2"
@@ -470,7 +675,7 @@
     {
       "node": "konstanta-idris-d",
       "node_kind": "theory",
-      "variable": "dspec",
+      "variable": "dimensi-spektral",
       "sort_order": 0,
       "note": {
         "id": "n_s = 5 − d_s",
@@ -496,7 +701,7 @@
       "source_keys": [
         "S-TI-2"
       ],
-      "source_where": "draf: regimes[0]"
+      "source_where": "paket 2: regimes[0]"
     },
     {
       "theory": "teori-idris-i",
@@ -506,13 +711,13 @@
       "tested": true,
       "fuzzy": true,
       "note": {
-        "id": "Foton GRB (orde GeV–puluhan GeV) membatasi dispersi dan birefringen (A2, D13); batas eksponen perkiraan penyusun draf, periksa.",
+        "id": "Foton GRB (orde GeV–puluhan GeV) membatasi dispersi dan birefringen (A2, D13); batas eksponen perkiraan penyusun, periksa.",
         "en": "GRB photons (order GeV to tens of GeV) constrain dispersion and birefringence (A2, D13); the exponent bounds are the draft author's estimate, check."
       },
       "source_keys": [
         "S-TI-2"
       ],
-      "source_where": "draf: regimes[1]"
+      "source_where": "paket 2: regimes[1]"
     }
   ],
   "people": [],

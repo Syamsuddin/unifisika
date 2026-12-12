@@ -22,7 +22,7 @@ teori–variabel, dan 2 rezim (QCA dan himpunan kausal pada skala Planck). Untuk
 | `limit_of` (9, semua `basis=author_claim`) | QCA → Dirac, Maxwell, relativitas khusus · CDT → alam semesta de Sitter · himpunan kausal → relativitas umum (aksi saja) · model Wolfram → relativitas umum, relativitas khusus, himpunan kausal · quantum graphity → teori gauge (U(1) emergen) |
 | `conflicts_with` (4) | himpunan kausal ↔ CDT (dimensi spektral naik vs turun) · QCA ↔ himpunan kausal (Lorentz terdeformasi vs diskret tanpa pelanggaran Lorentz) · CDT ↔ gravitasi kuantum Euklides · quantum graphity ↔ gravitasi kuantum simpal |
 | `inherits` / `math_prerequisite` (4) | jangkar bagi tiga teori baru: gravitasi kuantum → quantum graphity, model Wolfram; komputasi kuantum → QCA; teori grup → QCA (graf Cayley) |
-| Variabel bersama | `dspec` (dimensi spektral, baru) menghubungkan CDT, himpunan kausal, dan Hořava–Lifshitz. `Lam` menghubungkan CDT, himpunan kausal, dan model Wolfram. `S`, `Rs`, `lP`, `H` juga dipakai bersama |
+| Variabel bersama | `dimensi-spektral` (baru) menghubungkan CDT, himpunan kausal, dan Hořava–Lifshitz. `Lam` menghubungkan CDT, himpunan kausal, dan model Wolfram. `S`, `Rs`, `lP`, `H` juga dipakai bersama |
 
 ## Masalah terbuka baru
 `lorentz-invariance-of-discrete-spacetime` · `emergence-of-continuum-spacetime` · `uv-fixed-point-of-lattice-quantum-gravity` ·

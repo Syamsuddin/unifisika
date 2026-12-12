@@ -332,7 +332,7 @@
   ],
   "variables": [
     {
-      "slug": "dspec",
+      "slug": "dimensi-spektral",
       "symbol": "d_s",
       "name": {
         "id": "Dimensi spektral",
@@ -892,7 +892,7 @@
     {
       "node": "causal-dynamical-triangulation",
       "node_kind": "theory",
-      "variable": "dspec",
+      "variable": "dimensi-spektral",
       "note": {
         "id": "D_S(σ→∞) = 4,02 ± 0,1; D_S(σ→0) = 1,80 ± 0,25",
         "en": "D_S(σ→∞) = 4.02 ± 0.1; D_S(σ→0) = 1.80 ± 0.25"
@@ -907,7 +907,7 @@
     {
       "node": "causal-sets",
       "node_kind": "theory",
-      "variable": "dspec",
+      "variable": "dimensi-spektral",
       "note": {
         "id": "Naik pada skala kecil, berlawanan dengan pendekatan lain",
         "en": "Increases at small scales, in contrast to other approaches"
@@ -922,7 +922,7 @@
     {
       "node": "horava-lifshitz-gravity",
       "node_kind": "theory",
-      "variable": "dspec",
+      "variable": "dimensi-spektral",
       "note": {
         "id": "d_s = 1 + D/z: 4 pada skala besar (z = 1), 2 pada jarak pendek (z = 3)",
         "en": "d_s = 1 + D/z: 4 at large scales (z = 1), 2 at short distances (z = 3)"
