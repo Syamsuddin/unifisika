@@ -16,4 +16,7 @@ Latar: pada slice sebelumnya (`23-F-10-jalur-masuk.md`) rezim tidak punya klaim 
 - Riwayat rezim tetap dicatat sebagai revisi teorinya (snapshot teori kini memuat `id` dan `claim` tiap rezim), bukan revisi bersubjek `regime`; "kembalikan revisi" memulihkan rezim dengan id dan klaim semula. Snapshot lama tanpa klaim rezim memulihkan rezim tanpa klaim (dibaca `unverified`).
 - Form admin menulis ulang klaim rezim (origin=admin, peninjau = admin) bila isi rezim, status, atau sumbernya berubah; rezim yang dikirim tanpa perubahan mempertahankan klaim dan asalnya (mis. origin=ai dari batch).
 - `review_status` teori di API dan graf tetap dihitung dari klaim teori saja; klaim rezim tidak ikut menurunkannya.
-- Kartu teori (TheoryCard) masih menampilkan "belum ada wilayah berlaku" tetap untuk bagian rezim, karena rezim tidak ada di `/graf.json` (docs/08); belum diubah di slice ini.
+- Kartu teori (TheoryCard) menampilkan "belum ada wilayah berlaku" tetap untuk bagian rezim. Diperbaiki 2026-12-12 (lihat bagian di bawah).
+
+## Perbaikan lanjutan 2026-12-12: rezim di kartu teori
+docs/26 (kartu teori bagian 6 "Bukti: eksperimen, wilayah berlaku") sudah meminta rezim tampil, tetapi kartu selalu menulis teks kosong. `/teori/{slug}` (`GraphService::theoryDetail`) kini membawa `regimes[]` `{id, axis, min_exp, max_exp, tested, fuzzy, note, untranslated, review_status}`, diurut menurut sumbu docs/07 lalu batas bawah; kartu menampilkannya dengan empat state, lencana teruji/ekstrapolasi, lencana status tinjauan bila belum terverifikasi, dan tautan ke `/rezim?sumbu=` (modal ditutup saat tautan diklik). Tes: GraphTest "detail teori membawa wilayah berlaku…"; suite penuh hijau. Belum diperiksa di peramban.

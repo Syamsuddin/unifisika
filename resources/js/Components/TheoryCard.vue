@@ -26,8 +26,9 @@ const CONTENT_FIELDS = ['problem', 'idea', 'postulates'];
 // Prosa bacaan serif Newsreader --fw-prose (docs/26 §Gaya jurnal riset): ringkasan, ide inti, postulat.
 const PROSE_FIELDS = ['idea', 'postulates'];
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const graph = useGraphStore();
+const expFormat = computed(() => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 2 }));
 
 const fetched = ref(null);
 const detailState = ref('loading');
@@ -313,9 +314,36 @@ function untranslated(list, field) {
                     </li>
                 </ul>
             </div>
+            <!-- Wilayah berlaku (F-10): dari /teori/{slug}; status tinjauan per rezim, lencana bila belum terverifikasi. -->
             <div class="field">
                 <h4 class="field__label">{{ t('theory.card.regimes') }}</h4>
-                <p class="card__empty">{{ t('theory.card.regimes_empty') }}</p>
+                <StateBlock v-if="detailState === 'loading'" kind="loading" />
+                <StateBlock v-else-if="detailState === 'error'" kind="error" :message="t('theory.card.detail_error')" @retry="loadDetail" />
+                <p v-else-if="!info.regimes?.length" class="card__empty">{{ t('theory.card.regimes_empty') }}</p>
+                <ul v-else class="list">
+                    <li v-for="regime in info.regimes" :key="regime.id" class="list__item">
+                        <span class="list__muted">{{ t(`admin.axis.${regime.axis}`) }}</span>
+                        <span
+                            >10<sup>{{ expFormat.format(regime.min_exp) }}</sup> – 10<sup>{{ expFormat.format(regime.max_exp) }}</sup></span
+                        >
+                        <Badge :tone="regime.tested ? 'ok' : 'warn'">{{
+                            t(regime.tested ? 'regime.tested' : 'regime.extrapolated')
+                        }}</Badge>
+                        <span class="list__muted">{{ t(regime.fuzzy ? 'regime.fuzzy' : 'regime.sharp') }}</span>
+                        <Badge v-if="regime.review_status !== 'verified'" :tone="REVIEW_TONE[regime.review_status]">
+                            {{ t(`review.${regime.review_status}`) }}
+                        </Badge>
+                        <Badge v-if="regime.untranslated.includes('note')" tone="info">{{ t('content.untranslated') }}</Badge>
+                        <span v-if="regime.note" class="regime__note">{{ regime.note }}</span>
+                    </li>
+                </ul>
+                <Link
+                    v-if="info?.regimes?.length"
+                    :href="`/rezim?sumbu=${info.regimes[0].axis}`"
+                    class="card__page-link u-link"
+                    @click="variant === 'modal' && graph.closeCard()"
+                    >{{ t('theory.card.regimes_map') }}</Link
+                >
             </div>
         </section>
 
@@ -533,6 +561,10 @@ function untranslated(list, field) {
     gap: var(--sp-2);
     padding: var(--sp-2) 0;
     border-top: var(--bw);
+    line-height: var(--lh-body);
+}
+.regime__note {
+    flex-basis: 100%;
     line-height: var(--lh-body);
 }
 .list__item--person {

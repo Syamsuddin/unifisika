@@ -129,6 +129,7 @@
             "experiments": "Experiments",
             "regimes": "Domain of validity",
             "regimes_empty": "No domain of validity recorded yet.",
+            "regimes_map": "View on the regime map",
             "limits_sources": "Limits and sources",
             "problems": "Open problems",
             "sources": "Sources",

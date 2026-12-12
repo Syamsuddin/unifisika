@@ -4490,6 +4490,30 @@
         "Pemeriksaan peramban form admin dan peta rezim"
       ],
       "selesai": "2026-12-12T14:19:45+08:00"
+    },
+    {
+      "fitur": "F-10 rezim di kartu teori",
+      "rute": "Fitur baru (vertical slice)",
+      "mulai": "2026-12-12T18:45:55+08:00",
+      "rencana": [
+        "app/Services/GraphService.php",
+        "resources/js/Components/TheoryCard.vue",
+        "resources/js/i18n/id.json",
+        "resources/js/i18n/en.json",
+        "tests/Feature/GraphTest.php",
+        "docs/_archive/23-F-10-klaim-rezim.md"
+      ],
+      "total_step": 0,
+      "step": [],
+      "detik": 0,
+      "tok_est": 0,
+      "dokumen_diperbarui": [
+        "docs/_archive/23-F-10-klaim-rezim.md"
+      ],
+      "ditunda": [
+        "Pemeriksaan peramban kartu teori dengan rezim terisi"
+      ],
+      "selesai": "2026-12-12T18:52:29+08:00"
     }
   ],
   "akumulasi": {
@@ -4497,6 +4521,6 @@
     "tok_est": 2057809,
     "tok_terukur": 0,
     "step": 165,
-    "fitur": 31
+    "fitur": 32
   }
 }

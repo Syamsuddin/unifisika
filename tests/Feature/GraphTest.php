@@ -2,6 +2,7 @@
 
 use App\Models\Branch;
 use App\Models\CandidateScore;
+use App\Models\Claim;
 use App\Models\Criterion;
 use App\Models\Experiment;
 use App\Models\OpenProblem;
@@ -140,6 +141,31 @@ it('menampilkan halaman kartu penuh /teori/{slug} dengan isi yang sama seperti J
     $this->get("/teori/{$theory->slug}")->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('Explore/Theory')
         ->where('detail', $json));
+});
+
+it('detail teori membawa wilayah berlaku terurut per sumbu dengan status tinjauan per rezim; kosong bila belum ada', function () {
+    $theory = Theory::orderBy('id')->first();
+    expect($this->getJson("/teori/{$theory->slug}")->json('regimes'))->toBe([]);
+
+    // Bilangan sintetis, bukan wilayah berlaku teori mana pun (docs/20).
+    $energy = $theory->regimes()->create(['axis' => 'energy_ev', 'min_exp' => 0, 'max_exp' => 1, 'tested' => false, 'note' => ['id' => 'Catatan uji']]);
+    $longHigh = $theory->regimes()->create(['axis' => 'length_m', 'min_exp' => 3, 'max_exp' => 4.5, 'tested' => false, 'fuzzy' => false]);
+    $longLow = $theory->regimes()->create(['axis' => 'length_m', 'min_exp' => -2, 'max_exp' => 3, 'tested' => true]);
+    Claim::create(['subject_type' => 'regime', 'subject_id' => $longLow->id, 'field' => '*', 'locale' => null, 'origin' => 'admin'])
+        ->forceFill(['review_status' => 'sourced'])->save();
+
+    $regimes = $this->getJson("/teori/{$theory->slug}")->assertOk()->json('regimes');
+    $en = $this->withSession(['locale' => 'en'])->getJson("/teori/{$theory->slug}")->json('regimes');
+
+    expect(array_column($regimes, 'id'))->toBe([$longLow->id, $longHigh->id, $energy->id])
+        ->and($regimes[0])->toBe(['id' => $longLow->id, 'axis' => 'length_m', 'min_exp' => -2, 'max_exp' => 3, 'tested' => true, 'fuzzy' => true,
+            'note' => null, 'untranslated' => [], 'review_status' => 'sourced'])
+        ->and($regimes[1]['fuzzy'])->toBeFalse()
+        ->and($regimes[1]['review_status'])->toBe('unverified')
+        ->and($regimes[2]['note'])->toBe('Catatan uji')
+        ->and($regimes[2]['untranslated'])->toBe([])
+        ->and($en[2]['note'])->toBe('Catatan uji')
+        ->and($en[2]['untranslated'])->toBe(['note']);
 });
 
 it('mengembalikan 404 untuk slug teori yang tidak ada atau terhapus', function () {

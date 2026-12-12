@@ -8,6 +8,7 @@ use App\Models\Experiment;
 use App\Models\Media;
 use App\Models\OpenProblem;
 use App\Models\Person;
+use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Theory;
 use App\Models\Variable;
@@ -138,7 +139,9 @@ class GraphService
     }
 
     /**
-     * Bagian berat kartu teori: isi panjang, persamaan, status tinjauan per isian, dan sumber.
+     * Bagian berat kartu teori: isi panjang, persamaan, status tinjauan per isian, sumber, dan wilayah berlaku
+     * (rezim tidak ada di /graf.json, docs/08). Rezim diurut menurut sumbu (docs/07) lalu batas bawahnya; tiap rezim
+     * membawa status tinjauan dari klaimnya sendiri.
      */
     public function theoryDetail(Theory $theory, ?string $locale = null): array
     {
@@ -160,6 +163,22 @@ class GraphService
                 ->map(fn ($s) => $s->only(['title', 'authors', 'year', 'url', 'kind']))->all(),
             'people' => $theory->people()->with(['photo', 'claims' => self::wholeRowClaim(...)])->get()
                 ->map(fn (Person $p) => [...$this->personRef($p), 'role' => $p->pivot->role])->all(),
+            'regimes' => $theory->regimes()->with('claims')->get()
+                ->sortBy([
+                    fn (Regime $a, Regime $b) => array_search($a->axis, Regime::AXES, true) <=> array_search($b->axis, Regime::AXES, true),
+                    fn (Regime $a, Regime $b) => $a->min_exp <=> $b->min_exp,
+                    fn (Regime $a, Regime $b) => $a->id <=> $b->id,
+                ])
+                ->map(fn (Regime $r) => [
+                    'id' => $r->id,
+                    'axis' => $r->axis,
+                    'min_exp' => (float) $r->min_exp,
+                    'max_exp' => (float) $r->max_exp,
+                    'tested' => (bool) $r->tested,
+                    'fuzzy' => (bool) $r->fuzzy,
+                    ...$this->texts($r, ['note'], $locale),
+                    'review_status' => $r->reviewStatus(),
+                ])->values()->all(),
         ];
     }
 
