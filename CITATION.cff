@@ -18,7 +18,7 @@ authors:
   - given-names: Syamsuddin
 version: 0.2.0
 date-released: "2026-12-05"
-license: GPL-3.0-only
+license: MIT
 repository-code: "https://github.com/Syamsuddin/unifisika"
 keywords:
   - physics

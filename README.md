@@ -5,7 +5,7 @@
 **Atlas teori fisika dan ukuran jaraknya menuju Theory of Everything.**
 *An atlas of physics theories and their distance to a Theory of Everything.*
 
-[![Lisensi: GPL-3.0-only](https://img.shields.io/badge/lisensi-GPL--3.0--only-blue.svg)](LICENSE)
+[![Lisensi: MIT](https://img.shields.io/badge/lisensi-MIT-blue.svg)](LICENSE)
 [![Versi](https://img.shields.io/badge/versi-0.1.0-informational.svg)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/status-pra--rilis-orange.svg)](#status-proyek)
 [![PHP](https://img.shields.io/badge/PHP-%E2%89%A5%208.3-777bb4.svg)](https://www.php.net/)
@@ -83,7 +83,7 @@ UNIFISIKA **memetakan syarat dan gap** menuju ToE. Sistem ini **tidak menemukan 
 
 ## Status proyek
 
-> **Pra-rilis.** Belum ada instans publik dan API belum dibuka. Lisensi isi basis data belum ditetapkan (lihat [Lisensi](#lisensi)).
+> **Pra-rilis.** Belum ada instans publik dan API belum dibuka. Kode dan isi basis data berlisensi MIT (lihat [Lisensi](#lisensi)).
 
 Pengembangan berjalan per *vertical slice* menurut [docs/03_ROADMAP.md](docs/03_ROADMAP.md). Satu fase baru dimulai setelah kriteria terima fase sebelumnya ([docs/23_ACCEPTANCE_CRITERIA.md](docs/23_ACCEPTANCE_CRITERIA.md)) lulus.
 
@@ -454,8 +454,8 @@ Jangan melaporkan kerentanan lewat *issue* publik. Gunakan [pelaporan kerentanan
 
 | Bagian | Lisensi |
 |---|---|
-| **Kode sumber** | [GNU General Public License v3.0 only](LICENSE) (`GPL-3.0-only`) |
-| **Isi basis data** (teori, relasi, variabel, klaim) | **Belum ditetapkan.** Keputusan ini wajib diambil sebelum API publik dirilis. Sampai diumumkan, jangan menganggap isi data berlisensi terbuka. |
+| **Kode sumber** (aplikasi dan paket `mcp/`) | [MIT](LICENSE) |
+| **Isi basis data** (teori, relasi, variabel, klaim) | [MIT](LICENSE). Ditampilkan di `meta.license` setiap respons API v1 lewat `UNIFISIKA_DATA_LICENSE=MIT`. Status tinjauan tetap melekat: isi `unverified` belum diperiksa kurator. |
 | **Media** (foto tokoh) | Mengikuti lisensi masing-masing berkas; setiap foto wajib menyertakan lisensi, atribusi, dan URL sumber |
 
 ---
@@ -471,7 +471,7 @@ Bila UNIFISIKA membantu riset, pengajaran, atau tulisan Anda, kutip perangkat lu
   year    = {2026},
   version = {0.2.0},
   url     = {https://github.com/Syamsuddin/unifisika},
-  license = {GPL-3.0-only}
+  license = {MIT}
 }
 ```
 
@@ -482,5 +482,5 @@ Bila mengutip **isi** tertentu dari UNIFISIKA (mis. relasi antarteori atau nilai
 ---
 
 <div align="center">
-<sub>UNIFISIKA · dikembangkan per <em>vertical slice</em> dari blueprint bernomor · GPL-3.0-only</sub>
+<sub>UNIFISIKA · dikembangkan per <em>vertical slice</em> dari blueprint bernomor · MIT</sub>
 </div>

@@ -42,3 +42,7 @@ UNIFISIKA_API_URL=http://127.0.0.1:8000 npm --prefix mcp test      # also checks
 ```
 
 The API allows 60 requests per minute per IP.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Data returned by the API is also MIT; each response states it in `meta.license`.

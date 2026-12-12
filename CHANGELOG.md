@@ -4,6 +4,9 @@ Semua perubahan penting pada UNIFISIKA dicatat di sini. Format mengikuti [Keep a
 
 ## [Unreleased]
 
+### Diubah
+- **Lisensi**: kode sumber (aplikasi dan paket `mcp/`) berpindah dari `GPL-3.0-only` ke `MIT` (keputusan pemilik 2026-12-12); `LICENSE`, `mcp/LICENSE`, `composer.json`, `mcp/package.json`, `CITATION.cff`, dan README diperbarui. Isi basis data sudah MIT sejak 2026-12-11 (`UNIFISIKA_DATA_LICENSE=MIT`, docs/02).
+
 ### Ditambahkan
 - **F-04 Jelajah tokoh dan foto (bagian 2, tuntas)**: halaman Admin › Media (`/admin/media`) untuk mengunggah foto dengan lisensi, atribusi, dan URL sumber wajib (tanpa salah satunya → 422), daftar dengan pratinjau dan jumlah tokoh pemakai, serta hapus lewat dialog yang menyebut jumlah tokoh terdampak (docs/22). Unggahan mengikuti docs/21: hanya admin, jpeg/png/webp dibaca dari isi berkas (SVG tertolak), maks 2 MB, nama berkas acak di disk `public`.
 - Form tokoh memuat pilihan foto dengan pratinjau `PersonAvatar` beserta kreditnya; `photo_media_id` ditulis lewat `ReviewService::savePerson` (klaim + revisi). `ReviewService::storeMedia` dan `deleteMedia`: hapus media melepas foto tokoh dengan satu revisi per tokoh sebelum berkas dibuang.
