@@ -67,6 +67,21 @@ beforeEach(function () {
 });
 
 describe('usulan pengguna', function () {
+    it('memeriksa URL rujukan dengan aturan yang sama dengan impor: non-ASCII sah, selain http/https ditolak', function () {
+        $submit = fn (string $url) => $this->actingAs($this->user)->post('/akun/usulan', [
+            'action' => 'create', 'theory' => null, 'row' => rvRow(),
+            'sources' => [['title' => 'Rujukan uji', 'url' => $url]],
+        ]);
+
+        foreach (['javascript:alert(1)', 'ftp://example.org/berkas-uji', 'bukan url'] as $url) {
+            $submit($url)->assertSessionHasErrors('sources.0.url');
+        }
+        expect(Proposal::count())->toBe(0);
+
+        $submit('https://example.org/wiki/A–B_uji')->assertRedirect('/akun/usulan')->assertSessionHasNoErrors();
+        expect(Proposal::sole()->source_refs)->toEqual([['title' => 'Rujukan uji', 'url' => 'https://example.org/wiki/A–B_uji']]);
+    });
+
     it('menyimpan usulan teori baru sebagai pending tanpa menulis entitas', function () {
         $theories = Theory::count();
         app(GraphService::class)->graph('id');

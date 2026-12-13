@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Theory;
+use App\Support\ImportValidator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -47,7 +48,8 @@ class ProposalStoreRequest extends FormRequest
             'row.evidence_status' => ['nullable', Rule::in(Theory::EVIDENCE_STATUSES)],
             'sources' => ['nullable', 'array', 'max:10'],
             'sources.*.title' => ['required', 'string', 'max:300'],
-            'sources.*.url' => ['required', 'string', 'max:500', 'url:http,https'],
+            // Aturan URL sama dengan rujukan baris impor F-16, form sumber, dan form media (ImportValidator::sourceUrlRule).
+            'sources.*.url' => ['required', 'string', 'max:500', ImportValidator::sourceUrlRule()],
         ];
     }
 

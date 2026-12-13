@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Source;
+use App\Support\ImportValidator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -20,7 +21,7 @@ class SourceStoreRequest extends FormRequest
             'title' => ['required', 'string', 'max:300'],
             'authors' => ['nullable', 'string', 'max:300'],
             'year' => ['nullable', 'integer', 'between:-32768,32767'],
-            'url' => ['nullable', 'string', 'max:500', 'url:http,https'],
+            'url' => ['nullable', 'string', 'max:500', ImportValidator::sourceUrlRule()],
             'kind' => ['required', Rule::in(Source::KINDS)],
         ];
     }

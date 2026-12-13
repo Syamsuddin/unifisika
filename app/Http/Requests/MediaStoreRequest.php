@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ImportValidator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class MediaStoreRequest extends FormRequest
@@ -21,7 +22,7 @@ class MediaStoreRequest extends FormRequest
             'file' => ['required', 'file', 'mimetypes:image/jpeg,image/png,image/webp', 'max:2048'],
             'license' => ['required', 'string', 'max:80'],
             'attribution' => ['required', 'string', 'max:255'],
-            'source_url' => ['required', 'string', 'max:500', 'url:http,https'],
+            'source_url' => ['required', 'string', 'max:500', ImportValidator::sourceUrlRule()],
         ];
     }
 
