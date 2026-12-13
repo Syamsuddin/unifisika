@@ -29,8 +29,6 @@ domain di atas, tidak ada tabrakan slug, dan berkas pembaruan tidak mengubah tek
   punya kolom di docs/07: diabaikan validator, tetap utuh di berkas ini untuk kurasi.
 
 ## Yang belum terverifikasi
-- `energi-gelap`: CERN menyebut sekitar 68% isi alam semesta, sedangkan rilis pers Nobel 2011 menyebut "about three
-  quarters". Dipakai angka CERN.
 - Eksperimen Zeeman (Nobel 1902) **tidak** dimasukkan karena pidato Nobel yang dibuka tidak menjelaskan temuannya secara
   cukup rinci.
 - Teori "perusakan simetri spontan" tidak diberi ringkasan SEP karena entri SEP-nya membahas simetri secara umum.
@@ -55,6 +53,24 @@ Catatan peninjau:
 - Homestake: 1968 adalah tahun hasil pertama terbit, bukan tahun detektor mulai beroperasi; sumber Nobel hanya menulis
   "In the 1960s". Untuk tahun akhir, otobiografi Davis di nobelprize.org menulis pengukuran berlanjut "until the late
   1990s, when the Homestake Mine ceased operating". Dipakai 1994 karena kalimat sumbernya khusus tentang pengumpulan data.
+
+## Angka energi gelap (diputuskan 2026-12-13)
+`energi-gelap` tetap memakai angka CERN, "approximately 68% of the universe". Basis data tidak diubah.
+
+| Sumber | Angka | Keterangan |
+|---|---|---|
+| CERN, `home.cern/science/physics/dark-matter` | "approximately 68%" (materi gelap "about 27%", materi biasa "5%") | dipakai |
+| Rilis pers Nobel 2011 | "about three quarters of the Universe" | perkiraan sebelum hasil Planck |
+| Informasi populer Nobel 2011 | "more than 70 %" | sama |
+
+Pembanding: Planck 2018 results. VI (arXiv 1807.06209, abstrak) memberi Ω_m = 0,315 ± 0,007 dengan model ΛCDM dasar.
+Abstraknya tidak menyebut Ω_Λ. Hitungan kurator: ΛCDM dasar mengandaikan alam semesta datar, jadi energi gelap sekitar
+1 − 0,315 ≈ 0,685, cocok dengan angka CERN. Halaman CERN, kedua halaman Nobel, dan abstrak arXiv dibuka 2026-12-13.
+
+Koreksi asal teks: kalimat penutup deskripsi ("what it is remains an enigma, perhaps the greatest in physics today")
+berasal dari rilis pers Nobel 2011, bukan dari CERN. Halaman itu sudah tercatat di `source_urls_extra`, jadi kalimat
+tetap bersumber. Catatan `curation.en` ("parafrase dari sumber (source_url)") kurang tepat untuk kalimat ini. Bagian
+lain deskripsi (ekspansi yang makin cepat, "distributed evenly … not only in space but also in time", 68%) dari CERN.
 
 ## Pencocokan 14 konstanta yang ada dengan CODATA 2022
 Tidak ada nilai yang salah. Nilai lama yang memakai "≈" sengaja dibulatkan untuk dibaca dan tidak diusulkan diganti.
