@@ -29,14 +29,32 @@ domain di atas, tidak ada tabrakan slug, dan berkas pembaruan tidak mengubah tek
   punya kolom di docs/07: diabaikan validator, tetap utuh di berkas ini untuk kurasi.
 
 ## Yang belum terverifikasi
-- `penzias-wilson-cmb`: `year_label` dikosongkan. Judul APS News berbunyi "June 1963", sedangkan rujukan lain (belum dibuka)
-  menyebut 1964–1965. Isi setelah dicek ke makalah aslinya.
-- `homestake-davis` dan `franck-hertz`: tahun tidak disebut di halaman Nobel yang dibuka, jadi `year_label` dikosongkan.
 - `energi-gelap`: CERN menyebut sekitar 68% isi alam semesta, sedangkan rilis pers Nobel 2011 menyebut "about three
   quarters". Dipakai angka CERN.
 - Eksperimen Zeeman (Nobel 1902) **tidak** dimasukkan karena pidato Nobel yang dibuka tidak menjelaskan temuannya secara
   cukup rinci.
 - Teori "perusakan simetri spontan" tidak diberi ringkasan SEP karena entri SEP-nya membahas simetri secara umum.
+
+## Tahun yang diisi sesudah impor (2026-12-13)
+Tiga eksperimen masuk dengan `year_label` kosong. Sesudah disahkan, tahunnya diisi lewat form eksperimen admin di basis
+data lokal dan produksi, tetap `unverified`. Berkas `eksperimen.import.json` sengaja tidak diubah: berkas itu catatan
+usulan yang sudah diimpor.
+
+| Slug | `year_label` | `year_sort` | Sumber |
+|---|---|---|---|
+| `penzias-wilson-cmb` | 1964–1965 | 1964 | Awal: halaman fakta Nobel 1978 untuk Wilson ("studied cosmic radiation in 1964"). Akhir: Penzias & Wilson, ApJ 142, 419, terbit Juli 1965 (Crossref, DOI 10.1086/148307) |
+| `franck-hertz` | 1914 | 1914 | Halaman fakta Nobel 1925 untuk Franck dan Hertz ("In 1914, Gustav Hertz and James Franck conducted an experiment") |
+| `homestake-davis` | 1968–1994 | 1968 | Awal: Davis, Harmer & Hoffman, PRL 20, 1205, terbit 20 Mei 1968 (Crossref, DOI 10.1103/PhysRevLett.20.1205). Akhir: informasi populer Nobel 2002 ("gathered data until 1994") |
+
+Halaman: `nobelprize.org/prizes/physics/1978/wilson/facts/`, `…/1925/franck/facts/`, `…/1925/hertz/facts/`,
+`…/2002/popular-information/`, `…/2002/davis/biographical/`; metadata dari `api.crossref.org`. Semua dibuka 2026-12-13.
+
+Catatan peninjau:
+- Judul artikel APS News ("June 1963") tidak dipakai. Isi artikelnya tidak menyebut tanggal yang mendukung angka itu.
+- Bulan pengamatan Penzias–Wilson belum dicocokkan ke teks makalahnya, karena teksnya hanya tersedia sebagai PDF.
+- Homestake: 1968 adalah tahun hasil pertama terbit, bukan tahun detektor mulai beroperasi; sumber Nobel hanya menulis
+  "In the 1960s". Untuk tahun akhir, otobiografi Davis di nobelprize.org menulis pengukuran berlanjut "until the late
+  1990s, when the Homestake Mine ceased operating". Dipakai 1994 karena kalimat sumbernya khusus tentang pengumpulan data.
 
 ## Pencocokan 14 konstanta yang ada dengan CODATA 2022
 Tidak ada nilai yang salah. Nilai lama yang memakai "≈" sengaja dibulatkan untuk dibaca dan tidak diusulkan diganti.
