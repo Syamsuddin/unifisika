@@ -125,11 +125,11 @@ function showStatus(status) {
 .chip:hover {
     border-color: var(--ink);
 }
-/* Chip aktif diisi --ink (docs/26 §Gaya jurnal riset). */
+/* Chip aktif: isian --acc-tint, garis dan teks --acc, tebal 600 (docs/26 §Gaya Jenkins). */
 .chip--on {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--bg);
+    border-color: var(--acc);
+    background: var(--acc-tint);
+    color: var(--acc);
     font-weight: var(--fw-semibold);
 }
 </style>

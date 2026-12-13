@@ -44,7 +44,7 @@ const decimal = computed(() => new Intl.NumberFormat(locale.value, { maximumFrac
             <Link href="/kandidat" class="detail__back">{{ t('candidate.detail.back') }}</Link>
 
             <header class="detail__head">
-                <h1 class="detail__title">{{ theory.name }}</h1>
+                <h1 class="detail__title name-serif">{{ theory.name }}</h1>
                 <div class="badges">
                     <Badge :tone="theory.is_candidate ? 'info' : 'warn'">
                         {{ theory.is_candidate ? t('candidate.candidate_badge') : t('candidate.not_candidate') }}
@@ -240,9 +240,9 @@ const decimal = computed(() => new Intl.NumberFormat(locale.value, { maximumFrac
     border-color: var(--ink);
 }
 .profile-link[aria-current='true'] {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--bg);
+    border-color: var(--acc);
+    background: var(--acc-tint);
+    color: var(--acc);
     font-weight: var(--fw-semibold);
 }
 .muted {

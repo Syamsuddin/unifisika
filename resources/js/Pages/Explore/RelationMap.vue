@@ -431,10 +431,10 @@ function openTheory(node) {
 .nodes__item:hover {
     background: var(--card);
 }
-/* Simpul terpilih: garis kiri --line-strong --ink + isian --card (bukan warna, docs/26 §Gaya jurnal riset). */
+/* Simpul terpilih: garis kiri --line-strong --acc + isian --card (bukan warna, docs/26 §Gaya Jenkins). */
 .nodes__item--on {
     padding-left: calc(var(--sp-2) - var(--line-strong));
-    border-left: var(--line-strong) solid var(--ink);
+    border-left: var(--line-strong) solid var(--acc);
     background: var(--card);
 }
 .nodes__item--on .nodes__name {

@@ -34,11 +34,11 @@ function choose(locale) {
 </template>
 
 <style scoped>
+/* Pengalih bahasa di atas bar arang (docs/26 §Gaya Jenkins). */
 .locale {
     display: inline-flex;
-    border: var(--bw);
+    border: var(--bw-size) solid color-mix(in srgb, var(--nav-ink) 45%, var(--nav-bg));
     border-radius: var(--r-pill);
-    background: var(--card);
 }
 .locale__option {
     min-width: var(--hit);
@@ -47,16 +47,19 @@ function choose(locale) {
     border: 0;
     border-radius: var(--r-pill);
     background: transparent;
-    color: var(--mut);
+    color: var(--nav-ink);
     font: inherit;
     font-size: var(--fs-1);
     font-weight: var(--fw-semibold);
     cursor: pointer;
     transition: color var(--t-hover);
 }
-/* Bahasa aktif: garis --line-strong --ink di bawah teks (docs/26 §Gaya jurnal riset), bukan warna. */
+.locale__option:hover {
+    color: var(--nav-ink-strong);
+}
+/* Bahasa aktif: teks putih + garis bawah --line-strong (pembeda non-warna). */
 .locale__option--active {
-    color: var(--ink);
+    color: var(--nav-ink-strong);
     text-decoration-line: underline;
     text-decoration-thickness: var(--line-strong);
     text-underline-offset: var(--link-offset);

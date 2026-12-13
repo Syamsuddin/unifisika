@@ -2,20 +2,29 @@
 
 **Identitas.** Nama aplikasi ditulis `UNIFISIKA`; kalimat pendamping tetap di bawah nama pada beranda dan halaman masuk: "Atlas teori fisika dan ukuran jaraknya menuju Theory of Everything." (en: "An atlas of physics theories and their distance to a Theory of Everything."). Tanpa logo gambar di MVP; nama diset dengan `--font-title`.
 
-**Jangkar desain.** Meneruskan artefak "Peta Fisika Modern" (peta gabungan RU–MK yang sudah dibuat): kertas terang/gelap, kisi di belakang visual, judul Newsreader, isi Inter, warna per kategori simpul, garis sebagai pemisah, mode terang dan gelap. Dipertajam dengan gaya "jurnal riset tercetak" (rujukan: awesome-design-md `anthropic/DESIGN.md`; keputusan pemilik 2026-12-09) — aturannya di §Gaya jurnal riset.
+**Jangkar desain.** Gaya Jenkins (rujukan: awesome-design-md `jenkins/DESIGN.md`; keputusan pemilik 2026-12-13, menggantikan gaya "jurnal riset" 2026-12-09): halaman putih yang mendahulukan dokumen, diapit topbar arang di atas dan footer biru di bawah; Georgia hanya untuk nama, selebihnya huruf sistem; tombol berisi warna lembut; tautan biru. Yang dipertahankan dari "Peta Fisika Modern": warna per kategori simpul, kisi di belakang visual, garis sebagai pemisah, mode terang dan gelap. Aturannya di §Gaya Jenkins.
 
 ## Tabel token (BEKU) — rumah nilai: `resources/css/tokens.css`
 Nilai di luar tabel ini TERLARANG. Mode gelap mengikuti `prefers-color-scheme` dan atribut `data-theme` pada akar.
 
 | Kelompok | Token | Terang | Gelap |
 |---|---|---|---|
-| Warna | --bg | #fbfbf9 | #0e1220 |
-| Warna | --ink | #16181d | #e6e8ef |
-| Warna | --mut | #5d6270 | #9aa1b4 |
-| Warna | --line | #e4e4df | #222a3d |
-| Warna | --card | #ffffff | #151b2d |
-| Warna | --grid | #efefea | #161d30 |
-| Warna | --acc | var(--ink) | var(--ink) |
+| Warna | --bg | #ffffff | #121417 |
+| Warna | --ink | #000c1a | #e9edf2 |
+| Warna | --mut | #476485 | #9fb0c4 |
+| Warna | --line | #e5e6e8 | #2a2f36 |
+| Warna | --card | #f9f9fa | #1a1d21 |
+| Warna | --grid | #eceff3 | #1e2227 |
+| Warna | --acc | #005fd9 | #5291ea |
+| Warna | --on-acc | #ffffff | #000c1a |
+| Warna | --acc-tint | --acc 12 % di atas --bg (color-mix) | sama |
+| Warna | --sec-tint | #eceff3 | #262b31 |
+| Warna | --danger-tint | --danger 10 % di atas --bg (color-mix) | sama |
+| Bingkai | --nav-bg | #212529 | #0b0d0f |
+| Bingkai | --nav-ink / --nav-ink-strong | #9a9c9e / #ffffff | sama |
+| Bingkai | --nav-active | #0070eb | sama |
+| Bingkai | --footer-bg | #1077ad | #0b5a85 |
+| Bingkai | --footer-ink | #ffffff | sama |
 | Warna | --data-emph | var(--ink) | var(--ink) |
 | Kategori | --cat-math | #0f766e | #5fd0c1 |
 | Kategori | --cat-classical | #5b47c9 | #a99bff |
@@ -35,20 +44,22 @@ Nilai di luar tabel ini TERLARANG. Mode gelap mengikuti `prefers-color-scheme` d
 
 | Kelompok | Token | Nilai |
 |---|---|---|
-| Huruf | --font-title | Newsreader, Georgia, serif; weight 500 (judul) |
-| Huruf | --fw-prose | 400 — Newsreader untuk prosa bacaan (§Gaya jurnal riset) |
-| Huruf | --font-body | Inter, system-ui, sans-serif; weight 400 / 500 / 600 |
+| Huruf | --font-title | Georgia, "Times New Roman", serif — hanya untuk nama (kelas `.name-serif`, §Gaya Jenkins) |
+| Huruf | --font-body | system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; weight 400 / 450 / 600 / 700 |
+| Huruf | --fw-title / --fw-regular / --fw-medium / --fw-semibold / --fw-prose | 700 / 400 / 450 / 600 / 400 |
 | Huruf | --font-math | "Cambria Math", "STIX Two Math", Georgia, serif (di luar KaTeX) |
-| Ukuran huruf | --fs-1 … --fs-6 | 13 · 15 · 16 · 20 · 30 · 40 px |
-| Tinggi baris | --lh-title / --lh-body | 1.1 / 1.55 |
+| Ukuran huruf | --fs-1 … --fs-6 | 13 · 14 · 16 · 20 · 28 · 32 px |
+| Ukuran huruf | --fs-display | 48 px — judul tampilan beranda (Georgia), satu per halaman |
+| Tinggi baris | --lh-title / --lh-body | 1.2 / 1.66 |
 | Jarak | --sp-1 … --sp-6 | 4 · 8 · 12 · 16 · 24 · 32 px |
-| Radius | --r-control / --r-card / --r-pill | 10 / 14 / 999 px |
+| Radius | --r-control / --r-card / --r-pill | 10 / 10 / 999 px; butir aktif topbar bersudut siku (0) |
 | Garis | --bw | 1 px solid var(--line) |
-| Garis | --line-strong | 2 px; warnanya selalu `--ink` (penanda aktif) |
+| Garis | --line-strong | 2 px; warnanya `--acc` (penanda aktif di daftar, sidebar, tab) |
 | Tautan | --link-offset | 0.2em (jarak garis bawah tautan) |
 | Bayangan | — | tidak ada; pemisah memakai garis |
 | Target sentuh | --hit | 44 px minimum |
 | Lebar isi | --content-max | 1240 px |
+| Bingkai | --bar-h | 59 px (tinggi minimum topbar) |
 | Simpul graf | lebar × tinggi | 190 × 54 px, radius 9 px |
 
 Pemetaan makna → token:
@@ -77,26 +88,29 @@ Pemetaan makna → token:
 
 Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, tepi disertai pola garis.
 
-## Gaya jurnal riset (keputusan pemilik 2026-12-09)
-- **Chrome netral, warna milik data.** Antarmuka (tombol, nav, fokus, tautan, chip) hanya memakai `--ink`, `--mut`, `--line`, `--card`, `--bg`; `--acc` = `--ink`. Warna hanya untuk kategori, relasi, status bukti/tinjauan, dan semantik (ok/warn/danger/info).
-- **Netralitas visual.** Tidak ada elemen chrome yang memakai warna kategori, agar UI tidak tampak memihak satu teori atau pilar (RU vs MK).
-- **Satu primary per view.** Setiap halaman atau modal punya paling banyak satu tombol primary; aksi lain secondary. Primary: isian `--ink`, teks `--bg`; sorot → isian `--mut`. Rumah gayanya: `Button` untuk `<button>`, dan kelas global `.admin-action` (+ `--primary`, `--danger`) di `resources/css/app.css` untuk tautan aksi daftar admin; jangan menulis ulang per halaman.
-- **Daftar bergaris atas tanpa kotak.** Item daftar (relasi, bukti, sumber, tokoh, antrean tinjauan, usulan) dipisah garis atas 1 px `--line`, tanpa border keliling dan tanpa isian `--card`.
+## Gaya Jenkins (keputusan pemilik 2026-12-13)
+- **Bingkai tetap.** Setiap halaman diapit topbar `--nav-bg` (arang) di atas dan footer `--footer-bg` (biru) di bawah; di antaranya `--bg` putih. Footer berisi nama aplikasi dan kalimat pendamping (`app.name`, `app.tagline`), tanpa menu baru.
+- **Topbar.** Tautan `--nav-ink`, sorot `--nav-ink-strong`; butir aktif (dan ringkasan menu yang anaknya aktif) = blok `--nav-active` bersudut siku dengan teks `--nav-ink-strong`. Nama aplikasi Georgia `--nav-ink-strong`. Cincin fokus di atas bar memakai `--nav-ink-strong`. Daftar tarik-turun terang (`--bg`, garis `--line`): tautan `--acc`, butir aktif garis kiri `--line-strong` `--acc` + isian `--card` + tinta 600. Pengalih bahasa: teks `--nav-ink`, bahasa aktif `--nav-ink-strong` bergaris bawah `--line-strong`.
+- **Tombol berisi warna lembut, tidak pernah pekat.** Primary: teks `--acc` di atas `--acc-tint`; secondary: teks `--ink` di atas `--sec-tint`; danger: teks `--danger` di atas `--danger-tint`. Tanpa garis tepi saat diam; sorot → garis 1 px sewarna teks. Satu primary per halaman atau modal. Rumah gayanya: `Button` untuk `<button>` dan kelas global `.admin-action` (+ `--primary`, `--danger`) di `resources/css/app.css`; jangan menulis ulang per halaman.
+- **Chip dan sakelar aktif** (FilterBar, Graf 3D, antrean tinjauan, sumbu peta rezim, profil kandidat): isian `--acc-tint`, garis dan teks `--acc`, tebal 600.
+- **Penanda aktif lain.** Sidebar admin dan daftar simpul terpilih: garis kiri `--line-strong` `--acc` + isian `--card` + tinta 600; tab terpilih: garis atas `--line-strong` `--acc` + isian `--card`.
+- **Serif hanya untuk nama.** Georgia (`--font-title`, kelas `.name-serif`) dipakai untuk nama aplikasi, judul tampilan beranda (`--fs-display`), nama teori (judul kartu, daftar konflik dan kandidat, panel Graf 3D), nama tokoh, dan inisial avatar. Judul halaman dan bagian memakai huruf sistem 700; prosa bacaan (kelas `.prose-read`) dan seluruh antarmuka memakai huruf sistem dengan tinggi baris 1.66. Persamaan tetap `Formula`/KaTeX. Hierarki dari ukuran dan tebal saja; tanpa huruf kapital semua.
+- **Kalimat pembuka beranda.** Judul pernyataan dipecah dua kunci i18n (`*_lead` tebal 700, `*_rest` reguler 400) pada ukuran yang sama.
+- **Pita pembuka beranda.** Nama aplikasi Georgia `--fs-display` (turun ke `--fs-6` di bawah 600 px) di atas isian `--card`.
+- **Tautan.** Tautan teks berwarna `--acc` dengan garis bawah 1 px `--acc-tint` (jarak `--link-offset`) yang menjadi `--acc` saat sorot/fokus; garis bawah menjaga pembeda non-warna di mode gelap. `<button>` yang berperan sebagai tautan memakai kelas `.u-link`. Pengecualian tanpa garis bawah: item nav, tombol, chip, dan kartu yang seluruhnya bisa diklik.
+- **Warna data tetap milik data.** Warna kategori, relasi, status, dan semantik tidak dipakai untuk chrome; chrome hanya memakai token bingkai, `--acc`, dan nada netral, agar UI tidak tampak memihak satu teori atau pilar (RU vs MK).
 - **Kedalaman dari nada, bukan bayangan.** Tingkat 0 datar di `--bg`; tingkat 1 isian `--card`; tingkat 2 kontrol bergaris 1 px `--line`.
-- **Serif untuk makna, sans untuk mekanik.** Prosa bacaan (kartu teori: ringkasan 20 px, ide inti dan postulat 16 px; kalimat pembuka halaman) memakai Newsreader `--fw-prose` (kelas `.prose-serif`); antarmuka, label, metadata, tabel, form, dan admin memakai Inter. Persamaan tetap `Formula`/KaTeX.
-- **Kalimat pembuka.** Judul pernyataan halaman boleh dibuka 2–5 kata Inter 600, lalu berlanjut Newsreader `--fw-prose` di ukuran yang sama; teksnya dipecah menjadi dua kunci i18n (`*_lead`, `*_rest`). Diterapkan di judul Head to head beranda.
-- **Metadata.** Rumpun, tahun, status, tanggal, penulis: `--mut` 13 px, sentence case, tanpa huruf kapital semua.
-- **Tautan.** Tautan teks selalu bergaris bawah: warna `--ink`, garis 1 px `--mut` dengan jarak `--link-offset`, menjadi `--ink` saat sorot/fokus. `<button>` yang berperan sebagai tautan memakai kelas `.u-link`. Pengecualian tanpa garis bawah: item nav, tombol, chip, dan kartu yang seluruhnya bisa diklik (sorot → garis tepi `--ink`).
-- **Penanda aktif.** Nav topbar dan tab: garis bawah `--line-strong` `--ink` + tebal 600, butir tidak aktif `--mut`; butir daftar tarik-turun, sidebar admin, dan daftar simpul terpilih: garis kiri `--line-strong` `--ink` (+ isian `--card`); bahasa aktif: garis bawah teks `--line-strong`. Chip/sakelar aktif (FilterBar, sumbu peta rezim, profil kandidat): diisi `--ink`, teks `--bg`.
+- **Daftar bergaris atas tanpa kotak.** Item daftar (relasi, bukti, sumber, tokoh, antrean tinjauan, usulan) dipisah garis atas 1 px `--line`, tanpa border keliling dan tanpa isian `--card`.
+- **Metadata.** Rumpun, tahun, status, tanggal, penulis: `--mut` 13 px, sentence case.
 - **Latar kisi hanya untuk visual.** `--grid` (kelas `.paper-grid`) dipakai di belakang graf 2D/3D, garis waktu, dan pohon penyatuan; halaman, teks bacaan, rumus, tabel, dan form selalu di atas `--bg` atau `--card` polos. Peta rezim tidak memakai kisi karena `--grid` di sana bermakna "gap".
-- **Angka skor.** Indeks ToE dan skor komponen memakai Inter dengan `font-variant-numeric: tabular-nums`.
+- **Angka skor.** Indeks ToE dan skor komponen memakai huruf sistem dengan `font-variant-numeric: tabular-nums`.
 - **Status epistemik selalu eksplisit.** Setiap lencana status memakai teks + ikon Lucide per nada; nada warn (unverified, speculative, author_claim, kurasi belum cukup) bergaris tepi putus-putus, sejalan dengan tepi graf putus-putus. `unverified` tidak boleh disembunyikan, dipudarkan sampai tak terbaca, atau dibedakan hanya dengan warna.
-- **Fokus.** Cincin 2 px `--ink` dengan jarak 4 px (`--sp-1`) agar tetap terlihat di atas tombol primary yang juga berisi `--ink`.
+- **Fokus.** Cincin 2 px `--acc` dengan jarak 4 px (`--sp-1`); di atas topbar arang memakai `--nav-ink-strong`.
 
 ## Inventaris komponen
 | Komponen | Varian / catatan | Rumah |
 |---|---|---|
-| AppShell | topbar publik; sidebar di area Admin | Components/AppShell.vue |
+| AppShell | topbar arang publik; footer biru; sidebar di area Admin | Components/AppShell.vue |
 | LocaleSwitch | ID / EN | Components/LocaleSwitch.vue |
 | TheoryCard | modal dan halaman penuh; tujuh bagian | Components/TheoryCard.vue |
 | GraphCanvas | peta relasi, pelacak jalur | Components/GraphCanvas.vue |

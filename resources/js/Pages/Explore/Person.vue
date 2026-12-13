@@ -48,7 +48,7 @@ function lifeYears(p) {
             <header class="person__head">
                 <PersonAvatar :name="person.name" :photo="person.photo" size="lg" />
                 <div class="person__id">
-                    <h1 class="person__title">{{ person.name }}</h1>
+                    <h1 class="person__title name-serif">{{ person.name }}</h1>
                     <p class="person__meta">
                         <span v-if="lifeYears(person)">{{ lifeYears(person) }}</span>
                         <span v-if="person.country">· {{ person.country }}</span>

@@ -34,7 +34,7 @@ function isCurrent(item) {
     const path = page.url.split('?')[0];
     return item.exact ? path === item.href : path === item.href || path.startsWith(`${item.href}/`);
 }
-// Penanda aktif topbar (docs/26 §Gaya jurnal riset: garis --line-strong --ink, bukan warna).
+// Penanda aktif topbar (docs/26 §Gaya Jenkins: blok --nav-active bersudut siku + aria-current).
 function here(href) {
     return isCurrent({ href, exact: href === '/' });
 }
@@ -82,7 +82,7 @@ function logout() {
 <template>
     <div class="shell">
         <header class="topbar">
-            <span class="topbar__brand">{{ t('app.name') }}</span>
+            <Link href="/" class="topbar__brand name-serif">{{ t('app.name') }}</Link>
             <nav class="topbar__nav" :aria-label="t('nav.main')">
                 <!-- Menu publik docs/26 §Navigasi; submenu ditambah saat halamannya dibangun. -->
                 <Link href="/" class="topbar__link" :aria-current="currentIf('/')">{{ t('nav.home') }}</Link>
@@ -236,54 +236,72 @@ function logout() {
         <Modal :open="graph.openSlug !== null" :label="t('theory.card.dialog')" @close="graph.closeCard()">
             <TheoryCard v-if="graph.openSlug" :key="graph.openSlug" :slug="graph.openSlug" variant="modal" />
         </Modal>
+        <!-- Footer biru penutup setiap halaman (docs/26 §Gaya Jenkins: bingkai arang di atas, biru di bawah). -->
+        <footer class="footer">
+            <span class="footer__name name-serif">{{ t('app.name') }}</span>
+            <span class="footer__tagline">{{ t('app.tagline') }}</span>
+        </footer>
         <Toast v-if="toast" :kind="toast.kind" :message="toast.message" @close="toast = null" />
     </div>
 </template>
 
 <style scoped>
+.shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+/* Topbar arang (docs/26 §Gaya Jenkins): tautan --nav-ink, sorot putih, butir aktif blok --nav-active. */
 .topbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--sp-3);
-    padding: var(--sp-2) var(--sp-5);
-    border-bottom: var(--bw);
-    background: var(--card);
+    min-height: var(--bar-h);
+    padding: var(--sp-1) var(--sp-5);
+    background: var(--nav-bg);
+    color: var(--nav-ink);
+}
+/* Cincin fokus putih di atas arang (biru --acc kurang kontras di sini). */
+.topbar :focus-visible {
+    outline-color: var(--nav-ink-strong);
 }
 .topbar__brand {
-    font-family: var(--font-title);
+    color: var(--nav-ink-strong);
     font-weight: var(--fw-title);
     font-size: var(--fs-4);
     letter-spacing: 0;
+    text-decoration: none;
 }
 .topbar__nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--sp-2);
+    gap: var(--sp-1);
 }
 .topbar__link {
     display: inline-flex;
     align-items: center;
     min-height: var(--hit);
     padding: 0 var(--sp-2);
-    border-bottom: var(--line-strong) solid transparent;
-    color: var(--mut);
+    border-radius: 0;
+    color: var(--nav-ink);
     font-size: var(--fs-2);
-    font-weight: var(--fw-medium);
+    font-weight: var(--fw-regular);
     text-decoration: none;
-    transition: color var(--t-hover);
+    transition:
+        color var(--t-hover),
+        background-color var(--t-hover);
 }
 .topbar__link:hover {
-    color: var(--ink);
+    color: var(--nav-ink-strong);
 }
-/* Butir aktif: garis bawah --line-strong --ink + tebal 600 (docs/26 §Gaya jurnal riset). */
+/* Butir aktif: blok --nav-active bersudut siku, teks putih (Jenkins nav-item-active). */
 .topbar__link[aria-current='page'],
 .menu__toggle.is-active {
-    border-bottom-color: var(--ink);
-    color: var(--ink);
-    font-weight: var(--fw-semibold);
+    background: var(--nav-active);
+    color: var(--nav-ink-strong);
 }
 .topbar__button {
     border: 0;
@@ -293,15 +311,15 @@ function logout() {
 }
 .menu {
     position: relative;
-    /* Ringkasan menu sejajar dengan tautan topbar lain (garis aktif di dasar yang sama). */
     display: flex;
 }
 .menu__toggle {
     cursor: pointer;
 }
+/* Daftar tarik-turun terang di bawah bar arang: tautan biru, tanpa bayangan (pemisah garis). */
 .menu__list {
     position: absolute;
-    z-index: 1;
+    z-index: 2;
     top: 100%;
     left: 0;
     display: grid;
@@ -309,8 +327,8 @@ function logout() {
     margin: 0;
     padding: var(--sp-1) 0;
     border: var(--bw);
-    border-radius: var(--r-control);
-    background: var(--card);
+    border-radius: 0 0 var(--r-control) var(--r-control);
+    background: var(--bg);
     list-style: none;
 }
 /* Menu di ujung kanan topbar dibuka rata kanan agar tidak keluar layar. */
@@ -318,23 +336,38 @@ function logout() {
     right: 0;
     left: auto;
 }
+.menu__list :focus-visible {
+    outline-color: var(--acc);
+}
 .menu__item {
     display: flex;
     padding: 0 var(--sp-3);
-    border-bottom: 0;
+    border-left: var(--line-strong) solid transparent;
+    color: var(--acc);
 }
-/* Di dalam daftar tarik-turun, butir aktif ditandai garis kiri (bukan garis bawah). */
+.menu__item:hover {
+    color: var(--acc);
+    background: var(--card);
+}
+/* Di dalam daftar tarik-turun, butir aktif ditandai garis kiri --acc + tinta tebal. */
 .menu__item[aria-current='page'] {
-    border-left: var(--line-strong) solid var(--ink);
+    border-left-color: var(--acc);
+    background: var(--card);
+    color: var(--ink);
+    font-weight: var(--fw-semibold);
 }
 .shell__main {
+    flex: 1;
+    width: 100%;
     max-width: var(--content-max);
     margin: 0 auto;
     padding: var(--sp-6) var(--sp-4);
 }
 .shell__admin {
+    flex: 1;
     display: grid;
     grid-template-columns: var(--node-w) minmax(0, 1fr);
+    width: 100%;
     max-width: var(--content-max);
     margin: 0 auto;
 }
@@ -343,6 +376,7 @@ function logout() {
     margin: 0;
     min-width: 0;
 }
+/* Sidebar admin bergaya sidebar dokumentasi: tautan biru, garis rambut pemisah ke isi. */
 .sidebar {
     display: grid;
     align-content: start;
@@ -356,20 +390,34 @@ function logout() {
     min-height: var(--hit);
     padding: 0 var(--sp-3);
     border-left: var(--line-strong) solid transparent;
-    color: var(--mut);
+    color: var(--acc);
     font-size: var(--fs-2);
-    font-weight: var(--fw-medium);
     text-decoration: none;
 }
 .sidebar__link:hover {
-    color: var(--ink);
+    background: var(--card);
 }
-/* Butir aktif sidebar admin: garis kiri --line-strong --ink + isian --card + tebal 600. */
+/* Butir aktif sidebar admin: garis kiri --line-strong --acc + isian --card + tinta tebal. */
 .sidebar__link[aria-current='page'] {
-    border-left-color: var(--ink);
+    border-left-color: var(--acc);
     background: var(--card);
     color: var(--ink);
     font-weight: var(--fw-semibold);
+}
+/* Footer biru (Jenkins footer): teks putih, satu baris nama + kalimat pendamping. */
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-2) var(--sp-4);
+    padding: var(--sp-6) var(--sp-5);
+    background: var(--footer-bg);
+    color: var(--footer-ink);
+    font-size: var(--fs-1);
+}
+.footer__name {
+    font-size: var(--fs-4);
+    font-weight: var(--fw-title);
 }
 /* docs/26 §Perangkat: di bawah 980 px panel samping pindah ke atas isi. */
 @media (max-width: 980px) {
@@ -386,9 +434,12 @@ function logout() {
 }
 @media (max-width: 600px) {
     .topbar {
-        padding: var(--sp-2) var(--sp-3);
+        padding: var(--sp-1) var(--sp-3);
     }
     .shell__main {
+        padding: var(--sp-5) var(--sp-3);
+    }
+    .footer {
         padding: var(--sp-5) var(--sp-3);
     }
 }

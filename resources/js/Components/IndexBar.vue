@@ -92,7 +92,7 @@ const date = (iso) => new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium
     margin: 0;
 }
 .ix__value {
-    /* Angka skor: Inter tabular (docs/26 §Gaya jurnal riset). */
+    /* Angka skor: sans sistem tabular (docs/26 §Gaya Jenkins). */
     font-family: var(--font-body);
     font-size: var(--fs-5);
     font-weight: var(--fw-semibold);

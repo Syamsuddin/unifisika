@@ -63,9 +63,9 @@ const baseline = computed(() => props.headToHead.baseline);
     <AppShell>
         <div class="h2h">
             <header class="h2h__head">
-                <h1 class="h2h__brand">{{ t('app.name') }}</h1>
+                <h1 class="h2h__brand name-serif">{{ t('app.name') }}</h1>
                 <p class="h2h__tagline">{{ t('app.tagline') }}</p>
-                <!-- Kalimat pembuka (docs/26 §Gaya jurnal riset): pembuka Inter 600, lanjutan Newsreader --fw-prose. -->
+                <!-- Kalimat pembuka (docs/26 §Gaya Jenkins): pembuka tebal, lanjutan reguler; hierarki dari ukuran dan tebal saja. -->
                 <h2 class="h2h__title">
                     <span class="h2h__title-lead">{{ t('home.title_lead') }}</span>
                     {{ ' ' }}<span class="h2h__title-rest">{{ t('home.title_rest') }}</span>
@@ -245,12 +245,14 @@ const baseline = computed(() => props.headToHead.baseline);
 .h2h__head {
     display: grid;
     gap: var(--sp-2);
+    /* Pita pembuka beranda (Jenkins hero-band): isian --card, judul tampilan Georgia. */
+    padding: var(--sp-6) var(--sp-5);
+    background: var(--card);
 }
 .h2h__brand {
     margin: 0;
-    font-family: var(--font-title);
     font-weight: var(--fw-title);
-    font-size: var(--fs-6);
+    font-size: var(--fs-display);
     line-height: var(--lh-title);
 }
 .h2h__tagline {
@@ -264,12 +266,10 @@ const baseline = computed(() => props.headToHead.baseline);
     line-height: var(--lh-title);
 }
 .h2h__title-lead {
-    font-family: var(--font-body);
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-title);
 }
 .h2h__title-rest {
-    font-family: var(--font-title);
-    font-weight: var(--fw-prose);
+    font-weight: var(--fw-regular);
 }
 .h2h__intro {
     margin: 0;
@@ -441,6 +441,12 @@ const baseline = computed(() => props.headToHead.baseline);
     font-weight: var(--fw-semibold);
 }
 @media (max-width: 600px) {
+    .h2h__head {
+        padding: var(--sp-5) var(--sp-4);
+    }
+    .h2h__brand {
+        font-size: var(--fs-6);
+    }
     .lanes {
         grid-template-columns: minmax(0, 1fr);
     }

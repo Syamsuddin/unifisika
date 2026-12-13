@@ -109,7 +109,6 @@ function catClass(node) {
 .timeline__year {
     padding-top: var(--sp-3);
     color: var(--mut);
-    font-family: var(--font-title);
     font-size: var(--fs-4);
     font-weight: var(--fw-title);
     line-height: var(--lh-title);
