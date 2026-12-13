@@ -43,10 +43,10 @@
    ],
    "accessed": "2026-12-12",
    "curation": {
-    "en": "parafrase dari sumber (source_url); tanpa fakta tambahan",
+    "en": "parafrase dari sumber tanpa fakta tambahan: kalimat ekspansi, sebaran merata, dan 68% dari source_url (CERN); anak kalimat penutup (\"what it is remains an enigma, perhaps the greatest in physics today\") dari rilis pers Nobel 2011 di source_urls_extra (koreksi 2026-12-13)",
     "id": "draf terjemahan AI dari teks en; wajib ditinjau",
     "severity": "penilaian kurator (AI) dari kata-kata sumber; wajib ditinjau",
-    "catatan": "CERN menyebut sekitar 68%; rilis pers Nobel 2011 menyebut \"about three quarters\"; dipakai angka CERN yang lebih baru"
+    "catatan": "CERN menyebut sekitar 68%; rilis pers Nobel 2011 menyebut \"about three quarters\" dan informasi populernya \"more than 70 %\". Diputuskan 2026-12-13: tetap angka CERN. Pembanding: Planck 2018 (arXiv 1807.06209, abstrak) memberi Ω_m = 0,315 ± 0,007 pada ΛCDM dasar; hitungan kurator untuk alam semesta datar 1 − 0,315 ≈ 0,685. Angka Nobel adalah perkiraan sebelum hasil Planck. Lihat README bagian Angka energi gelap"
    }
   },
   {
