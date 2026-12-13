@@ -320,7 +320,7 @@ class ImportValidator
     }
 
     /**
-     * Aturan `url:http,https` seperti rujukan form usulan, diperiksa pada bentuk percent-encoded agar URL
+     * Aturan URL sumber, dipakai juga form usulan (ProposalStoreRequest): `url:http,https` pada bentuk percent-encoded agar URL
      * berkarakter non-ASCII (mis. tanda pisah en di judul artikel) tetap sah; skema selain http/https ditolak.
      */
     public static function isSourceUrl(mixed $url): bool
