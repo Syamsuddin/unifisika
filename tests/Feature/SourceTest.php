@@ -43,6 +43,13 @@ it('menolak data salah dengan 422 tanpa menulis apa pun', function (array $overr
     'tahun bukan angka' => [['year' => 'dulu'], 'year'],
 ]);
 
+it('menerima URL berkarakter non-ASCII seperti rujukan usulan dan baris impor', function () {
+    $this->actingAs($this->admin)->post('/admin/sumber', ($this->valid)(['url' => 'https://example.org/wiki/A–B_uji']))
+        ->assertSessionHasNoErrors();
+
+    expect(Source::sole()->url)->toBe('https://example.org/wiki/A–B_uji');
+});
+
 it('menghapus sumber yang tidak dirujuk klaim', function () {
     $source = Source::create(($this->valid)());
 

@@ -8,6 +8,7 @@ use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Theory;
 use App\Models\Variable;
+use Closure;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 
@@ -320,9 +321,19 @@ class ImportValidator
     }
 
     /**
-     * Aturan URL sumber, dipakai juga form usulan (ProposalStoreRequest): `url:http,https` pada bentuk percent-encoded agar URL
+     * Aturan URL sumber, dipakai juga form usulan, sumber, dan media (sourceUrlRule): `url:http,https` pada bentuk percent-encoded agar URL
      * berkarakter non-ASCII (mis. tanda pisah en di judul artikel) tetap sah; skema selain http/https ditolak.
      */
+    /** Aturan validasi form untuk URL sumber (usulan, sumber, media): sama dengan isSourceUrl. */
+    public static function sourceUrlRule(): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail): void {
+            if (! self::isSourceUrl($value)) {
+                $fail('validation.url')->translate();
+            }
+        };
+    }
+
     public static function isSourceUrl(mixed $url): bool
     {
         if (! is_string($url) || mb_strlen($url) > 500) {

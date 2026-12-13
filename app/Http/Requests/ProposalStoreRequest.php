@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use App\Models\Theory;
 use App\Support\ImportValidator;
-use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -49,13 +48,8 @@ class ProposalStoreRequest extends FormRequest
             'row.evidence_status' => ['nullable', Rule::in(Theory::EVIDENCE_STATUSES)],
             'sources' => ['nullable', 'array', 'max:10'],
             'sources.*.title' => ['required', 'string', 'max:300'],
-            // Aturan URL sama dengan rujukan baris impor F-16 (ImportValidator::isSourceUrl): http/https, diperiksa pada
-            // bentuk percent-encoded agar URL berkarakter non-ASCII (mis. judul artikel bertanda pisah) tetap sah.
-            'sources.*.url' => ['required', 'string', 'max:500', function (string $attribute, mixed $value, Closure $fail) {
-                if (! ImportValidator::isSourceUrl($value)) {
-                    $fail('validation.url')->translate();
-                }
-            }],
+            // Aturan URL sama dengan rujukan baris impor F-16, form sumber, dan form media (ImportValidator::sourceUrlRule).
+            'sources.*.url' => ['required', 'string', 'max:500', ImportValidator::sourceUrlRule()],
         ];
     }
 

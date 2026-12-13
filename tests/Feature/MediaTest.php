@@ -183,7 +183,16 @@ describe('admin media', function () {
         'teks menyamar png' => [fn ($m) => ['file' => realUpload('a.png', 'bukan gambar')] + $m, 'file'],
         'di atas 2 MB' => [fn ($m) => ['file' => UploadedFile::fake()->image('b.jpg')->size(2049)] + $m, 'file'],
         'url javascript' => [fn ($m) => ['file' => UploadedFile::fake()->image('c.jpg'), 'source_url' => 'javascript:alert(1)'] + $m, 'source_url'],
+        'url ftp' => [fn ($m) => ['file' => UploadedFile::fake()->image('d.jpg'), 'source_url' => 'ftp://example.test/berkas'] + $m, 'source_url'],
     ]);
+
+    it('menerima URL sumber berkarakter non-ASCII seperti rujukan usulan dan baris impor', function () {
+        $this->actingAs($this->admin)
+            ->post('/admin/media', ['file' => UploadedFile::fake()->image('e.jpg')] + array_merge($this->meta, ['source_url' => 'https://example.test/wiki/A–B_uji']))
+            ->assertSessionHasNoErrors();
+
+        expect(Media::sole()->source_url)->toBe('https://example.test/wiki/A–B_uji');
+    });
 
     it('membatasi kelola media untuk admin (docs/05)', function (string $role) {
         $user = User::factory()->role($role)->create();
