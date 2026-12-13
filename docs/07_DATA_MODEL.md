@@ -69,16 +69,28 @@ Tabel bawaan Laravel (`jobs`, `failed_jobs`, `sessions`, `cache`, `password_rese
 | basis | enum('author_claim','independent','experimental') | NULL | hanya untuk limit_of; NULL diperlakukan author_claim |
 | timestamps |  |  | UNIQUE(from, to, type); CHECK from≠to |
 
-## people  (F-04)
+## people  (F-04; profil diperluas 2026-12-13, Mode Pembaruan)
 | Kolom | Tipe | Constraint | Catatan |
 |---|---|---|---|
 | id | bigint | PK |  |
 | slug | varchar(120) | UNIQUE |  |
 | name | varchar(160) | NOT NULL | tidak diterjemahkan |
-| born_year | smallint | NULL |  |
-| died_year | smallint | NULL |  |
+| full_name | varchar(200) | NULL | nama lengkap; tidak diterjemahkan |
+| born_year | smallint | NULL | = tahun `birth_date` bila keduanya terisi |
+| died_year | smallint | NULL | = tahun `death_date` bila keduanya terisi |
+| birth_date | date | NULL | wafat tidak boleh sebelum lahir |
+| death_date | date | NULL |  |
+| birth_place | varchar(160) | NULL | tidak diterjemahkan |
 | country | varchar(80) | NULL |  |
 | bio | json {id,en} | NULL |  |
+| fields | json {id,en} | NULL | bidang riset |
+| contributions | json {id,en} | NULL | kontribusi utama |
+| affiliations | json [string] | NULL | institusi; ≤30 butir, butir ≤300 karakter (sama untuk tiga kolom daftar berikut) |
+| education | json [string] | NULL | mis. "PhD, <institusi>, <tahun>" |
+| doctoral_advisors | json [string] | NULL |  |
+| awards | json [string] | NULL | nama penghargaan (tahun) |
+| website_url | varchar(500) | NULL | http/https |
+| wikidata_qid | varchar(20) | NULL | `Q` + angka |
 | photo_media_id | bigint | FK media SET NULL | NULL ⇒ tampil inisial |
 | timestamps |  |  |  |
 
@@ -306,6 +318,8 @@ Tabel bawaan Laravel (`jobs`, `failed_jobs`, `sessions`, `cache`, `password_rese
 
 ## Format `unifisika.import.v1`
 Objek dengan kunci: `schema`, `theories[]`, `experiments[]`, `open_problems[]`, `people[]`, `variables[]`, `theory_variables[]`, `relations[]`, `experiment_theory[]`, `problem_theory[]`, `regimes[]`, `sources[]`. Rujukan antarbaris memakai `slug`, bukan id. Kolom tiap baris = nama kolom tabelnya. Contoh hidup: berkas seed.
+
+`people[]` (didukung sejak 2026-12-13, Mode Pembaruan): kolom = kolom tabel `people` kecuali `photo_media_id`; kunci baris = `slug`. Foto tidak lewat impor (dipilih di form tokoh dari Admin › Media dengan lisensi dan atribusi), begitu pula tautan tokoh ke teori (`theory_person`, form teori). Sahkan usulan tokoh menulis klaim tokoh (`subject_type='person'`). Ekspor menyertakan tokoh tanpa kedua hal itu. Kunci `sources[]` tetap ditolak.
 
 `regimes[]` (F-10, ditambahkan 2026-12-11): kolom `theory` (slug teori), `axis`, `min_exp`, `max_exp`, `tested`, `fuzzy`, `note`. Kunci baris = (`theory`, `axis`, `tested`): lewat format ini satu teori punya paling banyak satu wilayah teruji dan satu wilayah ekstrapolasi per sumbu; baris berkunci sama dengan isi basis data menjadi koreksi. Tiap rezim punya klaim seluruh baris sendiri (`claims.subject_type='regime'`, ditambahkan 2026-12-12): sahkan usulan rezim menulis klaim rezim itu, bukan klaim teorinya; form teori admin memberi status tinjauan dan sumber per baris rezim. Rezim tanpa klaim dibaca `unverified`. Riwayat rezim dicatat sebagai revisi teorinya (snapshot teori memuat rezim beserta klaimnya).
 

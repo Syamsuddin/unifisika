@@ -108,8 +108,61 @@ it('memakai DEFAULT role saat memeriksa problem_theory ganda', function () {
 });
 
 it('menolak kunci format yang belum punya jalur tulis agar isinya tidak hilang diam-diam', function () {
-    expect(validateWith(fn (array &$p) => $p['people'] = [['slug' => 'x']]))
-        ->toContain('people: belum didukung jalur impor ini; kosongkan atau impor lewat kurasi.');
+    expect(validateWith(fn (array &$p) => $p['sources'] = [['title' => 'x']]))
+        ->toContain('sources: belum didukung jalur impor ini; kosongkan atau impor lewat kurasi.');
+});
+
+// Tokoh (docs/07 people): nama, tanggal, dan daftar di sini sintetis, bukan biodata siapa pun (docs/20).
+function personRow(array $overrides = []): Closure
+{
+    return fn (array &$p) => $p['people'] = [[
+        'slug' => 'tokoh-a', 'name' => 'Tokoh A', 'full_name' => 'Tokoh A Lengkap',
+        'born_year' => 1901, 'birth_date' => '1901-02-03', 'died_year' => 1980, 'death_date' => '1980-04-05',
+        'birth_place' => 'Kota uji', 'country' => 'Negeri uji',
+        'bio' => ['id' => 'Bio uji', 'en' => 'Test bio'], 'fields' => ['id' => 'Bidang uji', 'en' => ''],
+        'contributions' => ['id' => 'Kontribusi uji', 'en' => 'Test contribution'],
+        'affiliations' => ['Institusi uji'], 'education' => ['Gelar uji'], 'doctoral_advisors' => ['Pembimbing uji'], 'awards' => [],
+        'website_url' => 'https://contoh.test/tokoh-a', 'wikidata_qid' => 'Q1',
+        ...$overrides,
+    ]];
+}
+
+it('menerima baris tokoh lengkap; daftar kosong dianggap tidak diisi', function () {
+    expect(validateWith(personRow()))->toBe([]);
+});
+
+it('menolak tanggal tokoh yang tidak ada atau berformat salah', function () {
+    expect(validateWith(personRow(['birth_date' => '1901-02-30', 'born_year' => null])))
+        ->toContain('people[0].birth_date: harus tanggal YYYY-MM-DD yang sah.')
+        ->and(validateWith(personRow(['death_date' => '05/04/1980', 'died_year' => null])))
+        ->toContain('people[0].death_date: harus tanggal YYYY-MM-DD yang sah.');
+});
+
+it('menolak tahun tokoh yang tidak sama dengan tahun tanggalnya, dan wafat sebelum lahir', function () {
+    expect(validateWith(personRow(['born_year' => 1902])))
+        ->toContain('people[0].born_year: harus sama dengan tahun birth_date (1901).')
+        ->and(validateWith(personRow(['death_date' => '1900-01-01', 'died_year' => 1900])))
+        ->toContain('people[0].death_date: tidak boleh sebelum kelahiran.')
+        ->and(validateWith(personRow(['birth_date' => null, 'death_date' => null, 'born_year' => 1950, 'died_year' => 1940])))
+        ->toContain('people[0].died_year: tidak boleh sebelum kelahiran.');
+});
+
+it('menolak daftar tokoh yang bukan daftar teks, butir kosong, atau terlalu banyak butir', function () {
+    expect(validateWith(personRow(['awards' => 'Penghargaan uji'])))->toContain('people[0].awards: harus berupa daftar teks.')
+        ->and(validateWith(personRow(['education' => ['Gelar uji', '  ']])))
+        ->toContain('people[0].education: tiap butir harus teks tidak kosong maksimum 300 karakter.')
+        ->and(validateWith(personRow(['affiliations' => array_fill(0, 31, 'Institusi uji')])))
+        ->toContain('people[0].affiliations: paling banyak 30 butir.');
+});
+
+it('menolak QID dan URL tokoh yang tidak sah, serta slug tokoh ganda', function () {
+    expect(validateWith(personRow(['wikidata_qid' => 'Q0'])))->toContain("people[0].wikidata_qid: harus QID Wikidata (mis. 'Q937').")
+        ->and(validateWith(personRow(['website_url' => 'ftp://contoh.test'])))
+        ->toContain('people[0].website_url: harus URL http atau https maksimum 500 karakter.')
+        ->and(validateWith(function (array &$p) {
+            personRow()($p);
+            $p['people'][] = ['slug' => 'tokoh-a', 'name' => 'Tokoh A lagi'];
+        }))->toContain("people[1].slug: 'tokoh-a' ganda.");
 });
 
 // Rezim (F-10, docs/07 regimes): bilangan di sini sintetis, bukan wilayah berlaku teori mana pun.

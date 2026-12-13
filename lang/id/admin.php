@@ -6,6 +6,7 @@ return [
     'relation_added' => 'Relasi ditambahkan.',
     'relation_deleted' => 'Relasi dihapus.',
     'person_saved' => 'Tokoh tersimpan.',
+    'person_dates_inconsistent' => 'Tahun dan tanggal harus sepakat, dan wafat tidak boleh sebelum lahir.',
     'person_deleted' => 'Tokoh dihapus.',
     'variable_saved' => 'Variabel tersimpan.',
     'variable_deleted' => 'Variabel dihapus.',

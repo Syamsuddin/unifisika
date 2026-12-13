@@ -6,6 +6,7 @@ return [
     'relation_added' => 'Relation added.',
     'relation_deleted' => 'Relation deleted.',
     'person_saved' => 'Person saved.',
+    'person_dates_inconsistent' => 'Years and dates must agree, and death cannot precede birth.',
     'person_deleted' => 'Person deleted.',
     'variable_saved' => 'Variable saved.',
     'variable_deleted' => 'Variable deleted.',

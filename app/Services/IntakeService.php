@@ -9,6 +9,7 @@ use App\Models\Equation;
 use App\Models\Experiment;
 use App\Models\IntakeBatch;
 use App\Models\OpenProblem;
+use App\Models\Person;
 use App\Models\Proposal;
 use App\Models\Regime;
 use App\Models\Relation;
@@ -40,6 +41,7 @@ class IntakeService
         'experiments' => Experiment::class,
         'open_problems' => OpenProblem::class,
         'variables' => Variable::class,
+        'people' => Person::class,
     ];
 
     /** Kolom yang hanya berarti saat teori dibuat (persamaan pertama), tidak dibanding atau ditulis saat koreksi. */
@@ -417,7 +419,8 @@ class IntakeService
      * variabel, relasi, pivot di antara entitas itu, dan rezim teori (F-10). Berkasnya lulus pratinjau impor
      * (docs/23 F-16), kecuali bila form admin menyimpan lebih dari satu rezim berkunci (teori, sumbu, teruji) sama:
      * semuanya tetap diekspor dan pratinjau menandainya sebagai baris ganda.
-     * Tokoh, sumber, persamaan, dan kartu skor tidak termasuk format `unifisika.import.v1` jalur ini.
+     * Tokoh ikut tanpa foto dan tanpa tautan ke teori (keduanya lewat form admin). Sumber, persamaan, dan kartu skor
+     * tidak termasuk format `unifisika.import.v1` jalur ini.
      *
      * @return array<string, mixed>
      */
@@ -428,7 +431,7 @@ class IntakeService
         $payload = ['schema' => ImportValidator::SCHEMA];
 
         $payload['theories'] = $theories->map(fn (Theory $t) => $this->compact($this->currentRow('theories', $t)))->all();
-        foreach (['experiments', 'open_problems', 'variables'] as $table) {
+        foreach (['experiments', 'open_problems', 'variables', 'people'] as $table) {
             $payload[$table] = (self::ENTITY_MODELS[$table])::orderBy('id')->get()
                 ->map(fn (Model $m) => $this->compact($this->currentRow($table, $m)))->all();
         }
@@ -592,6 +595,8 @@ class IntakeService
                 $type === 'int' => is_numeric($value) ? (int) $value : $value,
                 $type === 'num' => is_int($value) || is_float($value) ? self::number($value) : $value,
                 $type === 'bool' => is_bool($value) ? $value : (bool) $value,
+                $type === 'list' => Person::normalizeList($value),
+                $type === 'date' && is_string($value) => substr($value, 0, 10),
                 default => $value,
             };
         }
@@ -613,6 +618,9 @@ class IntakeService
     /** Nama baris untuk daftar pratinjau dan antrean: nama entitas, atau rujukan slug untuk relasi, pivot, dan rezim. */
     public function label(string $table, array $row): string
     {
+        if ($table === 'people') {
+            return (string) ($row['name'] ?? $row['slug'] ?? '');
+        }
         if (isset(self::ENTITY_MODELS[$table])) {
             $name = is_array($row['name'] ?? null) ? $row['name'] : [];
 
@@ -736,7 +744,7 @@ class IntakeService
     private function writeSeed(array $payload, array $branches): array
     {
         $ids = ['theories' => [], 'experiments' => [], 'open_problems' => [], 'variables' => []];
-        $counts = array_fill_keys(['theories', 'equations', 'experiments', 'open_problems', 'variables',
+        $counts = array_fill_keys(['theories', 'equations', 'experiments', 'open_problems', 'variables', 'people',
             'relations', 'experiment_theory', 'problem_theory', 'theory_variable', 'theory_variable_skipped', 'regimes'], 0);
 
         foreach ($payload['theories'] ?? [] as $row) {
@@ -811,6 +819,14 @@ class IntakeService
                 'evolution' => $this->optionalTr($row['evolution'] ?? null),
             ])->id;
             $counts['variables']++;
+        }
+
+        foreach ($payload['people'] ?? [] as $row) {
+            $this->create(Person::class, array_map(
+                fn ($v) => $v === '' ? null : $v,
+                $this->normalizeRow('people', $row),
+            ));
+            $counts['people']++;
         }
 
         foreach ($payload['relations'] ?? [] as $row) {

@@ -386,7 +386,7 @@ describe('ekspor', function () {
             ->and(collect($preview->json('rows'))->pluck('action')->unique()->values()->all())->toBe(['unchanged'])
             ->and(collect($payload['theories'])->pluck('slug')->all())->toBe(['teori-a-uji', 'teori-b-uji'])
             ->and(array_map('count', array_diff_key($payload, ['schema' => 1])))->toBe([
-                'theories' => 2, 'experiments' => 1, 'open_problems' => 1, 'variables' => 1, 'relations' => 1,
+                'theories' => 2, 'experiments' => 1, 'open_problems' => 1, 'variables' => 1, 'people' => 0, 'relations' => 1,
                 'experiment_theory' => 1, 'problem_theory' => 1, 'theory_variables' => 1, 'regimes' => 1,
             ]);
     });

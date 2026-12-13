@@ -65,6 +65,25 @@ const KIND_LABEL = {
         variable: 'import.field.variable',
         note: 'import.field.note',
     },
+    person: {
+        name: 'admin.person.name',
+        full_name: 'admin.person.full_name',
+        born_year: 'admin.person.born_year',
+        died_year: 'admin.person.died_year',
+        birth_date: 'admin.person.birth_date',
+        death_date: 'admin.person.death_date',
+        birth_place: 'admin.person.birth_place',
+        country: 'admin.person.country',
+        bio: 'admin.person.bio',
+        fields: 'admin.person.fields',
+        contributions: 'admin.person.contributions',
+        affiliations: 'admin.person.affiliations',
+        education: 'admin.person.education',
+        doctoral_advisors: 'admin.person.doctoral_advisors',
+        awards: 'admin.person.awards',
+        website_url: 'admin.person.website_url',
+        wikidata_qid: 'admin.person.wikidata_qid',
+    },
     regime: {
         theory: 'admin.experiment.theory',
         axis: 'admin.theory.axis',
@@ -107,6 +126,10 @@ function display(field, value) {
     }
     if (typeof value === 'boolean') {
         return value ? t('review_queue.yes') : t('review_queue.no');
+    }
+    // Daftar teks tokoh (institusi, penghargaan, ...): satu butir dipisah titik koma.
+    if (Array.isArray(value)) {
+        return value.length ? value.join('; ') : '—';
     }
     if (field === 'branch') {
         return props.branches[value] ?? value;
