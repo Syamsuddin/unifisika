@@ -273,6 +273,9 @@ function reject() {
 .main,
 .side {
     display: grid;
+    /* Kolom dibatasi lebar wadah: tanpa ini lebar kolom mengikuti isi terpanjang (mis. judul sumber di pilihan
+       sumber) dan halaman bergulir ke samping di 360 px. */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-4);
     min-width: 0;
 }
