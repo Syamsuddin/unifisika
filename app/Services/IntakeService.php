@@ -552,7 +552,10 @@ class IntakeService
     }
 
     /**
-     * Kolom baris impor yang nilainya berbeda dari isi basis data (hanya kolom yang ada di baris).
+     * Kolom baris impor yang nilainya berbeda dari isi basis data (hanya kolom yang ada di baris). Kolom yang kosong
+     * setelah dibakukan (`null`, `""`, dwibahasa kosong) tidak dihitung: impor tidak pernah mengosongkan kolom,
+     * karena usulan menyimpan kolom berisi saja (proposalRow), jadi melaporkannya sebagai perubahan berarti usulan
+     * tanpa isi yang tetap menimpa klaim saat disahkan.
      *
      * @return list<string>
      */
@@ -562,7 +565,9 @@ class IntakeService
 
         return array_values(array_filter(
             array_keys($row),
-            fn (string $field) => ! in_array($field, self::CREATE_ONLY, true) && $row[$field] !== ($current[$field] ?? null),
+            fn (string $field) => ! in_array($field, self::CREATE_ONLY, true)
+                && $row[$field] !== null
+                && $row[$field] !== ($current[$field] ?? null),
         ));
     }
 
