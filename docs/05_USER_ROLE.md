@@ -15,8 +15,9 @@ Nilai `users.role`: `user`, `curator`, `admin`. Pengunjung = tanpa sesi. Agen AI
 | Kelola profil sendiri | ✗ | ✓ | ✓ | ✓ |
 | Lihat antrean tinjauan | ✗ | ✗ | ✓ | ✓ |
 | Sahkan / tolak usulan | ✗ | ✗ | ✓ | ✓ |
+| Catat sumber dari rujukan usulan yang ditinjau (Mode Pembaruan 2026-12-13) | ✗ | ✗ | ✓ | ✓ |
 | CRUD entitas langsung | ✗ | ✗ | ✗ | ✓ |
-| Kelola media, sumber | ✗ | ✗ | ✗ | ✓ |
+| Kelola media, sumber (ubah, hapus, tambah bebas) | ✗ | ✗ | ✗ | ✓ |
 | Jalankan batch AI | ✗ | ✗ | ✗ | ✓ |
 | Impor / ekspor JSON | ✗ | ✗ | ✗ | ✓ |
 | Ubah peran pengguna | ✗ | ✗ | ✗ | ✓ |

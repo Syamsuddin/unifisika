@@ -6,6 +6,7 @@ use App\Http\Controllers\Account\ProposalController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ReviewApproveRequest;
 use App\Http\Requests\ReviewRejectRequest;
+use App\Http\Requests\ReviewSourceStoreRequest;
 use App\Models\Branch;
 use App\Models\Claim;
 use App\Models\Proposal;
@@ -70,7 +71,7 @@ class ReviewController extends Controller
                 'own' => $proposal->user_id === $request->user()->id,
                 'reviewer' => $proposal->reviewer?->name,
                 'review_note' => $proposal->review_note,
-                'source_refs' => $proposal->source_refs ?? [],
+                'source_refs' => $service->refsWithSources($proposal),
                 'created_at' => $proposal->created_at?->toIso8601String(),
                 'reviewed_at' => $proposal->reviewed_at?->toIso8601String(),
                 'subject_slug' => $subject instanceof Theory && ! $subject->trashed() ? $subject->slug : null,
@@ -79,6 +80,7 @@ class ReviewController extends Controller
             'canReview' => $canReview,
             'reviewStatuses' => Claim::REVIEW_STATUSES,
             'sources' => Source::orderBy('title')->get(['id', 'title', 'year']),
+            'sourceKinds' => Source::KINDS,
             'branches' => Branch::get()->mapWithKeys(fn (Branch $b) => [$b->slug => $b->t('name')]),
         ]);
     }
@@ -89,6 +91,14 @@ class ReviewController extends Controller
         $service->approve($proposal, $request->user(), ['review_status' => $data['review_status'], 'source_id' => $data['source_id'] ?? null]);
 
         return redirect()->route('curation.reviews.index')->with('success', __('admin.proposal_approved'));
+    }
+
+    /** Jadikan sumber dari rujukan usulan (F-17, Mode Pembaruan 2026-12-13); kembali ke layar tinjauan. */
+    public function storeSource(ReviewSourceStoreRequest $request, Proposal $proposal, ProposalService $service): RedirectResponse
+    {
+        $result = $service->sourceFromRef($proposal, $request->user(), $request->validated());
+
+        return back()->with('success', __($result['created'] ? 'admin.source_from_ref_saved' : 'admin.source_from_ref_exists'));
     }
 
     public function reject(ReviewRejectRequest $request, Proposal $proposal, ProposalService $service): RedirectResponse

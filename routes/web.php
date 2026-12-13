@@ -133,6 +133,8 @@ Route::middleware(['auth', 'verified', 'role:curator,admin'])->prefix('kurasi')-
     Route::get('/tinjauan/{proposal}', [ReviewController::class, 'show'])->name('reviews.show');
     Route::post('/tinjauan/{proposal}/sahkan', [ReviewController::class, 'approve'])->name('reviews.approve');
     Route::post('/tinjauan/{proposal}/tolak', [ReviewController::class, 'reject'])->name('reviews.reject');
+    // Mode Pembaruan 2026-12-13: jadikan sumber dari rujukan usulan (docs/05, docs/08).
+    Route::post('/tinjauan/{proposal}/sumber', [ReviewController::class, 'storeSource'])->name('reviews.source');
 });
 
 // F-05 (+ rute relasi F-02, media F-04, masalah terbuka F-11, kandidat F-13, impor/ekspor F-16, sumber + riwayat F-21) — admin (auth + verified + role:admin)

@@ -1,12 +1,13 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppShell from '../../Components/AppShell.vue';
 import Badge from '../../Components/Badge.vue';
 import Button from '../../Components/Button.vue';
 import DiffView from '../../Components/DiffView.vue';
 import FormField from '../../Components/FormField.vue';
+import Modal from '../../Components/Modal.vue';
 import StateBlock from '../../Components/StateBlock.vue';
 
 // Tinjauan: detail (F-17): banding before/after, lalu sahkan (status tinjauan + sumber) atau tolak (catatan wajib).
@@ -17,6 +18,7 @@ const props = defineProps({
     canReview: { type: Boolean, default: false },
     reviewStatuses: { type: Array, default: () => [] },
     sources: { type: Array, default: () => [] },
+    sourceKinds: { type: Array, default: () => [] },
     branches: { type: Object, default: () => ({}) },
 });
 
@@ -64,6 +66,37 @@ function approve() {
         .transform((data) => ({ ...data, source_id: data.source_id || null }))
         .post(`/kurasi/tinjauan/${props.proposal.id}/sahkan`, { preserveScroll: true });
 }
+// Jadikan sumber dari rujukan (Mode Pembaruan 2026-12-13): URL diambil server dari rujukan ke-`ref`, bukan dari form.
+const sourceForm = useForm({ ref: null, title: '', authors: '', year: '', kind: 'web' });
+const sourceOpen = ref(false);
+const sourceRef = computed(() => props.proposal?.source_refs?.[sourceForm.ref] ?? null);
+const kindOptions = computed(() => props.sourceKinds.map((kind) => ({ value: kind, label: t(`admin.source.kind.${kind}`) })));
+const canSource = computed(() => props.canReview && props.proposal?.status === 'pending');
+
+function openSource(index) {
+    sourceForm.reset();
+    sourceForm.clearErrors();
+    sourceForm.ref = index;
+    sourceForm.title = props.proposal.source_refs[index].title;
+    sourceOpen.value = true;
+}
+function saveSource() {
+    const index = sourceForm.ref;
+    sourceForm
+        .transform((data) => ({ ...data, year: data.year === '' ? null : data.year, authors: data.authors || null }))
+        .post(`/kurasi/tinjauan/${props.proposal.id}/sumber`, {
+            preserveScroll: true,
+            onSuccess: () => {
+                sourceOpen.value = false;
+                useSource(props.proposal.source_refs[index]?.source_id);
+            },
+        });
+}
+function useSource(id) {
+    if (id && !isLink.value) {
+        approveForm.source_id = id;
+    }
+}
 function reject() {
     rejectForm.post(`/kurasi/tinjauan/${props.proposal.id}/tolak`, { preserveScroll: true });
 }
@@ -97,9 +130,28 @@ function reject() {
                         <h2 class="refs__title">{{ t('review_queue.source_refs') }}</h2>
                         <p v-if="!proposal.source_refs.length" class="muted">{{ t('review_queue.source_refs_none') }}</p>
                         <ul v-else class="refs__list">
-                            <li v-for="(ref, i) in proposal.source_refs" :key="i">
-                                <a :href="ref.url" target="_blank" rel="noopener noreferrer nofollow">{{ ref.title }}</a>
-                                <span class="muted">{{ ref.url }}</span>
+                            <li v-for="(item, i) in proposal.source_refs" :key="i">
+                                <a :href="item.url" target="_blank" rel="noopener noreferrer nofollow">{{ item.title }}</a>
+                                <span class="muted">{{ item.url }}</span>
+                                <div v-if="canSource" class="refs__actions">
+                                    <template v-if="item.source_id">
+                                        <Badge tone="ok">{{ t('review_queue.ref_recorded') }}</Badge>
+                                        <Button
+                                            v-if="!isLink"
+                                            variant="secondary"
+                                            :disabled="approveForm.source_id === item.source_id"
+                                            @click="useSource(item.source_id)"
+                                            >{{
+                                                approveForm.source_id === item.source_id
+                                                    ? t('review_queue.ref_in_use')
+                                                    : t('review_queue.ref_use')
+                                            }}</Button
+                                        >
+                                    </template>
+                                    <Button v-else variant="secondary" @click="openSource(i)">{{
+                                        t('review_queue.ref_make_source')
+                                    }}</Button>
+                                </div>
                             </li>
                         </ul>
                     </section>
@@ -158,6 +210,38 @@ function reject() {
                     </template>
                 </aside>
             </div>
+
+            <Modal :open="sourceOpen" :label="t('review_queue.ref_make_source_title')" @close="sourceOpen = false">
+                <form class="stack" novalidate @submit.prevent="saveSource">
+                    <p class="muted">{{ t('review_queue.ref_make_source_hint') }}</p>
+                    <p class="ref-url">{{ sourceRef?.url }}</p>
+                    <p v-if="sourceForm.errors.ref || sourceForm.errors.proposal" class="form-error" role="alert">
+                        {{ sourceForm.errors.ref || sourceForm.errors.proposal }}
+                    </p>
+                    <FormField v-model="sourceForm.title" :label="t('admin.source.title')" required :error="sourceForm.errors.title" />
+                    <FormField v-model="sourceForm.authors" :label="t('admin.source.authors')" :error="sourceForm.errors.authors" />
+                    <div class="pair">
+                        <FormField
+                            v-model="sourceForm.year"
+                            type="number"
+                            :label="t('admin.source.year')"
+                            :error="sourceForm.errors.year"
+                        />
+                        <FormField
+                            v-model="sourceForm.kind"
+                            as="select"
+                            :label="t('admin.source.kind_label')"
+                            :options="kindOptions"
+                            required
+                            :error="sourceForm.errors.kind"
+                        />
+                    </div>
+                    <div class="modal-actions">
+                        <Button variant="secondary" @click="sourceOpen = false">{{ t('action.cancel') }}</Button>
+                        <Button type="submit" :busy="sourceForm.processing">{{ t('action.save') }}</Button>
+                    </div>
+                </form>
+            </Modal>
         </template>
     </AppShell>
 </template>
@@ -189,6 +273,9 @@ function reject() {
 .main,
 .side {
     display: grid;
+    /* Kolom dibatasi lebar wadah: tanpa ini lebar kolom mengikuti isi terpanjang (mis. judul sumber di pilihan
+       sumber) dan halaman bergulir ke samping di 360 px. */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-4);
     min-width: 0;
 }
@@ -234,6 +321,29 @@ function reject() {
     padding: var(--sp-2) 0;
     border-top: var(--bw);
     overflow-wrap: anywhere;
+}
+.refs__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+}
+.ref-url {
+    margin: 0;
+    font-size: var(--fs-1);
+    overflow-wrap: anywhere;
+}
+.pair {
+    display: grid;
+    align-items: start;
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--node-w) + var(--sp-5)), 1fr));
+    gap: var(--sp-3) var(--sp-4);
+}
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--sp-2);
 }
 @media (max-width: 980px) {
     .layout {
