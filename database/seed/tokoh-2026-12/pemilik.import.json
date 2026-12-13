@@ -1,0 +1,37 @@
+{
+  "schema": "unifisika.import.v1",
+  "people": [
+    {
+      "slug": "syamsuddin",
+      "name": "Syamsuddin",
+      "full_name": "Syamsuddin, S.Pd, MM, GCIO",
+      "born_year": 1978,
+      "birth_place": "Barabai, Kalimantan Selatan, Indonesia",
+      "country": "Indonesia",
+      "bio": {
+        "id": "Lahir di Barabai, Kalimantan Selatan. Menempuh pendidikan SD, SMP, dan SMA di Kabupaten Hulu Sungai Tengah, kemudian S1 Pendidikan Matematika di FKIP Universitas Lambung Mangkurat (ULM) dan S2 Manajemen SDM di STIE Pancasetia. Mantan pejabat Dinas Kominfo dengan sertifikasi GCIO. Kini aktif menulis kode serta meneliti kecerdasan buatan dan fisika teoretis.",
+        "en": "Born in Barabai, South Kalimantan. He completed primary, junior and senior high school in Hulu Sungai Tengah Regency, then studied mathematics education (S1) at the Faculty of Teacher Training and Education of Lambung Mangkurat University (ULM) and human resource management (S2) at STIE Pancasetia. A former official of the Office of Communication and Informatics (Dinas Kominfo) with GCIO certification, he now works actively in coding and researches artificial intelligence and theoretical physics."
+      },
+      "fields": {
+        "id": "Kecerdasan buatan (AI); fisika teoretis",
+        "en": "Artificial intelligence (AI); theoretical physics"
+      },
+      "contributions": {
+        "id": "Perumus Teori Idris.",
+        "en": "Originator of the Idris Theory."
+      },
+      "affiliations": [
+        "Universitas Lambung Mangkurat (ULM)"
+      ],
+      "education": [
+        "S1 Pendidikan Matematika, FKIP Universitas Lambung Mangkurat",
+        "S2 Manajemen SDM, STIE Pancasetia"
+      ],
+      "awards": [
+        "Sertifikasi GCIO"
+      ],
+      "website_url": "https://syamsuddin-ideris.blogspot.com",
+      "source_url": "https://syamsuddin-ideris.blogspot.com"
+    }
+  ]
+}

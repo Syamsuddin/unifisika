@@ -25,6 +25,13 @@ it('berkas tokoh lolos ImportValidator dan hanya berisi people[]', function () {
         ->and($payload['people'])->not->toBeEmpty();
 });
 
+it('berkas biodata pemilik lolos ImportValidator dan hanya berisi tokoh syamsuddin', function () {
+    $payload = tokohJson('pemilik.import.json');
+
+    expect(app(ImportValidator::class)->validate($payload, Branch::pluck('slug')->all()))->toBe([])
+        ->and(array_column($payload['people'], 'slug'))->toBe(['syamsuddin']);
+});
+
 it('setiap baris tokoh membawa URL sumber agar tampil di layar tinjauan', function () {
     foreach (tokohJson('tokoh.import.json')['people'] as $i => $row) {
         expect(ImportValidator::isSourceUrl($row['source_url'] ?? null))->toBeTrue("people[{$i}]");
@@ -32,7 +39,10 @@ it('setiap baris tokoh membawa URL sumber agar tampil di layar tinjauan', functi
 });
 
 it('setiap foto paket ada berkasnya, berlisensi, beratribusi, bersumber, dan menunjuk tokoh di paket', function () {
-    $slugs = array_column(tokohJson('tokoh.import.json')['people'], 'slug');
+    $slugs = array_merge(
+        array_column(tokohJson('tokoh.import.json')['people'], 'slug'),
+        array_column(tokohJson('pemilik.import.json')['people'], 'slug'),
+    );
 
     foreach (tokohJson('foto.json')['photos'] as $i => $photo) {
         expect(is_file(base_path(TOKOH_DIR.$photo['file'])))->toBeTrue("photos[{$i}].file")

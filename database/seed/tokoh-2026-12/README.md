@@ -6,7 +6,8 @@ Mode Pembaruan 2026-12-13). **Bukan** isi awal: jangan dipakai dengan `unifisika
 | Berkas | Isi |
 |---|---|
 | `tokoh.import.json` | Format `unifisika.import.v1`, kunci `people[]`: 16 tokoh yang sudah ada di basis data (semua menjadi usulan **koreksi**). Lolos `ImportValidator` (dijaga `tests/Feature/TokohImportFileTest.php`) |
-| `foto.json` | Metadata 6 foto berlisensi bebas: lisensi, atribusi, URL berkas Commons, ukuran |
+| `pemilik.import.json` | Biodata **Syamsuddin** (pendiri Teori Idris I), 1 usulan koreksi. Bersumber dari pernyataan pemilik di sesi kurasi 2026-12-13, bukan dari web, jadi baris ini tidak membawa `source_url` |
+| `foto.json` | Metadata 7 foto (6 berlisensi CC dari Commons, 1 milik pemilik berlisensi GPL-3.0): lisensi, atribusi, URL berkas Commons, ukuran |
 | `foto/*.jpg` | Berkas fotonya (thumbnail Commons). Diunggah lewat Admin › Media, lalu dipasang di form tokoh |
 
 ## Cara memakai
@@ -62,8 +63,10 @@ dan lisensi). Tokoh tanpa foto tetap tampil dengan inisial.
   hasil pencarian, jadi tidak dimasukkan. Yang ditulis adalah halaman pribadinya (Ph.D. Syracuse 1987).
 - **David Meyer**: identitasnya sebagai penulis makalah himpunan kausal 1987 dikuatkan oleh tesis MIT 1989 "The
   dimension of causal sets" (DSpace) dan profil UCSD (Ph.D. matematika MIT 1989).
-- **Syamsuddin** (pendiri Teori Idris I) tidak ada di paket ini. Biodatanya menunggu data dari pemilik dan tidak
-  dicari di web.
+- **Syamsuddin** (pendiri Teori Idris I) ada di berkas terpisah `pemilik.import.json`. Isinya disusun dari data yang
+  diberikan pemilik sendiri (2026-12-13); tidak ada yang dicari di web. Teks Inggris diterjemahkan dari teks Indonesia
+  pemilik tanpa tambahan isi. Hanya tahun lahir yang diberikan (tanpa tanggal). Foto (`foto/syamsuddin.jpg`) diberikan
+  pemilik dengan lisensi GPL-3.0 (keputusan pemilik 2026-12-13); URL sumber dan situs web = blog pemilik.
 - `name` dipertahankan seperti di basis data (mis. "Fotini Markopoulou"); nama lengkap masuk `full_name`.
 
 ## Cek cepat
