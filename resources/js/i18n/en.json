@@ -310,7 +310,18 @@
         "theories_empty": "No theories linked to this person yet.",
         "photo_alt": "Photo of {name}",
         "initials_label": "Initials of {name} (no photo)",
-        "photo_source": "Source"
+        "photo_source": "Source",
+        "full_name": "Full name",
+        "birth": "Born",
+        "death": "Died",
+        "fields": "Research fields",
+        "contributions": "Main contributions",
+        "affiliations": "Institutions",
+        "education": "Education",
+        "doctoral_advisors": "Doctoral advisors",
+        "awards": "Awards",
+        "links": "Links",
+        "website": "Personal website"
     },
     "admin": {
         "menu": {
@@ -441,7 +452,23 @@
             "delete_title": "Delete person?",
             "delete_message": "\"{name}\" will be permanently deleted along with its links to {n} theories. Its content stays in the history.",
             "photo": "Photo",
-            "photo_none": "No photo (show initials)"
+            "photo_none": "No photo (show initials)",
+            "full_name": "Full name",
+            "birth_date": "Date of birth",
+            "death_date": "Date of death",
+            "dates_hint": "When a date is set, the year must match it.",
+            "birth_place": "Place of birth",
+            "fields": "Research fields",
+            "fields_hint": "Separate with semicolons.",
+            "contributions": "Main contributions",
+            "affiliations": "Institutions",
+            "education": "Education",
+            "doctoral_advisors": "Doctoral advisors",
+            "awards": "Awards",
+            "list_hint": "One item per line.",
+            "website_url": "Website",
+            "wikidata_qid": "Wikidata QID",
+            "wikidata_hint": "Example: Q937."
         },
         "variable": {
             "list_title": "Variables",
@@ -1068,7 +1095,8 @@
             "experiment_theory": "Experiment–theory link",
             "problem_theory": "Problem–theory link",
             "theory_variable": "Theory–variable link",
-            "regime": "Domain of validity"
+            "regime": "Domain of validity",
+            "person": "Person"
         },
         "action_generic": {
             "create": "New",
@@ -1110,7 +1138,8 @@
             "experiment_theory": "Experiment–theory links",
             "problem_theory": "Problem–theory links",
             "theory_variables": "Variable usage",
-            "regimes": "Domains of validity"
+            "regimes": "Domains of validity",
+            "people": "People"
         },
         "nothing": "No new or changed rows; no proposals will be created.",
         "changes": "{n} rows will become proposals:",

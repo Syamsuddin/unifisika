@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Branch;
 use App\Models\Experiment;
 use App\Models\OpenProblem;
+use App\Models\Person;
 use App\Models\Proposal;
 use App\Models\Theory;
 use App\Models\User;
@@ -143,6 +144,7 @@ class ProposalService
                 'experiments' => $this->review->applyEntityProposal($subject ?? new Experiment, $row, $review, $reviewer, $origin, $proposal->id),
                 'open_problems' => $this->review->applyEntityProposal($subject ?? new OpenProblem, $row, $review, $reviewer, $origin, $proposal->id),
                 'variables' => $this->review->applyEntityProposal($subject ?? new Variable, $row, $review, $reviewer, $origin, $proposal->id),
+                'people' => $this->review->applyEntityProposal($subject ?? new Person, $row, $review, $reviewer, $origin, $proposal->id),
                 'relations' => $this->review->applyRelationProposal(
                     $subject, $this->theory($row['from']), $this->theory($row['to']),
                     array_intersect_key($row, array_flip(['type', 'label', 'basis'])), $review, $reviewer, $origin, $proposal->id,

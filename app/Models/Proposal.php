@@ -27,6 +27,7 @@ class Proposal extends Model
         'experiment' => 'experiments',
         'open_problem' => 'open_problems',
         'variable' => 'variables',
+        'person' => 'people',
         'relation' => 'relations',
         'experiment_theory' => 'experiment_theory',
         'problem_theory' => 'problem_theory',

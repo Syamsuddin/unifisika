@@ -1,0 +1,514 @@
+{
+  "schema": "unifisika.import.v1",
+  "people": [
+    {
+      "slug": "giacomo-mauro-dariano",
+      "name": "Giacomo Mauro D'Ariano",
+      "born_year": 1955,
+      "birth_date": "1955-05-11",
+      "birth_place": "Alessandria, Italy",
+      "country": "Italia",
+      "bio": {
+        "id": "Fisikawan kuantum Italia. Profesor fisika teoretis di Universitas Pavia dan pemimpin kelompok QUIT (teori informasi kuantum). Anggota Center of Photonic Communication and Computing di Northwestern University, Istituto Lombardo Accademia di Scienze e Lettere, dan Foundational Questions Institute (FQXi).",
+        "en": "Italian quantum physicist. Professor of theoretical physics at the University of Pavia and leader of the QUIT (quantum information theory) group. Member of the Center of Photonic Communication and Computing at Northwestern University, the Istituto Lombardo Accademia di Scienze e Lettere, and the Foundational Questions Institute (FQXi)."
+      },
+      "fields": {
+        "id": "Teori informasi kuantum; struktur matematis teori kuantum; masalah fondasi fisika kontemporer",
+        "en": "Quantum information theory; mathematical structure of quantum theory; foundational problems of contemporary physics"
+      },
+      "contributions": {
+        "id": "Salah satu perintis teori informasi kuantum; kontribusi besar pada penurunan teori kuantum dari prinsip-prinsip teori informasi.",
+        "en": "One of the pioneers of quantum information theory; major contributions to the informational-theoretical derivation of quantum theory."
+      },
+      "affiliations": [
+        "University of Pavia",
+        "Northwestern University (Center of Photonic Communication and Computing)"
+      ],
+      "wikidata_qid": "Q61121433",
+      "source_url": "https://en.wikipedia.org/wiki/Giacomo_Mauro_D'Ariano"
+    },
+    {
+      "slug": "paolo-perinotti",
+      "name": "Paolo Perinotti",
+      "bio": {
+        "id": "Profesor penuh fisika teoretis di Departemen Fisika \"A. Volta\", Universitas Pavia, dan anggota kelompok QUit (teori informasi kuantum).",
+        "en": "Full Professor of Theoretical Physics at the \"A. Volta\" Department of Physics, University of Pavia, and member of the QUit (quantum information theory) group."
+      },
+      "fields": {
+        "id": "Fondasi mekanika kuantum; teori medan kuantum; informasi dan komputasi kuantum; teori probabilistik operasional; automaton seluler kuantum; quantum walk; komputasi dan pemrosesan informasi kuantum orde tinggi",
+        "en": "Foundations of quantum mechanics; quantum field theory; quantum information and computation; operational probabilistic theories; quantum cellular automata; quantum walks; higher-order quantum computation and information processing"
+      },
+      "contributions": {
+        "id": "Bersama QUit: penurunan teori kuantum dari prinsip informasi; penurunan persamaan Weyl, Dirac, dan Maxwell dari prinsip pemrosesan informasi; teori fermionik sebagai teori probabilistik operasional; teori quantum combs dan penerapannya; komputasi kuantum di luar sirkuit berurutan kausal; superbroadcasting kuantum.",
+        "en": "With QUit: informational derivation of quantum theory; derivation of the Weyl, Dirac and Maxwell equations from principles of information processing; fermionic theory as an operational probabilistic theory; the theory of quantum combs and its applications; quantum computation beyond causally ordered circuits; quantum superbroadcasting."
+      },
+      "affiliations": [
+        "University of Pavia, Department of Physics \"A. Volta\" (Full Professor)"
+      ],
+      "website_url": "https://qubit.it/people/perinotti/",
+      "source_url": "https://qubit.it/people/perinotti/"
+    },
+    {
+      "slug": "alessandro-bisio",
+      "name": "Alessandro Bisio",
+      "bio": {
+        "id": "Fisikawan teoretis di kelompok QUit (teori informasi kuantum), Universitas Pavia.",
+        "en": "Theoretical physicist in the QUit (quantum information theory) group, University of Pavia."
+      },
+      "fields": {
+        "id": "Aspek teoretis dan matematis teori kuantum dan informasi kuantum; fondasi teori kuantum dan teori medan kuantum",
+        "en": "Theoretical and mathematical aspects of quantum theory and quantum information; foundations of quantum theory and quantum field theory"
+      },
+      "affiliations": [
+        "University of Pavia (QUit group)"
+      ],
+      "website_url": "https://qubit.it/people/bisio/",
+      "source_url": "https://qubit.it/people/bisio/"
+    },
+    {
+      "slug": "tomasz-konopka",
+      "name": "Tomasz Konopka",
+      "bio": {
+        "id": "Fisikawan. Bersama Fotini Markopoulou dan Lee Smolin memperkenalkan quantum graphity (2006); pada 2008 memaparkan studi numerik model graphity di Perimeter Institute.",
+        "en": "Physicist. With Fotini Markopoulou and Lee Smolin he introduced quantum graphity (2006); in 2008 he presented numerical studies of graphity models at the Perimeter Institute."
+      },
+      "contributions": {
+        "id": "Memperkenalkan quantum graphity, model fisika bebas-latar yang derajat kebebasannya hidup pada graf lengkap (arXiv:hep-th/0611197). Mengkaji model graphity secara analitik (fungsi partisi) dan numerik (simulasi Monte Carlo), termasuk transisi antara rezim suhu tinggi dan rendah (PIRSA:08060003).",
+        "en": "Introduced quantum graphity, a background-independent model whose degrees of freedom live on a complete graph (arXiv:hep-th/0611197). Studied graphity models analytically (partition functions) and numerically (Monte Carlo simulations), including the transition between high- and low-temperature regimes (PIRSA:08060003)."
+      },
+      "affiliations": [
+        "Utrecht University"
+      ],
+      "source_url": "https://arxiv.org/abs/hep-th/0611197",
+      "source_urls_extra": [
+        "https://pirsa.org/08060003",
+        "https://arxiv.org/abs/0801.0861"
+      ]
+    },
+    {
+      "slug": "fotini-markopoulou",
+      "name": "Fotini Markopoulou",
+      "full_name": "Fotini G. Markopoulou-Kalamara",
+      "born_year": 1971,
+      "birth_date": "1971-04-03",
+      "birth_place": "Athens, Greece",
+      "country": "Yunani",
+      "bio": {
+        "id": "Fisikawan teoretis dan insinyur desain Yunani. Meraih PhD dari Imperial College London (1998), lalu pascadoktoral di Max Planck Institute for Gravitational Physics, Imperial College London, dan Pennsylvania State University, serta profesor tamu di MIT dan Santa Fe Institute. Anggota fakultas pendiri Perimeter Institute for Theoretical Physics; kemudian salah satu pendiri dan CEO Empathic Technologies, dan prinsipal di ComplexReal.",
+        "en": "Greek theoretical physicist and design engineer. She received her PhD from Imperial College London (1998), held postdoctoral positions at the Max Planck Institute for Gravitational Physics, Imperial College London and Pennsylvania State University, and was a visiting professor at MIT and the Santa Fe Institute. A founding faculty member of the Perimeter Institute for Theoretical Physics, she later co-founded and led Empathic Technologies as CEO and is principal at ComplexReal."
+      },
+      "fields": {
+        "id": "Fisika teoretis; rekayasa desain; teknologi",
+        "en": "Theoretical physics; design engineering; technology"
+      },
+      "contributions": {
+        "id": "Penelitian gravitasi kuantum, mekanika kuantum, dan kosmologi kuantum; bersama Tomasz Konopka dan Lee Smolin memperkenalkan quantum graphity (2006), lalu bersama Konopka dan Simone Severini mengembangkannya sebagai model lokalitas emergen (2008).",
+        "en": "Research in quantum gravity, quantum mechanics and quantum cosmology; with Tomasz Konopka and Lee Smolin she introduced quantum graphity (2006), and with Konopka and Simone Severini developed it as a model of emergent locality (2008)."
+      },
+      "affiliations": [
+        "Perimeter Institute for Theoretical Physics (founding faculty)",
+        "Max Planck Institute for Gravitational Physics",
+        "Imperial College London",
+        "Pennsylvania State University",
+        "Santa Fe Institute",
+        "Massachusetts Institute of Technology (visiting professor)"
+      ],
+      "education": [
+        "PhD, Imperial College London (1998)",
+        "Queen Mary University of London",
+        "Royal College of Art"
+      ],
+      "awards": [
+        "Alexander von Humboldt Award for Experienced Researchers (2010)",
+        "First Prize (shared), Ultimate Reality Symposium in honor of J. A. Wheeler, Princeton"
+      ],
+      "wikidata_qid": "Q4511450",
+      "source_url": "https://en.wikipedia.org/wiki/Fotini_Markopoulou-Kalamara",
+      "source_urls_extra": [
+        "https://arxiv.org/abs/hep-th/0611197",
+        "https://arxiv.org/abs/0801.0861"
+      ]
+    },
+    {
+      "slug": "lee-smolin",
+      "name": "Lee Smolin",
+      "born_year": 1955,
+      "birth_date": "1955-06-06",
+      "birth_place": "New York City, US",
+      "country": "Amerika Serikat",
+      "bio": {
+        "id": "Fisikawan teoretis Amerika; anggota pendiri Perimeter Institute for Theoretical Physics, profesor adjung fisika di University of Waterloo, dan anggota fakultas pascasarjana departemen filsafat University of Toronto. Bukunya The Trouble with Physics (2006) mengkritik kelayakan teori dawai.",
+        "en": "American theoretical physicist; founding member of the Perimeter Institute for Theoretical Physics, adjunct professor of physics at the University of Waterloo, and member of the graduate faculty of the philosophy department at the University of Toronto. His 2006 book The Trouble with Physics criticized string theory's viability."
+      },
+      "fields": {
+        "id": "Fisika; kosmologi",
+        "en": "Physics; cosmology"
+      },
+      "contributions": {
+        "id": "Kontribusi pada teori gravitasi kuantum, khususnya gravitasi kuantum simpal (loop quantum gravity); seleksi alam kosmologis; kritik terhadap teori dawai; pandangan ruang dan waktu yang disebutnya naturalisme temporal; salah satu pencetus quantum graphity (2006).",
+        "en": "Contributions to quantum gravity, in particular loop quantum gravity; cosmological natural selection; criticism of string theory; an alternative view of space and time he calls temporal naturalism; co-introduced quantum graphity (2006)."
+      },
+      "affiliations": [
+        "Perimeter Institute for Theoretical Physics",
+        "University of Waterloo",
+        "University of Toronto (graduate faculty, philosophy)"
+      ],
+      "education": [
+        "B.A., Hampshire College",
+        "A.M., Ph.D., Harvard University"
+      ],
+      "doctoral_advisors": [
+        "Sidney Coleman",
+        "Stanley Deser"
+      ],
+      "awards": [
+        "Majorana Prize (2007)",
+        "Klopsteg Memorial Award (2009)",
+        "Queen Elizabeth II Diamond Jubilee Medal (2013)"
+      ],
+      "wikidata_qid": "Q437263",
+      "source_url": "https://en.wikipedia.org/wiki/Lee_Smolin",
+      "source_urls_extra": [
+        "https://arxiv.org/abs/hep-th/0611197"
+      ]
+    },
+    {
+      "slug": "simone-severini",
+      "name": "Simone Severini",
+      "country": "Britania Raya",
+      "bio": {
+        "id": "Ilmuwan komputer Britania kelahiran Italia; Distinguished Engineer di Google dan profesor fisika informasi di University College London. Pada 2018 mendirikan program komputasi kuantum Amazon Web Services; pada 2015 salah satu pendiri teknis Cambridge Quantum Computing; salah satu pendiri Phasecraft.",
+        "en": "Italian-born British computer scientist; Distinguished Engineer at Google and Professor of Physics of Information at University College London. In 2018 he founded the quantum computing program at Amazon Web Services; in 2015 he was technical co-founder of Cambridge Quantum Computing; he co-founded Phasecraft."
+      },
+      "fields": {
+        "id": "Fisika; ilmu komputer; komputasi kuantum",
+        "en": "Physics; computer science; quantum computing"
+      },
+      "contributions": {
+        "id": "Menerapkan teori graf dan jaringan pada fisika kuantum; bersama Adán Cabello dan Andreas Winter mengembangkan kerangka kontekstualitas kuantum; ikut mengembangkan quantum graphity sebagai model graf acak ruang-waktu; salah satu pencetus entropi Braunstein–Ghosh–Severini.",
+        "en": "Applied graph and network theory to quantum physics; with Adán Cabello and Andreas Winter developed a framework for quantum contextuality; co-developed quantum graphity, a random-graph model of spacetime; co-introduced the Braunstein–Ghosh–Severini entropy."
+      },
+      "affiliations": [
+        "Google (Distinguished Engineer)",
+        "University College London",
+        "Amazon Web Services (2018)",
+        "Institute for Quantum Computing"
+      ],
+      "education": [
+        "PhD, University of Bristol",
+        "University of Florence"
+      ],
+      "doctoral_advisors": [
+        "Richard Jozsa"
+      ],
+      "awards": [
+        "Royal Society University Research Fellowship",
+        "Newton International Fellowship"
+      ],
+      "wikidata_qid": "Q34022830",
+      "source_url": "https://en.wikipedia.org/wiki/Simone_Severini",
+      "source_urls_extra": [
+        "https://arxiv.org/abs/0801.0861"
+      ]
+    },
+    {
+      "slug": "stephen-wolfram",
+      "name": "Stephen Wolfram",
+      "born_year": 1959,
+      "birth_date": "1959-08-29",
+      "birth_place": "London, England",
+      "country": "Britania Raya; Amerika Serikat",
+      "bio": {
+        "id": "Ilmuwan komputer, fisikawan, dan pengusaha Britania-Amerika yang bekerja di aljabar komputer dan fisika teoretis. Pendiri dan CEO Wolfram Research, perancang utama Mathematica dan mesin jawab Wolfram Alpha. Fellow American Mathematical Society sejak 2012.",
+        "en": "British-American computer scientist, physicist and businessman who works in computer algebra and theoretical physics. Founder and CEO of Wolfram Research and chief designer of Mathematica and the Wolfram Alpha answer engine. Named a fellow of the American Mathematical Society in 2012."
+      },
+      "fields": {
+        "id": "Matematika; fisika; komputasi; automaton seluler",
+        "en": "Mathematics; physics; computing; cellular automata"
+      },
+      "contributions": {
+        "id": "Mathematica; Wolfram Alpha; Wolfram Language; buku A New Kind of Science.",
+        "en": "Mathematica; Wolfram Alpha; Wolfram Language; the book A New Kind of Science."
+      },
+      "affiliations": [
+        "Wolfram Research (founder and CEO)",
+        "Thinking Machines Corporation",
+        "California Institute of Technology",
+        "Institute for Advanced Study",
+        "University of Illinois Urbana–Champaign"
+      ],
+      "education": [
+        "Eton College",
+        "St John's College, Oxford (no degree)",
+        "PhD, California Institute of Technology (1980)"
+      ],
+      "doctoral_advisors": [
+        "Richard D. Field"
+      ],
+      "awards": [
+        "MacArthur Fellowship (1981)",
+        "Fellow, American Mathematical Society (2012)"
+      ],
+      "website_url": "https://www.stephenwolfram.com/",
+      "wikidata_qid": "Q310798",
+      "source_url": "https://en.wikipedia.org/wiki/Stephen_Wolfram"
+    },
+    {
+      "slug": "jonathan-gorard",
+      "name": "Jonathan Gorard",
+      "bio": {
+        "id": "Peneliti matematika terapan di University of Cambridge (sebelumnya mahasiswa pascasarjana di sana), matematikawan konsultan Wolfram Research, dan salah satu pendiri Wolfram Physics Project.",
+        "en": "Researcher in applied mathematics at the University of Cambridge (where he was previously a graduate student), consultant mathematician for Wolfram Research, and one of the cofounders of the Wolfram Physics Project."
+      },
+      "fields": {
+        "id": "Fondasi matematis model Wolfram; teori (hiper)graf dan geometri diferensial diskret; fondasi relativitas umum dan mekanika kuantum; logika matematika; teori komputabilitas dan kompleksitas komputasi",
+        "en": "Mathematical foundations of the Wolfram model; (hyper)graph theory and discrete differential geometry; foundations of general relativity and quantum mechanics; mathematical logic; computability and computational complexity theory"
+      },
+      "contributions": {
+        "id": "Salah satu pendiri Wolfram Physics Project. Di Wolfram Research memimpin pengembangan pembuktian teorema otomatis, matematika aksiomatik, komputasi kuantum, dan mekanika kuantum keadaan-diskret di Wolfram Language. Publikasi di relativitas umum, fondasi mekanika kuantum, teori informasi kuantum, logika matematika, dan teori kompleksitas komputasi.",
+        "en": "Cofounder of the Wolfram Physics Project. At Wolfram Research he leads development of the Wolfram Language's automated theorem proving, axiomatic mathematics, quantum computing and discrete-state quantum mechanics functionality. Published work in general relativity, foundations of quantum mechanics, quantum information theory, mathematical logic and computational complexity theory."
+      },
+      "affiliations": [
+        "University of Cambridge",
+        "Wolfram Research (consultant mathematician)"
+      ],
+      "website_url": "https://wolframinstitute.org/people/jonathan-gorard",
+      "source_url": "https://wolframinstitute.org/people/jonathan-gorard"
+    },
+    {
+      "slug": "jan-ambjorn",
+      "name": "Jan Ambjørn",
+      "country": "Denmark",
+      "bio": {
+        "id": "Fisikawan teoretis Denmark. Meraih PhD pada 1980 di Niels Bohr Institute, Kopenhagen, lalu pascadoktoral di Caltech dan Nordita. Bekerja di Niels Bohr Institute sejak 1986 dan menjadi profesor fisika teoretis sejak 1992; profesor di Universitas Utrecht (2003–2010) dan di Radboud University sejak 2012.",
+        "en": "Danish theoretical physicist. He received his PhD in 1980 at the Niels Bohr Institute in Copenhagen, followed by postdoctoral positions at Caltech and Nordita. He has worked at the Niels Bohr Institute since 1986, as professor of theoretical physics since 1992; professor at Utrecht University (2003–2010) and at Radboud University since 2012."
+      },
+      "fields": {
+        "id": "Fisika teoretis",
+        "en": "Theoretical physics"
+      },
+      "contributions": {
+        "id": "Bersama pembimbingnya P. Olesen meneliti struktur vakum QCD (model Copenhagen Vacuum) dan mengembangkan teori magnetisme dalam teori elektrolemah; bersama Renate Loll dan Jerzy Jurkiewicz mengembangkan triangulasi dinamis kausal (CDT), pendekatan nonperturbatif kuantisasi gravitasi.",
+        "en": "With his adviser P. Olesen he studied the vacuum structure of QCD (the Copenhagen Vacuum model) and developed the theory of magnetism in the electroweak theory; with Renate Loll and Jerzy Jurkiewicz he developed causal dynamical triangulations (CDT), a nonperturbative approach to quantizing gravity."
+      },
+      "affiliations": [
+        "Niels Bohr Institute",
+        "Utrecht University (2003–2010)",
+        "Radboud University (since 2012)"
+      ],
+      "education": [
+        "PhD, Niels Bohr Institute, Copenhagen (1980)"
+      ],
+      "doctoral_advisors": [
+        "P. Olesen"
+      ],
+      "wikidata_qid": "Q3161612",
+      "source_url": "https://en.wikipedia.org/wiki/Jan_Ambj%C3%B8rn",
+      "source_urls_extra": [
+        "https://en.wikipedia.org/wiki/Renate_Loll"
+      ]
+    },
+    {
+      "slug": "jerzy-jurkiewicz",
+      "name": "Jerzy Jurkiewicz",
+      "full_name": "Jerzy Władysław Jurkiewicz",
+      "born_year": 1947,
+      "birth_date": "1947-07-22",
+      "died_year": 2021,
+      "death_date": "2021-11-30",
+      "birth_place": "Kraków, Poland",
+      "country": "Polandia",
+      "bio": {
+        "id": "Fisikawan teoretis Polandia, peneliti Universitas Jagiellonian dan anggota Polska Akademia Umiejętności. Lulus studi fisika di Universitas Jagiellonian (1970), meraih gelar doktor (1975), habilitasi (1987), dan gelar profesor (1994). Memimpin Zakład Teorii Układów Złożonych UJ (2002–2017), ikut mendirikan Pusat Riset Sistem Kompleks Mark Kac (2003) dan memimpinnya (2003–2007), serta menjadi dekan Fakultas Fisika, Astronomi, dan Informatika Terapan UJ (2009–2012). Pensiun pada 2018.",
+        "en": "Polish theoretical physicist at the Jagiellonian University and member of the Polish Academy of Arts and Sciences. He graduated in physics from the Jagiellonian University (1970), obtained his doctorate (1975), habilitation (1987) and professorship (1994). He headed the UJ Department of the Theory of Complex Systems (2002–2017), co-founded the Mark Kac Complex Systems Research Center (2003) and led it (2003–2007), and was dean of the UJ Faculty of Physics, Astronomy and Applied Computer Science (2009–2012). He retired in 2018."
+      },
+      "fields": {
+        "id": "Fisika teoretis; fisika energi tinggi; kromodinamika kuantum kisi; gravitasi kuantum",
+        "en": "Theoretical physics; high-energy physics; lattice quantum chromodynamics; quantum gravity"
+      },
+      "contributions": {
+        "id": "Bersama Jan Ambjørn dan Renate Loll mengembangkan triangulasi dinamis kausal (CDT), pendekatan nonperturbatif kuantisasi gravitasi. Habilitasinya tentang ekspansi kopling lemah dalam kromodinamika kuantum kisi.",
+        "en": "With Jan Ambjørn and Renate Loll he developed causal dynamical triangulations (CDT), a nonperturbative approach to quantizing gravity. His habilitation treated the weak-coupling expansion in lattice quantum chromodynamics."
+      },
+      "affiliations": [
+        "Jagiellonian University",
+        "Mark Kac Complex Systems Research Center (co-founder)"
+      ],
+      "education": [
+        "MSc, physics, Jagiellonian University (1970)",
+        "PhD, Jagiellonian University (1975)",
+        "Habilitation (1987)"
+      ],
+      "doctoral_advisors": [
+        "Kacper Zalewski"
+      ],
+      "awards": [
+        "Member, Polska Akademia Umiejętności"
+      ],
+      "wikidata_qid": "Q96004010",
+      "source_url": "https://pl.wikipedia.org/wiki/Jerzy_Jurkiewicz",
+      "source_urls_extra": [
+        "https://en.wikipedia.org/wiki/Renate_Loll"
+      ]
+    },
+    {
+      "slug": "renate-loll",
+      "name": "Renate Loll",
+      "born_year": 1962,
+      "birth_date": "1962-06-19",
+      "birth_place": "Aachen, Germany",
+      "country": "Jerman",
+      "bio": {
+        "id": "Fisikawan teoretis Jerman yang meneliti gravitasi kuantum; profesor fisika teoretis di Institute for Mathematics, Astrophysics and Particle Physics, Radboud University Nijmegen, dan profesor di Perimeter Institute. Meraih PhD dari Imperial College London (1989), sebagai penerima beasiswa Heisenberg DFG bekerja beberapa tahun di Max Planck Institute for Gravitational Physics, habilitasi di Universitas Potsdam (1997), profesor di Universitas Utrecht sejak 2001, dan di Radboud sejak 2012.",
+        "en": "German theoretical physicist working on quantum gravity; professor of theoretical physics at the Institute for Mathematics, Astrophysics and Particle Physics of Radboud University Nijmegen, and professor at the Perimeter Institute. She received her PhD from Imperial College London (1989), worked for several years at the Max Planck Institute for Gravitational Physics as a DFG Heisenberg fellow, habilitated at the University of Potsdam (1997), became professor at Utrecht University in 2001 and at Radboud in 2012."
+      },
+      "fields": {
+        "id": "Fisika teoretis; gravitasi kuantum",
+        "en": "Theoretical physics; quantum gravity"
+      },
+      "contributions": {
+        "id": "Formulasi teori Yang–Mills dengan variabel simpal dan kuantisasi BRST; bersama Jan Ambjørn (1998) memperkenalkan triangulasi dinamis kausal (CDT), pendekatan nonperturbatif gravitasi kuantum. Simulasi komputer CDT memberi petunjuk munculnya ruang-waktu empat dimensi pada skala besar, dengan struktur fraktal dan reduksi dimensi dinamis ke dua dimensi pada skala kecil.",
+        "en": "Formulation of Yang–Mills theory in loop variables and BRST quantization; with Jan Ambjørn (1998) introduced causal dynamical triangulations (CDT), a nonperturbative approach to quantum gravity. Computer simulations of CDT indicate the emergence of a four-dimensional spacetime at large scales, with a fractal structure and dynamical reduction to two dimensions at small scales."
+      },
+      "affiliations": [
+        "Radboud University Nijmegen",
+        "Perimeter Institute for Theoretical Physics",
+        "Utrecht University (2001–2012)",
+        "Max Planck Institute for Gravitational Physics"
+      ],
+      "education": [
+        "Studies, University of Freiburg",
+        "PhD, Imperial College London (1989)",
+        "Habilitation, University of Potsdam (1997)"
+      ],
+      "awards": [
+        "Member, Academia Europaea (2013)",
+        "Member, Royal Netherlands Academy of Arts and Sciences (2015)",
+        "Amaldi Medal (2025)"
+      ],
+      "wikidata_qid": "Q91861",
+      "source_url": "https://en.wikipedia.org/wiki/Renate_Loll",
+      "source_urls_extra": [
+        "https://de.wikipedia.org/wiki/Renate_Loll"
+      ]
+    },
+    {
+      "slug": "luca-bombelli",
+      "name": "Luca Bombelli",
+      "bio": {
+        "id": "Profesor di Department of Physics and Astronomy, University of Mississippi. Meraih Laurea dari Università di Milano (1980), M.S. (1983) dan Ph.D. (1987) dari Syracuse University.",
+        "en": "Professor in the Department of Physics and Astronomy, University of Mississippi. Laurea from the University of Milan (1980), M.S. (1983) and Ph.D. (1987) from Syracuse University."
+      },
+      "fields": {
+        "id": "Fisika teoretis; fisika gravitasi; gravitasi kuantum",
+        "en": "Theoretical physics; gravitational physics; quantum gravity"
+      },
+      "contributions": {
+        "id": "Rekan penulis makalah \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987) bersama Joohan Lee, David Meyer, dan Rafael D. Sorkin, yang mengusulkan bahwa ruang-waktu pada skala terkecil adalah himpunan kausal: himpunan berhingga lokal yang dilengkapi urutan parsial sesuai relasi masa lalu–masa depan.",
+        "en": "Co-author of \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987) with Joohan Lee, David Meyer and Rafael D. Sorkin, which proposed that spacetime at the smallest scales is a causal set: a locally finite set endowed with a partial order corresponding to the past–future relation."
+      },
+      "affiliations": [
+        "University of Mississippi, Department of Physics and Astronomy (Professor)"
+      ],
+      "education": [
+        "Laurea, Università di Milano (1980)",
+        "M.S., Syracuse University (1983)",
+        "Ph.D., Syracuse University (1987)"
+      ],
+      "website_url": "https://www.phy.olemiss.edu/~luca/",
+      "source_url": "https://www.phy.olemiss.edu/~luca/",
+      "source_urls_extra": [
+        "https://link.aps.org/doi/10.1103/PhysRevLett.59.521"
+      ]
+    },
+    {
+      "slug": "joohan-lee",
+      "name": "Joohan Lee",
+      "bio": {
+        "id": "Fisikawan; pada 1987 berafiliasi dengan Syracuse University saat menulis makalah perintis himpunan kausal.",
+        "en": "Physicist; affiliated with Syracuse University in 1987 when he co-authored the founding paper on causal sets."
+      },
+      "contributions": {
+        "id": "Rekan penulis makalah \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987) bersama Luca Bombelli, David Meyer, dan Rafael D. Sorkin.",
+        "en": "Co-author of \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987) with Luca Bombelli, David Meyer and Rafael D. Sorkin."
+      },
+      "affiliations": [
+        "Syracuse University (1987)"
+      ],
+      "source_url": "https://link.aps.org/doi/10.1103/PhysRevLett.59.521"
+    },
+    {
+      "slug": "david-meyer",
+      "name": "David Meyer",
+      "full_name": "David Alan Meyer",
+      "bio": {
+        "id": "Profesor matematika di University of California San Diego dengan bidang fisika matematis dan komputasi kuantum. Meraih Ph.D. matematika dari MIT (1989) dengan disertasi \"The dimension of causal sets\".",
+        "en": "Professor of mathematics at the University of California San Diego, working in mathematical physics and quantum computation. Ph.D. in mathematics from MIT (1989) with the thesis \"The dimension of causal sets\"."
+      },
+      "fields": {
+        "id": "Fisika matematis; komputasi kuantum",
+        "en": "Mathematical physics; quantum computation"
+      },
+      "contributions": {
+        "id": "Rekan penulis makalah \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987); disertasi \"The dimension of causal sets\" (MIT, 1989).",
+        "en": "Co-author of \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987); thesis \"The dimension of causal sets\" (MIT, 1989)."
+      },
+      "affiliations": [
+        "University of California San Diego, Department of Mathematics"
+      ],
+      "education": [
+        "Ph.D., Mathematics, Massachusetts Institute of Technology (1989)"
+      ],
+      "doctoral_advisors": [
+        "Daniel Z. Freedman"
+      ],
+      "website_url": "https://mathematics.ucsd.edu/people/profiles/david-meyer",
+      "source_url": "https://dspace.mit.edu/handle/1721.1/14328",
+      "source_urls_extra": [
+        "https://mathematics.ucsd.edu/people/profiles/david-meyer",
+        "https://link.aps.org/doi/10.1103/PhysRevLett.59.521"
+      ]
+    },
+    {
+      "slug": "rafael-sorkin",
+      "name": "Rafael Sorkin",
+      "full_name": "Rafael Dolnick Sorkin",
+      "born_year": 1945,
+      "birth_date": "1945-10-05",
+      "died_year": 2026,
+      "death_date": "2026-09-12",
+      "country": "Amerika Serikat",
+      "bio": {
+        "id": "Fisikawan Amerika; profesor emeritus fisika di Syracuse University dan Perimeter Institute for Theoretical Physics, serta Fellow American Physical Society. Tumbuh di Chicago; menempuh pendidikan di Harvard University (A.B., 1966) dan California Institute of Technology (Ph.D., 1974). Wafat di Kitchener, Ontario, Kanada.",
+        "en": "American physicist; professor emeritus of physics at Syracuse University and the Perimeter Institute for Theoretical Physics, and a Fellow of the American Physical Society. He grew up in Chicago and was educated at Harvard University (A.B., 1966) and the California Institute of Technology (Ph.D., 1974). He died in Kitchener, Ontario, Canada."
+      },
+      "fields": {
+        "id": "Fisika teoretis",
+        "en": "Theoretical physics"
+      },
+      "contributions": {
+        "id": "Pencetus dan pengusung utama pendekatan himpunan kausal (causal sets) untuk gravitasi kuantum; memperkenalkan entropi keterkaitan (entanglement entropy) sebagai sumber entropi lubang hitam; parameter Sorkin; vakum Sorkin–Johnston.",
+        "en": "Initiator and main proponent of the causal set approach to quantum gravity; introduced entanglement entropy as a source of black hole entropy; the Sorkin parameter; the Sorkin–Johnston vacuum."
+      },
+      "affiliations": [
+        "Syracuse University (professor emeritus)",
+        "Perimeter Institute for Theoretical Physics"
+      ],
+      "education": [
+        "A.B., Harvard University (1966)",
+        "Ph.D., California Institute of Technology (1974)"
+      ],
+      "doctoral_advisors": [
+        "James Gunn"
+      ],
+      "awards": [
+        "Fellow, American Physical Society"
+      ],
+      "wikidata_qid": "Q7282329",
+      "source_url": "https://en.wikipedia.org/wiki/Rafael_Sorkin",
+      "source_urls_extra": [
+        "https://link.aps.org/doi/10.1103/PhysRevLett.59.521"
+      ]
+    }
+  ]
+}

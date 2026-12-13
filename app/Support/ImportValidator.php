@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\Experiment;
 use App\Models\OpenProblem;
+use App\Models\Person;
 use App\Models\Regime;
 use App\Models\Relation;
 use App\Models\Theory;
@@ -25,12 +26,12 @@ class ImportValidator
 
     /** Tabel yang ditulis jalur impor ini, berurutan sesuai ketergantungan rujukannya. */
     public const TABLES = [
-        'theories', 'experiments', 'open_problems', 'variables',
+        'theories', 'experiments', 'open_problems', 'variables', 'people',
         'relations', 'experiment_theory', 'problem_theory', 'theory_variables', 'regimes',
     ];
 
     /** Kunci format yang belum punya jalur tulis; isinya ditolak agar tidak hilang diam-diam. */
-    public const UNSUPPORTED = ['people', 'sources'];
+    public const UNSUPPORTED = ['sources'];
 
     /** Batas URL sumber per baris impor; sama dengan batas rujukan form usulan (ProposalStoreRequest). */
     public const MAX_SOURCE_URLS = 10;
@@ -40,7 +41,9 @@ class ImportValidator
     /**
      * Spesifikasi kolom per tabel: [jenis, wajib, parameter]. Jenis: slug|str (parameter = panjang
      * maksimum), text, tr (dwibahasa), enum (parameter = nilai sah), ref (parameter = tabel rujukan),
-     * int, num (bilangan bulat atau pecahan; parameter = batas nilai mutlak), bool.
+     * int, num (bilangan bulat atau pecahan; parameter = batas nilai mutlak), bool, date (YYYY-MM-DD),
+     * list (daftar teks; parameter = panjang maksimum tiap butir, paling banyak Person::LIST_MAX_ITEMS butir),
+     * url (http/https; parameter = panjang maksimum), qid (QID Wikidata).
      */
     private const SPECS = [
         'theories' => [
@@ -119,6 +122,27 @@ class ImportValidator
             'note' => ['tr', false],
             'sort_order' => ['int', false],
         ],
+        // Tokoh (docs/07 people). Foto tidak lewat impor: dipilih di form tokoh dari berkas admin media (F-04).
+        'people' => [
+            'slug' => ['slug', true, 120],
+            'name' => ['str', true, 160],
+            'full_name' => ['str', false, 200],
+            'born_year' => ['int', false],
+            'died_year' => ['int', false],
+            'birth_date' => ['date', false],
+            'death_date' => ['date', false],
+            'birth_place' => ['str', false, 160],
+            'country' => ['str', false, 80],
+            'bio' => ['tr', false],
+            'fields' => ['tr', false],
+            'contributions' => ['tr', false],
+            'affiliations' => ['list', false, Person::LIST_ITEM_MAX],
+            'education' => ['list', false, Person::LIST_ITEM_MAX],
+            'doctoral_advisors' => ['list', false, Person::LIST_ITEM_MAX],
+            'awards' => ['list', false, Person::LIST_ITEM_MAX],
+            'website_url' => ['url', false, 500],
+            'wikidata_qid' => ['qid', false],
+        ],
         // Batas berupa log10, decimal(6,2) (docs/07 regimes). Kunci baris: (theory, axis, tested).
         'regimes' => [
             'theory' => ['ref', true, 'theories'],
@@ -166,7 +190,7 @@ class ImportValidator
         }
 
         // Slug entitas dikumpulkan lebih dulu agar rujukan antarbaris tidak bergantung urutan tabel.
-        foreach (['theories', 'experiments', 'open_problems', 'variables'] as $table) {
+        foreach (['theories', 'experiments', 'open_problems', 'variables', 'people'] as $table) {
             $this->collectSlugs($table, $this->rows($payload, $table));
             $this->slugs[$table] += array_fill_keys($knownSlugs[$table] ?? [], true);
         }
@@ -206,7 +230,7 @@ class ImportValidator
             $out[$field] = ['type' => $type, 'required' => $required] + match ($type) {
                 'enum' => ['values' => array_values($spec[2])],
                 'ref' => ['ref' => $spec[2]],
-                'slug', 'str', 'num' => ['max' => $spec[2]],
+                'slug', 'str', 'num', 'list', 'url' => ['max' => $spec[2]],
                 default => [],
             };
         }
@@ -214,7 +238,7 @@ class ImportValidator
         return $out;
     }
 
-    /** Jenis kolom (slug|str|text|tr|enum|ref|int|num|bool) untuk satu tabel. */
+    /** Jenis kolom (slug|str|text|tr|enum|ref|int|num|bool|date|list|url|qid) untuk satu tabel. */
     public static function type(string $table, string $field): ?string
     {
         return self::SPECS[$table][$field][0] ?? null;
@@ -268,7 +292,8 @@ class ImportValidator
         foreach (self::SPECS[$table] as $field => [$type, $required]) {
             $param = self::SPECS[$table][$field][2] ?? null;
             $value = $row[$field] ?? null;
-            $blank = $value === null || $value === '' || ($type === 'tr' && self::isBlankTranslation($value));
+            $blank = $value === null || $value === '' || ($type === 'tr' && self::isBlankTranslation($value))
+                || ($type === 'list' && $value === []);
 
             if ($blank) {
                 if ($required) {
@@ -357,7 +382,36 @@ class ImportValidator
             'int' => is_int($value) ? null : 'harus bilangan bulat.',
             'num' => self::isNumber($value) && abs($value) <= $param ? null : "harus bilangan antara -{$param} dan {$param}.",
             'bool' => is_bool($value) ? null : 'harus true atau false.',
+            'date' => self::isDate($value) ? null : 'harus tanggal YYYY-MM-DD yang sah.',
+            'list' => $this->checkList($value, $param),
+            'url' => self::isSourceUrl($value) && mb_strlen($value) <= $param ? null : "harus URL http atau https maksimum {$param} karakter.",
+            'qid' => is_string($value) && preg_match('/^Q[1-9][0-9]{0,11}$/', $value) ? null : "harus QID Wikidata (mis. 'Q937').",
         };
+    }
+
+    /** Tanggal kalender YYYY-MM-DD (tahun empat digit, Masehi) yang benar-benar ada. */
+    public static function isDate(mixed $value): bool
+    {
+        return is_string($value)
+            && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m) === 1
+            && checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
+    }
+
+    private function checkList(mixed $value, int $max): ?string
+    {
+        if (! is_array($value) || ! array_is_list($value)) {
+            return 'harus berupa daftar teks.';
+        }
+        if (count($value) > Person::LIST_MAX_ITEMS) {
+            return 'paling banyak '.Person::LIST_MAX_ITEMS.' butir.';
+        }
+        foreach ($value as $item) {
+            if (! is_string($item) || trim($item) === '' || mb_strlen($item) > $max) {
+                return "tiap butir harus teks tidak kosong maksimum {$max} karakter.";
+            }
+        }
+
+        return null;
     }
 
     /** Bilangan JSON (bulat atau pecahan); teks berisi angka bukan bilangan. */
@@ -383,6 +437,12 @@ class ImportValidator
             // docs/07 aturan #3.
             if (($row['is_candidate'] ?? false) === true && ($row['evidence_status'] ?? 'established') !== 'speculative') {
                 $this->errors[] = "theories[{$i}].evidence_status: teori kandidat wajib 'speculative'.";
+            }
+        }
+
+        foreach ($this->rows($payload, 'people') as $i => $row) {
+            foreach (is_array($row) ? self::personDateErrors($row) : [] as $field => $message) {
+                $this->errors[] = "people[{$i}].{$field}: {$message}";
             }
         }
 
@@ -417,6 +477,35 @@ class ImportValidator
                 $this->errors[] = "regimes[{$i}].max_exp: tidak boleh lebih kecil dari min_exp.";
             }
         }
+    }
+
+    /**
+     * Tahun dan tanggal tokoh harus sepakat (tahun = tahun tanggalnya), dan wafat tidak sebelum lahir. Dipakai
+     * validator impor dan form tokoh (PersonStoreRequest) agar kedua jalur memakai aturan yang sama.
+     *
+     * @param  array<string, mixed>  $row  kolom tokoh (born_year, died_year, birth_date, death_date)
+     * @return array<string, string> galat per kolom; kosong = sah
+     */
+    public static function personDateErrors(array $row): array
+    {
+        $errors = [];
+        $year = fn (mixed $date) => self::isDate($date) ? (int) substr($date, 0, 4) : null;
+        $int = fn (mixed $v) => is_int($v) ? $v : (is_string($v) && preg_match('/^-?\d+$/', $v) ? (int) $v : null);
+        foreach (['birth_date' => 'born_year', 'death_date' => 'died_year'] as $dateField => $yearField) {
+            $fromDate = $year($row[$dateField] ?? null);
+            $given = $int($row[$yearField] ?? null);
+            if ($fromDate !== null && $given !== null && $fromDate !== $given) {
+                $errors[$yearField] = "harus sama dengan tahun {$dateField} ({$fromDate}).";
+            }
+        }
+        $bothDates = self::isDate($row['birth_date'] ?? null) && self::isDate($row['death_date'] ?? null);
+        $born = $year($row['birth_date'] ?? null) ?? $int($row['born_year'] ?? null);
+        $died = $year($row['death_date'] ?? null) ?? $int($row['died_year'] ?? null);
+        if ($bothDates ? $row['death_date'] < $row['birth_date'] : ($born !== null && $died !== null && $died < $born)) {
+            $errors[self::isDate($row['death_date'] ?? null) ? 'death_date' : 'died_year'] = 'tidak boleh sebelum kelahiran.';
+        }
+
+        return $errors;
     }
 
     /**

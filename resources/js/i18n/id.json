@@ -310,7 +310,18 @@
         "theories_empty": "Belum ada teori yang ditautkan ke tokoh ini.",
         "photo_alt": "Foto {name}",
         "initials_label": "Inisial {name} (tanpa foto)",
-        "photo_source": "Sumber"
+        "photo_source": "Sumber",
+        "full_name": "Nama lengkap",
+        "birth": "Lahir",
+        "death": "Wafat",
+        "fields": "Bidang riset",
+        "contributions": "Kontribusi utama",
+        "affiliations": "Institusi",
+        "education": "Pendidikan",
+        "doctoral_advisors": "Pembimbing doktoral",
+        "awards": "Penghargaan",
+        "links": "Tautan",
+        "website": "Situs web pribadi"
     },
     "admin": {
         "menu": {
@@ -441,7 +452,23 @@
             "delete_title": "Hapus tokoh?",
             "delete_message": "\"{name}\" dihapus permanen beserta tautannya ke {n} teori. Isinya tetap tercatat di riwayat.",
             "photo": "Foto",
-            "photo_none": "Tanpa foto (tampil inisial)"
+            "photo_none": "Tanpa foto (tampil inisial)",
+            "full_name": "Nama lengkap",
+            "birth_date": "Tanggal lahir",
+            "death_date": "Tanggal wafat",
+            "dates_hint": "Bila tanggal diisi, tahun harus sama dengan tahun tanggalnya.",
+            "birth_place": "Tempat lahir",
+            "fields": "Bidang riset",
+            "fields_hint": "Pisahkan dengan titik koma.",
+            "contributions": "Kontribusi utama",
+            "affiliations": "Institusi",
+            "education": "Pendidikan",
+            "doctoral_advisors": "Pembimbing doktoral",
+            "awards": "Penghargaan",
+            "list_hint": "Satu butir per baris.",
+            "website_url": "Situs web",
+            "wikidata_qid": "QID Wikidata",
+            "wikidata_hint": "Contoh: Q937."
         },
         "variable": {
             "list_title": "Variabel",
@@ -1068,7 +1095,8 @@
             "experiment_theory": "Tautan eksperimen–teori",
             "problem_theory": "Tautan masalah–teori",
             "theory_variable": "Tautan teori–variabel",
-            "regime": "Wilayah berlaku"
+            "regime": "Wilayah berlaku",
+            "person": "Tokoh"
         },
         "action_generic": {
             "create": "Baru",
@@ -1110,7 +1138,8 @@
             "experiment_theory": "Tautan eksperimen–teori",
             "problem_theory": "Tautan masalah–teori",
             "theory_variables": "Pemakaian variabel",
-            "regimes": "Wilayah berlaku"
+            "regimes": "Wilayah berlaku",
+            "people": "Tokoh"
         },
         "nothing": "Tidak ada baris baru atau berubah; tidak ada usulan yang akan dibuat.",
         "changes": "{n} baris akan menjadi usulan:",

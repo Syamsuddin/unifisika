@@ -22,14 +22,31 @@ const REVIEW_TONE = { verified: 'ok', sourced: 'info', unverified: 'warn' };
 const editing = computed(() => props.person !== null);
 const tr = (value) => ({ id: value?.id ?? '', en: value?.en ?? '' });
 const p = props.person ?? {};
+// Daftar teks (institusi, pendidikan, pembimbing, penghargaan) diedit satu butir per baris, dikirim sebagai larik.
+const LISTS = ['affiliations', 'education', 'doctoral_advisors', 'awards'];
+const lines = (value) => (Array.isArray(value) ? value.join('\n') : '');
+const toList = (text) =>
+    String(text ?? '')
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean);
 
 const form = useForm({
     slug: p.slug ?? '',
     name: p.name ?? '',
+    full_name: p.full_name ?? '',
     born_year: p.born_year ?? '',
     died_year: p.died_year ?? '',
+    birth_date: p.birth_date ?? '',
+    death_date: p.death_date ?? '',
+    birth_place: p.birth_place ?? '',
     country: p.country ?? '',
     bio: tr(p.bio),
+    fields: tr(p.fields),
+    contributions: tr(p.contributions),
+    ...Object.fromEntries(LISTS.map((key) => [key, lines(p[key])])),
+    website_url: p.website_url ?? '',
+    wikidata_qid: p.wikidata_qid ?? '',
     photo_media_id: p.photo_media_id ?? '',
     review_status: p.claim?.review_status ?? 'unverified',
     source_id: p.claim?.source_id ?? '',
@@ -43,9 +60,12 @@ const options = computed(() => ({
 // Pratinjau memakai PersonAvatar agar kredit foto ikut tampil, sama seperti di halaman publik.
 const photo = computed(() => props.mediaOptions.find((m) => m.value === form.photo_media_id)?.photo ?? null);
 const err = (key) => form.errors[key] ?? '';
+// Galat butir daftar (mis. `awards.2`) ditampilkan di kolom daftarnya.
+const listErr = (key) => form.errors[key] ?? Object.entries(form.errors).find(([k]) => k.startsWith(`${key}.`))?.[1] ?? '';
 
 function submit() {
     const opts = { preserveScroll: true };
+    form.transform((data) => ({ ...data, ...Object.fromEntries(LISTS.map((key) => [key, toList(data[key])])) }));
     if (editing.value) {
         form.put(`/admin/tokoh/${p.id}`, opts);
     } else {
@@ -75,6 +95,7 @@ function submit() {
                     required
                     :error="err('name')"
                 />
+                <FormField v-model="form.full_name" :label="t('admin.person.full_name')" :error="err('full_name')" />
                 <FormField
                     v-model="form.born_year"
                     type="number"
@@ -83,6 +104,15 @@ function submit() {
                     :error="err('born_year')"
                 />
                 <FormField v-model="form.died_year" type="number" :label="t('admin.person.died_year')" :error="err('died_year')" />
+                <FormField
+                    v-model="form.birth_date"
+                    type="date"
+                    :label="t('admin.person.birth_date')"
+                    :hint="t('admin.person.dates_hint')"
+                    :error="err('birth_date')"
+                />
+                <FormField v-model="form.death_date" type="date" :label="t('admin.person.death_date')" :error="err('death_date')" />
+                <FormField v-model="form.birth_place" :label="t('admin.person.birth_place')" :error="err('birth_place')" />
                 <FormField v-model="form.country" :label="t('admin.person.country')" :error="err('country')" />
             </div>
             <FormField
@@ -93,6 +123,42 @@ function submit() {
                 :error="err('bio.id') || err('bio')"
                 :error-en="err('bio.en')"
             />
+            <FormField
+                v-model="form.fields"
+                bilingual
+                :label="t('admin.person.fields')"
+                :hint="t('admin.person.fields_hint')"
+                :error="err('fields.id') || err('fields')"
+                :error-en="err('fields.en')"
+            />
+            <FormField
+                v-model="form.contributions"
+                bilingual
+                as="textarea"
+                :label="t('admin.person.contributions')"
+                :error="err('contributions.id') || err('contributions')"
+                :error-en="err('contributions.en')"
+            />
+            <div class="grid">
+                <FormField
+                    v-for="key in LISTS"
+                    :key="key"
+                    v-model="form[key]"
+                    as="textarea"
+                    :label="t(`admin.person.${key}`)"
+                    :hint="t('admin.person.list_hint')"
+                    :error="listErr(key)"
+                />
+            </div>
+            <div class="grid">
+                <FormField v-model="form.website_url" type="url" :label="t('admin.person.website_url')" :error="err('website_url')" />
+                <FormField
+                    v-model="form.wikidata_qid"
+                    :label="t('admin.person.wikidata_qid')"
+                    :hint="t('admin.person.wikidata_hint')"
+                    :error="err('wikidata_qid')"
+                />
+            </div>
             <div class="grid">
                 <FormField
                     v-model="form.photo_media_id"

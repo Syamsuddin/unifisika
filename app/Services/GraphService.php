@@ -203,14 +203,15 @@ class GraphService
     }
 
     /**
-     * Profil tokoh (docs/08 `/tokoh/{slug}`): bio dwibahasa dan teori terkait dikelompokkan per peran
-     * (urutan docs/07 theory_person.role); teori ter-soft-delete tidak ikut.
+     * Profil tokoh (docs/08 `/tokoh/{slug}`): biodata, bio/bidang/kontribusi dwibahasa, riwayat akademik,
+     * penghargaan, tautan identitas, dan teori terkait dikelompokkan per peran (urutan docs/07
+     * theory_person.role); teori ter-soft-delete tidak ikut.
      */
     public function personDetail(Person $person, ?string $locale = null): array
     {
         $locale ??= App::getLocale();
         $person->load(['photo', 'claims' => self::wholeRowClaim(...), 'theories']);
-        $bio = $this->texts($person, ['bio'], $locale);
+        $texts = $this->texts($person, Person::TRANSLATED_FIELDS, $locale);
 
         $theories = $person->theories
             ->map(fn (Theory $t) => [
@@ -224,9 +225,21 @@ class GraphService
 
         return [
             ...$this->personRef($person),
+            'full_name' => $person->full_name,
+            'birth_date' => $person->birth_date,
+            'death_date' => $person->death_date,
+            'birth_place' => $person->birth_place,
             'country' => $person->country,
-            'bio' => $bio['bio'],
-            'untranslated' => $bio['untranslated'],
+            'bio' => $texts['bio'],
+            'fields' => $texts['fields'],
+            'contributions' => $texts['contributions'],
+            'untranslated' => $texts['untranslated'],
+            'affiliations' => $person->affiliations ?? [],
+            'education' => $person->education ?? [],
+            'doctoral_advisors' => $person->doctoral_advisors ?? [],
+            'awards' => $person->awards ?? [],
+            'website_url' => $person->website_url,
+            'wikidata_qid' => $person->wikidata_qid,
             'roles' => collect(Person::THEORY_ROLES)
                 ->map(fn ($role) => ['role' => $role, 'theories' => $theories->where('role', $role)->values()->all()])
                 ->filter(fn ($group) => $group['theories'] !== [])->values()->all(),

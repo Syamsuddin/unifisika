@@ -1,0 +1,65 @@
+{
+  "note": "Foto untuk Admin > Media (lisensi, atribusi, dan URL sumber wajib, docs/26). Format impor tidak membawa foto; setelah diunggah, pasang di form tokoh. Semua dibaca langsung di halaman berkas Commons pada 2026-12-13.",
+  "photos": [
+    {
+      "person": "giacomo-mauro-dariano",
+      "file": "foto/giacomo-mauro-dariano.jpg",
+      "width": 500,
+      "height": 667,
+      "license": "CC BY-SA 4.0",
+      "attribution": "Usual Pal, CC BY-SA 4.0, via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Giacomo_Mauro_D'Ariano.jpg",
+      "date": "2018-04-22"
+    },
+    {
+      "person": "fotini-markopoulou",
+      "file": "foto/fotini-markopoulou.jpg",
+      "width": 960,
+      "height": 687,
+      "license": "CC BY 2.0",
+      "attribution": "Jan Michalko / re:publica (Flickr: re:publica from Germany), CC BY 2.0, via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:-rpTEN_-_Tag_3_(26812422675).jpg",
+      "date": "2016-05-04"
+    },
+    {
+      "person": "lee-smolin",
+      "file": "foto/lee-smolin.jpg",
+      "width": 240,
+      "height": 313,
+      "license": "CC BY-SA 3.0",
+      "attribution": "Lumidek at English Wikipedia, CC BY-SA 3.0, via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lee_Smolin_At_Harvard_(cropped_version_1).jpg",
+      "date": "2004-05-09"
+    },
+    {
+      "person": "stephen-wolfram",
+      "file": "foto/stephen-wolfram.jpg",
+      "width": 500,
+      "height": 666,
+      "license": "CC BY-SA 3.0",
+      "attribution": "Stephen Faust / Stephen Wolfram's PR team, CC BY-SA 3.0, via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Stephen_Wolfram_PR_(cropped).jpg",
+      "date": "2008-07-23"
+    },
+    {
+      "person": "rafael-sorkin",
+      "file": "foto/rafael-sorkin.jpg",
+      "width": 960,
+      "height": 720,
+      "license": "CC BY-SA 2.5 SI",
+      "attribution": "Andrej Bauer, CC BY-SA 2.5 SI, via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rafael_Sorkin_August_2004.jpg",
+      "date": "2004-08-25"
+    },
+    {
+      "person": "renate-loll",
+      "file": "foto/renate-loll.jpg",
+      "width": 500,
+      "height": 500,
+      "license": "CC BY-SA 4.0",
+      "attribution": "Alex P. Kok, CC BY-SA 4.0, via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Renate_Loll.jpg",
+      "date": "2023-02-15"
+    }
+  ]
+}

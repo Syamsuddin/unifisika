@@ -42,7 +42,11 @@ class ReviewService
     ];
 
     /** Kolom isian tokoh, variabel, eksperimen dari form admin (docs/07 people, variables, experiments). */
-    public const PERSON_FIELDS = ['slug', 'name', 'born_year', 'died_year', 'country', 'bio', 'photo_media_id'];
+    public const PERSON_FIELDS = [
+        'slug', 'name', 'full_name', 'born_year', 'died_year', 'birth_date', 'death_date', 'birth_place', 'country',
+        'bio', 'fields', 'contributions', 'affiliations', 'education', 'doctoral_advisors', 'awards',
+        'website_url', 'wikidata_qid', 'photo_media_id',
+    ];
 
     public const VARIABLE_FIELDS = ['slug', 'symbol', 'name', 'unit', 'dimension', 'value', 'kind', 'is_generic', 'evolution'];
 
@@ -164,21 +168,26 @@ class ReviewService
     }
 
     /**
-     * Sahkan usulan eksperimen, masalah terbuka, atau variabel dari impor (F-16): tulis hanya kolom yang ada di
+     * Sahkan usulan eksperimen, masalah terbuka, variabel, atau tokoh dari impor (F-16): tulis hanya kolom yang ada di
      * usulan, klaim seluruh baris ber-`origin` asal usulan, revisi yang merujuk usulannya. Tautan teori entitas
      * yang sudah ada tidak disentuh (tautan punya usulan sendiri).
      *
      * @param  array<string, mixed>  $attributes  kolom *_FIELDS yang diusulkan
      * @param  array{review_status: string, source_id: ?int}  $review
      */
-    public function applyEntityProposal(Experiment|OpenProblem|Variable $model, array $attributes, array $review, User $actor, string $origin, int $proposalId): Model
+    public function applyEntityProposal(Experiment|OpenProblem|Variable|Person $model, array $attributes, array $review, User $actor, string $origin, int $proposalId): Model
     {
         $fields = match (true) {
             $model instanceof Experiment => self::EXPERIMENT_FIELDS,
             $model instanceof OpenProblem => self::PROBLEM_FIELDS,
             $model instanceof Variable => self::VARIABLE_FIELDS,
+            // Foto tidak lewat impor: dipilih di form tokoh dari berkas admin media (F-04).
+            $model instanceof Person => array_diff(self::PERSON_FIELDS, ['photo_media_id']),
         };
         $attributes = Arr::only($attributes, $fields);
+        if ($model instanceof Person) {
+            return $this->persist($model, $this->personAttributes($attributes), $review, $actor, null, $origin, $proposalId);
+        }
         foreach (['summary', 'result', 'evolution'] as $field) {
             if (array_key_exists($field, $attributes)) {
                 $attributes[$field] = $this->optionalTr($attributes[$field]);
@@ -360,10 +369,32 @@ class ReviewService
      */
     public function savePerson(?Person $person, array $data, array $review, User $actor): Person
     {
-        $attributes = Arr::only($data, self::PERSON_FIELDS);
-        $attributes['bio'] = $this->optionalTr($attributes['bio'] ?? null);
+        // Form mengirim semua kolom profil: kolom yang tidak dikirim (form lama) dianggap kosong, kecuali foto.
+        $attributes = Arr::only($data, self::PERSON_FIELDS)
+            + array_fill_keys(array_diff(self::PERSON_FIELDS, ['slug', 'name', 'photo_media_id']), null);
 
-        return $this->persist($person ?? new Person, $attributes, $review, $actor);
+        return $this->persist($person ?? new Person, $this->personAttributes($attributes), $review, $actor);
+    }
+
+    /**
+     * Kolom tokoh dibakukan untuk form dan sahkan usulan: dwibahasa kosong → NULL, daftar teks dipangkas
+     * (kosong → NULL), isian teks kosong → NULL. Hanya kolom yang ada di $attributes yang disentuh.
+     *
+     * @param  array<string, mixed>  $attributes
+     * @return array<string, mixed>
+     */
+    private function personAttributes(array $attributes): array
+    {
+        foreach ($attributes as $field => $value) {
+            $attributes[$field] = match (true) {
+                in_array($field, Person::TRANSLATED_FIELDS, true) => $this->optionalTr($value),
+                in_array($field, Person::LIST_FIELDS, true) => Person::normalizeList($value),
+                $value === '' => null,
+                default => $value,
+            };
+        }
+
+        return $attributes;
     }
 
     /**
