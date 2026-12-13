@@ -190,6 +190,32 @@ describe('pratinjau', function () {
             ->and(Proposal::count())->toBe(0);
     });
 
+    it('tidak menghitung kolom kosong di baris sebagai perubahan: impor tidak mengosongkan kolom', function () {
+        imSeedGraph();
+        Experiment::where('slug', 'eksperimen-uji')->update(['year_label' => 'Tahun uji', 'precision' => '1 bagian']);
+        Variable::where('slug', 'var-uji')->update(['value' => 'Nilai uji']);
+
+        $res = imPreview($this->admin, imPayload([
+            'experiments' => [['slug' => 'eksperimen-uji', 'name' => ['id' => 'Eksperimen uji'], 'year_label' => '', 'precision' => null]],
+            'variables' => [['slug' => 'var-uji', 'symbol' => 'q', 'name' => ['id' => 'Variabel uji diubah'], 'unit' => '1', 'dimension' => '1', 'kind' => 'quantity', 'value' => '']],
+            'theory_variables' => [['node' => 'teori-a-uji', 'node_kind' => 'theory', 'variable' => 'var-uji', 'note' => ['id' => '', 'en' => '']]],
+        ]))->assertOk();
+
+        expect($res->json('errors'))->toBe([])
+            ->and(collect($res->json('rows'))->map(fn ($r) => [$r['table'], $r['action'], $r['changed']])->all())->toBe([
+                ['experiments', 'unchanged', []],
+                ['variables', 'update', ['name']],
+                ['theory_variables', 'unchanged', []],
+            ]);
+
+        // Baris yang hanya "mengosongkan" kolom tidak menjadi usulan; klaim yang ada tidak tersentuh.
+        imConfirm($this->admin, imPayload([
+            'experiments' => [['slug' => 'eksperimen-uji', 'name' => ['id' => 'Eksperimen uji'], 'year_label' => '', 'precision' => null]],
+        ]))->assertSessionHasErrors(['file' => __('admin.import_nothing')]);
+        expect(IntakeBatch::count())->toBe(0)->and(Proposal::count())->toBe(0)
+            ->and(Experiment::where('slug', 'eksperimen-uji')->value('year_label'))->toBe('Tahun uji');
+    });
+
     it('menolak slug milik teori yang sudah dihapus', function () {
         imTheory('teori-hapus-uji')->delete();
 
