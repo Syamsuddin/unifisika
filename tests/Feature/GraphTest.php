@@ -95,6 +95,44 @@ it('membuang cache lewat perintah unifisika:graph-flush', function () {
     expect(Cache::has('graf:id'))->toBeFalse();
 });
 
+it('menunda buang cache sampai transaksi terluar di-commit, dan tidak membuangnya bila di-rollback', function () {
+    $graph = app(GraphService::class);
+    $graph->graph('id');
+
+    DB::transaction(function () use ($graph) {
+        DB::transaction(fn () => $graph->flush());
+        // Pembaca lain belum boleh membangun ulang dari isi yang belum di-commit: cache lama tetap dipakai.
+        expect(Cache::has('graf:id'))->toBeTrue();
+    });
+    expect(Cache::has('graf:id'))->toBeFalse();
+
+    $graph->graph('id');
+    try {
+        DB::transaction(function () use ($graph) {
+            $graph->flush();
+            throw new RuntimeException('rollback uji');
+        });
+    } catch (RuntimeException) {
+    }
+    expect(Cache::has('graf:id'))->toBeTrue();
+});
+
+it('membuang cache setelah commit untuk tulis pivot lewat DB::table yang tidak memicu observer', function () {
+    $experiment = Experiment::orderBy('id')->first();
+    $theory = Theory::whereNotIn('id', DB::table('experiment_theory')->where('experiment_id', $experiment->id)->pluck('theory_id'))->orderBy('id')->first();
+    $this->getJson('/graf.json')->assertOk();
+
+    DB::transaction(function () use ($experiment, $theory) {
+        DB::table('experiment_theory')->insert(['experiment_id' => $experiment->id, 'theory_id' => $theory->id, 'outcome' => 'tests', 'label' => null]);
+        app(GraphService::class)->flush();
+        expect(Cache::has('graf:id'))->toBeTrue();
+    });
+
+    expect(Cache::has('graf:id'))->toBeFalse();
+    $edges = collect($this->getJson('/graf.json')->json('edges'));
+    expect($edges->contains(fn ($e) => $e['source'] === "e:{$experiment->slug}" && $e['target'] === "t:{$theory->slug}"))->toBeTrue();
+});
+
 it('jatuh ke teks id dengan tanda untranslated pada locale en', function () {
     $theory = Theory::orderBy('id')->first();
     $theory->update(['name' => ['id' => $theory->name['id'], 'en' => 'English name']]);

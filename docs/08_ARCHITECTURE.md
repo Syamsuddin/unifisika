@@ -22,7 +22,7 @@ Laravel: Route → Middleware(locale, auth, role) → Controller tipis → FormR
 | Keputusan | Alasan |
 |---|---|
 | Satu graf, banyak view: `/graf.json` memuat simpul (teori, eksperimen, masalah) + tepi (relations, experiment_theory, problem_theory) + variabel + pemakaian + `toe_index_inti` per teori | Ukuran ratusan–ribuan simpul; satu sumber untuk 9 view, tanpa kueri per view |
-| Cache `graf:{locale}` dibuang setiap ada tulis ke entitas graf (observer) | Konsistensi tanpa invalidasi parsial |
+| Cache `graf:{locale}` dibuang setiap ada tulis ke entitas graf (observer, atau `GraphService::flush()` untuk tulis pivot), selalu setelah transaksi terluar di-commit (`DB::afterCommit`; 2026-12-13) | Konsistensi tanpa invalidasi parsial; pembaca bersamaan tidak membangun ulang cache dari isi yang belum di-commit |
 | MySQL, tanpa database graf; BFS di PHP atas graf ter-cache | Skala kecil; satu teknologi data |
 | Kolom dwibahasa JSON, bukan tabel terjemahan | Hemat ±8 tabel; satu baris = satu entitas |
 | Semua jalur masuk non-admin → `proposals` → `ReviewService` | Satu titik penegakan aturan sumber dan pencatatan revisi |

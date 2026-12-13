@@ -48,11 +48,19 @@ class GraphService
         return Cache::rememberForever(self::cacheKey($locale), fn () => $this->build($locale));
     }
 
+    /**
+     * Buang cache graf setelah transaksi terluar di-commit (seketika bila tidak ada transaksi). Bila dibuang di
+     * tengah transaksi, pembaca bersamaan bisa membangun ulang cache dari isi lama yang belum di-commit dan
+     * menyimpannya selamanya (rememberForever); tulis pivot lewat DB::table tidak punya flush susulan dari
+     * observer. Transaksi yang di-rollback tidak membuang cache.
+     */
     public function flush(): void
     {
-        foreach (self::LOCALES as $locale) {
-            Cache::forget(self::cacheKey($locale));
-        }
+        DB::afterCommit(function () {
+            foreach (self::LOCALES as $locale) {
+                Cache::forget(self::cacheKey($locale));
+            }
+        });
     }
 
     public function build(string $locale): array
