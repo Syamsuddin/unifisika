@@ -344,8 +344,8 @@ describe('konfirmasi', function () {
 
         $this->actingAs($this->curator)->get("/kurasi/tinjauan/{$experiment->id}")->assertOk()
             ->assertInertia(fn (Assert $page) => $page->where('proposal.source_refs', [
-                ['title' => 'example.org', 'url' => 'https://www.example.org/rujukan-uji'],
-                ['title' => 'example.net', 'url' => 'https://example.net/pendamping-uji'],
+                ['title' => 'example.org', 'url' => 'https://www.example.org/rujukan-uji', 'source_id' => null],
+                ['title' => 'example.net', 'url' => 'https://example.net/pendamping-uji', 'source_id' => null],
             ]));
     });
 

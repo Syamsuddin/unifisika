@@ -150,6 +150,7 @@ Sumber tunggal daftar rute. Peran: docs/05_USER_ROLE.md. Middleware: `publik` = 
 | GET | /kurasi/tinjauan/{id} | Tinjauan: detail | kurator, admin | F-17 |
 | POST | /kurasi/tinjauan/{id}/sahkan | Sahkan | kurator, admin | F-17 |
 | POST | /kurasi/tinjauan/{id}/tolak | Tolak | kurator, admin | F-17 |
+| POST | /kurasi/tinjauan/{id}/sumber | Jadikan sumber dari rujukan usulan (URL dari `source_refs`, bukan dari permintaan) | kurator, admin | F-17 (Mode Pembaruan 2026-12-13) |
 | GET | /admin | Admin: dasbor | admin | F-05 |
 | GET | /admin/teori | Admin teori: daftar | admin | F-05 |
 | GET | /admin/teori/buat | Admin teori: form baru | admin | F-05 |

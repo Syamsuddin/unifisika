@@ -28,6 +28,14 @@ Rezim di jalur masuk (memperluas F-16, F-15, F-17 untuk data F-10; disetujui pem
 
 Status tinjauan per rezim (diminta pemilik 2026-12-12) sudah memenuhi kriterianya dan diarsipkan (`docs/_archive/23-F-10-klaim-rezim.md`).
 
+### F-17 jadikan sumber dari rujukan usulan (diminta pemilik 2026-12-13)
+Keputusan pemilik: kurator juga boleh, terbatas pada rujukan usulan yang sedang ia tinjau; ubah, hapus, dan tambah sumber bebas tetap khusus admin (docs/05).
+- [ ] Di `/kurasi/tinjauan/{id}` usulan `pending`, peninjau yang berhak melihat tombol "Jadikan sumber" pada rujukan yang URL-nya belum ada di `sources`; dialog berisi judul (terisi nama host), penulis, tahun, jenis, dan URL yang tidak bisa diubah. Simpan menulis satu baris `sources` lewat ReviewService, lalu sumber itu langsung terpilih di panel sahkan
+- [ ] Rujukan yang URL-nya sudah tercatat ditandai "Sudah tercatat" dengan tombol "Pakai" (memilih sumber itu); mengirim ulang URL yang sama tidak membuat baris kedua
+- [x] URL selalu diambil dari `proposals.source_refs` di server (kunci `ref` = indeks rujukan); URL di badan permintaan diabaikan. Indeks tak ada atau usulan bukan `pending` → 422 tanpa menulis; pengguna biasa dan tamu ditolak; kurator pengusul usulan itu ditolak (403) seperti saat mengesahkan, admin boleh (ReviewSourceTest: URL penyusup diabaikan, 7 kasus 422 tanpa tulis, usulan tanpa rujukan, matriks peran; uji mutasi cek URL ganda tertangkap)
+- [ ] Judul wajib ≤ 300, penulis ≤ 300, tahun bilangan, jenis dari `sources.kind`; teks dua bahasa; empat state dan 360 px tanpa gulir samping
+- Verifikasi: `php artisan test --filter=ReviewSourceTest` · `php artisan test` · `bash scripts/validate.sh`
+
 ### F-24 server MCP lewat HTTP (diminta pemilik 2026-12-12: dipakai dari claude.ai web)
 Keputusan pemilik: jatah laju bersama (panggilan alat keluar dari IP VPS dan berbagi batas `/api/v1`); bangun lalu rilis ke produksi.
 - [x] `node mcp/src/http.js` melayani MCP Streamable HTTP tanpa sesi di `/mcp`; klien MCP lewat HTTP melihat delapan alat yang sama (nama, anotasi hanya-baca) dan hasil alat = badan API apa adanya, galat API = galat alat (sama dengan stdio) (`mcp/test/http.test.js` "the eight read-only tools…"; uji nyata ke aplikasi lokal: delapan alat OK, 404 → galat alat)

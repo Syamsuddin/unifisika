@@ -25,7 +25,7 @@ Mode dipilih lewat kontrol di halaman dan tersimpan di query `?sumbu=`. Tampilan
                                                     └─ tolak (catatan wajib)
 ```
 1. Semua jalur masuk memakai validator payload yang sama (`ImportValidator`).
-2. Sahkan: `review_status` klaim = `verified` hanya bila ada `source_id`; tanpa sumber → paling tinggi `unverified` (origin ai/user) atau `sourced` bila URL terjangkau.
+2. Sahkan: `review_status` klaim = `verified` hanya bila ada `source_id`; tanpa sumber → paling tinggi `unverified` (origin ai/user) atau `sourced` bila URL terjangkau. Rujukan usulan (`source_refs`) yang belum tercatat bisa dijadikan baris `sources` oleh peninjau dari layar tinjauan; URL yang sama tidak dicatat dua kali (Mode Pembaruan 2026-12-13).
 3. Admin yang mengubah lewat panel admin: langsung terbit, klaim `origin=admin`, revisi tercatat; tanpa sumber tetap tidak bisa `verified`.
 - Gagal: payload tidak valid → ditolak saat pratinjau dengan daftar galat per baris. Batch AI gagal (API error/timeout) → `intake_batches.status=failed` + pesan; tidak ada usulan parsial yang hilang (yang sudah masuk tetap pending).
 - Gagal: pengusul = peninjau (non-admin) → ditolak 403.

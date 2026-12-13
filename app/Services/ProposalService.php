@@ -6,6 +6,7 @@ use App\Models\Branch;
 use App\Models\Experiment;
 use App\Models\OpenProblem;
 use App\Models\Proposal;
+use App\Models\Source;
 use App\Models\Theory;
 use App\Models\User;
 use App\Models\Variable;
@@ -159,6 +160,49 @@ class ProposalService
     }
 
     /** Tolak dengan catatan wajib (docs/07 aturan #5). */
+    /**
+     * Jadikan sumber dari rujukan usulan (F-17, Mode Pembaruan 2026-12-13). URL diambil dari `source_refs[ref]`,
+     * bukan dari permintaan; URL yang sudah tercatat tidak dicatat lagi. Tulis lewat ReviewService (docs/12).
+     *
+     * @param  array{ref: int, title: string, authors?: ?string, year?: ?int, kind: string}  $data
+     * @return array{source: Source, created: bool}
+     */
+    public function sourceFromRef(Proposal $proposal, User $reviewer, array $data): array
+    {
+        $this->authorizeReviewer($proposal, $reviewer);
+        $this->assertPending($proposal);
+        $url = $proposal->source_refs[(int) $data['ref']]['url'] ?? null;
+        if (! ImportValidator::isSourceUrl($url)) {
+            throw ValidationException::withMessages(['ref' => __('admin.source_ref_missing')]);
+        }
+
+        return DB::transaction(function () use ($url, $data) {
+            $existing = Source::where('url', $url)->lockForUpdate()->first();
+            if ($existing !== null) {
+                return ['source' => $existing, 'created' => false];
+            }
+
+            return ['source' => $this->review->saveSource(null, [...$data, 'url' => $url]), 'created' => true];
+        });
+    }
+
+    /**
+     * Rujukan usulan beserta `source_id` sumber yang URL-nya sama (null bila belum tercatat), untuk layar tinjauan.
+     *
+     * @return list<array{title: string, url: string, source_id: ?int}>
+     */
+    public function refsWithSources(Proposal $proposal): array
+    {
+        $refs = array_values($proposal->source_refs ?? []);
+        $ids = Source::whereIn('url', array_column($refs, 'url'))->pluck('id', 'url');
+
+        return array_map(fn (array $ref) => [
+            'title' => (string) ($ref['title'] ?? ''),
+            'url' => (string) ($ref['url'] ?? ''),
+            'source_id' => $ids[$ref['url'] ?? ''] ?? null,
+        ], $refs);
+    }
+
     public function reject(Proposal $proposal, User $reviewer, ?string $note): void
     {
         $this->authorizeReviewer($proposal, $reviewer);
