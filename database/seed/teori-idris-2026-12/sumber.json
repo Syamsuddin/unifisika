@@ -1,0 +1,97 @@
+{
+  "note": "Baris tabel sources (docs/07) untuk Admin > Sumber. S-TI-* internal (kind other, tanpa url publik). Juga merujuk dariano-perinotti-2014 di ../kerabat-diskret-2026-12/sumber.json.",
+  "sources": [
+    {
+      "key": "S-TI-1",
+      "title": "Teori Idris: Postulat Supremasi Informasi dan Kelahiran Ruang-Waktu dari Graf Informasi Spektral (makalah v82)",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "dokumen internal, belum terbit; tidak ada di disk"
+    },
+    {
+      "key": "S-TI-2",
+      "title": "Daftar Falsifikasi v38 dan Register STATUS_KLAIM v38",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "tidak ada di disk (repo lokal dan graf graphify berhenti 2026-11-26). A7, A8 dicocokkan dengan Teori_Idris_Tinjauan_Menyeluruh.md; entri sesudah 26 Nov hanya dari paket 2"
+    },
+    {
+      "key": "S-TI-3",
+      "title": "Usulan Revisi Postulat PSI v1.1",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "tidak ada di disk"
+    },
+    {
+      "key": "S-TI-4",
+      "title": "PSI-0 dan kiralitas graf lengkap",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "tidak ada di disk"
+    },
+    {
+      "key": "S-TI-5",
+      "title": "Telaah graf pengetahuan Teori Idris I — diagnosis stagnasi dan usulan arah (10 Des 2026)",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "tidak ada di disk"
+    },
+    {
+      "key": "S-TI-PSI10",
+      "title": "Teori Idris: Postulat Supremasi Informasi (PSI v1.0, naskah 19 November 2026)",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "makalah/Teori_Idris_Postulat_Supremasi_Informasi.pdf dibaca 2026-12-12 (§2: PSI I–VI, Proposisi 1)"
+    },
+    {
+      "key": "S-TI-TIN",
+      "title": "Tinjauan Teori Idris — capaian, hambatan, falsifikasi, kontribusi",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "docs/Teori_Idris_Tinjauan_Menyeluruh.md dibaca 2026-12-12 (baris 144–145, 176)"
+    },
+    {
+      "key": "S-TI-ARAH",
+      "title": "Dosir Arah Baru: respons aljabar (obstruksi ekuivarians K_skew)",
+      "authors": "Syamsuddin",
+      "year": 2026,
+      "url": null,
+      "kind": "other",
+      "checked": "docs/PSI-SIG_Dosir_ArahBaru_ResponsAljabar.md §3 dibaca 2026-12-12"
+    },
+    {
+      "key": "S-SUNADA",
+      "title": "Crystals that nature might miss creating",
+      "authors": "T. Sunada",
+      "year": 2008,
+      "url": "https://www.ams.org/notices/200802/tx080200208p.pdf",
+      "kind": "paper",
+      "journal_ref": "Notices of the AMS 55(2), 2008",
+      "checked": "tidak dibaca; dari paket 2"
+    },
+    {
+      "key": "S-QCA-2",
+      "title": "Isotropic quantum walks on lattices and the Weyl equation",
+      "authors": "G. M. D'Ariano, M. Erba, P. Perinotti",
+      "year": 2017,
+      "url": "https://doi.org/10.1103/PhysRevA.96.062101",
+      "kind": "paper",
+      "doi": "10.1103/PhysRevA.96.062101",
+      "checked": "judul dan penulis dicek di Crossref 2026-12-12 (paket menulis judul berbeda); isi tidak dibaca"
+    }
+  ]
+}

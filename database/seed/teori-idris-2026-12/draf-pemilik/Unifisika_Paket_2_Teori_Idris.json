@@ -1,0 +1,326 @@
+{
+  "_meta": {
+    "paket": "unifisika-paket-2-teori-idris",
+    "judul": "Paket impor UNIFISIKA 2/2: rangkuman lengkap Teori Idris I (PSI–SIG)",
+    "versi": "1.0",
+    "disusun": "2026-12-12",
+    "urutan_impor": 2,
+    "bergantung_pada": ["unifisika-paket-1-kerabat"],
+    "PERINGATAN_URUTAN": "Paket ini HARUS diimpor sesudah paket 1 (kerabat). Ia merujuk teori quantum-cellular-automata dan variabel dimensi-spektral yang dibuat paket 1, jadi paket 1 perlu diimpor dan disahkan dulu. Bila diimpor lebih dulu, relasi ke QCA dan tautan variabel d_s akan gagal atau menggantung.",
+    "gerbang_pra_impor": [
+      {"cek": "unifisika_get_theory('quantum-cellular-automata')", "harus": "mengembalikan data"},
+      {"cek": "unifisika_get_variable('dimensi-spektral')", "harus": "mengembalikan data"},
+      {"cek": "unifisika_get_theory untuk quantum-graphity, wolfram-model, causal-dynamical-triangulation, causal-sets", "harus": "mengembalikan data; CDT dan causal-sets sudah berisi medan problem/idea hasil paket 1"},
+      {"cek": "status pengesahan paket 1", "harus": "sudah ditinjau admin (Pak Syams). Bila belum, BERHENTI dan laporkan; jangan impor paket 2."},
+      {"cek": "unifisika_search_theories(q='Idris')", "harus": "kosong (belum pernah diimpor); bila sudah ada, pakai op enrich, jangan create ganda"}
+    ],
+    "slug_dibuat": {
+      "theories": ["teori-idris-i"],
+      "variables": ["bilangan-betti-pertama", "panjang-sisi-graf"],
+      "variables_create_if_missing": ["panjang-planck"]
+    },
+    "slug_dirujuk_dari_paket_1": ["quantum-cellular-automata", "quantum-graphity", "wolfram-model", "causal-dynamical-triangulation", "causal-sets", "dimensi-spektral"],
+    "slug_eksisting_yang_dirujuk": ["quantum-gravity", "so-10", "lambda-cdm-model"],
+    "sumber_dokumen": "Dokumen master di Project 'Teori Idris 1' per 10–12 Des 2026: Teori_Idris_Makalah_v82.md, PSI-SIG_Daftar_Falsifikasi_v38.md (neraca), STATUS_KLAIM_v38.md, PSI-SIG_Daftar_Utang_ToE_k21.md, PSI_v1.1_Usulan_Revisi_Postulat.md, PSI-0_Kiralitas_Graf_Lengkap.md, Rangkuman_Sesi_2026-12-10.md, Telaah_Graf_Arah_Program_2026-12-10.md, Telaah_Teori_Terdekat.md.",
+    "aturan_kejujuran": [
+      "Semua klaim: origin 'claude-draft', review_status 'unverified', sampai ditinjau Pak Syams.",
+      "Status setiap klaim diambil mekanis dari kolom status neraca v38 dan golongan STATUS_KLAIM v38; jangan dinaikkan dalam aplikasi.",
+      "Klaim yang gugur atau dicabut TIDAK dihapus: tampilkan dengan penanda tersalip, alasan, dan tanggal (aturan kerja 3 program).",
+      "Papan skor sembilan pilar lama tidak diturunkan dari neraca dan tidak boleh dikutip sebagai bukti; jangan dijadikan masukan indeks ToE.",
+      "Dokumen sumber S-TI-* bersifat internal dan belum terbit; jangan beri tautan publik."
+    ],
+    "catatan_untuk_indeks_ToE": "Sesuai STATUS_KLAIM v38: belum ada entri hidup yang sekaligus berhadapan dengan data eksternal, memberi angka tanpa parameter bebas, dan belum gugur. D13 berhadapan dengan data tetapi memuat satu parameter bebas (ℓ). Jangan memberi komponen 'P' (prediksi teruji) nilai positif atas dasar entri lolos lama; ke-24 entri lolos semuanya tercatat sebelum pra-registrasi pertama dan tak satu pun ramalan baru yang dikonfirmasi pengamatan."
+  },
+  "variables": [
+    {
+      "op": "create",
+      "slug": "bilangan-betti-pertama",
+      "symbol": "β_1",
+      "name": "Bilangan Betti pertama",
+      "name_en": "First Betti number",
+      "unit": null,
+      "dimension": "tak berdimensi (bilangan bulat)",
+      "value": null,
+      "kind": "invarian topologis",
+      "definition_latex": "\\beta_1=|E|-|V|+c",
+      "description": "Cacah siklus bebas suatu graf (rank homologi pertama). Untuk K4: β1 = 6 − 4 + 1 = 3. Dalam Teori Idris, β1 bibit = dimensi ruang bila PSI V diterima.",
+      "evolution": null,
+      "used_by": ["teori-idris-i"],
+      "review_status": "unverified"
+    },
+    {
+      "op": "create",
+      "slug": "panjang-sisi-graf",
+      "symbol": "ℓ",
+      "name": "Panjang sisi graf (Teori Idris)",
+      "name_en": "Graph edge length (Idris theory)",
+      "unit": "m",
+      "dimension": "L",
+      "value": null,
+      "kind": "parameter bebas",
+      "description": "Skala fisik satu sisi kristal K4. Belum diturunkan; dibatasi data polarisasi GRB 160623A: ℓ ≤ 2,5×10⁻¹⁵ ℓ_P pada arah terburuk (D13).",
+      "evolution": null,
+      "used_by": ["teori-idris-i"],
+      "review_status": "unverified"
+    },
+    {
+      "op": "create_if_missing",
+      "slug": "panjang-planck",
+      "symbol": "ℓ_P",
+      "name": "Panjang Planck",
+      "name_en": "Planck length",
+      "unit": "m",
+      "dimension": "L",
+      "value": "1,616255×10⁻³⁵ (CODATA 2018)",
+      "kind": "konstanta",
+      "definition_latex": "\\ell_P=\\sqrt{\\hbar G/c^3}",
+      "description": "Skala panjang yang dibangun dari ħ, G, dan c. Teori Idris memakainya sebagai satuan kalibrasi untuk ℓ. Bila katalog sudah punya entri panjang Planck dengan slug lain, pakai slug itu dan lewati butir ini.",
+      "used_by": ["teori-idris-i"],
+      "review_status": "unverified"
+    }
+  ],
+  "theories": [
+    {
+      "op": "create",
+      "slug": "teori-idris-i",
+      "name": "Teori Idris I (PSI–SIG)",
+      "name_en": "Idris Theory I (PSI–SIG)",
+      "branch": "kandidat-penyatuan",
+      "category": "extension",
+      "pillar": null,
+      "evidence_status": "speculative",
+      "is_candidate": true,
+      "year_label": "2026",
+      "summary": "Program riset yang menurunkan ruang, waktu, materi, dan energi dari informasi minimal pada graf spektral, dengan pra-registrasi dan neraca falsifikasi terbuka.",
+      "summary_en": "A research programme deriving space, time, matter and energy from minimal information on a spectral graph, with pre-registration and an open falsification ledger.",
+      "problem": "Mengapa ruang tiga dimensi, waktu satu arah, dan isi Model Standar muncul dari struktur informasi yang paling sedikit?",
+      "idea": "Bibit berinformasi minimal adalah graf lengkap K4. Penutup abelian maksimalnya (kristal K4, kisi translasi BCC) memberi ruang tiga dimensi. Waktu diusulkan sebagai arah langkah proses uniter lokal tanpa parameter pada kristal itu (kandidat PSI VI′), sehingga ruang-waktu efektif 1 + 3: ruang dari grup, waktu dari proses. Observabel dibaca dari Laplacian ternormalisasi-simetris L_sym dan dimensi spektral d_s. Pandangan asal alam semesta yang dipegang: 'terpaksa' (bukan dipilih, bukan acak), yaitu hanya sedikit struktur yang konsisten.",
+      "postulates": [
+        {"kode": "PSI I", "isi": "Keutamaan informasi relasional.", "status": "postulat"},
+        {"kode": "PSI II", "isi": "Graf sederhana, terhubung, tak berlabel; relasi rangkap ditolak karena memuat informasi 'berapa kali', sehingga bibit berinformasi minimal wajib sederhana.", "status": "postulat (pembenaran ditambah di v1.1)"},
+        {"kode": "PSI III", "isi": "Ketahanan siklus.", "status": "postulat; memberi lantai β1 ≥ 3 sebagai teorema"},
+        {"kode": "PSI IV", "isi": "Minimalitas. Bersama PSI III memberi bibit K4 (Proposisi 1).", "status": "postulat"},
+        {"kode": "PSI V", "isi": "Yang bertahan adalah semua dan hanya arus bersih; memberi dimensi ruang = β1(K4) = 3. Setara dengan: memori urutan tidak tumbuh tanpa batas.", "status": "postulat, belum diturunkan; angka 3 bergantung padanya"},
+        {"kode": "PSI VI (v1.0)", "isi": "Waktu relasional dengan pencatat stokastik klasik.", "status": "panah waktu dari pembawa difusif gugur (B23); dipertahankan hanya bila PSI VI′ gugur"},
+        {"kode": "PSI VI′ (kandidat v1.1)", "isi": "Waktu bukan dimensi pertumbuhan graf keadaan, melainkan arah langkah proses uniter lokal tanpa parameter; dimensi efektif 1 + 3.", "status": "usulan bersyarat, belum diterapkan (H-RW v1 gugur B26; v2 sebagian C10)"}
+      ],
+      "propositions": [
+        {"kode": "Proposisi 1", "isi": "PSI III ∧ PSI IV ⇒ bibit K4.", "golongan": "teorema"},
+        {"kode": "Proposisi 2", "isi": "Untuk π ∈ S_n = Aut(K_n), det_{H1}(π) = sgn(π)^n; kristal K_n kiral tepat bila n genap. Kristal K4 tak punya simetri cermin; kiralitas menyingkirkan K3.", "golongan": "teorema (bukti umum + cek numerik K4–K8); kebaruan aljabar belum ditelusuri; kiralitas kristal K4 sudah dikenal (Sunada 2008)"},
+        {"kode": "Proposisi 3", "isi": "Tiga himpunan prinsip berbeda memberi K4: (1) PSI III + IV; (2) informasi minimal + punya siklus + kiral + minimal; (3) simetri penuh + sederhana/kiral + minimal.", "golongan": "numerik internal (sampel 25 graf, prereg d04f993f); enumerasi lengkap belum (D14)"},
+        {"kode": "Proposisi 4", "isi": "Menu dimensi jalur grup di atas K4 (Bass–Guivarc'h): arus bersih → 3; arus + fase luas kompak → 3; label kompak → 0; arus + pencacah luas tak terbatas → 5, 7, 9; urutan penuh → tak hingga. Dengan ketiga arus dipertahankan, D = 4 mustahil.", "golongan": "teorema impor + numerik internal; menajamkan PSI V tetapi tidak menurunkannya"}
+      ],
+      "gap": "Angka 3 bergantung pada PSI V yang belum diturunkan. Dimensi 4 tidak lahir dari grup penutup (no-go Bass–Guivarc'h, B27); enam keluarga mekanisme seleksi-4D sudah tertutup. Orientasi waktu dan pelanggaran CP selama ini bertumpu pada dekorasi K_skew yang terbukti tidak dapat lahir dari graf tak berlabel (obstruksi-ekuivarians, 8 Sep 2026); 19 klaim turunan bertumpu padanya. Struktur gauge dan 16 fermion per generasi termuat menurut konstruksi, belum diturunkan dari PSI. Tiga generasi: empat rute gugur, satu (C3) aktif-berisiko. Sesudah pra-registrasi pertama (30 Jul 2026), 18 entri baru: 14 gugur, 2 aktif, 1 belum diuji, 1 sebagian; tak satu pun lolos.",
+      "equations": [
+        {"nama": "Laplacian ternormalisasi-simetris", "latex": "L_{\\rm sym}=I-D^{-1/2}AD^{-1/2}", "status": "definisi"},
+        {"nama": "Dimensi spektral", "latex": "d_s(t)=-2\\,\\frac{d\\ln K(t)}{d\\ln t},\\quad K(t)=\\tfrac1N\\mathrm{Tr}\\,e^{-tL}", "status": "definisi estimator", "variabel": "dimensi-spektral"},
+        {"nama": "Bilangan Betti bibit", "latex": "\\beta_1(K_4)=6-4+1=3", "status": "identitas; dimensi ruang bersyarat pada PSI V", "variabel": "bilangan-betti-pertama"},
+        {"nama": "Kiralitas kristal graf lengkap", "latex": "\\det_{H_1}(\\pi)=\\mathrm{sgn}(\\pi)^n,\\ \\pi\\in S_n", "status": "teorema; kristal K_n kiral iff n genap"},
+        {"nama": "Menu dimensi jalur grup (Bass–Guivarc'h)", "latex": "D=\\sum_k k\\,r_k = 3+2r_2+\\dots", "status": "teorema impor; dengan r_1=3, D=4 mustahil"},
+        {"nama": "Komutator kanonik graf", "latex": "[X,P]=i\\hbar\\,(I-L_{\\rm sym})", "status": "identitas; memberi ħ/2 di IR (A10)"},
+        {"nama": "Batas birefringen kristal K4 (D13)", "latex": "\\eta(\\hat n)=\\frac{\\ell}{\\ell_P}\\frac{S_2(\\hat n)}{\\sqrt2},\\ S_2=\\sum_{i<j}n_i^2n_j^2", "status": "ramalan bersyarat; ℓ bebas", "variabel": ["panjang-sisi-graf", "panjang-planck"]},
+        {"nama": "Relasi CMB lama (gugur)", "latex": "n_s=5-d_s,\\ \\mathbb D=0{,}035", "status": "GUGUR (A8, 7,9σ, 27 Okt 2026); ditampilkan tersalip", "tersalip": true}
+      ],
+      "variables": [
+        {"slug": "dimensi-spektral", "sumber": "paket 1", "peran": "observabel utama; estimator dimensi di seluruh uji"},
+        {"slug": "bilangan-betti-pertama", "sumber": "paket 2", "peran": "dimensi ruang dari bibit (bersyarat PSI V)"},
+        {"slug": "panjang-sisi-graf", "sumber": "paket 2", "peran": "parameter bebas ramalan D13"},
+        {"slug": "panjang-planck", "sumber": "paket 2 (create_if_missing)", "peran": "satuan kalibrasi ℓ"}
+      ],
+      "people": [
+        {"nama": "Syamsuddin (Pak Syams)", "peran": "penggagas dan pemilik program"}
+      ],
+      "experiments": [
+        {"nama": "Fermi-LAT GRB 090510 (dispersi foton)", "entri_neraca": "A2", "hasil": "tunda linear ramalan 1,16 s tak teramati (0,83 s); dispersi linear tertekan data, sisa kuadratik 6,5×10⁻¹⁸ s di bawah ambang"},
+        {"nama": "Polarisasi GRB 160623A (birefringen)", "entri_neraca": "D13", "hasil": "membatasi ℓ ≤ 2,5×10⁻¹⁵ ℓ_P pada arah terburuk; belum dapat menggugurkan sebelum ℓ diturunkan"},
+        {"nama": "Planck dan ACT DR6 (indeks spektral n_s)", "entri_neraca": "A8, C1", "hasil": "relasi n_s = 5 − d_s dengan 𝔻 = 0,035 gugur 7,9σ; dilema C1 tertolak di kedua cabang"},
+        {"nama": "Massa lepton PDG (relasi Koide)", "entri_neraca": "A13", "hasil": "Q_obs = 0,666661 vs 2/3; tetapi Q = 2/3 identitas parametrisasi Z3 (dikenal sejak 1981) dan sudut δ difit"},
+        {"nama": "Massa tiga famili PDG (spasi tunneling)", "entri_neraca": "B14, B15", "hasil": "ramalan bebas-κ gugur di ketiga famili"}
+      ],
+      "open_problems": [
+        {"kode": "U-Weyl-BCC", "isi": "Apakah batas energi rendah jalan kuantum Grover pada kristal K4 tereduksi ke jalan Weyl BCC D'Ariano–Perinotti? Kedua cabang informatif.", "status": "terbuka; titik gugur belum dipra-registrasi", "teori_terkait": "quantum-cellular-automata"},
+        {"kode": "U-HRW-Kotak-Besar / C10", "isi": "Apakah dimensi intan kausal jalan Grover mendatar di [3,85; 4,15] pada kotak L ≳ 300?", "status": "aktif-berisiko; v2 memberi d = 3,805 dan masih naik"},
+        {"kode": "U-Isotropi-Adil", "isi": "Bandingkan isotropi front (1,018) dengan pembanding yang memakai estimator sama.", "status": "terbuka"},
+        {"kode": "D13 / turunkan ℓ", "isi": "Turunkan ℓ agar ramalan birefringen dapat gugur.", "status": "belum diuji"},
+        {"kode": "PSI V", "isi": "Turunkan, bukan postulatkan, pembatasan memori ke arus bersih.", "status": "terbuka"},
+        {"kode": "Trilema kategori-B", "isi": "Dari mana orientasi (panah waktu, CP) bila graf tak berlabel tidak dapat memuat dekorasi skew-invarian? Dapatkah kiralitas kristal K4 menggantikan K_skew? Nielsen–Ninomiya menghadang.", "status": "terbuka; belum dirumuskan sebagai uji"},
+        {"kode": "D14 / U-Enumerasi-Keunikan", "isi": "Keunikan K4 di bawah simetri penuh, kiral, dan minimal: enumerasi lengkap graf inti kecil.", "status": "sebagian diuji (sampel 25 graf)"},
+        {"kode": "U-Literatur-Prop2-4", "isi": "Telusuri kebaruan Proposisi 2–4 terhadap literatur.", "status": "terbuka"}
+      ],
+      "regimes": [
+        {"axis": "length_m", "min_exp": -34.8, "max_exp": -34.8, "tested": false, "fuzzy": true, "note": "Skala sisi graf ℓ; dikalibrasi ke panjang Planck (1,6×10⁻³⁵ m), belum diturunkan. Ramalan D13 membatasi ℓ ≤ 2,5×10⁻¹⁵ ℓ_P pada arah terburuk.", "review_status": "unverified"},
+        {"axis": "energy_ev", "min_exp": 9.0, "max_exp": 11.0, "tested": true, "fuzzy": true, "note": "Foton GRB (orde GeV–puluhan GeV) membatasi dispersi dan birefringen (A2, D13); batas eksponen perkiraan penyusun, periksa.", "review_status": "unverified"}
+      ],
+      "claims": [
+        {"field": "postulates", "isi": "K4 diturunkan dari PSI III–IV", "golongan": "teorema", "origin": "claude-draft", "confidence": "high", "review_status": "unverified", "source_ids": ["S-TI-1", "S-TI-3"]},
+        {"field": "equations", "isi": "Kristal K_n kiral iff n genap", "golongan": "teorema (kebaruan aljabar belum terbukti; kiralitas kristal K4 sudah dikenal Sunada 2008)", "origin": "claude-draft", "confidence": "high", "review_status": "unverified", "source_ids": ["S-TI-4", "S-SUNADA"]},
+        {"field": "idea", "isi": "Tiga dimensi ruang dari K4", "golongan": "bersyarat pada PSI V", "origin": "claude-draft", "confidence": "medium", "review_status": "unverified", "source_ids": ["S-TI-2", "S-TI-3"]},
+        {"field": "idea", "isi": "Waktu sebagai langkah proses uniter (PSI VI′)", "golongan": "numerik internal; v1 gugur (B26), v2 sebagian (C10)", "origin": "claude-draft", "confidence": "medium", "review_status": "unverified", "source_ids": ["S-TI-2", "S-TI-3"]},
+        {"field": "propositions", "isi": "K4 dipilih oleh tiga himpunan prinsip berbeda", "golongan": "numerik internal (sampel)", "origin": "claude-draft", "confidence": "medium", "review_status": "unverified", "source_ids": ["S-TI-2", "S-TI-3"]},
+        {"field": "gap", "isi": "Dimensi 4 dari grup penutup dengan PSI V", "golongan": "gugur (B27, 10 Des 2026)", "tersalip": true, "origin": "claude-draft", "confidence": "high", "review_status": "unverified", "source_ids": ["S-TI-2"]},
+        {"field": "gap", "isi": "Ruang-waktu empat dimensi muncul dari graf informasi (garis SIG lama)", "golongan": "gugur atau dicabut (A25 no-go; B19, B20, A27 gugur; A28 dicabut; A8 gugur)", "tersalip": true, "origin": "claude-draft", "confidence": "high", "review_status": "unverified", "source_ids": ["S-TI-2"]},
+        {"field": "gap", "isi": "Konstanta Idris 𝔻 = 0,035 dan n_s = 5 − d_s", "golongan": "gugur (A8, 7,9σ, 27 Okt 2026)", "tersalip": true, "origin": "claude-draft", "confidence": "high", "review_status": "unverified", "source_ids": ["S-TI-2"]},
+        {"field": "gap", "isi": "Energi gelap w = −1 + 𝔻/3", "golongan": "dicabut (A7; dengan 𝔻 = 0 hasilnya ΛCDM)", "tersalip": true, "origin": "claude-draft", "confidence": "high", "review_status": "unverified", "source_ids": ["S-TI-2"]},
+        {"field": "gap", "isi": "Panah waktu dari pertumbuhan graf / pembawa difusif", "golongan": "gugur (B23; B25 tautologis)", "tersalip": true, "origin": "claude-draft", "confidence": "high", "review_status": "unverified", "source_ids": ["S-TI-2"]},
+        {"field": "gap", "isi": "Struktur SU(3)×SU(2)×U(1), anomali batal, sin²θ_W = 3/8, 16 fermion per generasi", "golongan": "teorema menurut konstruksi; gugus gauge dipilih, bukan diturunkan", "origin": "claude-draft", "confidence": "high", "review_status": "unverified", "source_ids": ["S-TI-2"]},
+        {"field": "gap", "isi": "Graviton tak bermassa; penyatuan GR–QM", "golongan": "numerik internal (diturunkan v37): probe buta helisitas", "origin": "claude-draft", "confidence": "high", "review_status": "unverified", "source_ids": ["S-TI-2"]},
+        {"field": "gap", "isi": "Sektor CP, massa, dan khiralitas bertumpu pada K_skew", "golongan": "bersyarat kategori-B (usulan penurunan label dari 'lolos', belum dijahit)", "origin": "claude-draft", "confidence": "medium", "review_status": "unverified", "source_ids": ["S-TI-5"]}
+      ],
+      "sources": [
+        {"id": "S-TI-1", "title": "Teori Idris: Postulat Supremasi Informasi dan Kelahiran Ruang-Waktu dari Graf Informasi Spektral (makalah v82)", "authors": "Syamsuddin", "year": 2026, "url": null, "kind": "internal", "catatan": "dokumen Project; belum terbit"},
+        {"id": "S-TI-2", "title": "Daftar Falsifikasi v38 dan Register STATUS_KLAIM v38", "authors": "Syamsuddin", "year": 2026, "url": null, "kind": "internal"},
+        {"id": "S-TI-3", "title": "Usulan Revisi Postulat PSI v1.1", "authors": "Syamsuddin", "year": 2026, "url": null, "kind": "internal"},
+        {"id": "S-TI-4", "title": "PSI-0 dan kiralitas graf lengkap", "authors": "Syamsuddin", "year": 2026, "url": null, "kind": "internal"},
+        {"id": "S-TI-5", "title": "Telaah graf pengetahuan Teori Idris I — diagnosis stagnasi dan usulan arah (10 Des 2026)", "authors": "Syamsuddin", "year": 2026, "url": null, "kind": "internal"},
+        {"id": "S-SUNADA", "title": "Crystals that nature might miss creating", "authors": "T. Sunada", "year": 2008, "url": "https://www.ams.org/notices/200802/tx080200208p.pdf", "kind": "paper", "read_in_full": false}
+      ]
+    }
+  ],
+  "rangkuman": {
+    "_catatan": "Bahan naratif untuk halaman teori atau panel 'tentang program'. Bila skema aplikasi tak punya medan ini, simpan sebagai lampiran Markdown entri teori-idris-i.",
+    "gagasan_awal": "Alam semesta — ruang, waktu, materi, energi — lahir dari informasi. Prinsip bibit disebut 'informasi minimal' (bukan 'nol informasi').",
+    "metode": [
+      "Deduktif terpandu uji komputasi: pernyataan dan titik gagal dirumuskan lebih dulu; komputasi sebagai pemandu dan uji jatuh, bukan pengganti bukti.",
+      "Pra-registrasi dengan ambang tetap dan hash sha256; uji ulang yang dirancang sesudah melihat hasil diberi label 'tidak buta'; gerbang kalibrasi wajib.",
+      "Penanda tersalip: klaim gugur tidak dihapus.",
+      "Neraca falsifikasi empat kelas (A lolos, B difalsifikasi, C aktif-berisiko, D belum diuji) dan register lima golongan bukti."
+    ],
+    "kronologi": [
+      {"tanggal": "2026-07-19", "peristiwa": "Neraca pertama; sebagian besar entri A dan B tercatat (fase SIG lama di Claude Science)."},
+      {"tanggal": "2026-07-30", "peristiwa": "Pra-registrasi pertama (20.22 WITA). Sejak itu tak ada entri baru yang lolos."},
+      {"tanggal": "2026-09-08", "peristiwa": "Obstruksi-ekuivarians: K_skew tak dapat lahir dari graf tak berlabel; sektor CP dipersempit ke kategori-B. B21, B22 gugur."},
+      {"tanggal": "2026-10-27", "peristiwa": "Tinjauan menyeluruh: A8 (𝔻 = 0,035) gugur 7,9σ; A7 dicabut; C1 menjadi dilema."},
+      {"tanggal": "2026-11-19", "peristiwa": "Makalah PSI v1.0 (postulat PSI I–VI); KJ1 menggugurkan panah waktu difusif (B23)."},
+      {"tanggal": "2026-12-02", "peristiwa": "Neraca v37; ramalan D13 (pelanggaran Lorentz kristal K4) masuk."},
+      {"tanggal": "2026-12-10", "peristiwa": "Arah baru: lapisan perantara teori penutup graf; teorema kiralitas K_n; no-go dimensi 4 dari grup (B27); H-RW v1 gugur (B26), v2 sebagian (C10); usulan PSI v1.1; neraca v38."}
+    ],
+    "neraca_v38_hitungan": {
+      "total_entri": 79,
+      "lolos": 24,
+      "difalsifikasi": 29,
+      "dicabut": 2,
+      "aktif_berisiko": 10,
+      "belum_diuji": 12,
+      "sebagian_diuji": 2,
+      "lolos_menurut_jenis_bukti": {"teorema_atau_konstruksi": 14, "numerik_internal": 8, "dibandingkan_dengan_data": 2},
+      "sesudah_prareg_pertama": {"entri_baru": 18, "gugur": 14, "aktif": 2, "belum": 1, "sebagian": 1, "lolos": 0}
+    },
+    "arah_kerja_yang_diusulkan": {
+      "status": "usulan telaah 10 Des 2026; keputusan ada pada Pak Syams",
+      "rantai_tunggal": "kristal K4 → jalan kuantum (H-RW) → persamaan Weyl (U-Weyl-BCC) → D13 dengan ℓ diturunkan",
+      "jalur_diusulkan_dibekukan": [
+        "CDT L=20 dan tangga FSS (tujuannya n_s = 5 − d_s tertolak data)",
+        "seleksi 4D lewat aksi dan mesin kun (enam keluarga tertutup)",
+        "arc spektrum massa: garis tunneling, D9, D10",
+        "tujuh utang kosmologi",
+        "papan skor sembilan pilar (diganti keluaran papan_skor_neraca_gen.py)",
+        "label lolos sektor K_skew → 'bersyarat kategori-B'"
+      ]
+    },
+    "penilaian_jujur": "Stagnasi bukan karena kurang kerja: hasil positif lama adalah penurunan ulang struktur yang dikenal dengan masukan terpilih; angka 4 dikejar berulang lewat mekanisme sekeluarga; klaim turunan tidak ikut turun status saat fondasinya gugur; sasaran terlalu lebar. Kekuatan program: neraca terbuka dan disiplin pra-registrasi membuat kegagalan terbaca. Enam keluarga yang gagal bukan bukti 4D dari graf mustahil, tetapi alasan berhenti sampai ada mekanisme berjenis lain."
+  },
+  "neraca": {
+    "_catatan": "Ringkasan 79 entri neraca v38 (10 Des 2026). Kolom status mekanis dari neraca. Entri berstatus gugur/dicabut ditampilkan tersalip, bukan disembunyikan.",
+    "status_kode": {"lolos": "A lolos", "gugur": "difalsifikasi", "dicabut": "ditarik karena masukan gugur atau target terpasang", "aktif": "aktif-berisiko", "belum": "belum diuji", "sebagian": "sebagian diuji"},
+    "entri": [
+      {"id": "A1", "judul": "Batas Tsirelson S ≤ 2√2", "status": "lolos", "golongan": "teorema", "catatan": "uji konsistensi implementasi, bukan derivasi QM"},
+      {"id": "A2", "judul": "Dispersi foton GRB linear-Planck", "status": "lolos", "golongan": "dibandingkan dengan data"},
+      {"id": "A3", "judul": "V² + D² = 1 (komplementaritas)", "status": "lolos", "golongan": "teorema"},
+      {"id": "A4", "judul": "Jacobson δU = TδS pada satu aliran Ricci", "status": "lolos", "golongan": "numerik internal", "catatan": "bukan derivasi persamaan Einstein"},
+      {"id": "A5", "judul": "c universal (Lieb–Robinson)", "status": "lolos", "golongan": "numerik internal"},
+      {"id": "A6", "judul": "Dispersi mode Dirac linear dan isotrop di IR", "status": "lolos", "golongan": "numerik internal"},
+      {"id": "A7", "judul": "Energi gelap w = −1 + 𝔻/3", "status": "dicabut", "tanggal": "2026-10-27", "alasan": "masukan 𝔻 gugur; dengan 𝔻 = 0 hasilnya ΛCDM"},
+      {"id": "A8", "judul": "𝔻 dua saksi (langit ↔ substrat)", "status": "gugur", "tanggal": "2026-10-27", "alasan": "substrat ≈ 0 vs langit 0,0349 ± 0,0044 → 7,9σ"},
+      {"id": "A9", "judul": "Struktur gauge Model Standar (holonomi)", "status": "lolos", "golongan": "teorema"},
+      {"id": "A10", "judul": "Heisenberg ΔXΔP → ħ/2 di IR", "status": "lolos", "golongan": "teorema"},
+      {"id": "A11", "judul": "Struktur-δ kanonik 4D", "status": "lolos", "golongan": "teorema"},
+      {"id": "A12", "judul": "Keharusan tiga syarat Sakharov", "status": "lolos", "golongan": "teorema"},
+      {"id": "A13", "judul": "Relasi Koide Q = 2/3 dari Z3", "status": "lolos", "golongan": "dibandingkan dengan data", "catatan": "identitas parametrisasi; δ difit"},
+      {"id": "A14", "judul": "Keajaiban-√2 Koide = equipartisi", "status": "lolos", "golongan": "teorema"},
+      {"id": "A15", "judul": "Fase antar-generasi 2π/3", "status": "lolos", "golongan": "teorema"},
+      {"id": "A16", "judul": "J = 0 eksak iff g = 0", "status": "lolos", "golongan": "teorema", "catatan": "hidup di kategori-B (K_skew)"},
+      {"id": "A17", "judul": "16 fermion per generasi", "status": "lolos", "golongan": "teorema (konstruksi)"},
+      {"id": "A18", "judul": "Pembatalan anomali dari dualitas Hodge", "status": "lolos", "golongan": "teorema"},
+      {"id": "A19", "judul": "Satu cacat = satu kiralitas", "status": "lolos", "golongan": "numerik internal"},
+      {"id": "A20", "judul": "Weyl kiral 4D dari domain wall", "status": "lolos", "golongan": "numerik internal"},
+      {"id": "A21", "judul": "Kiral netto dari cacat tak setara", "status": "lolos", "golongan": "numerik internal"},
+      {"id": "A22", "judul": "ΣY tahan proyeksi kiral", "status": "lolos", "golongan": "teorema"},
+      {"id": "A23", "judul": "Spinor SO(10), sin²θ_W = 3/8", "status": "lolos", "golongan": "teorema"},
+      {"id": "A24", "judul": "Cacat = keadaan terikat spektral", "status": "lolos", "golongan": "numerik internal"},
+      {"id": "A25", "judul": "No-go fungsional statik dari momen spektral rendah", "status": "lolos", "golongan": "teorema"},
+      {"id": "A26", "judul": "Aksi BD menekan fase Kleitman–Rothschild", "status": "lolos", "golongan": "numerik internal"},
+      {"id": "A27", "judul": "Aksi lokal BD − γ0 r_AB^α: seleksi 4D size-invariant", "status": "gugur", "alasan": "γ0* drift −28%"},
+      {"id": "A28", "judul": "Aksi non-lokal BD + d_MM: seleksi 4D", "status": "dicabut", "tanggal": "2026-11-02", "alasan": "dimensi 4 tertulis di aksinya (target terpasang)"},
+      {"id": "B1", "judul": "Aturan tumbuh sambung-tetangga-spektral melahirkan manifold", "status": "gugur"},
+      {"id": "B2", "judul": "Aliran Forman–Ricci memilih d = 4", "status": "gugur"},
+      {"id": "B3", "judul": "KPM + aliran non-konservatif memilih d = 4", "status": "gugur"},
+      {"id": "B4", "judul": "Aksi variasional dua suku memilih d* = 4", "status": "gugur", "alasan": "fine-tuned"},
+      {"id": "B5", "judul": "Enam fungsional menutup penyetelan", "status": "gugur"},
+      {"id": "B6", "judul": "Seleksi dimensi entropik (Erdős–Rényi)", "status": "gugur"},
+      {"id": "B7", "judul": "d'Alembertian Benincasa–Dowker konvergen pada SIG", "status": "gugur"},
+      {"id": "B8", "judul": "Flip Pachner-4D menekan lantai hub ke O(1)", "status": "gugur"},
+      {"id": "B9", "judul": "Penguncian Planck μ/κ menurunkan 3 generasi", "status": "gugur"},
+      {"id": "B10", "judul": "Aksi R²/Gauss–Bonnet menurunkan 3 generasi", "status": "gugur"},
+      {"id": "B11", "judul": "Isolasi satu spinor Dirac kiral lokal", "status": "gugur", "alasan": "no-go Nielsen–Ninomiya"},
+      {"id": "B12", "judul": "Keadaan Clifford native pada L_sym", "status": "gugur"},
+      {"id": "B13", "judul": "Plateau IR d_s ≈ 4 pada L = 20", "status": "gugur", "alasan": "artefak saturasi"},
+      {"id": "B14", "judul": "Tiga generasi berspasi sama (tunneling)", "status": "gugur", "tanggal": "2026-07-30"},
+      {"id": "B15", "judul": "Celah-R antargenerasi universal", "status": "gugur", "tanggal": "2026-07-30"},
+      {"id": "B16", "judul": "H-KASKADE: konsentrasi d_s O(1/N)", "status": "gugur", "tanggal": "2026-07-31"},
+      {"id": "B17", "judul": "Delokalisasi penuh elemen K_skew", "status": "gugur", "tanggal": "2026-07-31"},
+      {"id": "B18", "judul": "Kun generatif bebas kembar makro", "status": "gugur", "tanggal": "2026-07-31"},
+      {"id": "B19", "judul": "spectral_grow melahirkan manifold 4D", "status": "gugur", "tanggal": "2026-07-31"},
+      {"id": "B20", "judul": "DAG urutan lahir kun = causal set manifold", "status": "gugur", "tanggal": "2026-07-31"},
+      {"id": "B21", "judul": "Lokalitas HC-M struktural", "status": "gugur", "tanggal": "2026-09-08"},
+      {"id": "B22", "judul": "Cutoff derajat kovarian tanpa merusak kausal", "status": "gugur", "tanggal": "2026-09-08"},
+      {"id": "B23", "judul": "Pembawa difusif memberi urutan kausal manifold (panah waktu PSI VI)", "status": "gugur", "tanggal": "2026-11-19"},
+      {"id": "B24", "judul": "Spektrum H melupakan kemiringan ε (KMR1 P-a)", "status": "gugur", "tanggal": "2026-11-01"},
+      {"id": "B25", "judul": "Panah waktu dari pertumbuhan", "status": "gugur", "tanggal": "2026-10-28", "alasan": "tautologis"},
+      {"id": "B26", "judul": "H-RW v1: dimensi 1+3 dari jalan Grover kristal K4", "status": "gugur", "tanggal": "2026-12-10", "alasan": "U2 d = 3,678 < 3,70"},
+      {"id": "B27", "judul": "Dimensi 4 dari grup penutup di atas K4 dengan PSI V", "status": "gugur", "tanggal": "2026-12-10", "alasan": "no-go Bass–Guivarc'h"},
+      {"id": "C1", "judul": "Prediksi CMB n_s = 5 − d_s", "status": "aktif", "catatan": "dilema; kedua cabang tertolak data; diusulkan dibekukan"},
+      {"id": "C2", "judul": "Gerbang dinamik Δ(N) → 0", "status": "aktif"},
+      {"id": "C3", "judul": "Tiga generasi dari panah waktu (Jarlskog)", "status": "aktif", "catatan": "kategori-B"},
+      {"id": "C4", "judul": "d_s → 4 intrinsik (pilar #1)", "status": "aktif", "catatan": "dasar statik dicabut v37"},
+      {"id": "C5", "judul": "Masalah pengukuran kuantum", "status": "aktif"},
+      {"id": "C6", "judul": "Penyatuan GR–QM penuh", "status": "aktif", "catatan": "graviton merambat dicabut v37"},
+      {"id": "C7", "judul": "Koreksi normalisasi Burnside R5", "status": "aktif"},
+      {"id": "C8", "judul": "Problem horizon dari benih tunggal", "status": "aktif"},
+      {"id": "C9", "judul": "J menyimpan kemiringan ε (KMR1 P-b)", "status": "aktif", "catatan": "tak terputuskan"},
+      {"id": "C10", "judul": "H-RW v2 / kandidat PSI VI′", "status": "aktif", "catatan": "sebagian; tidak buta; d = 3,805"},
+      {"id": "D1", "judul": "a1/a0 ~ N^(−2/d)", "status": "belum"},
+      {"id": "D2", "judul": "σ(a1) ∝ N4^(−1/2)", "status": "belum"},
+      {"id": "D3", "judul": "Butir waktu universal (π/2) t_P", "status": "belum"},
+      {"id": "D4", "judul": "Cacah kuantum materi aditif", "status": "belum"},
+      {"id": "D5", "judul": "Menara momentum sudut = irrep B4", "status": "belum"},
+      {"id": "D6", "judul": "Statistik pertukaran {0, π}", "status": "belum"},
+      {"id": "D7", "judul": "Panah waktu dE/dτ ≥ 0", "status": "belum"},
+      {"id": "D8", "judul": "Rasio tensor r = 2/b", "status": "belum", "catatan": "n_t = −𝔻 kehilangan masukan"},
+      {"id": "D9", "judul": "Garis tunneling spektrum massa", "status": "belum"},
+      {"id": "D10", "judul": "Kuantisasi massa via indeks aksi n", "status": "belum"},
+      {"id": "D11", "judul": "K_skew mati → tiga lepton degenerat", "status": "belum", "catatan": "kategori-B"},
+      {"id": "D12", "judul": "Aturan tumbuh kausal ber-atraktor 4D", "status": "sebagian"},
+      {"id": "D13", "judul": "Pelanggaran Lorentz kristal K4 (birefringen)", "status": "belum", "catatan": "satu-satunya entri hidup yang berhadapan dengan data; ℓ bebas"},
+      {"id": "D14", "judul": "Keunikan bibit K4", "status": "sebagian"}
+    ]
+  },
+  "relations": [
+    {"source": "quantum-gravity", "target": "teori-idris-i", "type": "inherits", "label": "Kandidat gravitasi kuantum dari graf informasi", "basis": "S-TI-1", "review_status": "unverified"},
+    {"source": "teori-idris-i", "target": "quantum-cellular-automata", "type": "limit", "label": "Jalan Grover kristal K4 (kisi BCC) → jalan Weyl BCC? (U-Weyl-BCC, belum diuji)", "basis": "S-QCA-2", "review_status": "unverified", "status_relasi": "hipotesis", "butuh_paket": 1},
+    {"source": "teori-idris-i", "target": "quantum-graphity", "type": "shares_method", "label": "Graf lengkap sebagai titik berangkat: bibit K4 vs fase panas K_N", "basis": "S-QG-1", "review_status": "unverified", "butuh_paket": 1},
+    {"source": "teori-idris-i", "target": "wolfram-model", "type": "shares_method", "label": "Dimensi dari laju pertumbuhan bola (Bass–Guivarc'h)", "basis": "S-WM-1", "review_status": "unverified", "butuh_paket": 1},
+    {"source": "teori-idris-i", "target": "causal-dynamical-triangulation", "type": "shares_method", "label": "Dimensi spektral, foliasi kausal, dan ensembel Pachner-4D sebagai mesin uji", "basis": "S-TI-1", "review_status": "unverified"},
+    {"source": "teori-idris-i", "target": "causal-sets", "type": "shares_method", "label": "Estimator Myrheim–Meyer dan aksi Benincasa–Dowker", "basis": "S-TI-1", "review_status": "unverified"},
+    {"source": "teori-idris-i", "target": "so-10", "type": "shares_method", "label": "16 mode = spinor SO(10) per generasi (menurut konstruksi)", "basis": "S-TI-2", "review_status": "unverified"},
+    {"source": "teori-idris-i", "target": "lambda-cdm-model", "type": "conflict", "label": "Relasi n_s = 5 − d_s dengan 𝔻 = 0,035 tertolak data Planck/ACT (A8, gugur)", "basis": "S-TI-2", "review_status": "unverified", "status_relasi": "historis; klaim sudah gugur", "tersalip": true}
+  ],
+  "teori_terbantah_usulan": {
+    "_catatan": "Opsional. Bila Pak Syams ingin klaim gugur Teori Idris tampil sebagai entri terpisah di rumpun teori-terbantah. Bila tidak, cukup tetap sebagai claims tersalip pada entri utama.",
+    "items": [
+      {"slug_usulan": "konstanta-idris-d", "name": "Konstanta Idris 𝔻 = 0,035 dan n_s = 5 − d_s", "status": "gugur 7,9σ (A8, 27 Okt 2026)"},
+      {"slug_usulan": "idris-dimensi-4-dari-grup-penutup", "name": "Dimensi 4 dari grup penutup di atas K4 dengan PSI V", "status": "gugur (B27, 10 Des 2026; no-go Bass–Guivarc'h)"},
+      {"slug_usulan": "idris-energi-gelap-w-d", "name": "Energi gelap w = −1 + 𝔻/3", "status": "dicabut (A7)"},
+      {"slug_usulan": "idris-panah-waktu-pertumbuhan", "name": "Panah waktu dari pertumbuhan graf", "status": "gugur, tautologis (B25)"}
+    ]
+  }
+}
