@@ -34,7 +34,8 @@ class PersonStoreRequest extends FormRequest
             'death_date' => ['nullable', 'date_format:Y-m-d'],
             'birth_place' => ['nullable', 'string', 'max:160'],
             'country' => ['nullable', 'string', 'max:80'],
-            'website_url' => ['nullable', 'string', 'max:500', 'url:http,https'],
+            // Aturan URL sama dengan sumber, media, dan rujukan usulan; juga kolom `url` impor tokoh (ImportValidator).
+            'website_url' => ['nullable', 'string', 'max:500', ImportValidator::sourceUrlRule()],
             'wikidata_qid' => ['nullable', 'string', 'regex:/^Q[1-9][0-9]{0,11}$/'],
             'photo_media_id' => ['nullable', 'integer', 'exists:media,id'],
             ...$lists,

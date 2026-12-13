@@ -77,7 +77,15 @@ describe('form admin tokoh', function () {
         $this->actingAs($this->admin)->post('/admin/tokoh', ppForm(['birth_date' => '1901-02-30']))->assertSessionHasErrors('birth_date');
         $this->actingAs($this->admin)->post('/admin/tokoh', ppForm(['wikidata_qid' => 'Q0', 'website_url' => 'javascript:alert(1)']))
             ->assertSessionHasErrors(['wikidata_qid', 'website_url']);
+        $this->actingAs($this->admin)->post('/admin/tokoh', ppForm(['website_url' => 'ftp://contoh.test/tokoh']))->assertSessionHasErrors('website_url');
         expect(Person::count())->toBe(0);
+    });
+
+    it('menerima URL situs web berkarakter non-ASCII seperti URL sumber (ImportValidator::sourceUrlRule)', function () {
+        $this->actingAs($this->admin)->post('/admin/tokoh', ppForm(['website_url' => 'https://contoh.test/tokoh–uji']))
+            ->assertSessionHasNoErrors();
+
+        expect(Person::sole()->website_url)->toBe('https://contoh.test/tokoh–uji');
     });
 
     it('membuka form ubah dengan kolom profil terisi', function () {
