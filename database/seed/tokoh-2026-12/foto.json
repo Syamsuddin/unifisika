@@ -60,6 +60,16 @@
       "attribution": "Alex P. Kok, CC BY-SA 4.0, via Wikimedia Commons",
       "source_url": "https://commons.wikimedia.org/wiki/File:Renate_Loll.jpg",
       "date": "2023-02-15"
+    },
+    {
+      "person": "syamsuddin",
+      "file": "foto/syamsuddin.jpg",
+      "width": 400,
+      "height": 400,
+      "license": "GPL-3.0",
+      "attribution": "Foto: Syamsuddin, GPL-3.0",
+      "source_url": "https://syamsuddin-ideris.blogspot.com",
+      "date": null
     }
   ]
 }
