@@ -1,10 +1,11 @@
 # unifisika-mcp
 
-MCP server that gives AI assistants eight read-only tools over the UNIFISIKA API v1.
-It only forwards API JSON: no writes, no summaries. Two transports, same tools:
+MCP server that gives AI assistants eight read-only tools over the UNIFISIKA API v1,
+plus the `search` and `fetch` pair that ChatGPT needs. It only forwards API JSON: no writes, no summaries.
+Two transports, same tools:
 
 - **stdio** (`src/index.js`): runs on your machine; for Claude Desktop, Claude Code and other local clients.
-- **Streamable HTTP** (`src/http.js`): runs on a server; for claude.ai custom connectors. Production: `https://unifisika.hsskab.id/mcp`.
+- **Streamable HTTP** (`src/http.js`): runs on a server; for claude.ai custom connectors and ChatGPT. Production: `https://unifisika.hsskab.id/mcp`.
 
 | Tool | Calls |
 |---|---|
@@ -16,6 +17,8 @@ It only forwards API JSON: no writes, no summaries. Two transports, same tools:
 | `unifisika_list_open_problems` | `GET /api/v1/masalah` |
 | `unifisika_find_path` | `GET /api/v1/jalur` |
 | `unifisika_toe_index` | `GET /api/v1/indeks` |
+| `search` | `GET /api/v1/teori?q=…` (ChatGPT) |
+| `fetch` | `GET /api/v1/teori/{slug}` (ChatGPT) |
 
 Tool arguments use the API's own query names (`bahasa`, `rumpun`, `kedalaman`, `dari`, `ke`, `himpunan`, `profil`, `halaman`, `per_halaman`). The result is the API response body unchanged; an API error (404, 422, 429, 5xx) comes back as a tool error carrying the same `{error}` envelope. Every item carries `review_status` and sources: show them, don't hide `unverified`.
 
@@ -41,6 +44,17 @@ Any other MCP client: run `node /absolute/path/to/mcp/src/index.js` as a stdio s
 
 Settings → Connectors → Add custom connector → URL `https://unifisika.hsskab.id/mcp`, no authentication. Then enable it in a chat from the tools menu.
 
+## ChatGPT (web)
+
+Add the same URL as a custom MCP server: on [chatgpt.com/plugins](https://chatgpt.com/plugins) (older accounts: Settings → Apps & Connectors, with Developer mode on under Advanced) choose **Add custom MCP server**, URL `https://unifisika.hsskab.id/mcp`, authentication **No authentication**. In a chat, type `@` and pick it. Workspace admins on Business, Enterprise, and Edu plans may need to allow custom MCP servers first. ChatGPT's menu names change often, so check OpenAI's current help if a step doesn't match.
+
+In normal chat ChatGPT can use all ten tools. Deep Research and company knowledge use only these two, which follow OpenAI's fixed shapes:
+
+- `search {query}` returns `{"results":[{"id","title","url"}]}`: the theory slug, its name, and its public page, copied from `/api/v1/teori` without changes. The whole query is tried first, in one API call. If it finds nothing, up to three of its longest words (3+ letters) are searched separately, and theories that match more of them rank higher. At most 20 results.
+- `fetch {id}` returns `{"id","title","text","url","metadata"}`, where `text` is the `/api/v1/teori/{slug}` JSON unchanged (claims, sources, `review_status` included) and `metadata` repeats `review_status`, `evidence_status`, `branch`, `year_label`, `locale`, `license`, and `api_version`.
+
+Both return `structuredContent` and the same JSON as text. The API answers in Indonesian by default; `q` matches names and summaries in both languages.
+
 ## HTTP server
 
 ```bash
@@ -54,7 +68,7 @@ MCP_ALLOWED_HOSTS=unifisika.hsskab.id npm --prefix mcp run start:http
 | `MCP_HTTP_PORT` | `8787` | Port to listen on |
 | `MCP_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Accepted `Host` names, comma-separated; any other `Host` gets 403 |
 
-Only `/mcp` is served (other paths 404). Stateless: one server instance per request, no session id, no cookies (`GET`/`DELETE` get 405). Request bodies over 256 KB get 413. Every tool call is a request from this server to the API, so all users of one HTTP server share the API rate limit of that server's IP.
+Only `/mcp` is served (other paths 404). Stateless: one server instance per request, no session id, no cookies (`GET`/`DELETE` get 405). Request bodies over 256 KB get 413. Every tool call is a request from this server to the API, so all users of one HTTP server share the API rate limit of that server's IP. A `search` that falls back to words costs up to four API requests.
 
 On the VPS it runs as a systemd service behind nginx:
 
