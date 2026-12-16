@@ -1,0 +1,943 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "49 relasi limit_of bersumber untuk komponen keterhubungan kelengkapan kurasi (docs/06 P5). Tiap baris membawa satu kalimat dari paragraf pembuka artikel Wikipedia (quote, source_url, source_revision) yang menyatakan limit, hampiran, kasus khusus, penurunan, atau perluasan. Semua rujukan slug menunjuk teori yang sudah ada. Untuk jalur impor F-16 (usulan + tinjauan); relasi masuk unverified dengan basis author_claim.",
+ "theories": [],
+ "relations": [
+  {
+   "from": "nambu-mechanics",
+   "to": "hamilton",
+   "type": "limit_of",
+   "label": {
+    "id": "perumuman (banyak Hamiltonan)",
+    "en": "generalization (multiple Hamiltonians)"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Nambu_mechanics",
+   "source_revision": 1314525024,
+   "quote": "In mathematics, Nambu mechanics is a generalization of Hamiltonian mechanics involving multiple Hamiltonians.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "general-relativity",
+   "to": "newtongrav",
+   "type": "limit_of",
+   "label": {
+    "id": "limit Newton (medan lemah, gerak lambat)",
+    "en": "Newtonian limit (weak field, slow motion)"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Newton–Cartan_theory",
+   "source_revision": 1306640702,
+   "quote": "In this re-formulation, the structural similarities between Newton's theory and Albert Einstein's general theory of relativity are readily seen, and it has been used by Cartan and Friedrichs to give a rigorous formulation of the way in which Newtonian gravity can be seen as a specific limit of general relativity, and by Jürgen Ehlers to extend this correspondence to specific solutions of general relativity.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI",
+    "note": "kalimat pendukung kedua: artikel Einstein field equations (kandidat 197)"
+   }
+  },
+  {
+   "from": "newton-cartan-theory",
+   "to": "newtongrav",
+   "type": "limit_of",
+   "label": {
+    "id": "rumusan ulang geometris dan perumuman",
+    "en": "geometric reformulation and generalization"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Newton–Cartan_theory",
+   "source_revision": 1306640702,
+   "quote": "Newton–Cartan theory (or geometrized Newtonian gravitation) is a geometrical re-formulation, as well as a generalization, of Newtonian gravity first introduced by Élie Cartan in 1923 and Kurt Friedrichs and later developed by G.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "potts-model",
+   "to": "ising-model",
+   "type": "limit_of",
+   "label": {
+    "id": "perumuman model Ising",
+    "en": "generalization of the Ising model"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Potts_model",
+   "source_revision": 1387303311,
+   "quote": "In statistical mechanics, the Potts model, a generalization of the Ising model, is a model of interacting spins on a crystalline lattice.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "general-relativity",
+   "to": "rk",
+   "type": "limit_of",
+   "label": {
+    "id": "memperumum relativitas khusus",
+    "en": "generalizes special relativity"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/General_relativity",
+   "source_revision": 1391150863,
+   "quote": "General relativity generalizes special relativity and refines Isaac Newton's law of universal gravitation, providing a unified description of gravity as a geometric property of space and time, or four-dimensional spacetime.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "f-r-gravity",
+   "to": "general-relativity",
+   "type": "limit_of",
+   "label": {
+    "id": "memperumum relativitas umum",
+    "en": "generalizes general relativity"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/F(R)_gravity",
+   "source_revision": 1342921192,
+   "quote": "In physics, f(R) is a type of modified gravity theory which generalizes Einstein's general relativity.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "hoyle-narlikar-theory-of-gravity",
+   "to": "general-relativity",
+   "type": "limit_of",
+   "label": {
+    "id": "limit fluida mulus",
+    "en": "smooth-fluid limit"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Hoyle–Narlikar_theory_of_gravity",
+   "source_revision": 1333690248,
+   "quote": "The Hoyle–Narlikar theory reduces to Einstein's general relativity in the limit of a smooth fluid model of particle distribution constant in time and space.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "lovelock-theory-of-gravity",
+   "to": "general-relativity",
+   "type": "limit_of",
+   "label": {
+    "id": "perumuman ke dimensi lebih tinggi",
+    "en": "generalization to higher dimensions"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Lovelock_theory_of_gravity",
+   "source_revision": 1366571023,
+   "quote": "In theoretical physics, Lovelock's theory of gravity (often referred to as Lovelock gravity) is a generalization of Einstein's theory of general relativity introduced by David Lovelock in 1971.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "metric-affine-gravitation-theory",
+   "to": "einstein-cartan-theory",
+   "type": "limit_of",
+   "label": {
+    "id": "perumuman yang diusulkan",
+    "en": "suggested generalization"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Metric-affine_gravitation_theory",
+   "source_revision": 1381162413,
+   "quote": "Metric-affine gravitation theory has been suggested as a natural generalization of Einstein–Cartan theory, another alternative formulation of gravity in which the affine connection is allowed to have non-zero torsion but must still preserve the metric.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "general-relativity",
+   "to": "parameterized-post-newtonian-formalism",
+   "type": "limit_of",
+   "label": {
+    "id": "hampiran pasca-Newton",
+    "en": "post-Newtonian approximation"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Parameterized_post-Newtonian_formalism",
+   "source_revision": 1386719321,
+   "quote": "In physics, the parameterized post-Newtonian formalism or PPN formalism,  is a version of the post-Newtonian approximation to theory of general relativity which includes adjustable parameters.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "tensor-vector-scalar-gravity",
+   "to": "modified-newtonian-dynamics",
+   "type": "limit_of",
+   "label": {
+    "id": "perumuman relativistik",
+    "en": "relativistic generalization"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Tensor–vector–scalar_gravity",
+   "source_revision": 1315091984,
+   "quote": "Tensor–vector–scalar gravity (TeVeS), developed by Jacob Bekenstein in 2004, is a relativistic generalization of Mordehai Milgrom's Modified Newtonian dynamics (MOND) paradigm.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "higher-dimensional-einstein-gravity",
+   "to": "general-relativity",
+   "type": "limit_of",
+   "label": {
+    "id": "perumuman ke dimensi lebih tinggi",
+    "en": "generalization to higher dimensions"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Higher-dimensional_Einstein_gravity",
+   "source_revision": 1383328327,
+   "quote": "Higher-dimensional Einstein gravity is any of various physical theories that attempt to generalize to higher dimensions various results of the standard (four-dimensional) Albert Einstein's gravitational theory, that is, general relativity.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "quadratic-gravity",
+   "to": "general-relativity",
+   "type": "limit_of",
+   "label": {
+    "id": "muncul kembali pada energi rendah",
+    "en": "recovered at low energies"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Quadratic_gravity",
+   "source_revision": 1347502146,
+   "quote": "Aside from the massive ghost, the theory also predicts the existence of an additional scalar boson  and the massless graviton, ensuring that general relativity is recovered at low energies.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI",
+    "note": "kalimat pendukung lain: kandidat 53 (extension of general relativity)"
+   }
+  },
+  {
+   "from": "quantum-gravity",
+   "to": "semiclassical-gravity",
+   "type": "limit_of",
+   "label": {
+    "id": "hampiran semiklasik",
+    "en": "semiclassical approximation"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Semiclassical_gravity",
+   "source_revision": 1314551340,
+   "quote": "Semiclassical gravity is an approximation to the theory of quantum gravity in which one treats matter and energy fields as being quantum and the gravitational field as being classical.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "quantum-field-theory-in-curved-spacetime",
+   "to": "quantum-field-theory",
+   "type": "limit_of",
+   "label": {
+    "id": "kasus ruang-waktu datar",
+    "en": "flat-spacetime case"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Quantum_field_theory_in_curved_spacetime",
+   "source_revision": 1380114773,
+   "quote": "In theoretical physics, quantum field theory in curved spacetime (QFTCS) is an extension of quantum field theory from Minkowski spacetime to a general curved spacetime.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "quantum-mechanics",
+   "to": "classical-mechanics",
+   "type": "limit_of",
+   "label": {
+    "id": "hampiran klasik pada skala biasa",
+    "en": "classical approximation at ordinary scales"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Quantum_mechanics",
+   "source_revision": 1390502194,
+   "quote": "Classical mechanics can be derived from quantum mechanics as an approximation that is valid at ordinary scales.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "stochastic-quantum-mechanics",
+   "to": "schrodinger",
+   "type": "limit_of",
+   "label": {
+    "id": "penurunan persamaan Schrödinger",
+    "en": "derivation of the Schrödinger equation"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Stochastic_quantum_mechanics",
+   "source_revision": 1385997584,
+   "quote": "As the theory allows for a derivation of the Schrödinger equation, it has given rise to the stochastic interpretation of quantum mechanics.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "path-integral-formulation",
+   "to": "classical-mechanics",
+   "type": "limit_of",
+   "label": {
+    "id": "memperumum prinsip aksi klasik",
+    "en": "generalizes the classical action principle"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Path-integral_formulation",
+   "source_revision": 1381082777,
+   "quote": "The path-integral formulation of quantum mechanics generalizes the action principle of classical mechanics.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "quantum-chromodynamics",
+   "to": "nambu-jona-lasinio-model",
+   "type": "limit_of",
+   "label": {
+    "id": "hampiran energi rendah",
+    "en": "low-energy approximation"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Nambu–Jona-Lasinio_model",
+   "source_revision": 1386444346,
+   "quote": "The \"complicatedness\" of the theory has become more natural as it is now seen as a low-energy approximation of the still more basic theory of quantum chromodynamics, which does not work perturbatively at low energies.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "gross-neveu-model",
+   "to": "thirring-model",
+   "type": "limit_of",
+   "label": {
+    "id": "kasus N = 1 tereduksi ke model Thirring bermassa",
+    "en": "N = 1 case reduces to the massive Thirring model"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Gross–Neveu_model",
+   "source_revision": 1315797387,
+   "quote": "If one takes  N=1  (which permits only one quartic interaction) and makes no attempt to analytically continue the dimension, the model reduces to the massive Thirring model (which is completely integrable).",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "qed",
+   "to": "non-relativistic-quantum-electrodynamics",
+   "type": "limit_of",
+   "label": {
+    "id": "hampiran energi rendah",
+    "en": "low-energy approximation"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Non-relativistic_quantum_electrodynamics",
+   "source_revision": 1313732534,
+   "quote": "Non-relativistic quantum electrodynamics (NRQED) is a low-energy approximation of quantum electrodynamics which describes the interaction of (non-relativistic, i.e.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "supersymmetry",
+   "to": "wess-zumino-model",
+   "type": "limit_of",
+   "label": {
+    "id": "kasus khusus supersimetri global 4D N = 1",
+    "en": "special case of 4D N = 1 global supersymmetry"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Wess–Zumino_model",
+   "source_revision": 1310112660,
+   "quote": "It is a special case of 4D N = 1 global supersymmetry.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "n-1-supersymmetric-yang-mills-theory",
+   "to": "yang-mills-theory",
+   "type": "limit_of",
+   "label": {
+    "id": "perumuman supersimetris",
+    "en": "supersymmetric generalization"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/N_=_1_supersymmetric_Yang–Mills_theory",
+   "source_revision": 1387103524,
+   "quote": "In theoretical physics, more specifically in quantum field theory and supersymmetry, supersymmetric Yang–Mills, also known as super Yang–Mills and abbreviated to SYM, is a supersymmetric generalization of Yang–Mills theory, which is a gauge theory that plays an important part in the mathematical formulation of forces in particle physics.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "supersymmetry",
+   "to": "n-1-supersymmetric-yang-mills-theory",
+   "type": "limit_of",
+   "label": {
+    "id": "kasus khusus supersimetri global 4D N = 1",
+    "en": "special case of 4D N = 1 global supersymmetry"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/N_=_1_supersymmetric_Yang–Mills_theory",
+   "source_revision": 1387103524,
+   "quote": "It is a special case of 4D N = 1 global supersymmetry.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "yang-mills-theory",
+   "to": "two-dimensional-yang-mills-theory",
+   "type": "limit_of",
+   "label": {
+    "id": "kasus khusus dua dimensi ruang-waktu",
+    "en": "special case in two spacetime dimensions"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Two-dimensional_Yang–Mills_theory",
+   "source_revision": 1374808638,
+   "quote": "In mathematical physics, two-dimensional Yang–Mills theory is the special case of Yang–Mills theory in which the dimension of spacetime is taken to be two.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "higgs-mechanism",
+   "to": "stueckelberg-action",
+   "type": "limit_of",
+   "label": {
+    "id": "kasus khusus dengan Higgs terlepas",
+    "en": "special case with decoupled Higgs"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Stueckelberg_action",
+   "source_revision": 1347356210,
+   "quote": "ℒ=−14(∂μAν−∂νAμ)(∂μAν−∂νAμ)+12(∂μϕ+mAμ)(∂μϕ+mAμ) This is a special case of the Higgs mechanism, where λ and thus the mass of the Higgs scalar excitation has been taken to infinity, so the Higgs has decoupled and can be ignored, resulting in a nonlinear,  affine representation of the field, instead of a linear representation — in contemporary terminology, a U(1) nonlinear σ-model.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "quantum-chromodynamics",
+   "to": "chiral-perturbation-theory",
+   "type": "limit_of",
+   "label": {
+    "id": "teori medan efektif energi rendah",
+    "en": "low-energy effective field theory"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Chiral_perturbation_theory",
+   "source_revision": 1380019780,
+   "quote": "Chiral perturbation theory (ChPT) is an effective field theory constructed with a Lagrangian consistent with the (approximate) chiral symmetry of quantum chromodynamics (QCD), as well as the other symmetries of parity and charge conjugation.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "quantum-chromodynamics",
+   "to": "quantum-hadrodynamics",
+   "type": "limit_of",
+   "label": {
+    "id": "sebagian diturunkan dari QCD",
+    "en": "partly derived from QCD"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Quantum_hadrodynamics",
+   "source_revision": 1386518424,
+   "quote": "Quantum hadrodynamics is closely related and partly derived from quantum chromodynamics, which is the theory of interactions between quarks and gluons that bind them together to form hadrons, via the strong force.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "debye-model",
+   "to": "dulong-petit-law",
+   "type": "limit_of",
+   "label": {
+    "id": "limit suhu tinggi",
+    "en": "high-temperature limit"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Debye_model",
+   "source_revision": 1379335948,
+   "quote": "Similarly to the Einstein photoelectron model, it recovers the Dulong–Petit law at high temperatures.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "general-relativity",
+   "to": "inhomogeneous-cosmology",
+   "type": "limit_of",
+   "label": {
+    "id": "persamaan Buchert diturunkan dari relativitas umum",
+    "en": "Buchert equations derived from general relativity"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Inhomogeneous_cosmology",
+   "source_revision": 1391527701,
+   "quote": "Burchert's equations in 1997 and 2000 derive from general relativity, but allow for the inclusion of local gravitational variations.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "causal-fermion-systems",
+   "to": "quantum-mechanics",
+   "type": "limit_of",
+   "label": {
+    "id": "kasus limit",
+    "en": "limiting case"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Causal_fermion_systems",
+   "source_revision": 1369729034,
+   "quote": "Moreover, it gives quantum mechanics and quantum field theory as limiting cases.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "causal-fermion-systems",
+   "to": "quantum-field-theory",
+   "type": "limit_of",
+   "label": {
+    "id": "kasus limit",
+    "en": "limiting case"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Causal_fermion_systems",
+   "source_revision": 1369729034,
+   "quote": "Moreover, it gives quantum mechanics and quantum field theory as limiting cases.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "m-theory",
+   "to": "superstring-theory",
+   "type": "limit_of",
+   "label": {
+    "id": "lima teori superdawai sebagai limit",
+    "en": "the five superstring theories as limits"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Superstring_theory",
+   "source_revision": 1391136020,
+   "quote": "Since the second superstring revolution, the five superstring theories (Type I, Type IIA, Type IIB, HO and HE) are regarded as different limits of a single theory tentatively called M-theory.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "string-theory",
+   "to": "little-string-theory",
+   "type": "limit_of",
+   "label": {
+    "id": "limit saat gravitasi terlepas (brana NS5)",
+    "en": "limit in which gravity decouples (NS5-branes)"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Little_string_theory",
+   "source_revision": 1216708928,
+   "quote": "In theoretical physics, little string theory is a non-gravitational non-local theory in six spacetime dimensions that can be obtained as an effective theory of NS5-branes in the limit in which gravity decouples.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "exceptional-field-theory",
+   "to": "eleven-dimensional-supergravity",
+   "type": "limit_of",
+   "label": {
+    "id": "rumusan ulang dan perluasan",
+    "en": "reformulation and extension"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Exceptional_field_theory",
+   "source_revision": 1387277003,
+   "quote": "In physics, exceptional field theory is a reformulation or an extension of eleven-dimensional supergravity in which exceptional Lie group symmetries are manifest.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "type-ii-string-theory",
+   "to": "type-iia-supergravity",
+   "type": "limit_of",
+   "label": {
+    "id": "limit energi rendah teori dawai tipe IIA",
+    "en": "low-energy limit of type IIA string theory"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Type_IIA_supergravity",
+   "source_revision": 1361564947,
+   "quote": "Type IIA supergravity plays a very important role in string theory as it is the low-energy limit of type IIA string theory.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI",
+    "note": "kalimat menyebut \"type IIA string theory\"; di graf terwakili type-ii-string-theory"
+   }
+  },
+  {
+   "from": "type-ii-string-theory",
+   "to": "type-iib-supergravity",
+   "type": "limit_of",
+   "label": {
+    "id": "limit energi rendah teori dawai tipe IIB",
+    "en": "low-energy limit of type IIB string theory"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Type_IIB_supergravity",
+   "source_revision": 1373672801,
+   "quote": "The theory plays an important role in modern physics since it is the low-energy limit of type IIB string theory.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI",
+    "note": "kalimat menyebut \"type IIB string theory\"; di graf terwakili type-ii-string-theory"
+   }
+  },
+  {
+   "from": "conformal-supergravity",
+   "to": "supergravity",
+   "type": "limit_of",
+   "label": {
+    "id": "perluasan dengan transformasi Weyl",
+    "en": "extension to include Weyl transformations"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Conformal_supergravity",
+   "source_revision": 1336337537,
+   "quote": "Equivalently, it is the extension of ordinary supergravity to include Weyl transformations.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "chiral-color",
+   "to": "quantum-chromodynamics",
+   "type": "limit_of",
+   "label": {
+    "id": "memperluas QCD",
+    "en": "extends QCD"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Chiral_color",
+   "source_revision": 1368841589,
+   "quote": "In particle physics phenomenology, chiral color is a speculative model which extends quantum chromodynamics (QCD), the generally accepted theory for the strong interactions of quarks.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "neutrino-minimal-standard-model",
+   "to": "standar",
+   "type": "limit_of",
+   "label": {
+    "id": "perluasan dengan neutrino tangan kanan",
+    "en": "extension with right-handed neutrinos"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Neutrino_minimal_standard_model",
+   "source_revision": 1160059312,
+   "quote": "The neutrino minimal standard model (often abbreviated as νMSM) is an extension of the Standard Model of particle physics, by the addition of three right-handed neutrinos with masses smaller than the electroweak scale.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "seesaw-mechanism",
+   "to": "standar",
+   "type": "limit_of",
+   "label": {
+    "id": "memperluas Model Standar (tipe 1)",
+    "en": "extends the Standard Model (type 1)"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Seesaw_mechanism",
+   "source_revision": 1358236850,
+   "quote": "The simplest version, \"Type 1\", extends the Standard Model by assuming two or more additional right-handed neutrino fields inert under the electroweak interaction, and the existence of a very large mass scale.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "standard-model-extension",
+   "to": "standar",
+   "type": "limit_of",
+   "label": {
+    "id": "memuat Model Standar",
+    "en": "contains the Standard Model"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Standard-Model_Extension",
+   "source_revision": 1314871694,
+   "quote": "Standard-Model Extension (SME) is an effective field theory that contains the Standard Model, general relativity, and all possible operators that break Lorentz symmetry.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "standard-model-extension",
+   "to": "general-relativity",
+   "type": "limit_of",
+   "label": {
+    "id": "memuat relativitas umum",
+    "en": "contains general relativity"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Standard-Model_Extension",
+   "source_revision": 1314871694,
+   "quote": "Standard-Model Extension (SME) is an effective field theory that contains the Standard Model, general relativity, and all possible operators that break Lorentz symmetry.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "two-higgs-doublet-model",
+   "to": "standar",
+   "type": "limit_of",
+   "label": {
+    "id": "perluasan Model Standar",
+    "en": "extension of the Standard Model"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Two-Higgs-doublet_model",
+   "source_revision": 1375042238,
+   "quote": "The two-Higgs-doublet model (2HDM) is an extension of the Standard Model of particle physics.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "friedmann-lemaitre-robertson-walker-metric",
+   "to": "milne-model",
+   "type": "limit_of",
+   "label": {
+    "id": "kasus khusus kerapatan energi nol",
+    "en": "zero-energy-density special case"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Milne_model",
+   "source_revision": 1389926018,
+   "quote": "It is mathematically equivalent to a special case of the FLRW model in the limit of zero energy density and it obeys the cosmological principle.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI",
+    "note": "kalimat menyebut \"FLRW model\""
+   }
+  },
+  {
+   "from": "stochastic-electrodynamics",
+   "to": "maxwell",
+   "type": "limit_of",
+   "label": {
+    "id": "memperluas elektrodinamika klasik",
+    "en": "extends classical electrodynamics"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Stochastic_electrodynamics",
+   "source_revision": 1343781078,
+   "quote": "Stochastic electrodynamics (SED) extends classical electrodynamics (CED) of theoretical physics by adding the hypothesis of a classical Lorentz invariant radiation field having statistical properties similar to that of the electromagnetic zero-point field (ZPF) of quantum electrodynamics (QED).",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "qed",
+   "to": "maxwell",
+   "type": "limit_of",
+   "label": {
+    "id": "limit klasik",
+    "en": "classical limit"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Maxwell's_equations",
+   "source_revision": 1391118699,
+   "quote": "Since the mid-20th century, it has been understood that Maxwell's equations do not give an exact description of electromagnetic phenomena, but are instead a classical limit of the more precise theory of quantum electrodynamics.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "planck",
+   "to": "planck-s-law",
+   "type": "limit_of",
+   "label": {
+    "id": "postulat Planck dipakai menurunkan hukum Planck",
+    "en": "Planck postulate used to derive Planck's law"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Planck_relation",
+   "source_revision": 1368617455,
+   "quote": "The relation accounts for the quantized nature of light and plays a key role in understanding phenomena such as the photoelectric effect and black-body radiation (where the related Planck postulate can be used to derive Planck's law).",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  },
+  {
+   "from": "dirac",
+   "to": "schrodinger",
+   "type": "limit_of",
+   "label": {
+    "id": "limit nonrelativistik",
+    "en": "non-relativistic limit"
+   },
+   "basis": "author_claim",
+   "source_url": "https://en.wikipedia.org/wiki/Schrödinger_equation",
+   "source_revision": 1386450079,
+   "quote": "Paul Dirac incorporated special relativity and quantum mechanics into a single formulation that simplifies to the Schrödinger equation in the non-relativistic limit: the Dirac equation, which contains a single derivative in both space and time.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "basis": "author_claim: dasar terendah (docs/07 aturan #2); naikkan ke independent/experimental hanya setelah klaim relasi verified",
+    "direction": "from memuat to sebagai limit, atau to dapat diturunkan dari from (docs/04); arah dibaca kurator (AI) dari kalimat sumber; wajib ditinjau",
+    "label": "ringkasan kurator dari kalimat sumber; id: draf terjemahan AI"
+   }
+  }
+ ]
+}
