@@ -1,0 +1,484 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "Susulan 16 teori dari teori-perlu-kurasi.import.json yang kini punya ringkasan bersumber (diakses 2026-12-16 lewat API Wikipedia). Satu baris (local-quantum-field-theory) dibuang karena judulnya dialihkan Wikipedia ke Algebraic quantum field theory, yang sudah ada di graf. Semua klaim harus origin=web, review_status=unverified, sumber = source_url per baris. category dan evidence_status tetap tebakan aturan dari panen 2026-12-06 (lihat curation), wajib ditinjau. Teks id adalah draf terjemahan AI. Untuk jalur impor F-16 (usulan + tinjauan); jangan dipakai dengan seed-import.",
+ "theories": [
+  {
+   "slug": "hertz-s-principle-of-least-curvature",
+   "branch": "mekanika-klasik",
+   "name": {
+    "id": "Prinsip kelengkungan terkecil Hertz",
+    "en": "Hertz's principle of least curvature"
+   },
+   "summary": {
+    "id": "Kasus khusus prinsip kendala terkecil Gauss untuk sistem tanpa gaya luar, tanpa interaksi, dan bermassa sama: gerak mengikuti lintasan berkelengkungan terkecil (geodesik) yang sesuai dengan kendala.",
+    "en": "Special case of Gauss's principle of least constraint for systems with no applied forces, no interactions and equal masses: the motion follows the trajectory of least curvature (a geodesic) consistent with the constraints."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Gauss's_principle_of_least_constraint#Hertz's_principle_of_least_curvature",
+   "wikidata": "",
+   "found_in": "Category:Classical_mechanics; Category:Hamiltonian_mechanics; Outline_of_physics",
+   "similar_in_db": "gauss-s-principle-of-least-constraint",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase bagian artikel Wikipedia (revisi 1360676839, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "source_url": "judul asal dialihkan Wikipedia ke Gauss's principle of least constraint (bagian Hertz's principle of least curvature); sumber diganti ke halaman tujuan"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "non-equilibrium-statistical-mechanics",
+   "branch": "termodinamika-statistik",
+   "name": {
+    "id": "Mekanika statistik tak setimbang",
+    "en": "Non-equilibrium statistical mechanics"
+   },
+   "summary": {
+    "id": "Cabang mekanika statistik yang berusaha memahami, pada tingkat mikroskopik, proses di luar kesetimbangan seperti perpindahan kalor, arus listrik, gesekan, dan disipasi, yang berlangsung dengan laju khas.",
+    "en": "Branch of statistical mechanics concerned with understanding, at the microscopic level, processes out of equilibrium such as heat transport, electric currents, friction and dissipation, which proceed over time with characteristic rates."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Statistical_mechanics#Non-equilibrium_statistical_mechanics",
+   "wikidata": "",
+   "found_in": "Category:Statistical_mechanics; Outline_of_physics",
+   "similar_in_db": "statfis",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase bagian artikel Wikipedia (revisi 1390736492, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "source_url": "judul asal dialihkan Wikipedia ke Statistical mechanics (bagian Non-equilibrium statistical mechanics); sumber diganti ke halaman tujuan"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "mode-coupling-theory",
+   "branch": "termodinamika-statistik",
+   "name": {
+    "id": "Teori kopling moda",
+    "en": "Mode-coupling theory"
+   },
+   "summary": {
+    "id": "Keluarga pendekatan untuk dinamika sistem banyak-benda yang menyatakan laju relaksasi atau koefisien transpor lewat kopling nonlinear beberapa moda kolektif lambat, dengan persamaan yang ditutup secara swakonsisten.",
+    "en": "Family of approximations for the dynamics of many-body systems in which a relaxation rate or transport coefficient is expressed through the nonlinear coupling of a few slow collective modes, with the equations closed self-consistently."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Mode-coupling_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q142564439",
+   "found_in": "Category:Statistical_mechanics; Outline_of_physics",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1388745411, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "bi-scalar-tensor-vector-gravity",
+   "branch": "relativitas-umum",
+   "name": {
+    "id": "Gravitasi bi-skalar–tensor–vektor",
+    "en": "Bi-scalar tensor vector gravity"
+   },
+   "summary": {
+    "id": "Perluasan gravitasi tensor–vektor–skalar (TeVeS), diusulkan R. H. Sanders, yang menjadikan medan skalar nondinamis dalam TeVeS sebagai medan dinamis.",
+    "en": "Extension of tensor–vector–scalar gravity (TeVeS), proposed by R. H. Sanders, that turns the non-dynamical scalar field of TeVeS into a dynamical one."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "R. H. Sanders",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Bi-scalar_tensor_vector_gravity",
+   "wikidata": "https://www.wikidata.org/wiki/Q4902352",
+   "found_in": "Category:Theories_of_gravity; Category:General_relativity",
+   "similar_in_db": "tensor-vector-scalar-gravity",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Theories of gravity",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1314060834, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)",
+    "who": "dari teks Wikipedia yang sama, bukan properti Wikidata; wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "extended-theories-of-gravity",
+   "branch": "relativitas-umum",
+   "name": {
+    "id": "Teori gravitasi diperluas",
+    "en": "Extended theories of gravity"
+   },
+   "summary": {
+    "id": "Teori gravitasi alternatif yang mengubah sisi gravitasi persamaan medan Einstein, bukan sisi materinya; mencakup teori metrik, afin, dan metrik-afin.",
+    "en": "Alternative theories of gravity that modify the gravitational side of the Einstein field equations rather than the matter side; they include metric, affine and metric-affine theories."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Extended_theories_of_gravity",
+   "wikidata": "https://www.wikidata.org/wiki/Q17011505",
+   "found_in": "Category:Theories_of_gravity; Category:General_relativity",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Theories of gravity",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1346020671, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "gauge-vector-tensor-gravity",
+   "branch": "relativitas-umum",
+   "name": {
+    "id": "Gravitasi gauge vektor–tensor",
+    "en": "Gauge vector–tensor gravity"
+   },
+   "summary": {
+    "id": "Perumuman relativistik dinamika Newton termodifikasi (MOND) yang menjadikan medan vektor gauge, bukan medan skalar, penyebab perilaku MOND; dalam limit statis medan lemah ia menghasilkan rumus percepatan MOND.",
+    "en": "Relativistic generalization of modified Newtonian dynamics (MOND) in which gauge vector fields, rather than scalar fields, cause the MOND behaviour; in the weak-field static limit it reproduces the MOND acceleration formula."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Gauge_vector–tensor_gravity",
+   "wikidata": "https://www.wikidata.org/wiki/Q17015669",
+   "found_in": "Category:Theories_of_gravity; Category:General_relativity",
+   "similar_in_db": "tensor-vector-scalar-gravity, scalar-tensor-vector-gravity",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Theories of gravity",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1356929778, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "geometrodynamics",
+   "branch": "relativitas-umum",
+   "name": {
+    "id": "Geometrodinamika",
+    "en": "Geometrodynamics"
+   },
+   "summary": {
+    "id": "Upaya menggambarkan ruang-waktu dan fenomena terkait sepenuhnya dalam bahasa geometri, dengan merumuskan ulang relativitas umum sebagai ruang konfigurasi metrik-tiga; dipromosikan John Wheeler pada 1960-an.",
+    "en": "Attempt to describe spacetime and associated phenomena entirely in terms of geometry, reformulating general relativity as a configuration space of three-metrics; promoted by John Wheeler in the 1960s."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Geometrodynamics",
+   "wikidata": "https://www.wikidata.org/wiki/Q1542117",
+   "found_in": "Category:Theories_of_gravity; Category:General_relativity",
+   "similar_in_db": "general-relativity",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Theories of gravity",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1391136665, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "yukawa-model",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Model Yukawa",
+    "en": "Yukawa model"
+   },
+   "summary": {
+    "id": "Interaksi antara medan skalar (atau pseudoskalar) dan medan Dirac, dinamai menurut Hideki Yukawa; dipakai untuk gaya nuklir yang diperantarai pion dan, dalam Model Standar, untuk kopling Higgs–fermion yang memberi massa fermion.",
+    "en": "Interaction between a scalar (or pseudoscalar) field and a Dirac field, named after Hideki Yukawa; used for the pion-mediated nuclear force and, in the Standard Model, for the Higgs–fermion coupling that gives fermions their mass."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "Hideki Yukawa",
+   "source_url": "https://en.wikipedia.org/wiki/Yukawa_coupling",
+   "wikidata": "https://www.wikidata.org/wiki/Q31387",
+   "found_in": "List_of_quantum_field_theories; Category:Quantum_field_theory; Category:Quantum_chromodynamics; Category:Conformal_field_theory",
+   "similar_in_db": "higgs-mechanism",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1364323961, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "source_url": "judul asal dialihkan Wikipedia ke Yukawa coupling; sumber diganti ke halaman tujuan",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)",
+    "named_after": "dari teks Wikipedia yang sama, bukan properti Wikidata; wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "fowler-nordheim-theory",
+   "branch": "zat-mampat",
+   "name": {
+    "id": "Teori Fowler–Nordheim",
+    "en": "Fowler–Nordheim theory"
+   },
+   "summary": {
+    "id": "Model emisi elektron medan, dikembangkan Ralph H. Fowler dan Lothar Nordheim pada 1928, yang menggambarkan penerobosan kuantum elektron dari zat padat melewati tanggul energi potensial di bawah medan listrik kuat.",
+    "en": "Model of field electron emission, developed by Ralph H. Fowler and Lothar Nordheim in 1928, describing quantum-mechanical tunnelling of electrons from a solid through a potential-energy barrier under a strong electric field."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "Ralph H. Fowler, Lothar Nordheim",
+   "named_after": "Ralph H. Fowler, Lothar Nordheim",
+   "source_url": "https://en.wikipedia.org/wiki/Fowler–Nordheim_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q142575451",
+   "found_in": "Category:Condensed_matter_physics; Category:Superconductivity; Category:Lattice_models",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1387534221, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)",
+    "who": "dari teks Wikipedia yang sama, bukan properti Wikidata; wajib ditinjau",
+    "named_after": "dari teks Wikipedia yang sama, bukan properti Wikidata; wajib ditinjau",
+    "year_label": "dari teks Wikipedia yang sama, bukan properti Wikidata; wajib ditinjau"
+   },
+   "year_label": "1928",
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "lifshitz-theory-of-van-der-waals-force",
+   "branch": "zat-mampat",
+   "name": {
+    "id": "Teori Lifshitz tentang gaya van der Waals",
+    "en": "Lifshitz theory of van der Waals force"
+   },
+   "summary": {
+    "id": "Metode yang diusulkan Evgeny Lifshitz pada 1954 untuk gaya van der Waals antarbenda tanpa menganggap gaya antarmolekul dapat dijumlahkan secara berpasangan.",
+    "en": "Method proposed by Evgeny Lifshitz in 1954 for van der Waals forces between bodies that does not assume pairwise additivity of the individual intermolecular forces."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "Evgeny Lifshitz",
+   "named_after": "Evgeny Lifshitz",
+   "source_url": "https://en.wikipedia.org/wiki/Lifshitz_theory_of_van_der_Waals_force",
+   "wikidata": "https://www.wikidata.org/wiki/Q25325290",
+   "found_in": "Category:Condensed_matter_physics; Category:Superconductivity; Category:Lattice_models",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1313125253, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)",
+    "who": "dari teks Wikipedia yang sama, bukan properti Wikidata; wajib ditinjau",
+    "named_after": "dari teks Wikipedia yang sama, bukan properti Wikidata; wajib ditinjau",
+    "year_label": "dari teks Wikipedia yang sama, bukan properti Wikidata; wajib ditinjau"
+   },
+   "year_label": "1954",
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "matrix-theory-physics",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Teori matriks (fisika)",
+    "en": "Matrix theory (physics)"
+   },
+   "summary": {
+    "id": "Model mekanika kuantum yang diusulkan pada 1997 oleh Tom Banks, Willy Fischler, Stephen Shenker, dan Leonard Susskind; dikenal juga sebagai model matriks BFSS.",
+    "en": "Quantum mechanical model proposed in 1997 by Tom Banks, Willy Fischler, Stephen Shenker and Leonard Susskind; also known as the BFSS matrix model."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "Tom Banks, Willy Fischler, Stephen Shenker, Leonard Susskind",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Matrix_theory_(physics)",
+   "wikidata": "https://www.wikidata.org/wiki/Q21175464",
+   "found_in": "Category:Quantum_gravity; Category:String_theory; Category:Grand_Unified_Theory; Category:Physics_beyond_the_Standard_Model; Category:Supersymmetry",
+   "similar_in_db": "matrix-string-theory",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: String theory",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1287132476, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)",
+    "who": "dari teks Wikipedia yang sama, bukan properti Wikidata; wajib ditinjau",
+    "year_label": "dari teks Wikipedia yang sama, bukan properti Wikidata; wajib ditinjau"
+   },
+   "year_label": "1997",
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "composite-higgs-models",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Model Higgs komposit",
+    "en": "Composite Higgs models"
+   },
+   "summary": {
+    "id": "Perluasan spekulatif Model Standar yang menjadikan boson Higgs sebagai keadaan terikat dari interaksi kuat baru; diuji di Large Hadron Collider.",
+    "en": "Speculative extensions of the Standard Model in which the Higgs boson is a bound state of new strong interactions; tested at the Large Hadron Collider."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Composite_Higgs_models",
+   "wikidata": "https://www.wikidata.org/wiki/Q25325234",
+   "found_in": "Category:Quantum_gravity; Category:String_theory; Category:Grand_Unified_Theory; Category:Physics_beyond_the_Standard_Model; Category:Supersymmetry",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Physics beyond the Standard Model",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1367644047, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "noncommutative-standard-model",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Model standar nonkomutatif",
+    "en": "Noncommutative standard model"
+   },
+   "summary": {
+    "id": "Model berbasis geometri nonkomutatif yang menyatukan bentuk termodifikasi relativitas umum dengan Model Standar.",
+    "en": "Model based on noncommutative geometry that unifies a modified form of general relativity with the Standard Model."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Noncommutative_standard_model",
+   "wikidata": "https://www.wikidata.org/wiki/Q17149245",
+   "found_in": "Category:Quantum_gravity; Category:String_theory; Category:Grand_Unified_Theory; Category:Physics_beyond_the_Standard_Model; Category:Supersymmetry",
+   "similar_in_db": "noncommutative-quantum-field-theory",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Physics beyond the Standard Model",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1322200482, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "topcolor",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Topcolor",
+    "en": "Topcolor"
+   },
+   "summary": {
+    "id": "Model perusakan simetri elektrolemah dinamis yang membuat kuark top dan antikuark top membentuk boson Higgs komposit lewat gaya baru dari \"gluon top\" bermassa.",
+    "en": "Model of dynamical electroweak symmetry breaking in which the top quark and anti-top quark form a composite Higgs boson through a new force arising from massive \"top gluons\"."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Topcolor",
+   "wikidata": "https://www.wikidata.org/wiki/Q7824787",
+   "found_in": "Category:Quantum_gravity; Category:String_theory; Category:Grand_Unified_Theory; Category:Physics_beyond_the_Standard_Model; Category:Supersymmetry",
+   "similar_in_db": "composite-higgs-models",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Physics beyond the Standard Model",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1362965943, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "plasma-cosmology",
+   "branch": "teori-terbantah",
+   "name": {
+    "id": "Kosmologi plasma",
+    "en": "Plasma cosmology"
+   },
+   "summary": {
+    "id": "Kosmologi nonstandar dengan postulat pokok bahwa dinamika gas terionisasi dan plasma berperan penting, bahkan dominan, dalam fisika pada skala antarbintang dan antargalaksi.",
+    "en": "Non-standard cosmology whose central postulate is that the dynamics of ionized gases and plasmas play important, if not dominant, roles in physics at interstellar and intergalactic scales."
+   },
+   "category": "classical",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Plasma_cosmology",
+   "wikidata": "https://www.wikidata.org/wiki/Q2189517",
+   "found_in": "Category:Obsolete_theories_in_physics; Category:Aether_theories; Category:Fringe_physics",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Fringe physics",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1379220249, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "neutrino-theory-of-light",
+   "branch": "teori-terbantah",
+   "name": {
+    "id": "Teori neutrino cahaya",
+    "en": "Neutrino theory of light"
+   },
+   "summary": {
+    "id": "Usulan bahwa foton adalah partikel komposit yang tersusun dari pasangan neutrino–antineutrino; tidak diterima fisika arus utama, yang memandang foton sebagai boson gauge elementer.",
+    "en": "Proposal that the photon is a composite particle formed of a neutrino–antineutrino pair; not accepted in mainstream physics, where the photon is an elementary gauge boson."
+   },
+   "category": "classical",
+   "evidence_status": "refuted",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Neutrino_theory_of_light",
+   "wikidata": "https://www.wikidata.org/wiki/Q16254364",
+   "found_in": "Category:Obsolete_theories_in_physics; Category:Aether_theories; Category:Fringe_physics",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Obsolete theories in physics",
+    "category": "tebakan dari cabang; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase paragraf pembuka artikel Wikipedia (revisi 1384629985, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "wikidata": "item Wikidata halaman sumber (wikibase_item API ringkasan Wikipedia)"
+   },
+   "accessed": "2026-12-16"
+  }
+ ]
+}

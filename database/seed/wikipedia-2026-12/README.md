@@ -6,7 +6,7 @@ Kandidat isi graf untuk jalur impor F-16 (usulan + tinjauan). **Bukan** isi awal
 | Berkas | Isi |
 |---|---|
 | `teori.import.json` | 363 teori, format `unifisika.import.v1`, lolos `ImportValidator` (dijaga `tests/Feature/WikipediaImportFileTest.php`) |
-| `teori-perlu-kurasi.import.json` | 17 teori tanpa ringkasan bersumber; ditolak validator sampai `summary` diisi, lalu pindahkan ke `teori.import.json` |
+| `teori-susulan.import.json` | 16 teori susulan dari 17 yang semula tanpa ringkasan bersumber (berkas `teori-perlu-kurasi.import.json`, kini dihapus). Lolos `ImportValidator`; lihat bagian "Susulan 2026-12-16" |
 | `relasi.import.json` | 131 relasi antarteori dari pernyataan Wikidata (diambil 2026-12-11): P279/P31/P361/P527/P1269/P2579 → `inherits` (from = kerangka induk), P461 → `conflicts_with`; properti lain dilewati. Jenis relasi adalah pemetaan mekanis, wajib ditinjau. Sumber per baris di `source_url` |
 | `teori-fisika.md` | Daftar baca-manusia 394 teori (termasuk 14 yang sudah ada di basis data), dengan tokoh, tahun, dan sumber |
 
@@ -31,6 +31,23 @@ Per baris, kunci `curation` mencatat asal tiap kolom:
 
 Kunci tambahan (`who`, `named_after`, `source_url`, `wikidata`, `found_in`, `similar_in_db`, `curation`) tidak punya kolom di
 docs/07: diabaikan validator, tetap utuh untuk kurasi. `people[]` dan `sources[]` sengaja kosong karena belum didukung jalur impor.
+
+## Susulan 2026-12-16
+`teori.import.json` sudah seluruhnya tayang di produksi (363 dari 363). Ke-17 baris tertunda tidak ditambahkan ke berkas itu
+agar pratinjau impor tidak mengusulkan ulang 363 baris lama, yang bisa menimpa suntingan kurator. Baris yang sudah lengkap
+dipisah ke `teori-susulan.import.json`, yang cukup diimpor sendiri.
+- Ringkasan diambil 2026-12-16 lewat API Wikipedia (REST `page/summary`, dan Action API `parse` untuk bagian artikel).
+  `summary.en` adalah parafrase pendek teks itu tanpa fakta tambahan. `summary.id` adalah draf terjemahan AI. Nomor revisi
+  artikel tercatat di `curation.summary`.
+- Tiga judul dialihkan Wikipedia ke halaman lain, sehingga `source_url` diganti ke halaman tujuan (`curation.source_url`):
+  Hertz's principle of least curvature → bagian di *Gauss's principle of least constraint*; Non-equilibrium statistical
+  mechanics → bagian di *Statistical mechanics*; Yukawa model → *Yukawa coupling*. Untuk dua yang berupa bagian artikel,
+  `wikidata` dibiarkan kosong karena item Wikidata halaman tujuan adalah konsep lain.
+- `local-quantum-field-theory` **dibuang**: judulnya dialihkan ke *Algebraic quantum field theory*, yang sudah ada di graf
+  sebagai `algebraic-quantum-field-theory`.
+- `who`, `named_after`, dan `year_label` hanya diisi bila teks Wikipedia yang sama menyebutnya (Lifshitz 1954,
+  Fowler–Nordheim 1928, BFSS 1997, Sanders untuk BSTV, Yukawa sebagai nama). Asalnya dicatat di `curation`.
+- `category` dan `evidence_status` tidak diubah dari panen 2026-12-06 dan tetap wajib ditinjau.
 
 ## Cek cepat
 ```

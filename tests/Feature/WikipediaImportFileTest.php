@@ -32,18 +32,26 @@ it('setiap teori Wikipedia membawa sumber dan tidak berstatus mapan untuk kandid
 it('slug teori Wikipedia tidak bertabrakan dengan isi awal', function () {
     $seedSlugs = array_column(wikiPayload('../peta-awal.json')['theories'], 'slug');
     $wikiSlugs = array_column(wikiPayload('teori.import.json')['theories'], 'slug');
-    $pending = array_column(wikiPayload('teori-perlu-kurasi.import.json')['theories'], 'slug');
+    $susulan = array_column(wikiPayload('teori-susulan.import.json')['theories'], 'slug');
 
     expect(array_intersect($wikiSlugs, $seedSlugs))->toBe([])
-        ->and(array_intersect($pending, $seedSlugs))->toBe([])
-        ->and(array_intersect($pending, $wikiSlugs))->toBe([]);
+        ->and(array_intersect($susulan, $seedSlugs))->toBe([])
+        ->and(array_intersect($susulan, $wikiSlugs))->toBe([])
+        ->and(array_unique($susulan))->toBe($susulan);
 });
 
-it('berkas perlu-kurasi hanya berisi baris yang ringkasannya belum bersumber', function () {
-    $errors = app(ImportValidator::class)->validate(wikiPayload('teori-perlu-kurasi.import.json'), Branch::pluck('slug')->all());
+it('berkas susulan lolos ImportValidator tanpa galat', function () {
+    $errors = app(ImportValidator::class)->validate(wikiPayload('teori-susulan.import.json'), Branch::pluck('slug')->all());
 
-    expect($errors)->not->toBe([]);
-    foreach ($errors as $error) {
-        expect($error)->toMatch('/^theories\[\d+\]\.summary: /');
+    expect($errors)->toBe([]);
+});
+
+it('setiap teori susulan membawa sumber Wikipedia, ringkasan dua bahasa, dan catatan kurasi', function () {
+    foreach (wikiPayload('teori-susulan.import.json')['theories'] as $i => $row) {
+        expect($row['source_url'] ?? '')->toStartWith('https://en.wikipedia.org/wiki/', "theories[{$i}]")
+            ->and(trim($row['summary']['id'] ?? ''))->not->toBe('', "theories[{$i}].summary.id")
+            ->and(trim($row['summary']['en'] ?? ''))->not->toBe('', "theories[{$i}].summary.en")
+            ->and($row['curation']['summary'] ?? '')->toContain('Wikipedia')
+            ->and($row['is_candidate'])->toBeFalse();
     }
 });
