@@ -235,8 +235,11 @@
       "wikidata_qid": "Q437263",
       "source_url": "https://en.wikipedia.org/wiki/Lee_Smolin",
       "source_urls_extra": [
+        "https://perimeterinstitute.ca/people/lee-smolin",
+        "https://inspirehep.net/authors/988269",
         "https://arxiv.org/abs/hep-th/0611197"
-      ]
+      ],
+      "website_url": "https://perimeterinstitute.ca/people/lee-smolin"
     },
     {
       "slug": "simone-severini",
@@ -486,8 +489,12 @@
       "wikidata_qid": "Q91861",
       "source_url": "https://en.wikipedia.org/wiki/Renate_Loll",
       "source_urls_extra": [
-        "https://de.wikipedia.org/wiki/Renate_Loll"
-      ]
+        "https://de.wikipedia.org/wiki/Renate_Loll",
+        "https://www.ru.nl/en/people/loll-r",
+        "https://inspirehep.net/authors/999893",
+        "https://orcid.org/0000-0001-5344-1991"
+      ],
+      "website_url": "https://www.ru.nl/en/people/loll-r"
     },
     {
       "slug": "luca-bombelli",
@@ -614,20 +621,20 @@
       "death_date": "2026-09-12",
       "country": "Amerika Serikat",
       "bio": {
-        "id": "Fisikawan Amerika; profesor emeritus fisika di Syracuse University dan Perimeter Institute for Theoretical Physics, serta Fellow American Physical Society. Tumbuh di Chicago; menempuh pendidikan di Harvard University (A.B., 1966) dan California Institute of Technology (Ph.D., 1974). Wafat di Kitchener, Ontario, Kanada.",
-        "en": "American physicist; professor emeritus of physics at Syracuse University and the Perimeter Institute for Theoretical Physics, and a Fellow of the American Physical Society. He grew up in Chicago and was educated at Harvard University (A.B., 1966) and the California Institute of Technology (Ph.D., 1974). He died in Kitchener, Ontario, Canada."
+        "id": "Fisikawan teoretis Amerika; Fellow American Physical Society. Tumbuh di Chicago dan menempuh pendidikan di Harvard University (A.B., 1966) dan California Institute of Technology (Ph.D., 1974). Profesor di Syracuse University (kemudian profesor emeritus dan peneliti senior). Bergabung dengan Perimeter Institute for Theoretical Physics pada 2004 sebagai profesor tamu, lalu peneliti senior; pensiun pada 2020 dengan tetap memegang posisi riset kehormatan. Wafat pada 12 September 2026 di rumahnya di Kitchener, Ontario, Kanada.",
+        "en": "American theoretical physicist; Fellow of the American Physical Society. He grew up in Chicago and was educated at Harvard University (A.B., 1966) and the California Institute of Technology (Ph.D., 1974). Professor at Syracuse University (later professor emeritus and senior researcher). He joined the Perimeter Institute for Theoretical Physics in 2004 as a visiting professor, later a senior researcher; he retired in 2020 while keeping an honorary research position. He died on 12 September 2026 at his home in Kitchener, Ontario, Canada."
       },
       "fields": {
         "id": "Fisika teoretis",
         "en": "Theoretical physics"
       },
       "contributions": {
-        "id": "Pencetus dan pengusung utama pendekatan himpunan kausal (causal sets) untuk gravitasi kuantum; memperkenalkan entropi keterkaitan (entanglement entropy) sebagai sumber entropi lubang hitam; parameter Sorkin; vakum Sorkin–Johnston.",
-        "en": "Initiator and main proponent of the causal set approach to quantum gravity; introduced entanglement entropy as a source of black hole entropy; the Sorkin parameter; the Sorkin–Johnston vacuum."
+        "id": "Pencetus dan arsitek utama pendekatan himpunan kausal (causal sets) untuk gravitasi kuantum, termasuk perluasan formulasi sum-over-histories mekanika kuantum ke himpunan kausal. Hampir satu dasawarsa sebelum ditemukannya percepatan ekspansi alam semesta (1998), meramalkan bahwa himpunan kausal secara alami menghasilkan konstanta kosmologi \"everpresent\" yang tidak nol. Memperkenalkan entropi keterkaitan (entanglement entropy) untuk menjelaskan entropi lubang hitam; parameter Sorkin; vakum Sorkin–Johnston.",
+        "en": "Initiator and leading architect of the causal set approach to quantum gravity, including the extension of sum-over-histories formulations of quantum mechanics to causal sets. Nearly a decade before the 1998 discovery of the accelerating expansion of the universe, he predicted that causal set theory naturally gives rise to a non-vanishing \"everpresent\" cosmological constant. Introduced entanglement entropy to explain black hole entropy; the Sorkin parameter; the Sorkin–Johnston vacuum."
       },
       "affiliations": [
-        "Syracuse University (professor emeritus)",
-        "Perimeter Institute for Theoretical Physics"
+        "Perimeter Institute for Theoretical Physics (Visiting Professor 2004, then Senior Researcher; retired 2020, honorary research position)",
+        "Syracuse University (professor emeritus; Senior Researcher)"
       ],
       "education": [
         "A.B., Harvard University (1966)",
@@ -642,6 +649,8 @@
       "wikidata_qid": "Q7282329",
       "source_url": "https://en.wikipedia.org/wiki/Rafael_Sorkin",
       "source_urls_extra": [
+        "https://perimeterinstitute.ca/news/perimeter-remembers-eminent-physicist-rafael-sorkin-1945-2026",
+        "https://inspirehep.net/authors/988029",
         "https://link.aps.org/doi/10.1103/PhysRevLett.59.521"
       ]
     }

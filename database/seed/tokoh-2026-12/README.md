@@ -47,8 +47,10 @@ dan lisensi). Tokoh tanpa foto tetap tampil dengan inisial.
   untuk menemukan URL, tidak sebagai isi.
 - Kolom yang tidak diterjemahkan (tempat lahir, institusi, pendidikan, pembimbing, penghargaan) memakai bentuk bahasa
   sumbernya. `country` ditulis dalam bahasa Indonesia, dan hanya diisi bila sumber menyebut kebangsaan.
-- **Rafael Sorkin**: tanggal wafat 2026-09-12 (Kitchener, Ontario) hanya dari Wikipedia dan baru terjadi. Cek sumber
-  kedua sebelum menaikkan status.
+- **Rafael Sorkin**: tanggal wafat 2026-09-12 (Kitchener, Ontario) kini dikuatkan sumber kedua, berita Perimeter
+  Institute "Perimeter remembers eminent physicist Rafael Sorkin, 1945-2026" (15 September 2026), yang juga menjadi sumber
+  riwayat Perimeter dan kontribusi konstanta kosmologi "everpresent" (pembaruan 2026-12-16). Tempat lahir tetap tidak
+  ada: Wikipedia dan berita itu hanya menyebut ia tumbuh di Chicago. Situs pribadinya di pitp.ca sudah mati.
 - **Pembaruan 2026-12-16** (enam profil tipis, `source_urls_extra` tiap baris): sumber baru yang dibuka langsung adalah
   rekam penulis INSPIRE-HEP, ORCID publik, Crossref, profil resmi Ole Miss, halaman Wolfram Physics Project, Wolfram
   Summer School 2017, daftar alumni Perimeter, dan naskah arXiv 1601.04864. Halaman Princeton (login), alphaXiv,
@@ -94,6 +96,14 @@ dan lisensi). Tokoh tanpa foto tetap tampil dengan inisial.
   pemilik tanpa tambahan isi. Hanya tahun lahir yang diberikan (tanpa tanggal). Foto (`foto/syamsuddin.jpg`) diberikan
   pemilik dengan lisensi GPL-3.0 (keputusan pemilik 2026-12-13); URL sumber dan situs web = blog pemilik.
 - `name` dipertahankan seperti di basis data (mis. "Fotini Markopoulou"); nama lengkap masuk `full_name`.
+
+- **Foto (penelusuran 2026-12-16)**: untuk sepuluh tokoh tanpa foto (Perinotti, Bisio, Konopka, Severini, Gorard,
+  Ambjørn, Jurkiewicz, Bombelli, Joohan Lee, Meyer) dicari di Wikimedia Commons (MediaSearch dan pencarian berkas),
+  Oberwolfach Photo Collection, Flickr berlisensi Creative Commons, dan mesin pencari. Tidak ada foto berlisensi bebas
+  yang ditemukan; foto profil universitas, institut, dan berita berhak cipta sehingga tidak dipakai (docs/26). Satu-
+  satunya berkas Commons terkait adalah foto makam Jurkiewicz, yang tidak dipakai sebagai foto profil.
+- **Pembimbing doktoral Markopoulou dan Loll** tidak diisi: Wikipedia hanya menyebut Christopher Isham sebagai
+  "academic advisor" Markopoulou, dan tidak ada sumber yang menyebut pembimbing Loll.
 
 ## Cek cepat
 ```
