@@ -169,7 +169,6 @@ function selectAxis(axis) {
 }
 .head h1 {
     margin: 0;
-    font-family: var(--font-title);
     font-weight: var(--fw-title);
     font-size: var(--fs-5);
     line-height: var(--lh-title);
@@ -205,9 +204,9 @@ function selectAxis(axis) {
     border-color: var(--ink);
 }
 .axis[aria-pressed='true'] {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--bg);
+    border-color: var(--acc);
+    background: var(--acc-tint);
+    color: var(--acc);
     font-weight: var(--fw-semibold);
 }
 .axis:disabled {

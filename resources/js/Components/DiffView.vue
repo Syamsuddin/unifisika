@@ -209,7 +209,7 @@ function display(field, value) {
 .diff__list {
     margin: 0;
 }
-/* Daftar bergaris atas tanpa kotak (docs/26 §Gaya jurnal riset). */
+/* Daftar bergaris atas tanpa kotak (docs/26 §Gaya Jenkins). */
 .diff__row {
     padding: var(--sp-3) 0;
     border-top: var(--bw);

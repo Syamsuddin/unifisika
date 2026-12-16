@@ -454,7 +454,6 @@ const clearSet = () => {
 }
 .panel__title {
     margin: 0;
-    font-family: var(--font-title);
     font-size: var(--fs-4);
     font-weight: var(--fw-title);
 }

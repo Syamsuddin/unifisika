@@ -23,7 +23,7 @@ const REVIEW_TONE = { verified: 'ok', sourced: 'info', unverified: 'warn' };
 const BASIS_TONE = { experimental: 'ok', independent: 'info', author_claim: 'warn' };
 const REVIEWED_FIELDS = ['name', 'summary', 'year_label', 'problem', 'idea', 'postulates', 'gap', 'equations'];
 const CONTENT_FIELDS = ['problem', 'idea', 'postulates'];
-// Prosa bacaan serif Newsreader --fw-prose (docs/26 §Gaya jurnal riset): ringkasan, ide inti, postulat.
+// Prosa bacaan .prose-read --fw-prose (docs/26 §Gaya Jenkins): ringkasan, ide inti, postulat.
 const PROSE_FIELDS = ['idea', 'postulates'];
 
 const { t, locale } = useI18n();
@@ -191,7 +191,7 @@ function untranslated(list, field) {
                     <Badge :tone="REVIEW_TONE[fieldReview('summary')]">{{ t(`review.${fieldReview('summary')}`) }}</Badge>
                     <Badge v-if="untranslated(node.untranslated, 'summary')" tone="info">{{ t('content.untranslated') }}</Badge>
                 </h4>
-                <p class="field__text field__text--lead prose-serif">{{ node.summary }}</p>
+                <p class="field__text field__text--lead prose-read">{{ node.summary }}</p>
             </div>
             <StateBlock v-if="detailState === 'loading'" kind="loading" />
             <StateBlock v-else-if="detailState === 'error'" kind="error" :message="t('theory.card.detail_error')" @retry="loadDetail" />
@@ -203,7 +203,7 @@ function untranslated(list, field) {
                             <Badge :tone="REVIEW_TONE[fieldReview(field)]">{{ t(`review.${fieldReview(field)}`) }}</Badge>
                             <Badge v-if="untranslated(info.untranslated, field)" tone="info">{{ t('content.untranslated') }}</Badge>
                         </h4>
-                        <p class="field__text" :class="{ 'prose-serif': PROSE_FIELDS.includes(field) }">{{ info.content[field] }}</p>
+                        <p class="field__text" :class="{ 'prose-read': PROSE_FIELDS.includes(field) }">{{ info.content[field] }}</p>
                     </div>
                 </template>
                 <div class="field">
@@ -506,7 +506,6 @@ function untranslated(list, field) {
 }
 .card__heading {
     margin: 0;
-    font-family: var(--font-title);
     font-weight: var(--fw-title);
     font-size: var(--fs-4);
     line-height: var(--lh-title);
@@ -553,7 +552,7 @@ function untranslated(list, field) {
     padding: 0;
     list-style: none;
 }
-/* Daftar bergaris atas tanpa kotak (docs/26 §Gaya jurnal riset). */
+/* Daftar bergaris atas tanpa kotak (docs/26 §Gaya Jenkins). */
 .list__item {
     display: flex;
     flex-wrap: wrap;

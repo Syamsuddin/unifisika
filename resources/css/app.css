@@ -18,7 +18,7 @@ body {
     font-size: var(--fs-3);
     font-weight: var(--fw-regular);
     line-height: var(--lh-body);
-    /* Kertas polos; kisi hanya di belakang visual (.paper-grid, docs/26 §Gaya jurnal riset). */
+    /* Putih polos; kisi hanya di belakang visual (.paper-grid, docs/26 §Gaya Jenkins). */
     background-color: var(--bg);
 }
 
@@ -32,23 +32,30 @@ body {
     background-size: var(--sp-6) var(--sp-6);
 }
 
+/* Judul memakai sans sistem tebal; serif Georgia hanya untuk nama (.name-serif, docs/26 §Gaya Jenkins). */
 h1,
 h2,
 h3 {
     margin: 0;
-    font-family: var(--font-title);
+    font-family: var(--font-body);
     font-weight: var(--fw-title);
     line-height: var(--lh-title);
 }
 
-/* Tautan teks: warna tinta, ditandai garis bawah --mut (warna bukan penanda, docs/26 §Gaya jurnal riset).
+/* Nama (merek, judul tampilan beranda, nama teori dan tokoh) diset Georgia. */
+.name-serif {
+    font-family: var(--font-title);
+}
+
+/* Tautan teks: biru --acc dengan garis bawah tipis biru pudar, menebal saat sorot/fokus
+   (docs/26 §Gaya Jenkins; garis bawah menjaga pembeda non-warna di mode gelap).
    .u-link dipakai untuk <button> yang berperan sebagai tautan (membuka kartu teori, dsb.). */
 a,
 .u-link {
-    color: var(--ink);
+    color: var(--acc);
     text-decoration-line: underline;
     text-decoration-thickness: var(--bw-size);
-    text-decoration-color: var(--mut);
+    text-decoration-color: var(--acc-tint);
     text-underline-offset: var(--link-offset);
     transition: text-decoration-color var(--t-hover);
 }
@@ -56,12 +63,12 @@ a:hover,
 a:focus-visible,
 .u-link:hover,
 .u-link:focus-visible {
-    text-decoration-color: var(--ink);
+    text-decoration-color: var(--acc);
 }
 
-/* Prosa bacaan serif (docs/26 §Gaya jurnal riset: serif untuk makna, sans untuk mekanik). */
-.prose-serif {
-    font-family: var(--font-title);
+/* Prosa bacaan (ringkasan, ide inti, postulat): sans sistem, tinggi baris lapang (docs/26 §Gaya Jenkins). */
+.prose-read {
+    font-family: var(--font-body);
     font-weight: var(--fw-prose);
     line-height: var(--lh-body);
 }
@@ -124,18 +131,19 @@ a:focus-visible,
 }
 
 /* Aksi daftar admin — satu rumah gaya untuk tombol "tambah" (primary) dan aksi baris
-   (docs/26 §Gaya jurnal riset: satu primary per view; primary isian --ink, sorot --mut). */
+   (docs/26 §Gaya Jenkins: tombol berisi warna lembut, tanpa isian pekat; satu primary per view). */
 .admin-action {
     display: inline-flex;
     align-items: center;
     min-height: var(--hit);
-    padding: 0 var(--sp-3);
-    border: var(--bw);
+    padding: 0 var(--sp-4);
+    border: var(--bw-size) solid transparent;
     border-radius: var(--r-control);
-    background: var(--card);
+    background: var(--sec-tint);
     color: var(--ink);
     font: inherit;
-    font-weight: var(--fw-semibold);
+    font-size: var(--fs-2);
+    font-weight: var(--fw-medium);
     text-decoration: none;
     cursor: pointer;
     transition:
@@ -143,22 +151,23 @@ a:focus-visible,
         border-color var(--t-hover);
 }
 .admin-action:hover {
-    border-color: var(--ink);
+    border-color: var(--mut);
 }
 .admin-action + .admin-action {
     margin-left: var(--sp-2);
 }
 .admin-action--primary {
-    color: var(--bg);
-    background: var(--acc);
-    border-color: var(--acc);
+    color: var(--acc);
+    background: var(--acc-tint);
 }
 .admin-action--primary:hover {
-    background: var(--mut);
-    border-color: var(--mut);
+    border-color: var(--acc);
 }
 .admin-action--danger,
 .admin-action--danger:hover {
     color: var(--danger);
+    background: var(--danger-tint);
+}
+.admin-action--danger:hover {
     border-color: var(--danger);
 }

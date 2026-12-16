@@ -461,7 +461,7 @@
     },
     "ui": {
       "enabled": true,
-      "anchor": "Gaya peta fisika yang sudah ada (Peta Fisika Modern): kertas terang, Newsreader + Inter, warna per kategori, terang dan gelap"
+      "anchor": "Gaya Jenkins (keputusan pemilik 2026-12-13): halaman putih, topbar arang, footer biru, Georgia untuk nama + huruf sistem, tombol warna lembut, tautan biru, warna per kategori, terang dan gelap"
     },
     "split": {
       "enabled": false,

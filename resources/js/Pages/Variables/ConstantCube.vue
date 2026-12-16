@@ -179,7 +179,6 @@ function select(key) {
 }
 .cube__title {
     margin: 0;
-    font-family: var(--font-title);
     font-weight: var(--fw-title);
     font-size: var(--fs-5);
     line-height: var(--lh-title);

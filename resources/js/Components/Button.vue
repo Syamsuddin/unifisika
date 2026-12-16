@@ -14,13 +14,16 @@ defineProps({
 </template>
 
 <style scoped>
+/* Tombol berisi warna lembut, tanpa isian pekat dan tanpa bayangan (docs/26 §Gaya Jenkins):
+   primary biru di atas --acc-tint, secondary tinta di atas --sec-tint, danger merah di atas --danger-tint. */
 .btn {
     min-height: var(--hit);
     padding: 0 var(--sp-4);
-    border: var(--bw);
+    border: var(--bw-size) solid transparent;
     border-radius: var(--r-control);
     font: inherit;
-    font-weight: var(--fw-semibold);
+    font-size: var(--fs-2);
+    font-weight: var(--fw-medium);
     cursor: pointer;
     transition:
         background-color var(--t-hover),
@@ -30,30 +33,28 @@ defineProps({
 .btn:disabled {
     cursor: not-allowed;
     color: var(--mut);
+    background: var(--card);
+    border-color: var(--line);
 }
 .btn--primary {
-    color: var(--bg);
-    background: var(--acc);
-    border-color: var(--acc);
+    color: var(--acc);
+    background: var(--acc-tint);
 }
 .btn--primary:hover:not(:disabled) {
-    background: var(--mut);
-    border-color: var(--mut);
-}
-.btn--primary:disabled {
-    background: var(--line);
-    border-color: var(--line);
+    border-color: var(--acc);
 }
 .btn--secondary {
     color: var(--ink);
-    background: var(--card);
+    background: var(--sec-tint);
 }
 .btn--secondary:hover:not(:disabled) {
-    border-color: var(--acc);
+    border-color: var(--mut);
 }
 .btn--danger {
     color: var(--danger);
-    background: var(--card);
+    background: var(--danger-tint);
+}
+.btn--danger:hover:not(:disabled) {
     border-color: var(--danger);
 }
 </style>

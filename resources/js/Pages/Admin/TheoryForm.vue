@@ -586,9 +586,12 @@ function deleteRelation() {
     font-weight: var(--fw-medium);
     cursor: pointer;
 }
+/* Tab terpilih: garis atas --line-strong --acc + isian --card + tinta tebal (docs/26 §Gaya Jenkins). */
 .tabs__tab[aria-selected='true'] {
+    border-top: var(--line-strong) solid var(--acc);
     background: var(--card);
     color: var(--ink);
+    font-weight: var(--fw-semibold);
 }
 .tabs__error {
     margin-left: var(--sp-1);

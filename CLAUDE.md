@@ -34,7 +34,7 @@ Laravel + MySQL 8 + Vue 3 via Inertia + Pinia + Cytoscape.js + D3 + KaTeX; tes P
 - Dokumen ≠ kode → berhenti, laporkan, minta keputusan.
 
 ## Antarmuka  (sumber: docs/26_UI_CONVENTIONS.md)
-Jangkar: gaya "Peta Fisika Modern" (Newsreader + Inter, kertas terang/gelap, warna per kategori). Larangan: nilai di luar `resources/css/tokens.css`; pustaka UI; halaman tanpa empat state.
+Jangkar: gaya Jenkins (Georgia untuk nama + huruf sistem, topbar arang, footer biru, tombol warna lembut, warna per kategori). Larangan: nilai di luar `resources/css/tokens.css`; pustaka UI; halaman tanpa empat state.
 
 ## Alur per-task  (penuh: docs/17, 19)
 Baca INDEX.md → muat dokumen relevan → konfirmasi scope → vertical slice → tes (docs/13) → DoD (docs/24).

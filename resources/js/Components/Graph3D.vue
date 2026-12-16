@@ -284,7 +284,7 @@ watch(reducedMotion, (on) => {
 
             <aside class="g3d__panel" :aria-label="t('graph3d.panel')">
                 <section v-if="selectedNode" class="panel" aria-live="polite">
-                    <h2 class="panel__title">{{ selectedNode.name }}</h2>
+                    <h2 class="panel__title name-serif">{{ selectedNode.name }}</h2>
                     <div class="panel__badges">
                         <span class="panel__muted">{{ t(`map.kind.${selectedNode.kind}`) }}</span>
                         <Badge v-if="selectedNode.evidence_status" :tone="EVIDENCE_TONE[selectedNode.evidence_status]">
@@ -392,11 +392,11 @@ watch(reducedMotion, (on) => {
     color: var(--mut);
     cursor: default;
 }
-/* Chip aktif diisi --ink (docs/26 §Gaya jurnal riset). */
+/* Chip aktif: isian --acc-tint, garis dan teks --acc, tebal 600 (docs/26 §Gaya Jenkins). */
 .chip--on {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--bg);
+    border-color: var(--acc);
+    background: var(--acc-tint);
+    color: var(--acc);
     font-weight: var(--fw-semibold);
 }
 .g3d__axis-hint {
@@ -499,7 +499,6 @@ watch(reducedMotion, (on) => {
     background: var(--card);
 }
 .panel__title {
-    font-family: var(--font-title);
     font-size: var(--fs-4);
     font-weight: var(--fw-title);
 }
@@ -577,10 +576,10 @@ watch(reducedMotion, (on) => {
 .nodes__item:hover {
     background: var(--card);
 }
-/* Simpul terpilih: garis kiri --line-strong --ink + isian --card (docs/26 §Gaya jurnal riset). */
+/* Simpul terpilih: garis kiri --line-strong --acc + isian --card (docs/26 §Gaya Jenkins). */
 .nodes__item--on {
     padding-left: calc(var(--sp-2) - var(--line-strong));
-    border-left: var(--line-strong) solid var(--ink);
+    border-left: var(--line-strong) solid var(--acc);
     background: var(--card);
 }
 .nodes__item--on .nodes__name {

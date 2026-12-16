@@ -1,17 +1,30 @@
 /*
  * Token desain BEKU — satu-satunya rumah nilai visual (docs/26_UI_CONVENTIONS.md §Tabel token).
  * Mengubah atau menambah nilai di sini = perubahan blueprint (docs/22).
+ * Gaya Jenkins (keputusan pemilik 2026-12-13; rujukan awesome-design-md jenkins/DESIGN.md).
  * Mode gelap: prefers-color-scheme, dapat ditimpa atribut data-theme pada <html>.
  */
 :root {
-    --bg: #fbfbf9;
-    --ink: #16181d;
-    --mut: #5d6270;
-    --line: #e4e4df;
-    --card: #ffffff;
-    --grid: #efefea;
-    /* Chrome netral (docs/26 §Gaya jurnal riset): aksen antarmuka = tinta, warna milik data. */
-    --acc: var(--ink);
+    --bg: #ffffff;
+    --ink: #000c1a;
+    --mut: #476485;
+    --line: #e5e6e8;
+    --card: #f9f9fa;
+    --grid: #eceff3;
+    /* Biru tautan dan aksi (docs/26 §Gaya Jenkins); digelapkan dari #006cf6 agar 4.5:1 di atas --acc-tint. */
+    --acc: #005fd9;
+    --on-acc: #ffffff;
+    /* Isian lembut tombol: primary = biru 12 %, secondary = abu batu (docs/26 §Gaya Jenkins). */
+    --acc-tint: color-mix(in srgb, var(--acc) 12%, var(--bg));
+    --sec-tint: #eceff3;
+    --danger-tint: color-mix(in srgb, var(--danger) 10%, var(--bg));
+    /* Bingkai: topbar arang di atas, footer biru di bawah, putih di antaranya. */
+    --nav-bg: #212529;
+    --nav-ink: #9a9c9e;
+    --nav-ink-strong: #ffffff;
+    --nav-active: #0070eb;
+    --footer-bg: #1077ad;
+    --footer-ink: #ffffff;
     /* Penekanan data netral (tepi unifies, simpul terpilih, batang Indeks ToE); bisa disetel terpisah dari chrome. */
     --data-emph: var(--ink);
 
@@ -33,24 +46,27 @@
     --danger: #b3261e;
     --info: #0e5f7a;
 
-    --font-title: Newsreader, Georgia, serif;
-    --font-body: Inter, system-ui, sans-serif;
+    /* Serif hanya untuk nama: merek, judul beranda, nama teori dan tokoh (docs/26 §Gaya Jenkins). */
+    --font-title: Georgia, 'Times New Roman', serif;
+    --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-math: 'Cambria Math', 'STIX Two Math', Georgia, serif;
-    --fw-title: 500;
+    --fw-title: 700;
     --fw-regular: 400;
-    --fw-medium: 500;
+    --fw-medium: 450;
     --fw-semibold: 600;
-    /* Prosa bacaan serif (ringkasan, ide inti, postulat, kalimat pembuka), dipakai bersama --font-title. */
+    /* Prosa bacaan (ringkasan, ide inti, postulat) di --font-body. */
     --fw-prose: 400;
 
     --fs-1: 13px;
-    --fs-2: 15px;
+    --fs-2: 14px;
     --fs-3: 16px;
     --fs-4: 20px;
-    --fs-5: 30px;
-    --fs-6: 40px;
-    --lh-title: 1.1;
-    --lh-body: 1.55;
+    --fs-5: 28px;
+    --fs-6: 32px;
+    /* Judul tampilan beranda (Georgia), hanya satu per halaman. */
+    --fs-display: 48px;
+    --lh-title: 1.2;
+    --lh-body: 1.66;
 
     --sp-1: 4px;
     --sp-2: 8px;
@@ -60,20 +76,22 @@
     --sp-6: 32px;
 
     --r-control: 10px;
-    --r-card: 14px;
+    --r-card: 10px;
     --r-pill: 999px;
 
     /* Garis 1 px; dipecah agar bisa dipakai untuk kisi latar dan cincin fokus 2 px (docs/26 §Aksesibilitas). */
     --bw-size: 1px;
     --bw: var(--bw-size) solid var(--line);
     --focus-ring: 2px solid var(--acc);
-    /* Penanda aktif (nav, tab, bahasa, sidebar admin): selalu berwarna --ink. */
+    /* Penanda aktif (tab, sidebar admin, daftar tarik-turun): garis 2 px --acc. */
     --line-strong: 2px;
     /* Jarak garis bawah tautan; em agar ikut ukuran huruf 13–40 px. */
     --link-offset: 0.2em;
 
     --hit: 44px;
     --content-max: 1240px;
+    /* Tinggi topbar arang (Jenkins 59 px). */
+    --bar-h: 59px;
 
     --node-w: 190px;
     --node-h: 54px;
@@ -85,12 +103,17 @@
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) {
-        --bg: #0e1220;
-        --ink: #e6e8ef;
-        --mut: #9aa1b4;
-        --line: #222a3d;
-        --card: #151b2d;
-        --grid: #161d30;
+        --bg: #121417;
+        --ink: #e9edf2;
+        --mut: #9fb0c4;
+        --line: #2a2f36;
+        --card: #1a1d21;
+        --grid: #1e2227;
+        --acc: #5291ea;
+        --on-acc: #000c1a;
+        --sec-tint: #262b31;
+        --nav-bg: #0b0d0f;
+        --footer-bg: #0b5a85;
         --cat-math: #5fd0c1;
         --cat-classical: #a99bff;
         --cat-old-quantum: #e39af0;
@@ -110,12 +133,17 @@
 }
 
 :root[data-theme='dark'] {
-    --bg: #0e1220;
-    --ink: #e6e8ef;
-    --mut: #9aa1b4;
-    --line: #222a3d;
-    --card: #151b2d;
-    --grid: #161d30;
+    --bg: #121417;
+    --ink: #e9edf2;
+    --mut: #9fb0c4;
+    --line: #2a2f36;
+    --card: #1a1d21;
+    --grid: #1e2227;
+    --acc: #5291ea;
+    --on-acc: #000c1a;
+    --sec-tint: #262b31;
+    --nav-bg: #0b0d0f;
+    --footer-bg: #0b5a85;
     --cat-math: #5fd0c1;
     --cat-classical: #a99bff;
     --cat-old-quantum: #e39af0;

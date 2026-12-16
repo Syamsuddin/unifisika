@@ -1,6 +1,6 @@
 <script setup>
 // Nada mengikuti pemetaan makna → token docs/26; teks selalu ada (warna bukan satu-satunya pembeda).
-// Penanda non-warna tambahan (docs/26 §Gaya jurnal riset): ikon Lucide per nada, dan garis tepi
+// Penanda non-warna tambahan (docs/26 §Gaya Jenkins): ikon Lucide per nada, dan garis tepi
 // putus-putus untuk nada warn (unverified, speculative, author_claim, kurasi belum cukup) — sejalan
 // dengan pola tepi graf putus-putus.
 import { CircleCheck, CircleDashed, CircleX, Info } from '@lucide/vue';
