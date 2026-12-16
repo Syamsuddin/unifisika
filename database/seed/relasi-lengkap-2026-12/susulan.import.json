@@ -1,0 +1,42 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "Susulan 2026-12-17: satu relasi dan satu tautan masalah terbuka untuk conformal-gravity, yang kehilangan satu-satunya relasinya saat relasi keliru quantum-field-theory -> conformal-gravity dihapus. Lihat README.md.",
+ "relations": [
+  {
+   "from": "conformal-gravity",
+   "to": "conformal-supergravity",
+   "type": "inherits",
+   "label": {
+    "id": "Versi supersimetris gravitasi konformal",
+    "en": "Supersymmetrized version of conformal gravity"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Conformal_supergravity",
+   "source_revision": 1336337537,
+   "quote": "In theoretical physics, conformal supergravity is the study of the supersymmetrized version of conformal gravity with Weyl transformations.",
+   "accessed": "2026-12-17",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  }
+ ],
+ "problem_theory": [
+  {
+   "problem": "materi-gelap",
+   "theory": "conformal-gravity",
+   "role": "addresses",
+   "label": {
+    "id": "Klaim kurva rotasi galaksi tanpa materi gelap",
+    "en": "Claims galaxy rotation curves without dark matter"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Conformal_gravity",
+   "source_revision": 1368187591,
+   "quote": "The additional parameters have been argued to explain galactic rotation curves without invoking dark matter.",
+   "accessed": "2026-12-17",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  }
+ ]
+}
