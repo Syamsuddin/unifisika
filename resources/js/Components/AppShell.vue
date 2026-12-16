@@ -4,6 +4,7 @@ import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { applyLocale } from '../i18n';
 import { useGraphStore } from '../stores/graph';
+import BrandMark from './BrandMark.vue';
 import LocaleSwitch from './LocaleSwitch.vue';
 import Modal from './Modal.vue';
 import Toast from './Toast.vue';
@@ -82,7 +83,7 @@ function logout() {
 <template>
     <div class="shell">
         <header class="topbar">
-            <Link href="/" class="topbar__brand name-serif">{{ t('app.name') }}</Link>
+            <Link href="/" class="topbar__brand name-serif"><BrandMark />{{ t('app.name') }}</Link>
             <nav class="topbar__nav" :aria-label="t('nav.main')">
                 <!-- Menu publik docs/26 §Navigasi; submenu ditambah saat halamannya dibangun. -->
                 <Link href="/" class="topbar__link" :aria-current="currentIf('/')">{{ t('nav.home') }}</Link>
@@ -273,6 +274,9 @@ function logout() {
     outline-color: var(--nav-ink-strong);
 }
 .topbar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
     color: var(--nav-ink-strong);
     font-weight: var(--fw-title);
     font-size: var(--fs-4);

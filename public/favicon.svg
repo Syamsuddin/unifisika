@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Logo UNIFISIKA "Simpul Bertemu" (docs/26 bagian Logo). Warna menyalin token tokens.css:
+       terang = ink + cat (nilai terang), gelap = nilai gelap yang sama. -->
+  <style>
+    .i { fill: #000c1a; stroke: #000c1a; }
+    .gr { fill: #2b2f8f; } .cl { fill: #5b47c9; } .ma { fill: #0f766e; }
+    .ex { fill: #c2410c; } .ext { fill: #1d5fbf; } .qm { fill: #8b1e4f; }
+    @media (prefers-color-scheme: dark) {
+      .i { fill: #e9edf2; stroke: #e9edf2; }
+      .gr { fill: #7f8cff; } .cl { fill: #a99bff; } .ma { fill: #5fd0c1; }
+      .ex { fill: #ff9a6b; } .ext { fill: #79b0ff; } .qm { fill: #ff8fbf; }
+    }
+  </style>
+  <g class="i" stroke-width="8" stroke-linecap="round">
+    <line x1="60" y1="60" x2="60" y2="18"/><line x1="60" y1="60" x2="96.4" y2="39"/>
+    <line x1="60" y1="60" x2="96.4" y2="81"/><line x1="60" y1="60" x2="60" y2="102"/>
+    <line x1="60" y1="60" x2="23.6" y2="81"/><line x1="60" y1="60" x2="23.6" y2="39"/>
+  </g>
+  <circle class="gr" cx="60" cy="18" r="15"/><circle class="cl" cx="96.4" cy="39" r="15"/>
+  <circle class="ma" cx="96.4" cy="81" r="15"/><circle class="ex" cx="60" cy="102" r="15"/>
+  <circle class="ext" cx="23.6" cy="81" r="15"/><circle class="qm" cx="23.6" cy="39" r="15"/>
+  <circle class="i" cx="60" cy="60" r="19"/>
+</svg>

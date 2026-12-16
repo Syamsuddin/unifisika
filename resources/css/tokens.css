@@ -25,6 +25,14 @@
     --nav-active: #0070eb;
     --footer-bg: #1077ad;
     --footer-ink: #ffffff;
+    /* Simpul logo di topbar arang (docs/26 §Logo): palet terang kategori, sama di mode terang dan gelap
+       karena topbar selalu gelap. Satu-satunya pemakaian warna kategori di chrome. */
+    --brand-core-gr: #7f8cff;
+    --brand-core-qm: #ff8fbf;
+    --brand-classical: #a99bff;
+    --brand-math: #5fd0c1;
+    --brand-extension: #79b0ff;
+    --brand-experiment: #ff9a6b;
     /* Penekanan data netral (tepi unifies, simpul terpilih, batang Indeks ToE); bisa disetel terpisah dari chrome. */
     --data-emph: var(--ink);
 
