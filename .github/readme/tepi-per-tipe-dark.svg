@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="369" viewBox="0 0 880 369" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Tepi graf per tipe</title><desc>995 tepi bertipe: relasi teori-teori, eksperimen-teori, dan masalah terbuka-teori.</desc>
+<text x="0.0" y="20.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">Tepi graf per tipe</text>
+<text x="0.0" y="40.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">995 tepi bertipe · teori↔teori, eksperimen→teori, masalah terbuka↔teori</text>
+<text x="250.0" y="72.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">mewarisi · inherits</text>
+<path d="M260.0,58.0 H826.0 Q830.0,58.0 830.0,62.0 V74.0 Q830.0,78.0 826.0,78.0 H260.0 Z" fill="#338ced"/>
+<text x="838.0" y="72.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">636</text>
+<text x="250.0" y="99.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">limit · limit_of</text>
+<path d="M260.0,85.0 H367.1 Q371.1,85.0 371.1,89.0 V101.0 Q371.1,105.0 367.1,105.0 H260.0 Z" fill="#338ced"/>
+<text x="379.1" y="99.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">124</text>
+<text x="250.0" y="126.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">menguji · tests</text>
+<path d="M260.0,112.0 H297.2 Q301.2,112.0 301.2,116.0 V128.0 Q301.2,132.0 297.2,132.0 H260.0 Z" fill="#338ced"/>
+<text x="309.2" y="126.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">46</text>
+<text x="250.0" y="153.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">prasyarat matematika · math_prerequisite</text>
+<path d="M260.0,139.0 H294.5 Q298.5,139.0 298.5,143.0 V155.0 Q298.5,159.0 294.5,159.0 H260.0 Z" fill="#338ced"/>
+<text x="306.5" y="153.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">43</text>
+<text x="250.0" y="180.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">mengklaim menjawab · addresses</text>
+<path d="M260.0,166.0 H292.7 Q296.7,166.0 296.7,170.0 V182.0 Q296.7,186.0 292.7,186.0 H260.0 Z" fill="#338ced"/>
+<text x="304.7" y="180.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">41</text>
+<text x="250.0" y="207.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">bertentangan · conflicts_with</text>
+<path d="M260.0,193.0 H290.1 Q294.1,193.0 294.1,197.0 V209.0 Q294.1,213.0 290.1,213.0 H260.0 Z" fill="#338ced"/>
+<text x="302.1" y="207.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">38</text>
+<text x="250.0" y="234.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">terlibat · involves</text>
+<path d="M260.0,220.0 H283.8 Q287.8,220.0 287.8,224.0 V236.0 Q287.8,240.0 283.8,240.0 H260.0 Z" fill="#338ced"/>
+<text x="295.8" y="234.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">31</text>
+<text x="250.0" y="261.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">menyatukan · unifies</text>
+<path d="M260.0,247.0 H275.7 Q279.7,247.0 279.7,251.0 V263.0 Q279.7,267.0 275.7,267.0 H260.0 Z" fill="#338ced"/>
+<text x="287.7" y="261.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">22</text>
+<text x="250.0" y="288.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">memicu · motivates</text>
+<path d="M260.0,274.0 H265.9 Q269.9,274.0 269.9,278.0 V290.0 Q269.9,294.0 265.9,294.0 H260.0 Z" fill="#338ced"/>
+<text x="277.9" y="288.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">11</text>
+<text x="250.0" y="315.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">menantang · challenges</text>
+<path d="M260.0,301.0 H260.9 Q261.8,301.0 261.8,301.9 V320.1 Q261.8,321.0 260.9,321.0 H260.0 Z" fill="#338ced"/>
+<text x="269.8" y="315.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">2</text>
+<text x="250.0" y="342.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">membantah · refutes</text>
+<path d="M260.0,328.0 H260.4 Q260.9,328.0 260.9,328.4 V347.6 Q260.9,348.0 260.4,348.0 H260.0 Z" fill="#338ced"/>
+<text x="268.9" y="342.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">1</text>
+</svg>

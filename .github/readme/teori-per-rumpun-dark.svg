@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="488" viewBox="0 0 880 488" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Teori per rumpun dan status bukti</title><desc>503 teori dalam 13 rumpun; batang bertumpuk mapan, spekulatif, terbantah.</desc>
+<text x="0.0" y="20.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">Teori per rumpun, menurut status bukti</text>
+<text x="0.0" y="40.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">503 teori · 13 rumpun · sumber: /graf.json produksi, 2026-12-16</text>
+<rect x="0.0" y="55.0" width="10.0" height="10.0" rx="2" fill="#338ced"/>
+<text x="15.0" y="64.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">Mapan</text>
+<rect x="69.0" y="55.0" width="10.0" height="10.0" rx="2" fill="#e76624"/>
+<text x="84.0" y="64.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">Spekulatif</text>
+<rect x="173.0" y="55.0" width="10.0" height="10.0" rx="2" fill="#00a888"/>
+<text x="188.0" y="64.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">Terbantah</text>
+<text x="200.0" y="93.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Kandidat penyatuan</text>
+<path d="M210.0,78.0 H826.0 Q830.0,78.0 830.0,82.0 V96.0 Q830.0,100.0 826.0,100.0 H210.0 Z" fill="#e76624"/>
+<text x="520.0" y="93.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">96</text>
+<text x="838.0" y="93.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">96</text>
+<text x="200.0" y="123.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Medan kuantum model standar</text>
+<rect x="210.0" y="108.0" width="482.4" height="22.0" rx="0" fill="#338ced"/>
+<text x="451.2" y="123.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">75</text>
+<rect x="694.4" y="108.0" width="43.2" height="22.0" rx="0" fill="#e76624"/>
+<text x="716.0" y="123.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">7</text>
+<path d="M739.6,108.0 H742.8 Q746.0,108.0 746.0,111.2 V126.8 Q746.0,130.0 742.8,130.0 H739.6 Z" fill="#00a888"/>
+<text x="754.0" y="123.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">83</text>
+<text x="200.0" y="153.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Relativitas umum</text>
+<rect x="210.0" y="138.0" width="101.3" height="22.0" rx="0" fill="#338ced"/>
+<text x="260.7" y="153.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">16</text>
+<rect x="313.3" y="138.0" width="275.7" height="22.0" rx="0" fill="#e76624"/>
+<text x="451.2" y="153.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">43</text>
+<path d="M591.0,138.0 H594.3 Q597.5,138.0 597.5,141.2 V156.8 Q597.5,160.0 594.3,160.0 H591.0 Z" fill="#00a888"/>
+<text x="605.5" y="153.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">60</text>
+<text x="200.0" y="183.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Kosmologi astrofisika</text>
+<rect x="210.0" y="168.0" width="198.2" height="22.0" rx="0" fill="#338ced"/>
+<text x="309.1" y="183.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">31</text>
+<path d="M410.2,168.0 H509.5 Q513.5,168.0 513.5,172.0 V186.0 Q513.5,190.0 509.5,190.0 H410.2 Z" fill="#e76624"/>
+<text x="461.9" y="183.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">16</text>
+<text x="521.5" y="183.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">47</text>
+<text x="200.0" y="213.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Mekanika kuantum</text>
+<rect x="210.0" y="198.0" width="249.9" height="22.0" rx="0" fill="#338ced"/>
+<text x="334.9" y="213.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">39</text>
+<path d="M461.9,198.0 H477.2 Q481.2,198.0 481.2,202.0 V216.0 Q481.2,220.0 477.2,220.0 H461.9 Z" fill="#e76624"/>
+<text x="489.2" y="213.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">42</text>
+<text x="200.0" y="243.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Teori terbantah</text>
+<rect x="210.0" y="228.0" width="23.8" height="22.0" rx="0" fill="#e76624"/>
+<path d="M235.8,228.0 H470.8 Q474.8,228.0 474.8,232.0 V246.0 Q474.8,250.0 470.8,250.0 H235.8 Z" fill="#00a888"/>
+<text x="355.3" y="243.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">37</text>
+<text x="482.8" y="243.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">41</text>
+<text x="200.0" y="273.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Mekanika klasik</text>
+<rect x="210.0" y="258.0" width="224.0" height="22.0" rx="0" fill="#338ced"/>
+<text x="322.0" y="273.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">35</text>
+<path d="M436.0,258.0 H439.3 Q442.5,258.0 442.5,261.2 V276.8 Q442.5,280.0 439.3,280.0 H436.0 Z" fill="#e76624"/>
+<text x="450.5" y="273.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">36</text>
+<text x="200.0" y="303.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Termodinamika statistik</text>
+<path d="M210.0,288.0 H419.1 Q423.1,288.0 423.1,292.0 V306.0 Q423.1,310.0 419.1,310.0 H210.0 Z" fill="#338ced"/>
+<text x="316.6" y="303.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">33</text>
+<text x="431.1" y="303.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">33</text>
+<text x="200.0" y="333.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Zat mampat</text>
+<path d="M210.0,318.0 H373.9 Q377.9,318.0 377.9,322.0 V336.0 Q377.9,340.0 373.9,340.0 H210.0 Z" fill="#338ced"/>
+<text x="294.0" y="333.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">26</text>
+<text x="385.9" y="333.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">26</text>
+<text x="200.0" y="363.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Matematika penopang</text>
+<path d="M210.0,348.0 H296.4 Q300.4,348.0 300.4,352.0 V366.0 Q300.4,370.0 296.4,370.0 H210.0 Z" fill="#338ced"/>
+<text x="255.2" y="363.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">14</text>
+<text x="308.4" y="363.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">14</text>
+<text x="200.0" y="393.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Relativitas khusus</text>
+<rect x="210.0" y="378.0" width="36.8" height="22.0" rx="0" fill="#338ced"/>
+<text x="228.4" y="393.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">6</text>
+<rect x="248.8" y="378.0" width="10.9" height="22.0" rx="0" fill="#e76624"/>
+<path d="M261.7,378.0 H270.6 Q274.6,378.0 274.6,382.0 V396.0 Q274.6,400.0 270.6,400.0 H261.7 Z" fill="#00a888"/>
+<text x="282.6" y="393.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">10</text>
+<text x="200.0" y="423.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Elektromagnetik optik</text>
+<rect x="210.0" y="408.0" width="36.8" height="22.0" rx="0" fill="#338ced"/>
+<text x="228.4" y="423.0" font-size="11" fill="#0d1117" text-anchor="middle" font-weight="600">6</text>
+<path d="M248.8,408.0 H257.7 Q261.7,408.0 261.7,412.0 V426.0 Q261.7,430.0 257.7,430.0 H248.8 Z" fill="#e76624"/>
+<text x="269.7" y="423.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">8</text>
+<text x="200.0" y="453.0" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="400">Atom nuklir partikel</text>
+<rect x="210.0" y="438.0" width="10.9" height="22.0" rx="0" fill="#338ced"/>
+<rect x="222.9" y="438.0" width="4.5" height="22.0" rx="0" fill="#e76624"/>
+<path d="M229.4,438.0 H251.2 Q255.2,438.0 255.2,442.0 V456.0 Q255.2,460.0 251.2,460.0 H229.4 Z" fill="#00a888"/>
+<text x="263.2" y="453.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">7</text>
+</svg>

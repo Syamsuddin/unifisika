@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="450" viewBox="0 0 880 450" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Indeks ToE garis dasar</title><desc>Profil inti, k = 224, I = 0,03; bertanda curation_insufficient, framework_uncurated.</desc>
+<text x="0.0" y="20.0" font-size="16" fill="#1f2328" text-anchor="start" font-weight="600">Indeks ToE, garis dasar seluruh graf · profil inti</text>
+<text x="0.0" y="40.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">dihitung 2026-12-16 · k = 224 kerangka mandiri · α = β = 0,5 · tanda: curation_insufficient, framework_uncurated</text>
+<text x="0.0" y="62.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">Garis dasar ini bertanda &quot;kurasi belum cukup&quot;: ia menggambarkan kurasi hari ini, bukan jarak fisika ke ToE, dan tidak dipakai sebagai pembanding.</text>
+<text x="0.0" y="104.0" font-size="12" fill="#1f2328" text-anchor="start" font-weight="600">Komponen I(S) = G · U · (αR + (1−α)P)</text>
+<line x1="200.0" y1="106.0" x2="200.0" y2="248.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="200.0" y="262.0" font-size="10" fill="#59636e" text-anchor="middle" font-weight="400">0</text>
+<line x1="335.0" y1="106.0" x2="335.0" y2="248.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="335.0" y="262.0" font-size="10" fill="#59636e" text-anchor="middle" font-weight="400">0,25</text>
+<line x1="470.0" y1="106.0" x2="470.0" y2="248.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="470.0" y="262.0" font-size="10" fill="#59636e" text-anchor="middle" font-weight="400">0,5</text>
+<line x1="605.0" y1="106.0" x2="605.0" y2="248.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="605.0" y="262.0" font-size="10" fill="#59636e" text-anchor="middle" font-weight="400">0,75</text>
+<line x1="740.0" y1="106.0" x2="740.0" y2="248.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="740.0" y="262.0" font-size="10" fill="#59636e" text-anchor="middle" font-weight="400">1</text>
+<text x="190.0" y="126.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="600">I(S)  indeks</text>
+<path d="M200.0,112.0 H214.0 Q218.0,112.0 218.0,116.0 V128.0 Q218.0,132.0 214.0,132.0 H200.0 Z" fill="#257de0"/>
+<text x="226.0" y="126.0" font-size="12" fill="#1f2328" text-anchor="start" font-weight="600">0,03</text>
+<text x="190.0" y="154.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">G  gerbang</text>
+<path d="M200.0,140.0 H736.0 Q740.0,140.0 740.0,144.0 V156.0 Q740.0,160.0 736.0,160.0 H200.0 Z" fill="#257de0"/>
+<text x="748.0" y="154.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">1</text>
+<text x="190.0" y="182.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">U  kesatuan = k^(−β)</text>
+<path d="M200.0,168.0 H232.1 Q236.1,168.0 236.1,172.0 V184.0 Q236.1,188.0 232.1,188.0 H200.0 Z" fill="#257de0"/>
+<text x="244.1" y="182.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">0,07</text>
+<text x="190.0" y="210.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">R  reproduksi</text>
+<path d="M200.0,196.0 H736.0 Q740.0,196.0 740.0,200.0 V212.0 Q740.0,216.0 736.0,216.0 H200.0 Z" fill="#257de0"/>
+<text x="748.0" y="210.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">1</text>
+<text x="190.0" y="238.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">P  penyelesaian</text>
+<text x="208.0" y="238.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">0</text>
+<text x="0.0" y="290.0" font-size="12" fill="#1f2328" text-anchor="start" font-weight="600">Kelengkapan kurasi (ambang garis dasar ditandai garis putus-putus)</text>
+<line x1="200.0" y1="292.0" x2="200.0" y2="406.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="200.0" y="420.0" font-size="10" fill="#59636e" text-anchor="middle" font-weight="400">0</text>
+<line x1="335.0" y1="292.0" x2="335.0" y2="406.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="335.0" y="420.0" font-size="10" fill="#59636e" text-anchor="middle" font-weight="400">0,25</text>
+<line x1="470.0" y1="292.0" x2="470.0" y2="406.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="470.0" y="420.0" font-size="10" fill="#59636e" text-anchor="middle" font-weight="400">0,5</text>
+<line x1="605.0" y1="292.0" x2="605.0" y2="406.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="605.0" y="420.0" font-size="10" fill="#59636e" text-anchor="middle" font-weight="400">0,75</text>
+<line x1="740.0" y1="292.0" x2="740.0" y2="406.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="740.0" y="420.0" font-size="10" fill="#59636e" text-anchor="middle" font-weight="400">1</text>
+<text x="190.0" y="312.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">cakupan rumpun</text>
+<path d="M200.0,298.0 H736.0 Q740.0,298.0 740.0,302.0 V314.0 Q740.0,318.0 736.0,318.0 H200.0 Z" fill="#00b894"/>
+<text x="748.0" y="312.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">1   (ambang 0,8)</text>
+<line x1="632.0" y1="295.0" x2="632.0" y2="321.0" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="3,2"/>
+<text x="190.0" y="340.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">keterhubungan</text>
+<path d="M200.0,326.0 H300.4 Q304.4,326.0 304.4,330.0 V342.0 Q304.4,346.0 300.4,346.0 H200.0 Z" fill="#00b894"/>
+<text x="312.4" y="340.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">0,19   (ambang 0,9)</text>
+<line x1="686.0" y1="323.0" x2="686.0" y2="349.0" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="3,2"/>
+<text x="190.0" y="368.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">porsi terverifikasi</text>
+<path d="M200.0,354.0 H205.8 Q209.8,354.0 209.8,358.0 V370.0 Q209.8,374.0 205.8,374.0 H200.0 Z" fill="#00b894"/>
+<text x="217.8" y="368.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">0,02</text>
+<text x="190.0" y="396.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">syarat ToE tercatat</text>
+<path d="M200.0,382.0 H362.2 Q366.2,382.0 366.2,386.0 V398.0 Q366.2,402.0 362.2,402.0 H200.0 Z" fill="#00b894"/>
+<text x="374.2" y="396.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">0,31</text>
+</svg>

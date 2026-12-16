@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="344" viewBox="0 0 880 344" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Teori bertahun per periode 25 tahun</title><desc>110 dari 503 teori punya tahun numerik.</desc>
+<text x="0.0" y="20.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">Kapan teori-teori itu lahir</text>
+<text x="0.0" y="40.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">110 dari 503 teori yang sudah punya tahun numerik, per periode 25 tahun</text>
+<line x1="40.0" y1="300.0" x2="870.0" y2="300.0" stroke="#3d444d" stroke-width="1"/>
+<text x="34.0" y="304.0" font-size="11" fill="#9198a1" text-anchor="end" font-weight="400">0</text>
+<line x1="40.0" y1="254.0" x2="870.0" y2="254.0" stroke="#3d444d" stroke-width="1"/>
+<text x="34.0" y="258.0" font-size="11" fill="#9198a1" text-anchor="end" font-weight="400">5</text>
+<line x1="40.0" y1="208.0" x2="870.0" y2="208.0" stroke="#3d444d" stroke-width="1"/>
+<text x="34.0" y="212.0" font-size="11" fill="#9198a1" text-anchor="end" font-weight="400">10</text>
+<line x1="40.0" y1="162.0" x2="870.0" y2="162.0" stroke="#3d444d" stroke-width="1"/>
+<text x="34.0" y="166.0" font-size="11" fill="#9198a1" text-anchor="end" font-weight="400">15</text>
+<line x1="40.0" y1="116.0" x2="870.0" y2="116.0" stroke="#3d444d" stroke-width="1"/>
+<text x="34.0" y="120.0" font-size="11" fill="#9198a1" text-anchor="end" font-weight="400">20</text>
+<line x1="40.0" y1="70.0" x2="870.0" y2="70.0" stroke="#3d444d" stroke-width="1"/>
+<text x="34.0" y="74.0" font-size="11" fill="#9198a1" text-anchor="end" font-weight="400">25</text>
+<path d="M43.0,300.0 V285.6 Q43.0,281.6 47.0,281.6 H76.7 Q80.7,281.6 80.7,285.6 V300.0 Z" fill="#338ced"/>
+<text x="61.8" y="316.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">&lt; 1600</text>
+<path d="M86.7,300.0 V294.8 Q86.7,290.8 90.7,290.8 H120.4 Q124.4,290.8 124.4,294.8 V300.0 Z" fill="#338ced"/>
+<text x="105.5" y="316.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">1600</text>
+<path d="M130.4,300.0 V294.8 Q130.4,290.8 134.4,290.8 H164.1 Q168.1,290.8 168.1,294.8 V300.0 Z" fill="#338ced"/>
+<path d="M174.1,300.0 V294.8 Q174.1,290.8 178.1,290.8 H207.7 Q211.7,290.8 211.7,294.8 V300.0 Z" fill="#338ced"/>
+<text x="192.9" y="316.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">1650</text>
+<path d="M217.7,300.0 V276.4 Q217.7,272.4 221.7,272.4 H251.4 Q255.4,272.4 255.4,276.4 V300.0 Z" fill="#338ced"/>
+<text x="280.3" y="316.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">1700</text>
+<path d="M305.1,300.0 V294.8 Q305.1,290.8 309.1,290.8 H338.8 Q342.8,290.8 342.8,294.8 V300.0 Z" fill="#338ced"/>
+<text x="367.6" y="316.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">1750</text>
+<path d="M392.5,300.0 V294.8 Q392.5,290.8 396.5,290.8 H426.2 Q430.2,290.8 430.2,294.8 V300.0 Z" fill="#338ced"/>
+<path d="M436.2,300.0 V267.2 Q436.2,263.2 440.2,263.2 H469.8 Q473.8,263.2 473.8,267.2 V300.0 Z" fill="#338ced"/>
+<text x="455.0" y="316.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">1800</text>
+<path d="M479.8,300.0 V258.0 Q479.8,254.0 483.8,254.0 H513.5 Q517.5,254.0 517.5,258.0 V300.0 Z" fill="#338ced"/>
+<path d="M523.5,300.0 V239.6 Q523.5,235.6 527.5,235.6 H557.2 Q561.2,235.6 561.2,239.6 V300.0 Z" fill="#338ced"/>
+<text x="542.4" y="316.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">1850</text>
+<path d="M567.2,300.0 V276.4 Q567.2,272.4 571.2,272.4 H600.9 Q604.9,272.4 604.9,276.4 V300.0 Z" fill="#338ced"/>
+<path d="M610.9,300.0 V83.2 Q610.9,79.2 614.9,79.2 H644.6 Q648.6,79.2 648.6,83.2 V300.0 Z" fill="#338ced"/>
+<text x="629.7" y="73.2" font-size="12" fill="#e6edf3" text-anchor="middle" font-weight="600">24</text>
+<text x="629.7" y="316.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">1900</text>
+<path d="M654.6,300.0 V129.2 Q654.6,125.2 658.6,125.2 H688.3 Q692.3,125.2 692.3,129.2 V300.0 Z" fill="#338ced"/>
+<path d="M698.3,300.0 V175.2 Q698.3,171.2 702.3,171.2 H731.9 Q735.9,171.2 735.9,175.2 V300.0 Z" fill="#338ced"/>
+<text x="717.1" y="316.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">1950</text>
+<path d="M741.9,300.0 V184.4 Q741.9,180.4 745.9,180.4 H775.6 Q779.6,180.4 779.6,184.4 V300.0 Z" fill="#338ced"/>
+<path d="M785.6,300.0 V248.8 Q785.6,244.8 789.6,244.8 H819.3 Q823.3,244.8 823.3,248.8 V300.0 Z" fill="#338ced"/>
+<text x="804.5" y="316.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">2000</text>
+<path d="M829.3,300.0 V258.0 Q829.3,254.0 833.3,254.0 H863.0 Q867.0,254.0 867.0,258.0 V300.0 Z" fill="#338ced"/>
+<line x1="40.0" y1="300.0" x2="870.0" y2="300.0" stroke="#9198a1" stroke-width="1"/>
+<text x="40.0" y="336.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">Teori tanpa tahun numerik (mis. kerangka matematis atau program riset berkelanjutan) tidak masuk grafik ini.</text>
+</svg>
