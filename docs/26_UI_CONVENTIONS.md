@@ -1,6 +1,6 @@
 # 26 — UI_CONVENTIONS
 
-**Identitas.** Nama aplikasi ditulis `UNIFISIKA`; kalimat pendamping tetap di bawah nama pada beranda dan halaman masuk: "Atlas teori fisika dan ukuran jaraknya menuju Theory of Everything." (en: "An atlas of physics theories and their distance to a Theory of Everything."). Tanpa logo gambar di MVP; nama diset dengan `--font-title`.
+**Identitas.** Nama aplikasi ditulis `UNIFISIKA`; kalimat pendamping tetap di bawah nama pada beranda dan halaman masuk: "Atlas teori fisika dan ukuran jaraknya menuju Theory of Everything." (en: "An atlas of physics theories and their distance to a Theory of Everything."). Logo "Simpul Bertemu" (keputusan pemilik 2026-12-16) mendampingi nama di topbar dan menjadi favicon; aturannya di §Logo. Nama diset dengan `--font-title`.
 
 **Jangkar desain.** Gaya Jenkins (rujukan: awesome-design-md `jenkins/DESIGN.md`; keputusan pemilik 2026-12-13, menggantikan gaya "jurnal riset" 2026-12-09): halaman putih yang mendahulukan dokumen, diapit topbar arang di atas dan footer biru di bawah; Georgia hanya untuk nama, selebihnya huruf sistem; tombol berisi warna lembut; tautan biru. Yang dipertahankan dari "Peta Fisika Modern": warna per kategori simpul, kisi di belakang visual, garis sebagai pemisah, mode terang dan gelap. Aturannya di §Gaya Jenkins.
 
@@ -25,6 +25,8 @@ Nilai di luar tabel ini TERLARANG. Mode gelap mengikuti `prefers-color-scheme` d
 | Bingkai | --nav-active | #0070eb | sama |
 | Bingkai | --footer-bg | #1077ad | #0b5a85 |
 | Bingkai | --footer-ink | #ffffff | sama |
+| Merek | --brand-core-gr / --brand-core-qm / --brand-classical | #7f8cff / #ff8fbf / #a99bff | sama |
+| Merek | --brand-math / --brand-extension / --brand-experiment | #5fd0c1 / #79b0ff / #ff9a6b | sama |
 | Warna | --data-emph | var(--ink) | var(--ink) |
 | Kategori | --cat-math | #0f766e | #5fd0c1 |
 | Kategori | --cat-classical | #5b47c9 | #a99bff |
@@ -98,7 +100,7 @@ Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, te
 - **Kalimat pembuka.** Judul pernyataan dipecah dua kunci i18n (`*_lead` tebal 700, `*_rest` reguler 400) pada ukuran yang sama (beranda dan Head to head).
 - **Pita pembuka beranda.** Rata tengah di atas `--bg`: ringkasan isi graf (`--fs-1` `--mut`), nama aplikasi Georgia `--fs-display` (turun ke `--fs-6` di bawah 600 px), kalimat pembuka `--fs-4`, kalimat pendamping `--mut`, lalu dua tombol (primary "Jelajahi graf 3D", secondary "Head to head").
 - **Tautan.** Tautan teks berwarna `--acc` dengan garis bawah 1 px `--acc-tint` (jarak `--link-offset`) yang menjadi `--acc` saat sorot/fokus; garis bawah menjaga pembeda non-warna di mode gelap. `<button>` yang berperan sebagai tautan memakai kelas `.u-link`. Pengecualian tanpa garis bawah: item nav, tombol, chip, dan kartu yang seluruhnya bisa diklik.
-- **Warna data tetap milik data.** Warna kategori, relasi, status, dan semantik tidak dipakai untuk chrome; chrome hanya memakai token bingkai, `--acc`, dan nada netral, agar UI tidak tampak memihak satu teori atau pilar (RU vs MK).
+- **Warna data tetap milik data.** Warna kategori, relasi, status, dan semantik tidak dipakai untuk chrome; chrome hanya memakai token bingkai, `--acc`, dan nada netral, agar UI tidak tampak memihak satu teori atau pilar (RU vs MK). Satu pengecualian: logo (§Logo) memakai enam warna kategori sekaligus dengan bobot setara, sehingga tetap tidak memihak.
 - **Kedalaman dari nada, bukan bayangan.** Tingkat 0 datar di `--bg`; tingkat 1 isian `--card`; tingkat 2 kontrol bergaris 1 px `--line`.
 - **Daftar bergaris atas tanpa kotak.** Item daftar (relasi, bukti, sumber, tokoh, antrean tinjauan, usulan) dipisah garis atas 1 px `--line`, tanpa border keliling dan tanpa isian `--card`.
 - **Metadata.** Rumpun, tahun, status, tanggal, penulis: `--mut` 13 px, sentence case.
@@ -107,10 +109,17 @@ Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, te
 - **Status epistemik selalu eksplisit.** Setiap lencana status memakai teks + ikon Lucide per nada; nada warn (unverified, speculative, author_claim, kurasi belum cukup) bergaris tepi putus-putus, sejalan dengan tepi graf putus-putus. `unverified` tidak boleh disembunyikan, dipudarkan sampai tak terbaca, atau dibedakan hanya dengan warna.
 - **Fokus.** Cincin 2 px `--acc` dengan jarak 4 px (`--sp-1`); di atas topbar arang memakai `--nav-ink-strong`.
 
+## Logo (keputusan pemilik 2026-12-16)
+- **Bentuk "Simpul Bertemu".** Enam simpul berwarna kategori (RU, MK, klasik, matematika, perluasan, eksperimen) bergaris ke satu pusat: graf pengetahuan yang bertemu di satu titik.
+- **Topbar.** `BrandMark` selebar `--sp-6` di kiri nama aplikasi, jarak `--sp-2`. Jari-jari dan pusat memakai `currentColor` (`--nav-ink-strong`), simpul memakai token `--brand-*` (palet terang, karena topbar selalu arang). Logo dekoratif (`aria-hidden`); nama aplikasi tetap teks tautan ke beranda.
+- **Favicon.** `public/favicon.svg` memakai `--ink` + `--cat-*` nilai terang dan berganti ke nilai gelap saat peramban bermode gelap; `public/favicon.ico` (16, 32, 48 px) memakai palet terang. Kedua berkas menyalin nilai tabel token: mengubah token kategori berarti memperbarui keduanya.
+- **Larangan.** Logo tidak diputar, diwarnai ulang, diberi bayangan, atau dipakai sebagai ikon tombol.
+
 ## Inventaris komponen
 | Komponen | Varian / catatan | Rumah |
 |---|---|---|
 | AppShell | topbar arang publik; footer biru; sidebar di area Admin | Components/AppShell.vue |
+| BrandMark | logo "Simpul Bertemu" di topbar (§Logo) | Components/BrandMark.vue |
 | LocaleSwitch | ID / EN | Components/LocaleSwitch.vue |
 | TheoryCard | modal dan halaman penuh; tujuh bagian | Components/TheoryCard.vue |
 | GraphCanvas | peta relasi, pelacak jalur | Components/GraphCanvas.vue |
