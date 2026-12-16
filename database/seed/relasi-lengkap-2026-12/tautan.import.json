@@ -1,0 +1,627 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "6 tautan eksperimen–teori dan 30 tautan masalah terbuka–teori untuk graf produksi 2026-12-16. Untuk jalur impor F-16 (usulan + tinjauan). Lihat README.md.",
+ "experiment_theory": [
+  {
+   "experiment": "homestake-davis",
+   "theory": "standar",
+   "outcome": "tests",
+   "label": {
+    "id": "Kekurangan neutrino Matahari kelak dijelaskan osilasi, di luar ramalan Model Standar",
+    "en": "The solar neutrino deficit was later explained by oscillation, beyond the Standard Model prediction"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Solar_neutrino_problem",
+   "source_urls_extra": [
+    "https://en.wikipedia.org/wiki/Homestake_experiment"
+   ],
+   "source_revision": 1389445800,
+   "quote": "Today it is accepted that the neutrinos produced in the Sun are not massless particles as predicted by the Standard Model but rather a superposition of defined-mass eigenstates in different (complex) proportions.",
+   "quote_extra": "The discrepancy between the predicted and measured rates of neutrino detection was later found to be due to neutrino \"flavour\" oscillations.",
+   "source_revision_extra": 1318789153,
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "experiment": "kamiokande-sn1987a",
+   "theory": "standar",
+   "outcome": "tests",
+   "label": {
+    "id": "Batas atas massa, muatan, dan jumlah rasa neutrino",
+    "en": "Upper bounds on neutrino mass, charge, and number of flavors"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/SN_1987A",
+   "source_revision": 1385829349,
+   "quote": "The neutrino measurements allowed upper bounds on neutrino mass and charge, as well as the number of flavors of neutrinos and other properties.",
+   "quote_extra": "At 7:35 UT, 12 antineutrinos were detected by Kamiokande II, 8 by IMB, and 5 by Baksan in a burst lasting less than 13 seconds.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "medium",
+    "note": "jenis atau arah hubungan sebagian tafsiran kurator (AI); periksa lebih teliti; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "experiment": "supernova-percepatan",
+   "theory": "lambda-cdm-model",
+   "outcome": "motivates",
+   "label": {
+    "id": "Percepatan dijelaskan dengan energi gelap dalam Lambda-CDM",
+    "en": "The acceleration is explained by dark energy in Lambda-CDM"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe",
+   "source_revision": 1382263506,
+   "quote": "While there are alternative possible explanations, the description assuming dark energy (positive […]) is used in the standard model of cosmology, which also includes cold dark matter (CDM) and is known as the Lambda-CDM model.",
+   "quote_extra": "The accelerated expansion of the universe was discovered in 1998 by two independent projects, the Supernova Cosmology Project and the High-Z Supernova Search Team, which used distant type Ia supernovae to measure the acceleration.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "experiment": "efek-hall-kuantum",
+   "theory": "chern-simons-theory",
+   "outcome": "tests",
+   "label": {
+    "id": "Efek Hall bilangan bulat dipahami lewat Lagrangian Chern–Simons",
+    "en": "The integer quantum Hall effect is understood through Chern–Simons Lagrangians"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Quantum_Hall_effect",
+   "source_revision": 1384653182,
+   "quote": "The integer quantum Hall effect is considered a solved research problem and understood in the scope of TKNN formula and Chern–Simons Lagrangians.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "medium",
+    "note": "jenis atau arah hubungan sebagian tafsiran kurator (AI); periksa lebih teliti; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "experiment": "millikan-tetes-minyak",
+   "theory": "history-of-atomic-theory",
+   "outcome": "tests",
+   "label": {
+    "id": "Muatan satu elektron terisolasi dan terukur",
+    "en": "The charge of a single electron isolated and measured"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/History_of_atomic_theory",
+   "source_revision": 1384877641,
+   "quote": "In 1910, Robert A. Millikan and Harvey Fletcher reported the results of their oil drop experiment in which they isolated and measured the charge of an electron.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "experiment": "chadwick-neutron",
+   "theory": "history-of-atomic-theory",
+   "outcome": "tests",
+   "label": {
+    "id": "Model inti dari proton dan elektron gugur",
+    "en": "The proton–electron model of the nucleus was disproven"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/History_of_atomic_theory",
+   "source_revision": 1384877641,
+   "quote": "It fueled numerous models of the nucleus as a combination of protons and electrons before finally being disproven when the neutron was discovered.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  }
+ ],
+ "problem_theory": [
+  {
+   "problem": "open",
+   "theory": "objective-collapse-theory",
+   "role": "addresses",
+   "label": {
+    "id": "Keruntuhan sebagai proses fisis objektif",
+    "en": "Collapse as an objective physical process"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Objective-collapse_theory",
+   "source_revision": 1389793657,
+   "quote": "Objective-collapse theories, also known as spontaneous collapse models or dynamical reduction models, are proposed solutions to the measurement problem in quantum mechanics.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "open",
+   "theory": "many-worlds-interpretation",
+   "role": "addresses",
+   "label": {
+    "id": "Semua hasil pengukuran terwujud",
+    "en": "All measurement outcomes are realized"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Many-worlds_interpretation",
+   "source_revision": 1383428366,
+   "quote": "This is intended to resolve the measurement problem and thus some paradoxes of quantum theory, such as Wigner's friend, the Einstein–Podolsky–Rosen (EPR) paradox and Schrödinger's cat, since the universal wave function contains components corresponding to every possible outcome of a quantum event.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "open",
+   "theory": "quantum-darwinism",
+   "role": "addresses",
+   "label": {
+    "id": "Seleksi keadaan penunjuk oleh lingkungan",
+    "en": "Environment selects pointer states"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Quantum_Darwinism",
+   "source_revision": 1391273583,
+   "quote": "Along with Zurek's related theory of envariance (invariance due to quantum entanglement), quantum Darwinism seeks to explain how the classical world emerges from the quantum world and proposes to answer the quantum measurement problem, the main interpretational challenge for quantum theory.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "open",
+   "theory": "diosi-penrose-model",
+   "role": "addresses",
+   "label": {
+    "id": "Keruntuhan terkait gravitasi",
+    "en": "Gravity-related collapse"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Diósi–Penrose_model",
+   "source_revision": 1388954431,
+   "quote": "The Diósi–Penrose model was introduced as a possible solution to the measurement problem, where the wave function collapse is related to gravity.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "open",
+   "theory": "de-broglie-bohm-theory",
+   "role": "addresses",
+   "label": {
+    "id": "Partikel selalu punya konfigurasi pasti",
+    "en": "Particles always have a definite configuration"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/De_Broglie–Bohm_theory",
+   "source_revision": 1391760776,
+   "quote": "The interpretation does not have a \"measurement problem\", due to the fact that the particles have a definite configuration at all times.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "qg",
+   "theory": "string-theory",
+   "role": "addresses",
+   "label": {
+    "id": "Teori gravitasi kuantum lewat dawai",
+    "en": "A theory of quantum gravity through strings"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/String_theory",
+   "source_revision": 1384363715,
+   "quote": "Thus, string theory is a theory of quantum gravity.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "qg",
+   "theory": "loop-quantum-gravity",
+   "role": "addresses",
+   "label": {
+    "id": "Geometri ruang-waktu dikuantisasi",
+    "en": "Spacetime geometry is quantized"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Loop_quantum_gravity",
+   "source_revision": 1388336454,
+   "quote": "Loop quantum gravity (LQG) is a theory of quantum gravity that incorporates matter of the Standard Model into the framework established for the intrinsic quantum gravity case.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "qg",
+   "theory": "horava-lifshitz-gravity",
+   "role": "addresses",
+   "label": {
+    "id": "Penskalaan anisotropik ruang dan waktu",
+    "en": "Anisotropic scaling of space and time"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Hořava–Lifshitz_gravity",
+   "source_revision": 1314113683,
+   "quote": "Hořava–Lifshitz gravity (or Hořava gravity) is a theory of quantum gravity proposed by Petr Hořava in 2009.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "qg",
+   "theory": "asymptotic-safety",
+   "role": "addresses",
+   "label": {
+    "id": "Titik tetap ultraungu tak-trivial",
+    "en": "A nontrivial ultraviolet fixed point"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Asymptotic_safety",
+   "source_revision": 1373705030,
+   "quote": "Asymptotic safety (sometimes also referred to as nonperturbative renormalizability) is a concept in quantum field theory which aims at finding a consistent and predictive quantum theory of the gravitational field.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "qg",
+   "theory": "canonical-quantum-gravity",
+   "role": "addresses",
+   "label": {
+    "id": "Kuantisasi rumusan kanonik RU",
+    "en": "Quantization of the canonical formulation of GR"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Canonical_quantum_gravity",
+   "source_revision": 1386439210,
+   "quote": "In physics, canonical quantum gravity is an attempt to quantize the canonical formulation of general relativity (or canonical gravity).",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "materi-gelap",
+   "theory": "lambda-cdm-model",
+   "role": "involves",
+   "label": {
+    "id": "Materi gelap dingin sebagai komponen model",
+    "en": "Cold dark matter as a model component"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Lambda-CDM_model",
+   "source_revision": 1389823155,
+   "quote": "As implied by its name, the model postulates a cosmological constant, denoted by lambda (Λ), associated with dark energy, cold dark matter, denoted by CDM as well as ordinary matter.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "materi-gelap",
+   "theory": "modified-newtonian-dynamics",
+   "role": "addresses",
+   "label": {
+    "id": "Kurva rotasi galaksi tanpa materi gelap",
+    "en": "Galaxy rotation curves without dark matter"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Modified_Newtonian_dynamics",
+   "source_revision": 1389184540,
+   "quote": "Its primary motivation is to explain galaxy rotation curves without invoking dark matter, and it is one of the most well-known theories of this class.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "materi-gelap",
+   "theory": "scalar-tensor-vector-gravity",
+   "role": "addresses",
+   "label": {
+    "id": "Kurva rotasi dan gugus galaksi tanpa materi gelap",
+    "en": "Rotation curves and clusters without dark matter"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Scalar–tensor–vector_gravity",
+   "source_revision": 1387829094,
+   "quote": "STVG has been used successfully to explain galaxy rotation curves, the mass profiles of galaxy clusters, gravitational lensing in the Bullet Cluster, and cosmological observations without the need for dark matter.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "materi-gelap",
+   "theory": "entropic-gravity",
+   "role": "addresses",
+   "label": {
+    "id": "Klaim kurva rotasi tanpa materi gelap",
+    "en": "Claims rotation curves without dark matter"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Entropic_gravity",
+   "source_revision": 1391448968,
+   "quote": "It also claims to explain why galaxy rotation curves differ from the profile expected with visible matter, without invoking the existence of dark matter and tuning its new free parameters.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "materi-gelap",
+   "theory": "mixed-dark-matter",
+   "role": "addresses",
+   "label": {
+    "id": "Campuran materi gelap dingin dan panas",
+    "en": "A mix of cold and hot dark matter"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Mixed_dark_matter",
+   "source_revision": 1366190337,
+   "quote": "Mixed dark matter (MDM) is a dark matter (DM) model proposed during the late 1990s.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "materi-gelap",
+   "theory": "mirror-matter",
+   "role": "addresses",
+   "label": {
+    "id": "Partikel cermin sebagai kandidat",
+    "en": "Mirror particles as candidates"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Mirror_matter",
+   "source_revision": 1386577861,
+   "quote": "Mirror particles have therefore been suggested as candidates for the inferred dark matter in the universe.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "materi-gelap",
+   "theory": "hylogenesis",
+   "role": "addresses",
+   "label": {
+    "id": "Asal-usul materi gelap dan antimateri",
+    "en": "Origins of dark matter and antimatter"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Hylogenesis",
+   "source_revision": 1313396480,
+   "quote": "Hylogenesis is a physical theory about the mechanism behind the origins of dark matter and antimatter.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "asimetri-materi-antimateri",
+   "theory": "hylogenesis",
+   "role": "addresses",
+   "label": {
+    "id": "Kelebihan materi di sektor tampak, antimateri di sektor tersembunyi",
+    "en": "Matter excess in the visible sector, antimatter in the hidden sector"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Hylogenesis",
+   "source_revision": 1313396480,
+   "quote": "An excess of baryonic matter is created in the visible sector, and an excess of antimatter is created in the hidden sector.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "energi-gelap",
+   "theory": "lambda-cdm-model",
+   "role": "involves",
+   "label": {
+    "id": "Konstanta kosmologi dikaitkan dengan energi gelap",
+    "en": "Cosmological constant associated with dark energy"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Lambda-CDM_model",
+   "source_revision": 1389823155,
+   "quote": "As implied by its name, the model postulates a cosmological constant, denoted by lambda (Λ), associated with dark energy, cold dark matter, denoted by CDM as well as ordinary matter.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "energi-gelap",
+   "theory": "f-r-gravity",
+   "role": "addresses",
+   "label": {
+    "id": "Percepatan tanpa energi gelap",
+    "en": "Acceleration without dark energy"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/F(R)_gravity",
+   "source_revision": 1342921192,
+   "quote": "As a consequence of introducing an arbitrary function, there may be freedom to explain the accelerated expansion and structure formation of the Universe without adding unknown forms of dark energy or dark matter.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "energi-gelap",
+   "theory": "dgp-model",
+   "role": "addresses",
+   "label": {
+    "id": "Percepatan kosmik tanpa rapat energi vakum",
+    "en": "Cosmic acceleration without vacuum energy density"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/DGP_model",
+   "source_revision": 1346066195,
+   "quote": "The model was proposed in part in order to reproduce the cosmic acceleration of dark energy without any need for a small but non-zero vacuum energy density.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "energi-gelap",
+   "theory": "massive-gravity",
+   "role": "addresses",
+   "label": {
+    "id": "Gravitasi melemah pada jarak besar",
+    "en": "Gravity modified at large distances"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Massive_gravity",
+   "source_revision": 1353985922,
+   "quote": "That general relativity is modified at large distances in massive gravity provides a possible explanation for the accelerated expansion of the Universe that does not require any dark energy.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "massa-neutrino",
+   "theory": "seesaw-mechanism",
+   "role": "addresses",
+   "label": {
+    "id": "Menjelaskan mengapa massanya sangat kecil",
+    "en": "Explains why the masses are so small"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Seesaw_mechanism",
+   "source_revision": 1358236850,
+   "quote": "This mechanism serves to explain why the neutrino masses are so small.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "massa-neutrino",
+   "theory": "neutrino-minimal-standard-model",
+   "role": "addresses",
+   "label": {
+    "id": "Tiga neutrino tangan kanan bermassa",
+    "en": "Three massive right-handed neutrinos"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Neutrino_minimal_standard_model",
+   "source_revision": 1160059312,
+   "quote": "The neutrino minimal standard model (often abbreviated as νMSM) is an extension of the Standard Model of particle physics, by the addition of three right-handed neutrinos with masses smaller than the electroweak scale.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "medium",
+    "note": "jenis atau arah hubungan sebagian tafsiran kurator (AI); periksa lebih teliti; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "massa-higgs-ringan",
+   "theory": "little-higgs",
+   "role": "addresses",
+   "label": {
+    "id": "Perusakan simetri global menstabilkan massa Higgs",
+    "en": "Global symmetry breaking stabilizes the Higgs mass"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Little_Higgs",
+   "source_revision": 1173508079,
+   "quote": "The goal of little Higgs models is to use the spontaneous breaking of such approximate global symmetries to stabilize the mass of the Higgs boson(s) responsible for electroweak symmetry breaking.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "massa-higgs-ringan",
+   "theory": "composite-higgs-models",
+   "role": "addresses",
+   "label": {
+    "id": "Higgs sebagai boson semu-Goldstone yang ringan",
+    "en": "Higgs as a light pseudo-Goldstone boson"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Composite_Higgs_models",
+   "source_revision": 1367644047,
+   "quote": "Often referred to as \"natural\" composite Higgs models, CHMs are constructions that attempt to alleviate fine-tuning or \"naturalness\" problem of the Standard Model.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "massa-higgs-ringan",
+   "theory": "technicolor-physics",
+   "role": "addresses",
+   "label": {
+    "id": "Tanpa boson Higgs elementer",
+    "en": "No elementary Higgs boson"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Technicolor_(physics)",
+   "source_revision": 1368875874,
+   "quote": "This dynamical approach is natural and avoids issues of quantum triviality and the hierarchy problem of the Standard Model.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "massa-higgs-ringan",
+   "theory": "minimal-supersymmetric-standard-model",
+   "role": "addresses",
+   "label": {
+    "id": "Supersimetri menstabilkan skala lemah",
+    "en": "Supersymmetry stabilizes the weak scale"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Minimal_Supersymmetric_Standard_Model",
+   "source_revision": 1385790667,
+   "quote": "The MSSM was originally proposed in 1981 to stabilize the weak scale, solving the hierarchy problem.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "gravitasi-lemah",
+   "theory": "randall-sundrum-model",
+   "role": "addresses",
+   "label": {
+    "id": "Dimensi ekstra yang melengkung tajam",
+    "en": "A strongly warped extra dimension"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Randall–Sundrum_model",
+   "source_revision": 1383046751,
+   "quote": "The model is a braneworld theory developed while trying to solve the hierarchy problem of the Standard Model.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  },
+  {
+   "problem": "gravitasi-lemah",
+   "theory": "brane-cosmology",
+   "role": "addresses",
+   "label": {
+    "id": "Gravitasi menyebar ke dimensi ekstra",
+    "en": "Gravity spreads into extra dimensions"
+   },
+   "source_url": "https://en.wikipedia.org/wiki/Brane_cosmology",
+   "source_revision": 1365233193,
+   "quote": "Some versions of brane cosmology, based on the large extra dimension idea, can explain the weakness of gravity relative to the other fundamental forces of nature, thus solving the hierarchy problem.",
+   "accessed": "2026-12-16",
+   "curation": {
+    "confidence": "high",
+    "note": "kalimat sumber menyatakan hubungannya secara langsung; label.id adalah draf terjemahan AI"
+   }
+  }
+ ]
+}
