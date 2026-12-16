@@ -16,6 +16,6 @@ JANGAN:
 13. Mengubah profil `inti`, rumus, atau bobot bukti Indeks ToE tanpa gerbang docs/22_CHANGE_POLICY.md; memberi bobot per kandidat; menulis bobot di luar `config/toe_index.php`.
 14. Menampilkan angka Indeks ToE tanpa profil, komponen, dan daftar kerangka mandiri; memakai garis dasar bertanda "kurasi belum cukup" sebagai pembanding.
 15. Menambah titik tulis, kunci, atau data pengguna ke API v1; menghilangkan `review_status` atau `sources` dari respons.
-16. Membuat alat MCP yang menulis, meringkas, atau menyusun ulang isi; alat hanya meneruskan JSON API.
+16. Membuat alat MCP yang menulis, meringkas, atau menyusun ulang isi; alat hanya meneruskan JSON API. Satu-satunya pengecualian adalah bentuk hasil `search` dan `fetch` untuk ChatGPT (docs/08 §Server MCP, keputusan pemilik 2026-12-17): nilai disalin tanpa diubah dan `fetch.text` berisi badan API apa adanya.
 
 Keamanan rinci: docs/21_SECURITY_RULES.md. Operasi irreversibel: docs/22_CHANGE_POLICY.md.

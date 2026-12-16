@@ -1,6 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod';
 import { TOOLS } from './tools.js';
+import { FETCH_TOOL, SEARCH_TOOL, runFetch, runSearch } from './chatgpt.js';
 
 // Every tool is a read of public data: no writes, same answer for the same call.
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true };
@@ -46,6 +47,21 @@ export function createServer({ api, version = '0.0.0' }) {
 
                 return result;
             },
+        );
+    }
+
+    // ChatGPT deep research / company knowledge: search + fetch (src/chatgpt.js).
+    for (const [tool, run] of [[SEARCH_TOOL, runSearch], [FETCH_TOOL, runFetch]]) {
+        server.registerTool(
+            tool.name,
+            {
+                title: tool.title,
+                description: tool.description,
+                inputSchema: z.object(tool.input),
+                outputSchema: z.object(tool.output),
+                annotations: READ_ONLY,
+            },
+            (args) => run(api, args),
         );
     }
 

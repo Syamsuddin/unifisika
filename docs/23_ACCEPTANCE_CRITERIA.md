@@ -45,3 +45,11 @@ Keputusan pemilik: jatah laju bersama (panggilan alat keluar dari IP VPS dan ber
 - [x] Transport stdio tetap berjalan seperti sebelumnya (tes F-24 lama hijau; `npm --prefix mcp test` 31 tes: 30 lulus, 1 live dilewati tanpa `UNIFISIKA_API_URL`)
 - [ ] Produksi: `https://unifisika.hsskab.id/mcp` menjawab `tools/list` dengan delapan alat; ditambahkan sebagai konektor kustom di claude.ai dan satu panggilan alat berhasil (manual)
 - Verifikasi: `npm --prefix mcp test` · `php artisan test` · `bash scripts/validate.sh`
+
+### F-24 server MCP untuk ChatGPT: `search` dan `fetch` (diminta pemilik 2026-12-17)
+Keputusan pemilik: tambah dua alat ke server `/mcp` yang ada (bukan endpoint baru), dengan pengecualian docs/20 #16 terbatas pada bentuk hasil OpenAI.
+- [x] `tools/list` memuat delapan alat lama ditambah `search` (input `query`) dan `fetch` (input `id`), semuanya hanya-baca, keduanya dengan `outputSchema`, lewat stdio dan HTTP (`mcp/test/chatgpt.test.js` "search and fetch are listed…", `tools.test.js`, `http.test.js` 10 alat)
+- [x] `search` → `{results:[{id,title,url}]}` dari `slug`/`name`/`url` item `/api/v1/teori` tanpa diubah, sebagai `structuredContent` dan teks JSON; kueri utuh satu panggilan; tanpa hasil → maks tiga kata terpanjang diurutkan menurut jumlah cocok; maks 20 hasil (`chatgpt.test.js` "one API call for the phrase", "no hit for the phrase", "single word…", "longer than the API q limit", "capped")
+- [x] `fetch` → `{id,title,text,url,metadata}` dengan `text` = badan `/api/v1/teori/{slug}` byte demi byte; 404/429 dan galat jaringan → galat alat beramplop sama; `id` yang bisa keluar jalur ditolak sebelum permintaan (`chatgpt.test.js`; uji mutasi 6/6 tertangkap; uji nyata ke API produksi: tiga kueri `search`, `fetch newtongrav`, 404)
+- [ ] Produksi: setelah rilis, `https://unifisika.hsskab.id/mcp` menjawab `tools/list` dengan sepuluh alat; ditambahkan di ChatGPT sebagai server MCP kustom (tanpa autentikasi) dan satu panggilan `search` + `fetch` berhasil (manual)
+- Verifikasi: `npm --prefix mcp test` · `bash scripts/validate.sh`

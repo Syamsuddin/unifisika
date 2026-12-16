@@ -63,7 +63,7 @@ const INITIALIZE = JSON.stringify({
 });
 const MCP_HEADERS = { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' };
 
-test('HTTP: the eight read-only tools, API body untouched, API error as tool error', OPTS, async (t) => {
+test('HTTP: the eight read-only tools plus search and fetch, API body untouched, API error as tool error', OPTS, async (t) => {
     const { calls, fetchImpl } = fakeFetch((url) =>
         url.includes('/teori/tidak-ada') ? { status: 404, body: '{"error":{"code":"not_found","message":"x"}}' } : { status: 200, body: BODY },
     );
@@ -73,7 +73,7 @@ test('HTTP: the eight read-only tools, API body untouched, API error as tool err
     await client.connect(new StreamableHTTPClientTransport(new URL(url)));
 
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 8);
+    assert.equal(tools.length, 10);
     for (const tool of tools) {
         assert.equal(tool.annotations?.readOnlyHint, true, `${tool.name} readOnlyHint`);
         assert.equal(tool.annotations?.destructiveHint, false, `${tool.name} destructiveHint`);
