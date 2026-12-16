@@ -9,23 +9,42 @@
       "birth_place": "Alessandria, Italy",
       "country": "Italia",
       "bio": {
-        "id": "Fisikawan kuantum Italia. Profesor fisika teoretis di Universitas Pavia dan pemimpin kelompok QUIT (teori informasi kuantum). Anggota Center of Photonic Communication and Computing di Northwestern University, Istituto Lombardo Accademia di Scienze e Lettere, dan Foundational Questions Institute (FQXi).",
-        "en": "Italian quantum physicist. Professor of theoretical physics at the University of Pavia and leader of the QUIT (quantum information theory) group. Member of the Center of Photonic Communication and Computing at Northwestern University, the Istituto Lombardo Accademia di Scienze e Lettere, and the Foundational Questions Institute (FQXi)."
+        "id": "Fisikawan kuantum Italia; profesor penuh fisika teoretis di Universitas Pavia dan pendiri sekaligus pemimpin kelompok QUIT (teori informasi kuantum) sejak 2000. Meraih Laurea cum laude bidang fisika dari Universitas Pavia (1978), lalu memegang beasiswa riset ilmu polimer di Politecnico di Milano (1978) dan beasiswa riset di Pavia (1979). Asisten riset di Pavia (1984), profesor madya (1992), dan profesor penuh (2000); termasuk pembimbing doktoral pertama di Italia. Anggota Center of Photonic Communication and Computing di Northwestern University, Istituto Lombardo Accademia di Scienze e Lettere, dan Foundational Questions Institute (FQXi).",
+        "en": "Italian quantum physicist; full professor of theoretical physics at the University of Pavia and founder and leader of the QUIT (quantum information theory) group since 2000. He received a Laurea cum laude in physics from the University of Pavia (1978), then held a research fellowship in polymer science at the Politecnico di Milano (1978) and a research fellowship at Pavia (1979). Research assistant at Pavia (1984), associate professor (1992) and full professor (2000); one of the first PhD supervisors in Italy. Member of the Center of Photonic Communication and Computing at Northwestern University, the Istituto Lombardo Accademia di Scienze e Lettere and the Foundational Questions Institute (FQXi)."
       },
       "fields": {
         "id": "Teori informasi kuantum; struktur matematis teori kuantum; masalah fondasi fisika kontemporer",
         "en": "Quantum information theory; mathematical structure of quantum theory; foundational problems of contemporary physics"
       },
       "contributions": {
-        "id": "Salah satu perintis teori informasi kuantum; kontribusi besar pada penurunan teori kuantum dari prinsip-prinsip teori informasi.",
-        "en": "One of the pioneers of quantum information theory; major contributions to the informational-theoretical derivation of quantum theory."
+        "id": "Algoritma eksak pertama untuk tomografi homodin kuantum, lalu perumumannya menjadi metode pengukuran kuantum universal; skema eksperimen pertama tomografi berbantuan ansila (ancilla-assisted tomography) untuk mengkarakterisasi kanal, operasi, dan alat ukur kuantum dengan satu keadaan masukan terbelit; usulan keterbelitan untuk meningkatkan presisi pengukuran kuantum; solusi optimal broadcasting keadaan campuran, estimasi fase, dan kloning fase. Bersama Chiribella dan Perinotti memperkenalkan quantum comb, menurunkan teori kuantum dari postulat informasi (Physical Review A 84, 012311, 2011; buku Quantum Theory from First Principles, 2017), dan memperluas program itu ke penurunan teori medan kuantum bebas dari prinsip pemrosesan informasi (persamaan Dirac, 2014).",
+        "en": "The first exact algorithm for quantum homodyne tomography, later generalized to a universal method of quantum measurement; the first experimental scheme of ancilla-assisted tomography, characterizing quantum channels, operations and measuring apparatuses with a single entangled input; entanglement as a tool to improve the precision of quantum measurements; optimal broadcasting of mixed states, phase estimation and phase cloning. With Chiribella and Perinotti he introduced the quantum comb, derived quantum theory from informational postulates (Physical Review A 84, 012311, 2011; the textbook Quantum Theory from First Principles, 2017), and extended the programme to derive free quantum field theory from principles of information processing (the Dirac equation, 2014)."
       },
       "affiliations": [
-        "University of Pavia",
-        "Northwestern University (Center of Photonic Communication and Computing)"
+        "University of Pavia (Full Professor since 2000; Associate Professor 1992; research assistant 1984)",
+        "QUIT group, University of Pavia (founder and leader, since 2000)",
+        "Northwestern University (Center of Photonic Communication and Computing)",
+        "INFN, Sezione di Pavia",
+        "Politecnico di Milano (research fellowship, 1978)"
       ],
       "wikidata_qid": "Q61121433",
-      "source_url": "https://en.wikipedia.org/wiki/Giacomo_Mauro_D'Ariano"
+      "source_url": "https://en.wikipedia.org/wiki/Giacomo_Mauro_D'Ariano",
+      "education": [
+        "Laurea cum laude, physics, University of Pavia (1978)"
+      ],
+      "awards": [
+        "Fellow, Optical Society of America",
+        "Fellow, American Physical Society",
+        "FQXi essay competition, third prize (2011, 2012, 2013)",
+        "International Quantum Award (2022, with Mikhail Lukin and Andreas Winter)",
+        "Member, Istituto Lombardo Accademia di Scienze e Lettere"
+      ],
+      "website_url": "https://qubit.it/people/dariano/",
+      "source_urls_extra": [
+        "https://qubit.it/people/dariano/",
+        "https://inspirehep.net/authors/1261565",
+        "https://www.wikidata.org/wiki/Q61121433"
+      ]
     },
     {
       "slug": "paolo-perinotti",
@@ -242,7 +261,7 @@
         "Institute for Quantum Computing"
       ],
       "education": [
-        "PhD, University of Bristol",
+        "PhD, University of Bristol (2004)",
         "University of Florence"
       ],
       "doctoral_advisors": [
@@ -250,13 +269,19 @@
       ],
       "awards": [
         "Royal Society University Research Fellowship",
-        "Newton International Fellowship"
+        "Newton International Fellowship",
+        "Best Paper Award, FCT 2017 (with A. Atserias and P. Kolaitis)"
       ],
       "wikidata_qid": "Q34022830",
       "source_url": "https://en.wikipedia.org/wiki/Simone_Severini",
       "source_urls_extra": [
+        "https://www.homepages.ucl.ac.uk/~ucapsse/",
+        "https://www.wikidata.org/wiki/Q34022830",
+        "https://inspirehep.net/authors/1051125",
         "https://arxiv.org/abs/0801.0861"
-      ]
+      ],
+      "born_year": 1975,
+      "website_url": "https://www.homepages.ucl.ac.uk/~ucapsse/"
     },
     {
       "slug": "stephen-wolfram",
@@ -340,21 +365,23 @@
       "name": "Jan Ambjørn",
       "country": "Denmark",
       "bio": {
-        "id": "Fisikawan teoretis Denmark. Meraih PhD pada 1980 di Niels Bohr Institute, Kopenhagen, lalu pascadoktoral di Caltech dan Nordita. Bekerja di Niels Bohr Institute sejak 1986 dan menjadi profesor fisika teoretis sejak 1992; profesor di Universitas Utrecht (2003–2010) dan di Radboud University sejak 2012.",
-        "en": "Danish theoretical physicist. He received his PhD in 1980 at the Niels Bohr Institute in Copenhagen, followed by postdoctoral positions at Caltech and Nordita. He has worked at the Niels Bohr Institute since 1986, as professor of theoretical physics since 1992; professor at Utrecht University (2003–2010) and at Radboud University since 2012."
+        "id": "Fisikawan teoretis Denmark. Meraih PhD pada 1980 di Niels Bohr Institute, Kopenhagen, lalu pascadoktoral di Caltech dan Nordita. Bekerja di Niels Bohr Institute sejak 1986 dan menjadi profesor fisika teoretis sejak 1992; profesor di Universitas Utrecht (2003–2010) dan di Radboud University sejak 2012. Anggota Det Kongelige Danske Videnskabernes Selskab (Akademi Ilmu Pengetahuan dan Sastra Kerajaan Denmark) sejak 1996. Hingga 2022 telah menerbitkan 285 artikel di jurnal bermitra bestari, 2 monograf, dan 70 makalah prosiding.",
+        "en": "Danish theoretical physicist. He received his PhD in 1980 at the Niels Bohr Institute in Copenhagen, followed by postdoctoral positions at Caltech and Nordita. He has worked at the Niels Bohr Institute since 1986, as professor of theoretical physics since 1992; professor at Utrecht University (2003–2010) and at Radboud University since 2012. Member of the Royal Danish Academy of Sciences and Letters since 1996. As of 2022 he had published 285 articles in refereed journals, 2 monographs and 70 proceedings contributions."
       },
       "fields": {
-        "id": "Fisika teoretis",
-        "en": "Theoretical physics"
+        "id": "Fisika teoretis; teori medan kuantum; gravitasi kuantum; teori dawai; triangulasi dinamis",
+        "en": "Theoretical physics; quantum field theory; quantum gravity; string theory; dynamical triangulation"
       },
       "contributions": {
-        "id": "Bersama pembimbingnya P. Olesen meneliti struktur vakum QCD (model Copenhagen Vacuum) dan mengembangkan teori magnetisme dalam teori elektrolemah; bersama Renate Loll dan Jerzy Jurkiewicz mengembangkan triangulasi dinamis kausal (CDT), pendekatan nonperturbatif kuantisasi gravitasi.",
-        "en": "With his adviser P. Olesen he studied the vacuum structure of QCD (the Copenhagen Vacuum model) and developed the theory of magnetism in the electroweak theory; with Renate Loll and Jerzy Jurkiewicz he developed causal dynamical triangulations (CDT), a nonperturbative approach to quantizing gravity."
+        "id": "Bersama pembimbingnya P. Olesen meneliti struktur vakum QCD (model Copenhagen Vacuum) dan mengembangkan teori magnetisme dalam teori elektrolemah. Bersama B. Durhuus dan Jürg Fröhlich mengusulkan formulasi nonperturbatif teori dawai bosonik dengan triangulasi dinamis, yang berhasil menggambarkan dawai non-kritis (gravitasi kuantum dua dimensi dengan materi c<1); bersama Y. Watabiki menghitung fungsi dua titik gravitasi kuantum 2D murni dan menunjukkan bahwa dimensi Hausdorff-nya 4. Memakai triangulasi dinamis sebagai regularisasi kisi gravitasi kuantum 3 dan 4 dimensi, lalu bersama Renate Loll mengusulkan triangulasi dinamis kausal (CDT), yang kemudian diperluas ke 3 dan 4 dimensi bersama Jerzy Jurkiewicz.",
+        "en": "With his adviser P. Olesen he studied the vacuum structure of QCD (the Copenhagen Vacuum model) and developed the theory of magnetism in the electroweak theory. With B. Durhuus and Jürg Fröhlich he proposed a nonperturbative formulation of bosonic string theory using dynamical triangulation, which describes non-critical strings (two-dimensional quantum gravity coupled to matter with c<1); with Y. Watabiki he computed the two-point function of pure 2D quantum gravity, showing that its Hausdorff dimension is 4. He used dynamical triangulation as a lattice regularization of three- and four-dimensional quantum gravity, then with Renate Loll proposed causal dynamical triangulation (CDT), later generalized to three and four dimensions with Jerzy Jurkiewicz."
       },
       "affiliations": [
-        "Niels Bohr Institute",
+        "Niels Bohr Institute, University of Copenhagen (since 1986; Professor since 1992)",
+        "Radboud University (since 2012)",
         "Utrecht University (2003–2010)",
-        "Radboud University (since 2012)"
+        "Nordita (postdoc)",
+        "California Institute of Technology (postdoc)"
       ],
       "education": [
         "PhD, Niels Bohr Institute, Copenhagen (1980)"
@@ -365,8 +392,18 @@
       "wikidata_qid": "Q3161612",
       "source_url": "https://en.wikipedia.org/wiki/Jan_Ambj%C3%B8rn",
       "source_urls_extra": [
+        "http://publ.royalacademy.dk/backend/web/uploads/2020-02-14/AFL%206/O_2016_00_00_2016_6101/O_2016_00_00_2016_6101.pdf",
+        "https://www.wikidata.org/wiki/Q3161612",
+        "https://inspirehep.net/authors/1018511",
+        "https://orcid.org/0000-0003-3782-089X",
         "https://en.wikipedia.org/wiki/Renate_Loll"
-      ]
+      ],
+      "born_year": 1951,
+      "birth_date": "1951-03-17",
+      "awards": [
+        "Member, Royal Danish Academy of Sciences and Letters (1996)"
+      ],
+      "website_url": "https://researchprofiles.ku.dk/en/persons/5e659741-0d47-4f40-ab42-b8af1596d3b4"
     },
     {
       "slug": "jerzy-jurkiewicz",
@@ -535,19 +572,20 @@
       "name": "David Meyer",
       "full_name": "David Alan Meyer",
       "bio": {
-        "id": "Profesor matematika di University of California San Diego dengan bidang fisika matematis dan komputasi kuantum. Meraih Ph.D. matematika dari MIT (1989) dengan disertasi \"The dimension of causal sets\".",
-        "en": "Professor of mathematics at the University of California San Diego, working in mathematical physics and quantum computation. Ph.D. in mathematics from MIT (1989) with the thesis \"The dimension of causal sets\"."
+        "id": "Profesor matematika di University of California San Diego (Project in Geometry and Physics) dengan bidang fisika matematis dan komputasi kuantum. Meraih Ph.D. matematika dari MIT (1989) dengan disertasi \"The dimension of causal sets\", lalu peneliti pascadoktoral di Syracuse University (1986–1989) dan bergabung dengan UC San Diego pada 1989; profesor sejak 2001.",
+        "en": "Professor of mathematics at the University of California San Diego (Project in Geometry and Physics), working in mathematical physics and quantum computation. He received his Ph.D. in mathematics from MIT (1989) with the thesis \"The dimension of causal sets\", was a postdoctoral researcher at Syracuse University (1986–1989), and joined UC San Diego in 1989; professor since 2001."
       },
       "fields": {
-        "id": "Fisika matematis; komputasi kuantum",
-        "en": "Mathematical physics; quantum computation"
+        "id": "Fisika matematis; komputasi dan algoritma kuantum; teori permainan kuantum; automaton seluler kuantum dan gas kisi kuantum; fisika diskret",
+        "en": "Mathematical physics; quantum computation and algorithms; quantum game theory; quantum cellular automata and quantum lattice gases; discrete physics"
       },
       "contributions": {
-        "id": "Rekan penulis makalah \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987); disertasi \"The dimension of causal sets\" (MIT, 1989).",
-        "en": "Co-author of \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987); thesis \"The dimension of causal sets\" (MIT, 1989)."
+        "id": "Rekan penulis \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987); disertasi \"The dimension of causal sets\" (MIT, 1989), sumber penaksir dimensi Myrheim–Meyer. Dalam \"From quantum cellular automata to quantum lattice gases\" (Journal of Statistical Physics 85, 551, 1996) menghubungkan automaton seluler kuantum dengan gas kisi kuantum. Makalahnya \"Quantum strategies\" (Physical Review Letters 82, 1052, 1999) merintis teori permainan kuantum: dalam permainan lempar koin terkuantisasi, pemain kuantum dapat mengalahkan strategi klasik mana pun.",
+        "en": "Co-author of \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987); thesis \"The dimension of causal sets\" (MIT, 1989), the source of the Myrheim–Meyer dimension estimator. In \"From quantum cellular automata to quantum lattice gases\" (Journal of Statistical Physics 85, 551, 1996) he connected quantum cellular automata with quantum lattice gases. His paper \"Quantum strategies\" (Physical Review Letters 82, 1052, 1999) pioneered quantum game theory: in a quantized penny-flip game a quantum player can beat any classical strategy."
       },
       "affiliations": [
-        "University of California San Diego, Department of Mathematics"
+        "University of California San Diego, Department of Mathematics (since 1989; Professor since 2001)",
+        "Syracuse University (postdoc, 1986–1989)"
       ],
       "education": [
         "Ph.D., Mathematics, Massachusetts Institute of Technology (1989)"
@@ -555,10 +593,14 @@
       "doctoral_advisors": [
         "Daniel Z. Freedman"
       ],
-      "website_url": "https://mathematics.ucsd.edu/people/profiles/david-meyer",
+      "website_url": "https://mathweb.ucsd.edu/~dmeyer/",
       "source_url": "https://dspace.mit.edu/handle/1721.1/14328",
       "source_urls_extra": [
-        "https://mathematics.ucsd.edu/people/profiles/david-meyer",
+        "https://inspirehep.net/authors/997647",
+        "https://orcid.org/0000-0003-4148-5617",
+        "https://mathweb.ucsd.edu/~dmeyer/",
+        "https://doi.org/10.1103/PhysRevLett.82.1052",
+        "https://doi.org/10.1007/BF02199356",
         "https://link.aps.org/doi/10.1103/PhysRevLett.59.521"
       ]
     },

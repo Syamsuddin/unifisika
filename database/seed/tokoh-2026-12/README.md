@@ -53,6 +53,19 @@ dan lisensi). Tokoh tanpa foto tetap tampil dengan inisial.
   rekam penulis INSPIRE-HEP, ORCID publik, Crossref, profil resmi Ole Miss, halaman Wolfram Physics Project, Wolfram
   Summer School 2017, daftar alumni Perimeter, dan naskah arXiv 1601.04864. Halaman Princeton (login), alphaXiv,
   UWSpace, unifind Unipv, AIP, dan Semantic Scholar menampilkan tantangan bot sehingga tidak dipakai.
+- **Pembaruan 2026-12-16 (empat profil sedang)**: D'Ariano, Severini, Ambjørn, dan Meyer dilengkapi dari artikel Wikipedia
+  lengkap (bagian karier dan penghargaan), halaman QUit D'Ariano, homepage UCL Severini, Wikidata (beserta rujukan
+  klaimnya), INSPIRE, ORCID, Crossref, dan daftar anggota Akademi Kerajaan Denmark 2016 (PDF).
+  - **Jan Ambjørn**: tanggal lahir 1951-03-17 dan keanggotaan Akademi sejak 1996 dari daftar anggota Det Kongelige
+    Danske Videnskabernes Selskab 2016 (rujukan Wikidata). Alamat dan nomor telepon di PDF itu sengaja tidak diambil.
+    Situs NBI-nya tidak aktif lagi; `website_url` diisi profil riset KU yang tercantum di ORCID dan Wikidata (halaman
+    itu menampilkan tantangan bot, jadi isinya tidak dibaca).
+  - **Simone Severini**: tahun lahir 1975 hanya dari Wikidata (rujukan katalog OPAC SBN Italia). Tempat lahir tidak ada.
+  - **Giacomo Mauro D'Ariano**: tidak ada pembimbing doktoral karena ia lulus Laurea (1978) sebelum Italia punya sekolah
+    doktor; `doctoral_advisors` dibiarkan kosong.
+  - **David Meyer**: INSPIRE mencantumkan Sorkin dan Freedman sebagai pembimbing bertipe "other"; hanya Freedman yang
+    ditulis karena DSpace MIT menyebutnya pembimbing tesis. INSPIRE juga mencatat masa PhD MIT 1980–1986, sedangkan
+    tesisnya bertahun 1989 (DSpace); yang ditulis tahun tesis. Tidak ada QID Wikidata dan penghargaan yang ditemukan.
 - **Alessandro Bisio**: halaman qubit.it menulis jabatannya "Postdoc", sedangkan unifind Unipv (tidak bisa dibuka,
   tantangan bot) menurut hasil pencarian menyebut profesor madya. Karena itu jabatannya tetap tidak ditulis. Tesis PhD
   (Pavia, pembimbing D'Ariano) dikonfirmasi pernyataan di naskah arXiv 1601.04864; tahun tesis tidak ada di sumber.
