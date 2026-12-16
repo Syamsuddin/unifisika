@@ -49,11 +49,11 @@ async function connect(fetchImpl) {
     return client;
 }
 
-test('registers exactly the eight read-only tools of docs/08', async () => {
+test('registers the eight read-only tools of docs/08 plus ChatGPT search and fetch', async () => {
     const client = await connect(fakeFetch().fetchImpl);
     const { tools } = await client.listTools();
 
-    assert.deepEqual(tools.map((t) => t.name).sort(), Object.keys(ENDPOINTS).sort());
+    assert.deepEqual(tools.map((t) => t.name).sort(), [...Object.keys(ENDPOINTS), 'search', 'fetch'].sort());
     for (const tool of tools) {
         assert.equal(tool.annotations?.readOnlyHint, true, `${tool.name} readOnlyHint`);
         assert.equal(tool.annotations?.destructiveHint, false, `${tool.name} destructiveHint`);

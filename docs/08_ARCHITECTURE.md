@@ -88,8 +88,15 @@ Hasil alat = badan respons API apa adanya; galat API (404/422/429/5xx) menjadi g
 | `unifisika_list_open_problems` | `/api/v1/masalah` |
 | `unifisika_find_path` | `/api/v1/jalur` |
 | `unifisika_toe_index` | `/api/v1/indeks` |
+| `search` | `/api/v1/teori?q=…&per_halaman=20` |
+| `fetch` | `/api/v1/teori/{slug}` |
 
 Aturan alat: hanya baca · hasil = JSON API apa adanya, tanpa diringkas atau ditulis ulang · deskripsi tiap alat menyebut bahwa `review_status` dan `sources` harus ikut disampaikan ke pengguna · galat API diteruskan sebagai galat alat.
+
+`search` dan `fetch` (Mode Pembaruan 2026-12-17, untuk ChatGPT: Deep Research dan company knowledge hanya memakai dua alat berskema tetap ini; pengecualian docs/20 #16 terbatas pada bentuk berikut, keputusan pemilik 2026-12-17). Keduanya dilayani oleh kedua transport, di samping delapan alat di atas.
+- `search {query}` → `{results:[{id, title, url}]}` = `slug`, `name`, `url` item daftar `/api/v1/teori`, nilainya tidak diubah, urutan API. Kueri utuh dulu (satu panggilan); bila tak ada hasil, paling banyak tiga kata terpanjang (≥ 3 huruf) dicari terpisah dan hasilnya diurutkan menurut jumlah kata yang cocok. Maksimal 20 hasil.
+- `fetch {id}` → `{id, title, text, url, metadata}`; `text` = badan `/api/v1/teori/{slug}` apa adanya; `title`, `url`, dan `metadata` (`review_status`, `evidence_status`, `branch`, `year_label`, `locale`, `license`, `api_version`) disalin dari badan itu.
+- Hasil dikirim sebagai `structuredContent` dan sebagai teks JSON yang sama di `content`. Galat API dan `id` yang bisa keluar jalur diperlakukan sama dengan alat lain.
 
 ## Peta Rute (113)
 Sumber tunggal daftar rute. Peran: docs/05_USER_ROLE.md. Middleware: `publik` = tanpa auth; `publik (dibatasi laju)` = tanpa auth + throttle (docs/21_SECURITY_RULES.md); `pengguna` = `auth`+`verified`; `masuk` = `auth` saja (sesi aktif, email belum tentu terverifikasi — hanya untuk verifikasi email dan keluar); `kurator, admin` = `role:curator,admin`; `admin` = `role:admin`.

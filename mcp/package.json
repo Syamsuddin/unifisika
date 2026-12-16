@@ -1,7 +1,7 @@
 {
     "name": "unifisika-mcp",
-    "version": "1.0.0",
-    "description": "MCP server exposing the UNIFISIKA read-only API v1 as eight tools for AI assistants (stdio and Streamable HTTP).",
+    "version": "1.1.0",
+    "description": "MCP server exposing the UNIFISIKA read-only API v1 as eight tools plus ChatGPT search and fetch for AI assistants (stdio and Streamable HTTP).",
     "private": true,
     "license": "MIT",
     "type": "module",
