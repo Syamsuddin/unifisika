@@ -31,8 +31,8 @@
       "slug": "paolo-perinotti",
       "name": "Paolo Perinotti",
       "bio": {
-        "id": "Profesor penuh fisika teoretis di Departemen Fisika \"A. Volta\", Universitas Pavia, dan anggota kelompok QUit (teori informasi kuantum).",
-        "en": "Full Professor of Theoretical Physics at the \"A. Volta\" Department of Physics, University of Pavia, and member of the QUit (quantum information theory) group."
+        "id": "Profesor penuh fisika teoretis (sejak Agustus 2025) di Departemen Fisika \"A. Volta\", Universitas Pavia, dan anggota kelompok QUit (teori informasi kuantum). Lulus magister fisika di Universitas Pavia (1999) sebagai alumnus Almo Collegio Borromeo, lalu meraih doktor di Universitas Milano (2003) dengan pembimbing L. Lanz. Peneliti pascadoktoral INFM (2002–2005), kontraktor riset (2005–2006) dan pascadoktoral (2006–2011) di Pavia, asisten profesor (2011–2018), dan profesor madya (2018–2025).",
+        "en": "Full Professor of Theoretical Physics (since August 2025) at the \"A. Volta\" Department of Physics, University of Pavia, and member of the QUit (quantum information theory) group. He took his master's degree in physics at the University of Pavia (1999) as an alumnus of the Almo Collegio Borromeo, and his doctorate at the University of Milan (2003) under L. Lanz. INFM postdoctoral researcher (2002–2005), research contractor (2005–2006) and postdoc (2006–2011) at Pavia, assistant professor (2011–2018) and associate professor (2018–2025)."
       },
       "fields": {
         "id": "Fondasi mekanika kuantum; teori medan kuantum; informasi dan komputasi kuantum; teori probabilistik operasional; automaton seluler kuantum; quantum walk; komputasi dan pemrosesan informasi kuantum orde tinggi",
@@ -43,46 +43,93 @@
         "en": "With QUit: informational derivation of quantum theory; derivation of the Weyl, Dirac and Maxwell equations from principles of information processing; fermionic theory as an operational probabilistic theory; the theory of quantum combs and its applications; quantum computation beyond causally ordered circuits; quantum superbroadcasting."
       },
       "affiliations": [
-        "University of Pavia, Department of Physics \"A. Volta\" (Full Professor)"
+        "University of Pavia, Department of Physics \"A. Volta\" (Full Professor, since 2025)",
+        "University of Pavia (Associate Professor, 2018–2025)",
+        "University of Pavia (Assistant Professor, 2011–2018)",
+        "University of Pavia (Postdoc 2006–2011; research contractor 2005–2006)",
+        "INFM (Postdoc, 2002–2005)"
       ],
       "website_url": "https://qubit.it/people/perinotti/",
-      "source_url": "https://qubit.it/people/perinotti/"
+      "source_url": "https://qubit.it/people/perinotti/",
+      "education": [
+        "Master, physics, Università degli Studi di Pavia (1999)",
+        "Alumnus, Almo Collegio Borromeo, Pavia (1994–1998)",
+        "PhD, physics, Università degli Studi di Milano (2003)"
+      ],
+      "doctoral_advisors": [
+        "L. Lanz"
+      ],
+      "source_urls_extra": [
+        "https://orcid.org/0000-0003-4825-4264",
+        "https://inspirehep.net/authors/1317587"
+      ]
     },
     {
       "slug": "alessandro-bisio",
       "name": "Alessandro Bisio",
       "bio": {
-        "id": "Fisikawan teoretis di kelompok QUit (teori informasi kuantum), Universitas Pavia.",
-        "en": "Theoretical physicist in the QUit (quantum information theory) group, University of Pavia."
+        "id": "Fisikawan teoretis di kelompok QUit (teori informasi kuantum), Universitas Pavia, dan INFN Pavia. Meraih doktor di Universitas Pavia di bawah bimbingan Giacomo Mauro D'Ariano dengan tesis tentang jaringan kuantum, yang diterbitkan sebagai artikel ulasan \"Quantum Networks: general theory and applications\" (Acta Physica Slovaca 61, 2011).",
+        "en": "Theoretical physicist in the QUit (quantum information theory) group at the University of Pavia and at INFN Pavia. He received his doctorate at the University of Pavia under Giacomo Mauro D'Ariano with a thesis on quantum networks, published as the review article \"Quantum Networks: general theory and applications\" (Acta Physica Slovaca 61, 2011)."
       },
       "fields": {
         "id": "Aspek teoretis dan matematis teori kuantum dan informasi kuantum; fondasi teori kuantum dan teori medan kuantum",
         "en": "Theoretical and mathematical aspects of quantum theory and quantum information; foundations of quantum theory and quantum field theory"
       },
       "affiliations": [
-        "University of Pavia (QUit group)"
+        "University of Pavia (QUit group)",
+        "INFN, Sezione di Pavia"
       ],
       "website_url": "https://qubit.it/people/bisio/",
-      "source_url": "https://qubit.it/people/bisio/"
+      "source_url": "https://arxiv.org/abs/1601.04864",
+      "contributions": {
+        "id": "Kerangka matematis umum jaringan kuantum berdasarkan perumuman isomorfisme Choi, yang menyatakan sembarang jaringan kuantum sebagai satu operator positif, dan penerapannya pada tomografi proses kuantum, kloning dan pembelajaran transformasi, inversi gerbang uniter, serta kompromi informasi–gangguan (bersama Chiribella, D'Ariano, dan Perinotti). Ikut mengembangkan quantum walk dan automaton seluler kuantum sebagai model medan kuantum relativistik.",
+        "en": "A general mathematical framework for quantum networks based on a generalization of the Choi isomorphism, representing any quantum network by a single positive operator, applied to quantum process tomography, cloning and learning of transformations, inversion of a unitary gate and the information–disturbance tradeoff (with Chiribella, D'Ariano and Perinotti). Co-developed quantum walks and quantum cellular automata as models of relativistic quantum fields."
+      },
+      "country": "Italia",
+      "education": [
+        "PhD, physics, University of Pavia (thesis on quantum networks)"
+      ],
+      "doctoral_advisors": [
+        "Giacomo Mauro D'Ariano"
+      ],
+      "source_urls_extra": [
+        "https://qubit.it/people/bisio/",
+        "https://inspirehep.net/authors/1260039",
+        "https://orcid.org/0000-0002-9356-3448"
+      ]
     },
     {
       "slug": "tomasz-konopka",
       "name": "Tomasz Konopka",
       "bio": {
-        "id": "Fisikawan. Bersama Fotini Markopoulou dan Lee Smolin memperkenalkan quantum graphity (2006); pada 2008 memaparkan studi numerik model graphity di Perimeter Institute.",
-        "en": "Physicist. With Fotini Markopoulou and Lee Smolin he introduced quantum graphity (2006); in 2008 he presented numerical studies of graphity models at the Perimeter Institute."
+        "id": "Fisikawan teoretis gravitasi kuantum. Meraih PhD (2007) dari University of Waterloo sebagai mahasiswa Perimeter Institute for Theoretical Physics, dengan tesis \"Space and particles at the Planck scale\" di bawah bimbingan Fotini Markopoulou. Bersama Markopoulou dan Lee Smolin memperkenalkan quantum graphity (2006), lalu melanjutkannya sebagai peneliti di Universitas Utrecht (2008–2009).",
+        "en": "Theoretical physicist in quantum gravity. He received his PhD (2007) from the University of Waterloo as a Perimeter Institute for Theoretical Physics student, with the thesis \"Space and particles at the Planck scale\" supervised by Fotini Markopoulou. With Markopoulou and Lee Smolin he introduced quantum graphity (2006), and continued the work as a researcher at Utrecht University (2008–2009)."
       },
       "contributions": {
-        "id": "Memperkenalkan quantum graphity, model fisika bebas-latar yang derajat kebebasannya hidup pada graf lengkap (arXiv:hep-th/0611197). Mengkaji model graphity secara analitik (fungsi partisi) dan numerik (simulasi Monte Carlo), termasuk transisi antara rezim suhu tinggi dan rendah (PIRSA:08060003).",
-        "en": "Introduced quantum graphity, a background-independent model whose degrees of freedom live on a complete graph (arXiv:hep-th/0611197). Studied graphity models analytically (partition functions) and numerically (Monte Carlo simulations), including the transition between high- and low-temperature regimes (PIRSA:08060003)."
+        "id": "Memperkenalkan quantum graphity, model fisika bebas-latar yang derajat kebebasannya hidup pada graf lengkap (arXiv:hep-th/0611197), lalu mengembangkannya sebagai model lokalitas emergen bersama Markopoulou dan Simone Severini (arXiv:0801.0861) dan mengkaji mekanika statistiknya secara analitik dan numerik (PIRSA:08060003). Karya lain: partikel bebas dalam relativitas khusus terdeformasi (2005), foliasi pada model triangulasi dinamis kausal 2+1 (2005), dan model teori medan dengan skala energi baru yang invarian Lorentz (2006).",
+        "en": "Introduced quantum graphity, a background-independent model whose degrees of freedom live on a complete graph (arXiv:hep-th/0611197), developed it as a model of emergent locality with Markopoulou and Simone Severini (arXiv:0801.0861) and studied its statistical mechanics analytically and numerically (PIRSA:08060003). Other work: the free particle in deformed special relativity (2005), foliations in 2+1 causal dynamical triangulation models (2005), and a field theory model with a new Lorentz-invariant energy scale (2006)."
       },
       "affiliations": [
-        "Utrecht University"
+        "Utrecht University (2008–2009)",
+        "Perimeter Institute for Theoretical Physics (PhD student)",
+        "University of Waterloo (PhD, 2007)"
       ],
-      "source_url": "https://arxiv.org/abs/hep-th/0611197",
+      "source_url": "https://inspirehep.net/authors/1023862",
       "source_urls_extra": [
-        "https://pirsa.org/08060003",
-        "https://arxiv.org/abs/0801.0861"
+        "https://perimeterinstitute.ca/perimeter-circle-alumni-listing",
+        "https://arxiv.org/abs/hep-th/0611197",
+        "https://arxiv.org/abs/0801.0861",
+        "https://pirsa.org/08060003"
+      ],
+      "fields": {
+        "id": "Gravitasi kuantum; fenomenologi skala Planck; relativitas khusus terdeformasi; model ruang-waktu emergen",
+        "en": "Quantum gravity; Planck-scale phenomenology; deformed special relativity; models of emergent spacetime"
+      },
+      "education": [
+        "PhD, University of Waterloo / Perimeter Institute (2007), thesis \"Space and particles at the Planck scale\""
+      ],
+      "doctoral_advisors": [
+        "Fotini Markopoulou"
       ]
     },
     {
@@ -257,23 +304,36 @@
       "slug": "jonathan-gorard",
       "name": "Jonathan Gorard",
       "bio": {
-        "id": "Peneliti matematika terapan di University of Cambridge (sebelumnya mahasiswa pascasarjana di sana), matematikawan konsultan Wolfram Research, dan salah satu pendiri Wolfram Physics Project.",
-        "en": "Researcher in applied mathematics at the University of Cambridge (where he was previously a graduate student), consultant mathematician for Wolfram Research, and one of the cofounders of the Wolfram Physics Project."
+        "id": "Peneliti matematika terapan di University of Cambridge (sebelumnya mahasiswa pascasarjana di sana), matematikawan konsultan Wolfram Research, dan salah satu pendiri Wolfram Physics Project, tempat ia menjabat associate director of research. Pada 2017 ia mahasiswa dan peneliti junior di departemen matematika King's College London. Makalahnya juga mencantumkan afiliasi Cardiff University (2023) dan Princeton Plasma Physics Laboratory (2025).",
+        "en": "Researcher in applied mathematics at the University of Cambridge (where he was previously a graduate student), consultant mathematician for Wolfram Research, and one of the cofounders of the Wolfram Physics Project, where he is associate director of research. In 2017 he was a student and junior researcher in the mathematics department at King's College London. His papers also list affiliations with Cardiff University (2023) and the Princeton Plasma Physics Laboratory (2025)."
       },
       "fields": {
         "id": "Fondasi matematis model Wolfram; teori (hiper)graf dan geometri diferensial diskret; fondasi relativitas umum dan mekanika kuantum; logika matematika; teori komputabilitas dan kompleksitas komputasi",
         "en": "Mathematical foundations of the Wolfram model; (hyper)graph theory and discrete differential geometry; foundations of general relativity and quantum mechanics; mathematical logic; computability and computational complexity theory"
       },
       "contributions": {
-        "id": "Salah satu pendiri Wolfram Physics Project. Di Wolfram Research memimpin pengembangan pembuktian teorema otomatis, matematika aksiomatik, komputasi kuantum, dan mekanika kuantum keadaan-diskret di Wolfram Language. Publikasi di relativitas umum, fondasi mekanika kuantum, teori informasi kuantum, logika matematika, dan teori kompleksitas komputasi.",
-        "en": "Cofounder of the Wolfram Physics Project. At Wolfram Research he leads development of the Wolfram Language's automated theorem proving, axiomatic mathematics, quantum computing and discrete-state quantum mechanics functionality. Published work in general relativity, foundations of quantum mechanics, quantum information theory, mathematical logic and computational complexity theory."
+        "id": "Salah satu pendiri Wolfram Physics Project. Di Wolfram Research memimpin pengembangan pembuktian teorema otomatis, matematika aksiomatik, komputasi kuantum, dan mekanika kuantum keadaan-diskret di Wolfram Language. Menurunkan sifat relativistik dan gravitasi model Wolfram, diskretisasi hipergraf atas masalah Cauchy relativitas umum, hubungan model Wolfram dengan himpunan kausal dan kalkulus ZX, serta teori medan kuantum aksiomatik dalam ruang-waktu diskret. Membangun Gravitas, kerangka relativitas umum komputasional di Wolfram Language, dan skema numerik hidrodinamika relativistik umum.",
+        "en": "Cofounder of the Wolfram Physics Project. At Wolfram Research he leads development of the Wolfram Language's automated theorem proving, axiomatic mathematics, quantum computing and discrete-state quantum mechanics functionality. Derived relativistic and gravitational properties of the Wolfram model, a hypergraph discretization of the Cauchy problem in general relativity, connections of the Wolfram model to causal sets and the ZX-calculus, and axiomatic quantum field theory in discrete spacetime. Built Gravitas, a computational general relativity framework in the Wolfram Language, and numerical schemes for general relativistic hydrodynamics."
       },
       "affiliations": [
         "University of Cambridge",
-        "Wolfram Research (consultant mathematician)"
+        "Wolfram Research (consultant mathematician)",
+        "Wolfram Physics Project (Associate Director of Research)",
+        "Cardiff University (2023)",
+        "Princeton Plasma Physics Laboratory (2025)",
+        "King's College London, Department of Mathematics (student and junior researcher, 2017)"
       ],
       "website_url": "https://wolframinstitute.org/people/jonathan-gorard",
-      "source_url": "https://wolframinstitute.org/people/jonathan-gorard"
+      "source_url": "https://www.wolframphysics.org/pages/people/jonathan-gorard/",
+      "education": [
+        "Student, Department of Mathematics, King's College London (2017)",
+        "Graduate student, University of Cambridge"
+      ],
+      "source_urls_extra": [
+        "https://wolframinstitute.org/people/jonathan-gorard",
+        "https://education.wolfram.com/summer-research-institute/alumni/2017/gorard/",
+        "https://inspirehep.net/authors/1946100"
+      ]
     },
     {
       "slug": "jan-ambjorn",
@@ -396,46 +456,79 @@
       "slug": "luca-bombelli",
       "name": "Luca Bombelli",
       "bio": {
-        "id": "Profesor di Department of Physics and Astronomy, University of Mississippi. Meraih Laurea dari Università di Milano (1980), M.S. (1983) dan Ph.D. (1987) dari Syracuse University.",
-        "en": "Professor in the Department of Physics and Astronomy, University of Mississippi. Laurea from the University of Milan (1980), M.S. (1983) and Ph.D. (1987) from Syracuse University."
+        "id": "Fisikawan teoretis di bidang fisika gravitasi; profesor di Department of Physics and Astronomy, University of Mississippi, dan ketua departemen itu pada 2016–2024. Meraih Laurea fisika dari Università di Milano (1980), M.S. (1983) dan Ph.D. (1987) dari Syracuse University. Setelah doktor ia menjadi peneliti pascadoktoral di Universitas Wina (1987–1988), research associate di University of Calgary (1989–1991), peneliti pascadoktoral di Free University of Brussels (1991–1994), asisten profesor di Mercyhurst College (1994–1995), peneliti tamu di Universitas Jenewa (1995–1996), dan asisten profesor tamu di University of Mississippi (1996–1999) sebelum menjadi dosen tetap di sana. Faculty Laureate University of Mississippi 2026, membawa penjangkauan astronomi ke sekolah-sekolah Mississippi dengan planetarium portabel.",
+        "en": "Theoretical physicist working in gravitational physics; professor in the Department of Physics and Astronomy at the University of Mississippi and chair of the department from 2016 to 2024. He received a Laurea in physics from the University of Milan (1980), and an M.S. (1983) and Ph.D. (1987) from Syracuse University. After his doctorate he was a postdoctoral fellow at the University of Vienna (1987–1988), research associate at the University of Calgary (1989–1991), postdoctoral fellow at the Free University of Brussels (1991–1994), assistant professor at Mercyhurst College (1994–1995), visiting researcher at the University of Geneva (1995–1996) and visiting assistant professor at the University of Mississippi (1996–1999) before joining its regular faculty. 2026 Faculty Laureate of the University of Mississippi, bringing astronomy outreach to Mississippi schools with a portable planetarium."
       },
       "fields": {
-        "id": "Fisika teoretis; fisika gravitasi; gravitasi kuantum",
-        "en": "Theoretical physics; gravitational physics; quantum gravity"
+        "id": "Fisika teoretis; fisika gravitasi; relativitas umum klasik (solusi persamaan Einstein, gerak benda dalam ruang-waktu lengkung termasuk gerak kaotik); gravitasi kuantum; teori himpunan kausal",
+        "en": "Theoretical physics; gravitational physics; classical general relativity (solutions of Einstein's equations, motion of bodies in curved spacetimes including chaotic motion); quantum gravity; causal set theory"
       },
       "contributions": {
-        "id": "Rekan penulis makalah \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987) bersama Joohan Lee, David Meyer, dan Rafael D. Sorkin, yang mengusulkan bahwa ruang-waktu pada skala terkecil adalah himpunan kausal: himpunan berhingga lokal yang dilengkapi urutan parsial sesuai relasi masa lalu–masa depan.",
-        "en": "Co-author of \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987) with Joohan Lee, David Meyer and Rafael D. Sorkin, which proposed that spacetime at the smallest scales is a causal set: a locally finite set endowed with a partial order corresponding to the past–future relation."
+        "id": "Rekan penulis makalah \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987) bersama Joohan Lee, David Meyer, dan Rafael D. Sorkin, yang mengusulkan bahwa ruang-waktu pada skala terkecil adalah himpunan kausal. Disertasinya (Syracuse, 1987, dibimbing Rafael D. Sorkin) berjudul sama. Rekan penulis \"Quantum source of entropy for black holes\" (Physical Review D 34, 373, 1986) bersama Rabinder K. Koul, Joohan Lee, dan Rafael D. Sorkin, yang mengusulkan keterkaitan kuantum sebagai sumber entropi lubang hitam.",
+        "en": "Co-author of \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987) with Joohan Lee, David Meyer and Rafael D. Sorkin, which proposed that spacetime at the smallest scales is a causal set; his doctoral thesis (Syracuse, 1987, supervised by Rafael D. Sorkin) bears the same title. Co-author of \"Quantum source of entropy for black holes\" (Physical Review D 34, 373, 1986) with Rabinder K. Koul, Joohan Lee and Rafael D. Sorkin, which proposed quantum entanglement as a source of black hole entropy."
       },
       "affiliations": [
-        "University of Mississippi, Department of Physics and Astronomy (Professor)"
+        "University of Mississippi, Department of Physics and Astronomy (Professor; Chair 2016–2024)",
+        "University of Mississippi (Visiting Assistant Professor, 1996–1999)",
+        "University of Geneva (Visiting Researcher, 1995–1996)",
+        "Mercyhurst College, Erie PA (Assistant Professor, 1994–1995)",
+        "Free University of Brussels (Postdoctoral Fellow, 1991–1994)",
+        "University of Calgary (Research Associate, 1989–1991)",
+        "University of Vienna (Postdoctoral Fellow, 1987–1988)"
       ],
       "education": [
-        "Laurea, Università di Milano (1980)",
-        "M.S., Syracuse University (1983)",
-        "Ph.D., Syracuse University (1987)"
+        "Laurea, physics, Università degli Studi di Milano (1980)",
+        "M.S., physics, Syracuse University (1983)",
+        "Ph.D., physics, Syracuse University (1987), thesis \"Space-time as a causal set\""
       ],
       "website_url": "https://www.phy.olemiss.edu/~luca/",
-      "source_url": "https://www.phy.olemiss.edu/~luca/",
+      "source_url": "https://olemiss.edu/profiles/bombelli.php",
       "source_urls_extra": [
-        "https://link.aps.org/doi/10.1103/PhysRevLett.59.521"
+        "https://orcid.org/0000-0002-3471-359X",
+        "https://inspirehep.net/authors/1015909",
+        "https://www.mississippilab.org/faculty-laureates/bombelli",
+        "https://www.phy.olemiss.edu/~luca/",
+        "https://link.aps.org/doi/10.1103/PhysRevLett.59.521",
+        "https://doi.org/10.1103/PhysRevD.34.373"
+      ],
+      "doctoral_advisors": [
+        "Rafael D. Sorkin"
+      ],
+      "awards": [
+        "Faculty Laureate, University of Mississippi (2026)",
+        "Member, American Physical Society",
+        "Member, International Society for General Relativity and Gravitation",
+        "Member, American Association of Physics Teachers",
+        "Member, Sigma Xi",
+        "Member, Sigma Pi Sigma"
       ]
     },
     {
       "slug": "joohan-lee",
       "name": "Joohan Lee",
       "bio": {
-        "id": "Fisikawan; pada 1987 berafiliasi dengan Syracuse University saat menulis makalah perintis himpunan kausal.",
-        "en": "Physicist; affiliated with Syracuse University in 1987 when he co-authored the founding paper on causal sets."
+        "id": "Fisikawan teoretis. Di Syracuse University pada 1986–1987 bekerja bersama Rafael D. Sorkin dan Luca Bombelli; pada 1988–1990 di Enrico Fermi Institute, University of Chicago, bersama Robert M. Wald; kemudian di University of Seoul (makalah 2002–2014).",
+        "en": "Theoretical physicist. At Syracuse University in 1986–1987 he worked with Rafael D. Sorkin and Luca Bombelli; in 1988–1990 he was at the Enrico Fermi Institute, University of Chicago, with Robert M. Wald; later at the University of Seoul (papers 2002–2014)."
       },
       "contributions": {
-        "id": "Rekan penulis makalah \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987) bersama Luca Bombelli, David Meyer, dan Rafael D. Sorkin.",
-        "en": "Co-author of \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987) with Luca Bombelli, David Meyer and Rafael D. Sorkin."
+        "id": "Rekan penulis tiga makalah dasar: \"Quantum source of entropy for black holes\" (Physical Review D 34, 373, 1986; bersama Bombelli, Koul, dan Sorkin), yang mengusulkan keterkaitan kuantum sebagai sumber entropi lubang hitam; \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987; bersama Bombelli, Meyer, dan Sorkin); dan \"Local symmetries and constraints\" (Journal of Mathematical Physics 31, 725, 1990; bersama Robert M. Wald), yang menunjukkan bahwa kendala dari simetri lokal selalu kelas pertama. Kemudian meneliti mekanika kuantum supersimetrik dengan monopol, model kosmologi dengan spinor gelap, dan gravitasi Hořava–Lifshitz.",
+        "en": "Co-author of three foundational papers: \"Quantum source of entropy for black holes\" (Physical Review D 34, 373, 1986; with Bombelli, Koul and Sorkin), which proposed quantum entanglement as a source of black hole entropy; \"Space-time as a causal set\" (Physical Review Letters 59, 521, 1987; with Bombelli, Meyer and Sorkin); and \"Local symmetries and constraints\" (Journal of Mathematical Physics 31, 725, 1990; with Robert M. Wald), showing that the constraints arising from local symmetries are always first class. Later work covers supersymmetric monopole quantum mechanics, cosmological models with dark spinors, and Hořava–Lifshitz gravity."
       },
       "affiliations": [
-        "Syracuse University (1987)"
+        "University of Seoul (papers 2002–2014)",
+        "Enrico Fermi Institute, University of Chicago (1988–1990)",
+        "Syracuse University (1986–1987)"
       ],
-      "source_url": "https://link.aps.org/doi/10.1103/PhysRevLett.59.521"
+      "source_url": "https://link.aps.org/doi/10.1103/PhysRevLett.59.521",
+      "fields": {
+        "id": "Gravitasi kuantum; relativitas umum; teori medan dan sistem berkendala; mekanika kuantum supersimetrik; kosmologi",
+        "en": "Quantum gravity; general relativity; field theory and constrained systems; supersymmetric quantum mechanics; cosmology"
+      },
+      "source_urls_extra": [
+        "https://doi.org/10.1103/PhysRevD.34.373",
+        "https://doi.org/10.1063/1.528801",
+        "https://inspirehep.net/authors/2241264"
+      ]
     },
     {
       "slug": "david-meyer",
