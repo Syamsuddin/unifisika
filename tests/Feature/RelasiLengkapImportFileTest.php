@@ -19,7 +19,10 @@ function relasiLengkapExport(): array
 
 function relasiLengkapRows(): array
 {
-    return relasiLengkapJson('database/seed/relasi-lengkap-2026-12/relasi.import.json')['relations'];
+    return [
+        ...relasiLengkapJson('database/seed/relasi-lengkap-2026-12/relasi.import.json')['relations'],
+        ...relasiLengkapJson('database/seed/relasi-lengkap-2026-12/susulan.import.json')['relations'],
+    ];
 }
 
 beforeEach(function () {
@@ -36,11 +39,12 @@ it('kedua berkas lolos ImportValidator dengan rujukan ke isi graf yang sudah ada
     );
 
     expect($errors)->toBe([]);
-})->with(['relasi.import.json', 'tautan.import.json']);
+})->with(['relasi.import.json', 'tautan.import.json', 'susulan.import.json']);
 
 it('setiap baris membawa kalimat sumber, revisi artikel, label dwibahasa, dan keyakinan kurator', function () {
     $links = relasiLengkapJson('database/seed/relasi-lengkap-2026-12/tautan.import.json');
-    $rows = [...relasiLengkapRows(), ...$links['experiment_theory'], ...$links['problem_theory']];
+    $susulan = relasiLengkapJson('database/seed/relasi-lengkap-2026-12/susulan.import.json');
+    $rows = [...relasiLengkapRows(), ...$links['experiment_theory'], ...$links['problem_theory'], ...$susulan['problem_theory']];
 
     expect($rows)->not->toBeEmpty();
     foreach ($rows as $i => $row) {

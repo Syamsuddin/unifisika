@@ -7,9 +7,18 @@ Kandidat relasi dan tautan untuk jalur impor F-16 (usulan + tinjauan), hasil ana
 |---|---|
 | `relasi.import.json` | 296 relasi antarteori: 190 `inherits`, 51 `limit_of`, 26 `conflicts_with`, 17 `unifies`, 12 `math_prerequisite` |
 | `tautan.import.json` | 6 tautan eksperimen–teori dan 30 tautan masalah terbuka–teori |
+| `susulan.import.json` | 1 relasi dan 1 tautan masalah terbuka–teori untuk `conformal-gravity` (2026-12-17, lihat "Status di produksi") |
 
 Keduanya lolos `ImportValidator`, tidak mengulang relasi yang sudah ada, dan tidak menimbulkan siklus pada silsilah
 `inherits` maupun rantai `limit_of` (dijaga `tests/Feature/RelasiLengkapImportFileTest.php`).
+
+## Status di produksi (2026-12-17)
+- Enam relasi lama yang keliru (tabel "Relasi lama yang tampak keliru" di bawah) dihapus lewat `ReviewService::deleteRelation`
+  atas nama akun Admin; tiap penghapusan tercatat sebagai revisi dan bisa dikembalikan lewat "kembalikan revisi".
+- `relasi.import.json` dan `tautan.import.json` diimpor (batch #48 dan #49) dan 332 usulannya disahkan `unverified`.
+  Hasilnya 864 relasi, keterhubungan 19,3%.
+- Penghapusan `quantum-field-theory` → `conformal-gravity` membuat teori itu tanpa relasi; `susulan.import.json`
+  menutupnya.
 
 ## Yang ditemukan dan dampaknya bila semua disahkan
 
@@ -66,7 +75,8 @@ Tidak ditemukan kalimat sumber yang layak, jadi tidak dibuatkan relasi:
   sedangkan *Superfluidity* menyebut keduanya tidak berhubungan langsung).
 
 ## Relasi lama yang tampak keliru
-Jalur impor tidak bisa menghapus atau mengganti tipe relasi, jadi butir ini perlu diputuskan pemilik di panel admin.
+Jalur impor tidak bisa menghapus atau mengganti tipe relasi. Keenamnya sudah dihapus di produksi pada 2026-12-17
+(keputusan pemilik).
 Semuanya berasal dari pemetaan mekanis pernyataan Wikidata (`wikipedia-2026-12/relasi.import.json`).
 
 | Relasi lama (`inherits`) | Masalah | Saran |
