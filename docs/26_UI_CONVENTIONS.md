@@ -132,6 +132,7 @@ Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, te
 | VarSymbol | simbol variabel yang bisa diklik | Components/VarSymbol.vue |
 | Formula | render KaTeX | Components/Formula.vue |
 | PersonAvatar | foto + atribusi, atau inisial | Components/PersonAvatar.vue |
+| TheoryFigure | gambar teori + atribusi, lisensi, tautan sumber (tidak tampil bila teori tanpa gambar) | Components/TheoryFigure.vue |
 | FormField | input, textarea, select; varian dwibahasa (dua kolom id/en) | Components/FormField.vue |
 | Button | primary, secondary, danger | Components/Button.vue |
 | Modal / ConfirmDialog | — | Components/Modal.vue, ConfirmDialog.vue |

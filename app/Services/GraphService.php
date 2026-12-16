@@ -162,6 +162,7 @@ class GraphService
         return [
             'slug' => $theory->slug,
             'name' => $content['name'],
+            'image' => $theory->image ? $this->photo($theory->image) : null,
             'content' => collect(self::DETAIL_FIELDS)->mapWithKeys(fn ($f) => [$f => $content[$f]])->all(),
             'untranslated' => $content['untranslated'],
             'equations' => $theory->equations->map(fn ($eq) => [
@@ -451,7 +452,7 @@ class GraphService
         ];
     }
 
-    /** Foto selalu membawa lisensi, atribusi, dan URL sumber (docs/26: dilarang foto tanpa atribusi). */
+    /** Foto tokoh dan gambar teori selalu membawa lisensi, atribusi, dan URL sumber (docs/26: dilarang tanpa atribusi). */
     private function photo(Media $m): array
     {
         return [

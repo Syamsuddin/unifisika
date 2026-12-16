@@ -7,6 +7,7 @@ import Badge from './Badge.vue';
 import Formula from './Formula.vue';
 import PersonAvatar from './PersonAvatar.vue';
 import StateBlock from './StateBlock.vue';
+import TheoryFigure from './TheoryFigure.vue';
 import VarSymbol from './VarSymbol.vue';
 
 // Kartu teori, tujuh bagian berurutan tetap (docs/26). Data ringan dari store graf; bagian berat
@@ -185,6 +186,8 @@ function untranslated(list, field) {
         <!-- 3. Isi -->
         <section class="card__section">
             <h3 class="card__heading">{{ t('theory.card.content') }}</h3>
+            <!-- Gambar berlisensi (docs/07 theories.image_media_id): tampil hanya bila ada, selalu dengan kredit. -->
+            <TheoryFigure v-if="detailState === 'ready' && info?.image" :name="node.name" :image="info.image" />
             <div class="field">
                 <h4 class="field__label">
                     {{ t('theory.field.summary') }}

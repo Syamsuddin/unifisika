@@ -79,6 +79,10 @@ class ReviewService
             $this->guardReview($this->regimeReview($row), "regimes.{$i}.source_id");
         }
         $attributes = Arr::only($data, self::THEORY_FIELDS);
+        // Gambar dipilih di form teori dari berkas admin media (docs/07 theories.image_media_id); tidak dikirim = tetap.
+        if (array_key_exists('image_media_id', $data)) {
+            $attributes['image_media_id'] = $data['image_media_id'] ?: null;
+        }
         if (($attributes['is_candidate'] ?? false) && ($attributes['evidence_status'] ?? null) !== 'speculative') {
             throw ValidationException::withMessages(['evidence_status' => __('admin.candidate_speculative')]);
         }
@@ -592,11 +596,52 @@ class ReviewService
     }
 
     /**
-     * Hapus media (docs/22: sebut jumlah baris terdampak). FK `SET NULL` akan melepas foto tokoh diam-diam,
-     * maka pelepasan dilakukan di sini lebih dulu dengan satu revisi per tokoh, lalu berkas dihapus dari disk
-     * setelah transaksi berhasil.
+     * Pasang atau lepas gambar teori (docs/07 theories.image_media_id) tanpa menyentuh isi lain. Seperti pelepasan
+     * foto di deleteMedia, hanya revisi yang ditulis: gambar membawa lisensi, atribusi, dan URL sumbernya sendiri di
+     * `media`, dan klaim seluruh baris teori (status tinjauan isinya) tidak berubah karena gambar.
+     */
+    public function setTheoryImage(Theory $theory, ?Media $media, User $actor): Theory
+    {
+        if ($theory->image_media_id === $media?->id) {
+            return $theory;
+        }
+        DB::transaction(function () use ($theory, $media, $actor) {
+            $before = $this->snapshot($theory);
+            $theory->forceFill(['image_media_id' => $media?->id])->save();
+            $this->recordRevision($theory, $before, $this->snapshot($theory->refresh()), $actor);
+        });
+        $this->graph->flush();
+
+        return $theory;
+    }
+
+    /**
+     * Impor gambar teori dari paket berkas (unifisika:theory-images): simpan berkas ke media lalu pasang ke teori.
+     * Berkas yang gagal dipasang dihapus lagi agar tidak ada media yatim. Validasi berkas dan kredit dilakukan
+     * pemanggil dengan aturan MediaStoreRequest (docs/21 §Unggah media).
      *
-     * @return int jumlah tokoh yang kembali tampil inisial
+     * @param  array{license: string, attribution: string, source_url: string}  $meta
+     */
+    public function importTheoryImage(Theory $theory, string $path, array $meta, User $actor): Media
+    {
+        $media = $this->storeMedia(new UploadedFile($path, basename($path), null, null, true), $meta, $actor);
+        try {
+            $this->setTheoryImage($theory, $media, $actor);
+        } catch (\Throwable $e) {
+            Storage::disk('public')->delete($media->path);
+            $media->delete();
+            throw $e;
+        }
+
+        return $media;
+    }
+
+    /**
+     * Hapus media (docs/22: sebut jumlah baris terdampak). FK `SET NULL` akan melepas foto tokoh dan gambar teori
+     * diam-diam, maka pelepasan dilakukan di sini lebih dulu dengan satu revisi per baris, lalu berkas dihapus dari
+     * disk setelah transaksi berhasil.
+     *
+     * @return int jumlah tokoh yang kembali tampil inisial ditambah teori yang kehilangan gambar
      */
     public function deleteMedia(Media $media, User $actor): int
     {
@@ -607,9 +652,15 @@ class ReviewService
                 $person->forceFill(['photo_media_id' => null])->save();
                 $this->recordRevision($person, $before, $this->snapshot($person->refresh()), $actor);
             }
+            $theories = $media->theories()->withTrashed()->get();
+            foreach ($theories as $theory) {
+                $before = $this->snapshot($theory);
+                $theory->forceFill(['image_media_id' => null])->save();
+                $this->recordRevision($theory, $before, $this->snapshot($theory->refresh()), $actor);
+            }
             $media->delete();
 
-            return $people->count();
+            return $people->count() + $theories->count();
         });
         Storage::disk('public')->delete($media->path);
         if ($affected > 0) {
@@ -701,7 +752,7 @@ class ReviewService
 
     /**
      * Kolom baris dari snapshot, setelah diperiksa terhadap keadaan sekarang: slug dan UNIQUE relasi tidak boleh
-     * sudah dipakai baris lain; foto tokoh yang medianya sudah dihapus dilepas (seperti deleteMedia).
+     * sudah dipakai baris lain; foto tokoh dan gambar teori yang medianya sudah dihapus dilepas (seperti deleteMedia).
      */
     private function restorableAttributes(Model $model, array $target): array
     {
@@ -720,6 +771,9 @@ class ReviewService
         }
         if ($model instanceof Person && isset($attributes['photo_media_id']) && ! Media::whereKey($attributes['photo_media_id'])->exists()) {
             $attributes['photo_media_id'] = null;
+        }
+        if ($model instanceof Theory && isset($attributes['image_media_id']) && ! Media::whereKey($attributes['image_media_id'])->exists()) {
+            $attributes['image_media_id'] = null;
         }
 
         return $attributes;

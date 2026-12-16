@@ -105,6 +105,8 @@
         "error": "Failed"
     },
     "theory": {
+        "image_alt": "Image for {name}",
+        "image_open": "Open the full-size image for {name}",
         "card": {
             "dialog": "Theory card",
             "open_page": "Open full page",
@@ -388,6 +390,9 @@
             "unavailable": "Not available yet"
         },
         "theory": {
+            "image": "Image",
+            "image_none": "No image",
+            "image_note": "Upload new images in Admin › Media.",
             "list_title": "Theories",
             "new": "New theory",
             "edit_title": "Edit theory",
@@ -601,8 +606,9 @@
             "preview_alt": "Media #{id}",
             "dimensions": "Size (px)",
             "used_by": "Used by people",
+            "used_by_theories": "Used by theories",
             "delete_title": "Delete media?",
-            "delete_message": "The file will be permanently deleted. {n} people using it will show initials again; that change is recorded in the history."
+            "delete_message": "The file will be permanently deleted. {n} people using it will show initials again and {m} theories will lose their image; that change is recorded in the history."
         },
         "revision": {
             "title": "Change history",

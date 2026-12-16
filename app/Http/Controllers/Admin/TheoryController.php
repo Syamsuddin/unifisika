@@ -7,6 +7,7 @@ use App\Http\Requests\TheoryStoreRequest;
 use App\Http\Requests\TheoryUpdateRequest;
 use App\Models\Branch;
 use App\Models\Claim;
+use App\Models\Media;
 use App\Models\Person;
 use App\Models\Source;
 use App\Models\Theory;
@@ -14,6 +15,7 @@ use App\Models\Variable;
 use App\Services\ReviewService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -76,7 +78,7 @@ class TheoryController extends Controller
         return to_route('admin.teori.index')->with('success', __('admin.theory_deleted'));
     }
 
-    /** Pilihan untuk select form: rumpun, teori tujuan relasi, variabel, tokoh, sumber. */
+    /** Pilihan untuk select form: rumpun, teori tujuan relasi, variabel, tokoh, sumber, gambar. */
     private function options(): array
     {
         return [
@@ -85,7 +87,17 @@ class TheoryController extends Controller
             'variableOptions' => Variable::orderBy('slug')->get()->map(fn ($v) => ['value' => $v->id, 'label' => "{$v->symbol} · {$v->t('name')}"]),
             'personOptions' => Person::orderBy('name')->get()->map(fn ($p) => ['value' => $p->id, 'label' => $p->name]),
             'sourceOptions' => Source::orderBy('title')->get()->map(fn ($s) => ['value' => $s->id, 'label' => $s->title]),
+            'mediaOptions' => $this->mediaOptions(),
         ];
+    }
+
+    /** Pilihan gambar membawa kredit lengkap agar pratinjau di form tetap menampilkan atribusi (docs/26). */
+    private function mediaOptions(): array
+    {
+        return Media::latest('id')->get()->map(fn (Media $m) => [
+            'value' => $m->id, 'label' => "#{$m->id} · {$m->attribution} · {$m->license}",
+            'photo' => $m->only(['width', 'height', 'license', 'attribution', 'source_url']) + ['url' => Storage::disk('public')->url($m->path)],
+        ])->all();
     }
 
     private function branchOptions(): array
