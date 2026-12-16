@@ -22,19 +22,19 @@ Mode Pembaruan 2026-12-13). **Bukan** isi awal: jangan dipakai dengan `unifisika
 | Tokoh | Sumber utama | Foto |
 |---|---|---|
 | Giacomo Mauro D'Ariano | Wikipedia (en) | CC BY-SA 4.0 |
-| Paolo Perinotti | qubit.it (profil QUit) | tidak ada foto berlisensi bebas |
-| Alessandro Bisio | qubit.it (profil QUit) | tidak ada |
-| Tomasz Konopka | arXiv hep-th/0611197, arXiv 0801.0861, PIRSA 08060003, INSPIRE | tidak ada |
+| Paolo Perinotti | qubit.it, ORCID, INSPIRE | tidak ada foto berlisensi bebas |
+| Alessandro Bisio | arXiv 1601.04864 (tesis PhD), qubit.it, INSPIRE, ORCID | tidak ada |
+| Tomasz Konopka | INSPIRE (tesis, pembimbing, afiliasi makalah), alumni Perimeter, arXiv, PIRSA | tidak ada |
 | Fotini Markopoulou | Wikipedia (en), arXiv | CC BY 2.0 |
 | Lee Smolin | Wikipedia (en), arXiv | CC BY-SA 3.0 |
 | Simone Severini | Wikipedia (en), arXiv | tidak ada |
 | Stephen Wolfram | Wikipedia (en) | CC BY-SA 3.0 |
-| Jonathan Gorard | wolframinstitute.org | tidak ada |
+| Jonathan Gorard | wolframphysics.org, wolframinstitute.org, Wolfram Summer School 2017, INSPIRE | tidak ada |
 | Jan Ambjørn | Wikipedia (en) | tidak ada |
 | Jerzy Jurkiewicz | Wikipedia (pl) | tidak ada (foto di artikel adalah makam, tidak dipakai) |
 | Renate Loll | Wikipedia (en, de) | CC BY-SA 4.0 |
-| Luca Bombelli | phy.olemiss.edu/~luca, APS (PRL 59, 521) | tidak ada |
-| Joohan Lee | APS (PRL 59, 521) | tidak ada |
+| Luca Bombelli | profil Ole Miss, ORCID, INSPIRE, Mississippi Lab, APS | tidak ada |
+| Joohan Lee | Crossref/APS/AIP (tiga makalah), INSPIRE | tidak ada |
 | David Meyer | DSpace MIT (tesis 1989), profil UCSD, APS | tidak ada |
 | Rafael Sorkin | Wikipedia (en), APS | CC BY-SA 2.5 SI |
 
@@ -49,18 +49,31 @@ dan lisensi). Tokoh tanpa foto tetap tampil dengan inisial.
   sumbernya. `country` ditulis dalam bahasa Indonesia, dan hanya diisi bila sumber menyebut kebangsaan.
 - **Rafael Sorkin**: tanggal wafat 2026-09-12 (Kitchener, Ontario) hanya dari Wikipedia dan baru terjadi. Cek sumber
   kedua sebelum menaikkan status.
-- **Alessandro Bisio**: halaman qubit.it menulis jabatannya "Postdoc", sedangkan CV di repositori Unipv (tidak bisa
-  dibuka karena tantangan bot) menurut hasil pencarian menyebut profesor madya sejak 2023. Karena itu jabatannya tidak
-  ditulis.
-- **Jonathan Gorard**: profil Wolfram Institute menyebut Cambridge. Hasil pencarian juga memuat profil Cardiff
-  University yang tidak dibuka. Afiliasi terbarunya perlu dicek.
+- **Pembaruan 2026-12-16** (enam profil tipis, `source_urls_extra` tiap baris): sumber baru yang dibuka langsung adalah
+  rekam penulis INSPIRE-HEP, ORCID publik, Crossref, profil resmi Ole Miss, halaman Wolfram Physics Project, Wolfram
+  Summer School 2017, daftar alumni Perimeter, dan naskah arXiv 1601.04864. Halaman Princeton (login), alphaXiv,
+  UWSpace, unifind Unipv, AIP, dan Semantic Scholar menampilkan tantangan bot sehingga tidak dipakai.
+- **Alessandro Bisio**: halaman qubit.it menulis jabatannya "Postdoc", sedangkan unifind Unipv (tidak bisa dibuka,
+  tantangan bot) menurut hasil pencarian menyebut profesor madya. Karena itu jabatannya tetap tidak ditulis. Tesis PhD
+  (Pavia, pembimbing D'Ariano) dikonfirmasi pernyataan di naskah arXiv 1601.04864; tahun tesis tidak ada di sumber.
+  `country` Italia dari alamat di ORCID.
+- **Jonathan Gorard**: afiliasi Cardiff (2023) dan Princeton Plasma Physics Laboratory (2025) berasal dari afiliasi
+  makalah di INSPIRE, bukan halaman profil. Gelar MPhil Cambridge yang muncul di hasil pencarian (halaman Princeton yang
+  butuh login) tidak dimasukkan.
+- **Paolo Perinotti**: riwayat pendidikan dan jabatan dari ORCID (diisi sendiri oleh pemiliknya). Nama pembimbing hanya
+  "L. Lanz" seperti di INSPIRE.
 - **Simone Severini**: Wikipedia menyebut ia ikut memperkenalkan quantum graphity bersama Konopka, Markopoulou, dan
   Smolin, tetapi makalah 2006 (hep-th/0611197) hanya berpenulis tiga orang. Severini adalah rekan penulis makalah 2008
   (0801.0861), sehingga ditulis "ikut mengembangkan".
-- **Tomasz Konopka** dan **Joohan Lee**: datanya tipis. Tidak ada tahun lahir, kebangsaan, atau jabatan terkini yang
-  bisa dikonfirmasi.
-- **Luca Bombelli**: jabatan ketua departemen (2016–2024) dan perbedaan sumber tentang institusi PhD hanya muncul di
-  hasil pencarian, jadi tidak dimasukkan. Yang ditulis adalah halaman pribadinya (Ph.D. Syracuse 1987).
+- **Tomasz Konopka**: tesis 2007, pembimbing, dan afiliasi Utrecht dari INSPIRE. Profil ResearchGate bernama sama di
+  bidang bioinformatika (Queen Mary) tidak bisa dipastikan orang yang sama, jadi tidak dimasukkan. Tahun lahir dan
+  jabatan terkini tetap tidak ada.
+- **Joohan Lee**: nama lengkap di ketiga makalah dikonfirmasi Crossref. Afiliasi University of Seoul berasal dari
+  makalah 2002–2014 yang INSPIRE tautkan ke rekam penulis yang sama dengan makalah 1986–1988; ia tidak tercantum di daftar
+  dosen fisika University of Seoul saat ini. Profesor "이주한" di departemen teknik elektro University of Seoul adalah
+  orang lain (ahli laser). Tahun lahir dan jabatan terkini tidak ada.
+- **Luca Bombelli**: riwayat karier dan keanggotaan dari profil resmi Ole Miss; ORCID dan INSPIRE sepakat. Tahun
+  Laurea: profil Ole Miss dan ORCID menulis 1980, bio ORCID menulis 1981; ditulis 1980.
 - **David Meyer**: identitasnya sebagai penulis makalah himpunan kausal 1987 dikuatkan oleh tesis MIT 1989 "The
   dimension of causal sets" (DSpace) dan profil UCSD (Ph.D. matematika MIT 1989).
 - **Syamsuddin** (pendiri Teori Idris I) ada di berkas terpisah `pemilik.import.json`. Isinya disusun dari data yang
