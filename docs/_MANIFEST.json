@@ -518,9 +518,9 @@
     "blueprint_map": {
       "budget": {
         "Menu": 9,
-        "Submenu": 29,
-        "Halaman": 47,
-        "Rute": 111,
+        "Submenu": 30,
+        "Halaman": 48,
+        "Rute": 113,
         "Tabel": 23,
         "Peran": 4,
         "Baris tanpa asal": 0
@@ -555,9 +555,9 @@
       "menus": [
         [
           "Publik",
-          "Beranda (Head to head)",
+          "Beranda",
           "",
-          "F-06"
+          "F-25"
         ],
         [
           "Publik",
@@ -600,6 +600,12 @@
           "Variabel",
           "Kubus konstanta",
           "F-08"
+        ],
+        [
+          "Publik",
+          "Analisis",
+          "Head to head",
+          "F-06"
         ],
         [
           "Publik",
@@ -748,9 +754,15 @@
       ],
       "pages": [
         [
-          "Head to head",
+          "Beranda",
           "dasbor",
           "Beranda",
+          "F-25"
+        ],
+        [
+          "Head to head",
+          "dasbor",
+          "Analisis",
           "F-06"
         ],
         [
@@ -1034,9 +1046,9 @@
         [
           "GET",
           "/",
-          "Head to head",
+          "Beranda",
           "publik",
-          "F-06"
+          "F-25"
         ],
         [
           "GET",
@@ -1107,6 +1119,13 @@
           "Kubus konstanta",
           "publik",
           "F-08"
+        ],
+        [
+          "GET",
+          "/head-to-head",
+          "Head to head",
+          "publik",
+          "F-06"
         ],
         [
           "GET",
@@ -1406,6 +1425,13 @@
           "POST",
           "/kurasi/tinjauan/{id}/tolak",
           "Tolak",
+          "kurator, admin",
+          "F-17"
+        ],
+        [
+          "POST",
+          "/kurasi/tinjauan/{id}/sumber",
+          "Jadikan sumber dari rujukan usulan",
           "kurator, admin",
           "F-17"
         ],
@@ -2159,6 +2185,6 @@
     "Pilihan SDK dan transport server MCP (periksa dokumentasi MCP terbaru saat slice dikerjakan)",
     "Ketersediaan domain dan kemungkinan bentrok merek untuk nama UNIFISIKA (belum diperiksa)"
   ],
-  "updated_at": "2026-12-12T21:00:00+08:00",
+  "updated_at": "2026-12-16T21:00:00+08:00",
   "archive_pattern": "23-*.md"
 }

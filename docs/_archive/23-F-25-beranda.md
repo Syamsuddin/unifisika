@@ -1,0 +1,14 @@
+# 23 arsip — F-25 beranda graf 3D; F-06 pindah ke Analisis
+
+Mode Pembaruan, diminta pemilik 2026-12-16 (prototipe disetujui, tema terang). Kriteria terpenuhi: 2026-12-16 · cabang `ui/beranda-graf3d` · penegakan pindah ke test suite (LandingTest, HeadToHeadTest).
+
+Catatan: anggaran Peta Rancangan menjadi 30 submenu, 48 halaman, 113 rute. Hitungan rute juga meluruskan selisih lama: `POST /kurasi/tinjauan/{id}/sumber` (2026-12-13) sudah ada di docs/08 tetapi belum di manifest, dan judul Peta Rute masih menulis 110.
+
+## Kriteria (saat terpenuhi)
+- [x] `GET /` merender halaman `Home/Landing` dengan props hitungan tokoh, persamaan, sumber, dan klaim serta daftar tokoh berteori (slug, nama, status tinjauan, slug teori); teori ter-soft-delete tidak ikut (LandingTest: hitungan dari basis data, persamaan teori terhapus tidak dihitung, hanya tokoh berteori hidup dengan slug urut tahun, graf kosong tetap 200)
+- [x] `GET /head-to-head` merender `Analysis/HeadToHead` dengan isi yang sama seperti beranda lama; topbar memuat Analisis › Head to head dan butir itu aktif di halamannya (HeadToHeadTest 7 tes lewat `/head-to-head`; LandingTest; peramban: judul halaman, lima blok, butir Head to head `aria-current` dan menu Analisis aktif)
+- [x] Bola graf menggambar semua simpul dan tepi `/graf.json`, berputar pelan, bisa diseret, label saat simpul disorot, klik simpul teori membuka kartu teori; posisi sama di setiap kunjungan (peramban Chrome: 505 simpul/618 tepi tergambar, label saat disorot, klik simpul → kartu "Teknicolor (fisika)" terbuka lewat kejadian penunjuk; benih tetap di `views/sphere.js`)
+- [x] Empat kartu sorotan (teori, masalah terbuka, tokoh, eksperimen) bergaris dinamis ke simpulnya di atas 980 px, bergilir tiap 3,2 s; tombol Jeda/Putar dan ‹ ›; lencana `unverified` tampil; semua gerak berhenti saat `prefers-reduced-motion` (peramban: kartu berganti, Jeda → Putar; reduced motion lewat matchMedia tiruan di iframe: kartu tetap 7 s, piksel kanvas sama di empat sampel)
+- [x] Pita statistik: sembilan angka, status tinjauan simpul, status bukti teori, teori per rumpun, kandidat ToE + Indeks ToE inti, relasi per tipe, tautan ke semua view; angka cocok dengan `/graf.json` dan basis data (LandingTest; peramban: 433/50/22/618/94/84/17/396/1.263, 23/328/154, 243/152/38, 13 rumpun, 4 kandidat, 11 tipe relasi, 14 tautan view)
+- [x] Empat state (graf memuat, gagal + coba lagi, kosong, sukses); id/en lengkap; terang dan gelap terbaca; 768 px dan 360 px tanpa gulir samping; console 0 galat (peramban: memuat, gagal + "Coba lagi" lewat fetch tiruan 500, sukses; kosong = LandingTest graf kosong + StateBlock; en tanpa sisa teks id; gelap lewat `data-theme`; 768 px dan 360 px `scrollWidth` = lebar)
+- Verifikasi: `php artisan test --filter=LandingTest` · `php artisan test --filter=HeadToHeadTest` · `php artisan test` · `npm run lint` · `npm run build` · `bash scripts/validate.sh`

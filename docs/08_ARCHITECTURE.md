@@ -91,12 +91,12 @@ Hasil alat = badan respons API apa adanya; galat API (404/422/429/5xx) menjadi g
 
 Aturan alat: hanya baca · hasil = JSON API apa adanya, tanpa diringkas atau ditulis ulang · deskripsi tiap alat menyebut bahwa `review_status` dan `sources` harus ikut disampaikan ke pengguna · galat API diteruskan sebagai galat alat.
 
-## Peta Rute (110)
+## Peta Rute (113)
 Sumber tunggal daftar rute. Peran: docs/05_USER_ROLE.md. Middleware: `publik` = tanpa auth; `publik (dibatasi laju)` = tanpa auth + throttle (docs/21_SECURITY_RULES.md); `pengguna` = `auth`+`verified`; `masuk` = `auth` saja (sesi aktif, email belum tentu terverifikasi — hanya untuk verifikasi email dan keluar); `kurator, admin` = `role:curator,admin`; `admin` = `role:admin`.
 
 | Metode | Path | Halaman atau aksi | Peran | Asal |
 |---|---|---|---|---|
-| GET | / | Head to head | publik | F-06 |
+| GET | / | Beranda (bola graf 3D, sorotan, statistik) | publik | F-25 (Mode Pembaruan 2026-12-16) |
 | GET | /peta | Peta relasi | publik | F-02 |
 | GET | /graf-3d | Graf 3D | publik | F-25 |
 | GET | /waktu | Garis waktu | publik | F-03 |
@@ -107,6 +107,7 @@ Sumber tunggal daftar rute. Peran: docs/05_USER_ROLE.md. Middleware: `publik` = 
 | GET | /variabel | Matriks variabel | publik | F-07 |
 | GET | /variabel/{slug} | Variabel: detail | publik | F-07 |
 | GET | /konstanta | Kubus konstanta | publik | F-08 |
+| GET | /head-to-head | Head to head | publik | F-06 (pindah dari `/`, Mode Pembaruan 2026-12-16) |
 | GET | /rezim | Peta rezim | publik | F-10 |
 | GET | /frontier | Frontier: daftar | publik | F-11 |
 | GET | /frontier/{slug} | Masalah terbuka: detail | publik | F-11 |

@@ -4,12 +4,14 @@ namespace App\Services;
 
 use App\Models\Branch;
 use App\Models\Claim;
+use App\Models\Equation;
 use App\Models\Experiment;
 use App\Models\Media;
 use App\Models\OpenProblem;
 use App\Models\Person;
 use App\Models\Regime;
 use App\Models\Relation;
+use App\Models\Source;
 use App\Models\Theory;
 use App\Models\Variable;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -194,6 +196,31 @@ class GraphService
      * Daftar tokoh publik (docs/08 `/tokoh`): cari menurut nama, 25 per halaman, dengan foto dan
      * status tinjauan seluruh baris.
      */
+    /**
+     * Beranda (docs/06 P1, F-25): hitungan yang tidak ada di `/graf.json` (tokoh, persamaan, sumber, klaim) dan
+     * tokoh yang punya teori untuk kartu sorotan tokoh. Persamaan dan teori milik teori ter-soft-delete tidak ikut.
+     *
+     * @return array{counts: array{people: int, equations: int, sources: int, claims: int}, people: list<array>}
+     */
+    public function landing(): array
+    {
+        $people = Person::with(['claims' => self::wholeRowClaim(...), 'photo', 'theories'])
+            ->whereHas('theories')->orderBy('name')->get();
+
+        return [
+            'counts' => [
+                'people' => Person::count(),
+                'equations' => Equation::whereHas('theory')->count(),
+                'sources' => Source::count(),
+                'claims' => Claim::count(),
+            ],
+            'people' => $people->map(fn (Person $p) => [
+                ...$this->personRef($p),
+                'theories' => $p->theories->sortBy('year_sort')->pluck('slug')->values()->all(),
+            ])->all(),
+        ];
+    }
+
     public function peoplePage(?string $term): LengthAwarePaginator
     {
         return Person::with(['photo', 'claims' => self::wholeRowClaim(...)])->withCount('theories')
