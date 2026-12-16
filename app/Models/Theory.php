@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
     'branch_id', 'slug', 'name', 'summary', 'problem', 'idea', 'postulates', 'gap', 'year_label', 'year_sort',
-    'category', 'pillar', 'evidence_status', 'is_candidate', 'is_framework_root', 'map_col', 'map_row',
+    'category', 'pillar', 'evidence_status', 'is_candidate', 'is_framework_root', 'map_col', 'map_row', 'image_media_id',
 ])]
 class Theory extends Model
 {
@@ -44,6 +44,12 @@ class Theory extends Model
     public function branch(): BelongsTo
     {
         return $this->belongsTo(Branch::class);
+    }
+
+    /** Gambar teori berlisensi dari tabel media (docs/07 theories.image_media_id, FK SET NULL). */
+    public function image(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'image_media_id');
     }
 
     public function equations(): HasMany

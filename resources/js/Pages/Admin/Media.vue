@@ -37,9 +37,10 @@ const columns = computed(() => [
     { key: 'license', label: t('admin.media.license') },
     { key: 'size', label: t('admin.media.dimensions') },
     { key: 'people_count', label: t('admin.media.used_by') },
+    { key: 'theories_count', label: t('admin.media.used_by_theories') },
 ]);
 
-// docs/22: hapus media menyebut jumlah baris terdampak (tokoh yang kembali tampil inisial).
+// docs/22: hapus media menyebut jumlah baris terdampak (tokoh yang kembali tampil inisial, teori yang kehilangan gambar).
 const target = ref(null);
 const deleting = ref(false);
 function destroy() {
@@ -119,7 +120,7 @@ function destroy() {
         <ConfirmDialog
             :open="target !== null"
             :title="t('admin.media.delete_title')"
-            :message="target ? t('admin.media.delete_message', { n: target.people_count }) : ''"
+            :message="target ? t('admin.media.delete_message', { n: target.people_count, m: target.theories_count }) : ''"
             :busy="deleting"
             @confirm="destroy"
             @cancel="target = null"

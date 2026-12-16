@@ -4,6 +4,11 @@ Semua perubahan penting pada UNIFISIKA dicatat di sini. Format mengikuti [Keep a
 
 ## [Unreleased]
 
+### Ditambahkan
+- **Gambar teori** (Mode Pembaruan, keputusan pemilik 2026-12-17): kolom `theories.image_media_id` (FK `media` SET NULL, migrasi aditif). Admin memilih gambar di form teori dengan pratinjau dan kredit; kartu dan halaman teori menampilkan `TheoryFigure` (gambar + atribusi, lisensi, tautan sumber). Pasang/lepas gambar lewat `ReviewService` menulis revisi tanpa mengubah klaim isi; gambar tidak bisa dipasang lewat impor atau usulan. Hapus media melepas gambar teori dengan satu revisi per teori; daftar media menghitung teori pemakai. docs/07, docs/11, docs/26.
+- Perintah `unifisika:theory-images` memasang gambar dari paket `gambar.json` dengan validasi unggah media yang sama (docs/21) dan tidak menimpa gambar yang sudah ada. Paket `database/seed/gambar-teori-2026-12`: gambar berlisensi bebas dari Wikimedia Commons, dan infografis dari data graf untuk teori tanpa gambar Commons yang cocok.
+- 16 tes baru di `TheoryImageTest`.
+
 ### Diubah
 - **Versi PHP minimum**: `^8.4.1` (sebelumnya `^8.3`), menyelaraskan blueprint dengan `composer.lock` yang memuat Symfony 8.2 (butuh PHP ≥ 8.4.1); produksi memakai php8.4-fpm (keputusan pemilik 2026-12-12). docs/09, docs/10, `composer.json`.
 - **Domain produksi**: `unifisika.hsskab.id` di VPS IDCloudHost (keputusan pemilik 2026-12-12); docs/02, docs/10, dan `docs/_MANIFEST.json` menutup butir terbuka "Nama domain dan penyedia VPS".

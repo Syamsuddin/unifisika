@@ -36,6 +36,7 @@ class TheoryStoreRequest extends FormRequest
             'is_framework_root' => ['boolean'],
             'map_col' => ['nullable', 'integer', 'between:-32768,32767'],
             'map_row' => ['nullable', 'integer', 'between:-32768,32767'],
+            'image_media_id' => ['nullable', 'integer', 'exists:media,id'],
             ...self::reviewRules(),
 
             'variables' => ['array'],

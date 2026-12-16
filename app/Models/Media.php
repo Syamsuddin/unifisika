@@ -23,4 +23,10 @@ class Media extends Model
     {
         return $this->hasMany(Person::class, 'photo_media_id');
     }
+
+    /** Teori yang memakai berkas ini sebagai gambar (docs/07 theories.image_media_id, FK SET NULL). */
+    public function theories(): HasMany
+    {
+        return $this->hasMany(Theory::class, 'image_media_id');
+    }
 }

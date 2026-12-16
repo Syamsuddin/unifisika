@@ -16,13 +16,13 @@ class MediaController extends Controller
 {
     public function index(Request $request): Response
     {
-        $media = Media::withCount('people')
+        $media = Media::withCount(['people', 'theories' => fn ($q) => $q->withTrashed()])
             ->when($request->string('cari')->trim()->value(), fn ($q, $term) => $q->where(fn ($w) => $w
                 ->where('attribution', 'like', '%'.addcslashes($term, '%_\\').'%')
                 ->orWhere('license', 'like', '%'.addcslashes($term, '%_\\').'%')))
             ->latest('id')->paginate(25)->withQueryString()
             ->through(fn (Media $m) => $m->only(['id', 'mime', 'width', 'height', 'license', 'attribution', 'source_url']) + [
-                'url' => Storage::disk('public')->url($m->path), 'people_count' => $m->people_count,
+                'url' => Storage::disk('public')->url($m->path), 'people_count' => $m->people_count, 'theories_count' => $m->theories_count,
             ]);
 
         return Inertia::render('Admin/Media', ['media' => $media, 'filters' => ['cari' => $request->string('cari')->value()]]);

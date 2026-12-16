@@ -1,0 +1,25 @@
+{
+    "catatan": "Tinjauan visual satu per satu atas gambar utama halaman Wikipedia berlisensi bebas (2026-12-17). 'tolak': gambar generik, metafora, atau menyesatkan untuk teorinya; teori itu memakai infografis dari data graf. Berkas yang menjadi gambar utama di 3 artikel atau lebih adalah gambar kotak samping/navigasi dan ditolak otomatis oleh olah.php, kecuali teori di 'izinkan'. Duplikat lain: hanya pemakai pertama.",
+    "tolak": {
+        "lovelock-theory-of-gravity": "ilustrasi Gravity Probe B generik, bukan tentang teori Lovelock",
+        "rainbow-gravity-theory": "prisma pelangi hanya metafora nama, tidak menjelaskan teorinya",
+        "higgs-mechanism": "tabel partikel dari kotak navigasi Model Standar, tidak menggambarkan mekanismenya",
+        "luttinger-liquid": "diagram transisi fase kuantum generik dari kotak samping, bukan tentang cairan Luttinger",
+        "big-crunch": "bingkai pertama animasi hanya memperlihatkan sebuah galaksi, tidak menggambarkan keruntuhan",
+        "quantum-cosmology": "diagram Feynman QED/QCD dari kotak samping, tidak terkait kosmologi kuantum",
+        "milne-model": "diagram kerucut cahaya generik, tidak khas model Milne",
+        "fractal-cosmology": "karya seni dekoratif, tidak menjelaskan teorinya",
+        "dirac-large-numbers-hypothesis": "foto potret tokoh (lolos filter kategori potret)",
+        "hilbert": "bingkai pertama animasi gelombang berdiri hanya berisi garis kosong",
+        "terowongan": "bingkai pertama animasi tidak memperlihatkan penghalang dan paket gelombang dengan jelas",
+        "modified-newtonian-dynamics": "foto potret tokoh (lolos filter kategori potret)",
+        "phlogiston-theory": "potret tokoh (lolos filter kategori potret)",
+        "fermi-liquid-theory": "diagram transisi fase kuantum generik, bukan tentang cairan Fermi",
+        "quantum-chromodynamics": "tabel partikel dari kotak navigasi Model Standar, tidak menggambarkan QCD"
+    },
+    "izinkan": {
+        "lambda-cdm-model": "peta anisotropi CMB WMAP adalah data pengamatan utama model Lambda-CDM",
+        "quantum-field-theory": "diagram Feynman adalah alat utama teori medan kuantum",
+        "thermodynamics": "diagram mesin kalor Carnot menggambarkan aliran kalor dan kerja termodinamika"
+    }
+}

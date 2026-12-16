@@ -9,6 +9,7 @@ import ConfirmDialog from '../../Components/ConfirmDialog.vue';
 import FormField from '../../Components/FormField.vue';
 import Formula from '../../Components/Formula.vue';
 import StateBlock from '../../Components/StateBlock.vue';
+import TheoryFigure from '../../Components/TheoryFigure.vue';
 
 const props = defineProps({
     theory: { type: Object, default: null },
@@ -18,6 +19,7 @@ const props = defineProps({
     variableOptions: { type: Array, default: () => [] },
     personOptions: { type: Array, default: () => [] },
     sourceOptions: { type: Array, default: () => [] },
+    mediaOptions: { type: Array, default: () => [] },
 });
 
 const { t } = useI18n();
@@ -54,6 +56,7 @@ const form = useForm({
     is_framework_root: th.is_framework_root ?? false,
     map_col: th.map_col ?? '',
     map_row: th.map_row ?? '',
+    image_media_id: th.image_media_id ?? '',
     review_status: th.claim?.review_status ?? 'unverified',
     source_id: th.claim?.source_id ?? '',
     variables: (th.variables ?? []).map((v) => ({ variable_id: v.variable_id, note: tr(v.note), sort_order: v.sort_order })),
@@ -84,7 +87,9 @@ const options = computed(() => ({
     relationTypes: RELATION_TYPES.map((v) => ({ value: v, label: t(`relation.${v}`) })),
     bases: [...pick(t('admin.form.none')), ...BASES.map((v) => ({ value: v, label: t(`basis.${v}`) }))],
     targets: [...pick(t('admin.form.choose')), ...props.theoryOptions.filter((o) => o.value !== th.id)],
+    media: [...pick(t('admin.theory.image_none')), ...props.mediaOptions.map(({ value, label }) => ({ value, label }))],
 }));
+const image = computed(() => props.mediaOptions.find((m) => m.value === form.image_media_id)?.photo ?? null);
 
 // Tab yang memuat galat diberi tanda teks agar admin tahu ke mana harus pindah.
 const TAB_PREFIX = { variables: 'variables.', equations: 'equations.', regimes: 'regimes.', people: 'people.' };
@@ -287,6 +292,17 @@ function deleteRelation() {
                     <div class="checks">
                         <FormField v-model="form.is_candidate" as="checkbox" :label="t('admin.theory.is_candidate')" />
                         <FormField v-model="form.is_framework_root" as="checkbox" :label="t('admin.theory.is_framework_root')" />
+                    </div>
+                    <div class="grid">
+                        <FormField
+                            v-model="form.image_media_id"
+                            as="select"
+                            :label="t('admin.theory.image')"
+                            :options="options.media"
+                            :hint="t('admin.theory.image_note')"
+                            :error="err('image_media_id')"
+                        />
+                        <TheoryFigure v-if="image" :name="form.name.id || form.slug || '?'" :image="image" size="sm" />
                     </div>
                     <FormField
                         v-for="field in ['name', 'summary', 'problem', 'idea', 'postulates', 'gap']"
