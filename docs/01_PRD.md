@@ -9,7 +9,7 @@
 | F-03 | Garis waktu | Simpul pada sumbu waktu (`year_sort`) | MVP | 1 |
 | F-04 | Jelajah tokoh dan foto | Daftar dan profil tokoh, foto berlisensi | MVP | 1 |
 | F-05 | Panel admin | CRUD entitas, dasbor, kelola peran | MVP | 1 |
-| F-06 | Head to head | Beranda: RU vs MK per aspek, akar bersama, jembatan, zona tabrakan, kandidat | MVP | 2 |
+| F-06 | Head to head | Analisis › Head to head (beranda sampai 2026-12-16): RU vs MK per aspek, akar bersama, jembatan, zona tabrakan, kandidat | MVP | 2 |
 | F-07 | Variabel dan matriks | Variabel + satuan + peran per teori; matriks variabel × teori; mode sorot variabel | MVP | 2 |
 | F-08 | Kubus konstanta | Teori dikelompokkan menurut pemakaian c, G, ħ | MVP | 2 |
 | F-09 | Pohon penyatuan | Pohon dari relasi `unifies` | MVP | 2 |
@@ -28,7 +28,7 @@
 | F-22 | Indeks ToE | Skor 0–1 capaian menuju ToE untuk satu teori, himpunan pilihan, atau fisika mapan (garis dasar); profil syarat; indikator kelengkapan kurasi | MVP | 3 |
 | F-23 | API baca publik v1 | Delapan titik `GET /api/v1/*` hanya baca, tanpa kunci; setiap respons membawa status tinjauan dan sumber | MVP | 3 |
 | F-24 | Server MCP (alat untuk asisten AI) | Paket `mcp/`: delapan alat baca yang memetakan 1:1 ke API v1; stdio di sisi pemakai dan Streamable HTTP di `/mcp` untuk claude.ai (Mode Pembaruan 2026-12-12) | MVP | 3 |
-| F-25 | Graf 3D | Graf gaya-pegas tiga dimensi yang bisa diputar; sumbu tegak bermakna: Indeks ToE (bawaan), tahun, atau bebas; klik simpul membuka kartu | MVP | 3 |
+| F-25 | Graf 3D | Graf gaya-pegas tiga dimensi yang bisa diputar; sumbu tegak bermakna: Indeks ToE (bawaan), tahun, atau bebas; klik simpul membuka kartu. Beranda (Mode Pembaruan 2026-12-16): bola graf seluruh isi yang berputar, kartu sorotan kiri–kanan bergaris ke simpulnya, dan pita statistik | MVP | 3 |
 
 ## User story
 

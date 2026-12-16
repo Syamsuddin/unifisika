@@ -1,7 +1,7 @@
 # 02 — SCOPE
 
 ## In-scope
-- 25 fitur di docs/01_PRD.md, dibatasi **Peta Rancangan** yang disetujui: 9 menu, 29 submenu, 47 halaman, 111 rute, 23 tabel, 4 peran (`docs/_MANIFEST.json` → `requirements.blueprint_map`).
+- 25 fitur di docs/01_PRD.md, dibatasi **Peta Rancangan** yang disetujui: 9 menu, 30 submenu, 48 halaman, 113 rute, 23 tabel, 4 peran (`docs/_MANIFEST.json` → `requirements.blueprint_map`).
 - Cakupan isi: 13 rumpun fisika (seed `branches` di docs/07_DATA_MODEL.md); dua pilar RU dan MK diisi paling dalam.
 
 ## Out-of-scope

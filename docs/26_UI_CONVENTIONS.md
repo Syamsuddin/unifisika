@@ -95,8 +95,8 @@ Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, te
 - **Chip dan sakelar aktif** (FilterBar, Graf 3D, antrean tinjauan, sumbu peta rezim, profil kandidat): isian `--acc-tint`, garis dan teks `--acc`, tebal 600.
 - **Penanda aktif lain.** Sidebar admin dan daftar simpul terpilih: garis kiri `--line-strong` `--acc` + isian `--card` + tinta 600; tab terpilih: garis atas `--line-strong` `--acc` + isian `--card`.
 - **Serif hanya untuk nama.** Georgia (`--font-title`, kelas `.name-serif`) dipakai untuk nama aplikasi, judul tampilan beranda (`--fs-display`), nama teori (judul kartu, daftar konflik dan kandidat, panel Graf 3D), nama tokoh, dan inisial avatar. Judul halaman dan bagian memakai huruf sistem 700; prosa bacaan (kelas `.prose-read`) dan seluruh antarmuka memakai huruf sistem dengan tinggi baris 1.66. Persamaan tetap `Formula`/KaTeX. Hierarki dari ukuran dan tebal saja; tanpa huruf kapital semua.
-- **Kalimat pembuka beranda.** Judul pernyataan dipecah dua kunci i18n (`*_lead` tebal 700, `*_rest` reguler 400) pada ukuran yang sama.
-- **Pita pembuka beranda.** Nama aplikasi Georgia `--fs-display` (turun ke `--fs-6` di bawah 600 px) di atas isian `--card`.
+- **Kalimat pembuka.** Judul pernyataan dipecah dua kunci i18n (`*_lead` tebal 700, `*_rest` reguler 400) pada ukuran yang sama (beranda dan Head to head).
+- **Pita pembuka beranda.** Rata tengah di atas `--bg`: ringkasan isi graf (`--fs-1` `--mut`), nama aplikasi Georgia `--fs-display` (turun ke `--fs-6` di bawah 600 px), kalimat pembuka `--fs-4`, kalimat pendamping `--mut`, lalu dua tombol (primary "Jelajahi graf 3D", secondary "Head to head").
 - **Tautan.** Tautan teks berwarna `--acc` dengan garis bawah 1 px `--acc-tint` (jarak `--link-offset`) yang menjadi `--acc` saat sorot/fokus; garis bawah menjaga pembeda non-warna di mode gelap. `<button>` yang berperan sebagai tautan memakai kelas `.u-link`. Pengecualian tanpa garis bawah: item nav, tombol, chip, dan kartu yang seluruhnya bisa diklik.
 - **Warna data tetap milik data.** Warna kategori, relasi, status, dan semantik tidak dipakai untuk chrome; chrome hanya memakai token bingkai, `--acc`, dan nada netral, agar UI tidak tampak memihak satu teori atau pilar (RU vs MK).
 - **Kedalaman dari nada, bukan bayangan.** Tingkat 0 datar di `--bg`; tingkat 1 isian `--card`; tingkat 2 kontrol bergaris 1 px `--line`.
@@ -135,7 +135,7 @@ Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, te
 ## Navigasi
 | Peran | Menu | Submenu | Asal |
 |---|---|---|---|
-| Publik | Beranda (Head to head) |  | F-06 |
+| Publik | Beranda |  | F-25 |
 | Publik | Jelajah | Peta relasi | F-02 |
 | Publik | Jelajah | Graf 3D | F-25 |
 | Publik | Jelajah | Garis waktu | F-03 |
@@ -143,6 +143,7 @@ Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, te
 | Publik | Jelajah | Tokoh | F-04 |
 | Publik | Variabel | Matriks variabel | F-07 |
 | Publik | Variabel | Kubus konstanta | F-08 |
+| Publik | Analisis | Head to head | F-06 |
 | Publik | Analisis | Peta rezim | F-10 |
 | Publik | Analisis | Frontier | F-11 |
 | Publik | Analisis | Konflik | F-12 |
@@ -171,7 +172,8 @@ Warna tidak pernah menjadi satu-satunya pembeda: status selalu disertai teks, te
 ## Peta halaman → pola
 | Halaman | Pola | Menu induk | Asal |
 |---|---|---|---|
-| Head to head | dasbor | Beranda | F-06 |
+| Beranda | dasbor | Beranda | F-25 |
+| Head to head | dasbor | Analisis | F-06 |
 | Peta relasi | dasbor | Jelajah | F-02 |
 | Graf 3D | dasbor | Jelajah | F-25 |
 | Garis waktu | dasbor | Jelajah | F-03 |
@@ -239,6 +241,20 @@ Logika posisi: docs/06_BUSINESS_PROCESS.md. Semua warna dibaca dari token saat h
 | Layar < 600 px | tetap berfungsi dengan sentuhan; tampil catatan satu baris bahwa peta 2D lebih nyaman |
 Padanan aksesibel: kotak cari + daftar hasil yang membuka kartu teori dengan keyboard; kanvas 3D sendiri tidak wajib bisa dinavigasi keyboard.
 
+### Beranda — bola graf (F-25, Mode Pembaruan 2026-12-16)
+Logika posisi dan isi sorotan: docs/06_BUSINESS_PROCESS.md. Kanvas 2D (tanpa WebGL, tanpa pustaka 3D); warna dibaca dari token seperti Graf 3D.
+| Unsur | Aturan |
+|---|---|
+| Tata letak | tiga lajur di atas 980 px: dua kartu kiri (teori, masalah terbuka) · bola · dua kartu kanan (tokoh, eksperimen); pada 980 px ke bawah bola di atas, kartu dua kolom di bawahnya, garis penghubung tidak digambar; 360 px satu kolom |
+| Simpul | lingkaran warna token kategori (`nodeColor`), ukuran = 1 + akar jumlah relasi, makin jauh makin pudar; simpul sorotan diperbesar dan bercincin warna kartunya |
+| Tepi | `--mut` tipis memudar menurut kedalaman; tepi simpul sorotan `--acc` |
+| Garis penghubung | kurva putus-putus 1.5 px warna kategori simpul, dari tepi kartu ke simpul; mengalir pelan |
+| Kartu sorotan | `--card`, garis `--line`, `--r-card`, tanpa bayangan; label jenis + nomor urut, nama Georgia `--fs-4`, lencana status bukti/keparahan + status tinjauan (unverified tidak pernah disembunyikan), ringkasan ≤ 4 baris, tautan ke kartu/halaman detail |
+| Gerak | bola berputar pelan, garis penghubung mengalir, kartu berganti tiap 3,2 s satu per satu (pengecualian Larangan UI atas keputusan pemilik 2026-12-16); tombol Jeda/Putar dan ‹ › selalu ada; semuanya diam saat `prefers-reduced-motion` |
+| Interaksi | seret untuk memutar; arahkan ke simpul → label nama; klik simpul teori → kartu teori |
+| Pita statistik | di atas isian `--card`: angka teori, eksperimen, masalah terbuka, relasi, variabel, persamaan, tokoh, sumber, klaim; batang status tinjauan simpul dan status bukti teori; teori per rumpun; kandidat ToE + Indeks ToE inti; relasi per tipe; tautan masuk ke semua view |
+| Padanan aksesibel | kartu sorotan dan pita statistik berupa teks dan tautan biasa; kanvas ber-`role="img"` dengan label jumlah simpul dan relasi |
+
 ## Perangkat dan breakpoint
 Desktop-first. Breakpoint: 980 px (panel samping pindah ke bawah) dan 600 px (tabel menjadi kartu bertumpuk). Wajib layak di 768 px; tidak ada gulir samping halaman di 360 px (kanvas graf bergulir di dalam wadahnya).
 
@@ -259,6 +275,6 @@ Desktop-first. Breakpoint: 980 px (panel samping pindah ke bawah) dan 600 px (ta
 Kontras teks terhadap latar ≥ 4.5:1 pada kedua mode; setiap input berlabel; fokus keyboard terlihat (outline 2 px `--acc`); simpul graf bisa difokus dan dibuka dengan Enter; setiap view graf punya padanan tabel/daftar (kartu dan daftar relasi). [TERBUKA] audit lanjutan pasca-MVP.
 
 ## Larangan UI
-Nilai di luar token · pustaka UI baru · gradien, glassmorphism, bayangan · emoji di antarmuka · teks placeholder tersisa · ikon dari lebih dari satu set (pakai satu: Lucide, garis 1.5 px) · animasi dekoratif (hanya transisi sorot ≤ 200 ms dan gerak kamera graf 3D ≤ 1000 ms; mati saat `prefers-reduced-motion`) · menyembunyikan status `unverified` · foto tanpa atribusi.
+Nilai di luar token · pustaka UI baru · gradien, glassmorphism, bayangan · emoji di antarmuka · teks placeholder tersisa · ikon dari lebih dari satu set (pakai satu: Lucide, garis 1.5 px) · animasi dekoratif (hanya transisi sorot ≤ 200 ms, gerak kamera graf 3D ≤ 1000 ms, dan gerak bola graf beranda; mati saat `prefers-reduced-motion`) · menyembunyikan status `unverified` · foto tanpa atribusi.
 
 Aksi destruktif (hapus, tolak, kembalikan revisi, ubah peran ke admin, konfirmasi impor) selalu lewat `ConfirmDialog` (docs/22_CHANGE_POLICY.md). Verifikasi UI: docs/23_ACCEPTANCE_CRITERIA.md.

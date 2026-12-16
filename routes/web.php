@@ -38,8 +38,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/graf.json', [GraphController::class, 'show'])->name('graph');
 Route::get('/teori/{theory:slug}', [TheoryController::class, 'show'])->name('theory.show');
 
-// F-06 — publik
-Route::get('/', [ViewController::class, 'headToHead'])->name('home');
+// F-25 — beranda bola graf (Mode Pembaruan 2026-12-16)
+Route::get('/', [ViewController::class, 'home'])->name('home');
+
+// F-06 — publik (pindah dari `/`, Mode Pembaruan 2026-12-16)
+Route::get('/head-to-head', [ViewController::class, 'headToHead'])->name('head-to-head');
 
 // F-02 — publik
 Route::get('/peta', [ViewController::class, 'relationMap'])->name('map');

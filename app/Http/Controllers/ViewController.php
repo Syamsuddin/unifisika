@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\AnalysisService;
+use App\Services\GraphService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -16,10 +17,16 @@ class ViewController extends Controller
     /** Mode sumbu tegak graf 3D, bawaan lebih dulu (docs/06 P1). */
     public const GRAPH3D_AXES = ['indeks', 'tahun', 'bebas'];
 
-    /** Beranda head to head (F-06): tabel aspek dan tiga daftar dihitung AnalysisService dari graf. */
+    /** Beranda (F-25, docs/06 P1): bola graf digambar klien dari store; server hanya mengirim hitungan dan tokoh. */
+    public function home(GraphService $graph): Response
+    {
+        return Inertia::render('Home/Landing', ['landing' => $graph->landing()]);
+    }
+
+    /** Analisis › Head to head (F-06): tabel aspek dan tiga daftar dihitung AnalysisService dari graf. */
     public function headToHead(AnalysisService $analysis): Response
     {
-        return Inertia::render('Home/HeadToHead', ['headToHead' => $analysis->headToHead()]);
+        return Inertia::render('Analysis/HeadToHead', ['headToHead' => $analysis->headToHead()]);
     }
 
     /** Kubus konstanta (F-08): delapan sudut c/G/ħ dihitung AnalysisService dari graf. */

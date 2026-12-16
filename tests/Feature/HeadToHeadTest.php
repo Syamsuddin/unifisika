@@ -11,7 +11,7 @@ use Database\Seeders\BranchSeeder;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 
-// F-06 — Head to head (docs/23). Isi uji sengaja netral (bukan fakta fisika, docs/20); harapan pada
+// F-06 — Head to head di Analisis › Head to head (`/head-to-head`, docs/23). Isi uji sengaja netral (bukan fakta fisika, docs/20); harapan pada
 // data seed diturunkan dari basis data dengan SQL, bukan dari daftar slug yang ditulis tangan.
 
 beforeEach(function () {
@@ -44,8 +44,8 @@ function h2hProps($test): array
     app(GraphService::class)->flush(); // tulis pivot lewat DB::table tidak memicu observer
 
     $props = null;
-    $test->get('/')->assertOk()->assertInertia(function (Assert $page) use (&$props) {
-        $page->component('Home/HeadToHead')->has('headToHead');
+    $test->get('/head-to-head')->assertOk()->assertInertia(function (Assert $page) use (&$props) {
+        $page->component('Analysis/HeadToHead')->has('headToHead');
         $props = $page->toArray()['props']['headToHead'];
     });
 

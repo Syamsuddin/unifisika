@@ -17,6 +17,8 @@ Graf 3D (F-25) — posisi simpul. Bidang datar selalu hasil simulasi gaya-pegas;
 | `bebas` | hasil simulasi tiga dimensi | teori; eksperimen dan masalah terbuka lewat sakelar |
 Mode dipilih lewat kontrol di halaman dan tersimpan di query `?sumbu=`. Tampilan: docs/26_UI_CONVENTIONS.md.
 
+Beranda (F-25, Mode Pembaruan 2026-12-16) — bola graf. Semua simpul dan tepi `/graf.json` dari store; posisi hasil simulasi gaya-pegas tiga dimensi di klien dengan awal bertitik benih tetap (sama di setiap kunjungan): tiap rumpun, eksperimen, dan masalah terbuka mendapat pusat di permukaan bola, tepi menjadi pegas, lalu posisi dinormalkan ke dalam bola berjari-jari 1. Kartu sorotan bergilir: teori (inti dan kandidat), masalah terbuka (keparahan tertinggi dulu), tokoh (dari server, hanya yang punya teori), dan eksperimen (paling banyak tepi); tiap kartu bergaris ke simpulnya (tokoh → simpul teorinya). Angka tokoh, persamaan, sumber, dan klaim dihitung server (GraphService); selebihnya dihitung dari store. Gagal: `/graf.json` error → state gagal + coba lagi di tempat bola; pita pembuka tetap tampil, kartu sorotan dan pita statistik menunggu graf (angkanya sebagian besar dari graf).
+
 ## P2 — Kurasi (F-15, F-16, F-17, F-21)
 ```
 [pengguna: form usulan]──┐

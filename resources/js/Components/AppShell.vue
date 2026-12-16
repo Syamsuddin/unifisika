@@ -44,7 +44,7 @@ function currentIf(href) {
 const sections = {
     explore: ['/peta', '/graf-3d', '/waktu', '/penyatuan', '/tokoh', '/teori'],
     variables: ['/variabel', '/konstanta'],
-    analysis: ['/rezim', '/frontier', '/konflik', '/kandidat', '/jalur', '/tanya'],
+    analysis: ['/head-to-head', '/rezim', '/frontier', '/konflik', '/kandidat', '/jalur', '/tanya'],
     curation: ['/kurasi/tinjauan'],
     account: ['/akun/usulan', '/akun/profil'],
 };
@@ -138,6 +138,11 @@ function logout() {
                         {{ t('nav.analysis') }}
                     </summary>
                     <ul class="menu__list">
+                        <li>
+                            <Link href="/head-to-head" class="topbar__link menu__item" :aria-current="currentIf('/head-to-head')">{{
+                                t('nav.head_to_head')
+                            }}</Link>
+                        </li>
                         <li>
                             <Link href="/rezim" class="topbar__link menu__item" :aria-current="currentIf('/rezim')">{{
                                 t('nav.regimes')

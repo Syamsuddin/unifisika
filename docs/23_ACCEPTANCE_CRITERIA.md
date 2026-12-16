@@ -28,6 +28,8 @@ Rezim di jalur masuk (memperluas F-16, F-15, F-17 untuk data F-10; disetujui pem
 
 Status tinjauan per rezim (diminta pemilik 2026-12-12) sudah memenuhi kriterianya dan diarsipkan (`docs/_archive/23-F-10-klaim-rezim.md`).
 
+Beranda graf 3D dan pemindahan Head to head ke Analisis (diminta pemilik 2026-12-16) sudah memenuhi kriterianya dan diarsipkan (`docs/_archive/23-F-25-beranda.md`).
+
 ### F-17 jadikan sumber dari rujukan usulan (diminta pemilik 2026-12-13)
 Keputusan pemilik: kurator juga boleh, terbatas pada rujukan usulan yang sedang ia tinjau; ubah, hapus, dan tambah sumber bebas tetap khusus admin (docs/05).
 - [x] Di `/kurasi/tinjauan/{id}` usulan `pending`, peninjau yang berhak melihat tombol "Jadikan sumber" pada rujukan yang URL-nya belum ada di `sources`; dialog berisi judul (terisi nama host), penulis, tahun, jenis, dan URL yang tidak bisa diubah. Simpan menulis satu baris `sources` lewat ReviewService, lalu sumber itu langsung terpilih di panel sahkan (ReviewSourceTest; peramban Kitesurf, DB sekali-pakai, kurator uji: dialog terisi nama host, URL `A–B` tetap, judul kosong → "Judul wajib diisi." dialog tetap terbuka, simpan → flash + sumber terpilih di panel sahkan; baris `sources` benar)
