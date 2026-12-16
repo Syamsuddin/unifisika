@@ -27,7 +27,7 @@ class ImportValidator
     /** Tabel yang ditulis jalur impor ini, berurutan sesuai ketergantungan rujukannya. */
     public const TABLES = [
         'theories', 'experiments', 'open_problems', 'variables', 'people',
-        'relations', 'experiment_theory', 'problem_theory', 'theory_variables', 'regimes',
+        'relations', 'experiment_theory', 'problem_theory', 'theory_person', 'theory_variables', 'regimes',
     ];
 
     /** Kunci format yang belum punya jalur tulis; isinya ditolak agar tidak hilang diam-diam. */
@@ -114,6 +114,13 @@ class ImportValidator
             'theory' => ['ref', true, 'theories'],
             'role' => ['enum', false, OpenProblem::ROLES],
             'label' => ['tr', false],
+        ],
+        // Tautan tokoh ke teori (docs/07 theory_person, Mode Pembaruan 2026-12-16). Kunci baris = PK (teori, tokoh).
+        'theory_person' => [
+            'theory' => ['ref', true, 'theories'],
+            'person' => ['ref', true, 'people'],
+            'role' => ['enum', false, Person::THEORY_ROLES],
+            'sort_order' => ['int', false],
         ],
         'theory_variables' => [
             'node' => ['str', true, 120],
@@ -459,6 +466,7 @@ class ImportValidator
 
         $this->checkUnique('experiment_theory', ['experiment', 'theory', 'outcome'], $payload);
         $this->checkUnique('problem_theory', ['problem', 'theory', 'role'], $payload, ['role' => 'involves']);
+        $this->checkUnique('theory_person', ['theory', 'person'], $payload);
         $this->checkUnique('theory_variables', ['node_kind', 'node', 'variable'], $payload);
 
         $nodeTables = ['theory' => 'theories', 'experiment' => 'experiments', 'problem' => 'open_problems'];

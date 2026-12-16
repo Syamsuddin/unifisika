@@ -35,7 +35,7 @@ const sourceOptions = computed(() => [
     { value: '', label: t('review_queue.no_source') },
     ...props.sources.map((s) => ({ value: s.id, label: s.year ? `${s.title} (${s.year})` : s.title })),
 ]);
-const PIVOTS = ['experiment_theory', 'problem_theory', 'theory_variable'];
+const PIVOTS = ['experiment_theory', 'problem_theory', 'theory_person', 'theory_variable'];
 const isLink = computed(() => PIVOTS.includes(props.proposal?.kind));
 // Rezim tidak punya klaim sendiri: status yang dipilih ditulis ke klaim teorinya (docs/07 format impor).
 const approveHint = computed(() => {

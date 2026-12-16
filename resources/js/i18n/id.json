@@ -1168,6 +1168,7 @@
             "relation": "Relasi",
             "experiment_theory": "Tautan eksperimen–teori",
             "problem_theory": "Tautan masalah–teori",
+            "theory_person": "Tautan tokoh–teori",
             "theory_variable": "Tautan teori–variabel",
             "regime": "Wilayah berlaku",
             "person": "Tokoh"
@@ -1211,6 +1212,7 @@
             "relations": "Relasi",
             "experiment_theory": "Tautan eksperimen–teori",
             "problem_theory": "Tautan masalah–teori",
+            "theory_person": "Tautan tokoh–teori",
             "theory_variables": "Pemakaian variabel",
             "regimes": "Wilayah berlaku",
             "people": "Tokoh"

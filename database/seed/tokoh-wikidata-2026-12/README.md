@@ -1,6 +1,6 @@
 # Panen tokoh dari Wikidata + Wikipedia (2026-12-16)
 
-Paket kurasi untuk jalur impor F-16 (usulan + tinjauan), kunci `people[]`. **Bukan** isi awal: jangan dipakai dengan
+Paket kurasi untuk jalur impor F-16 (usulan + tinjauan), kunci `people[]` dan `theory_person[]`. **Bukan** isi awal: jangan dipakai dengan
 `unifisika:seed-import`. Pelengkap `../tokoh-2026-12/` (16 tokoh klaster gravitasi kuantum diskret + pemilik).
 
 ## Kenapa paket ini ada
@@ -9,24 +9,29 @@ ke tokoh (`theory_person`). Tokoh-tokoh dasar (Newton, Maxwell, Einstein, Bohr, 
 
 | Berkas | Isi |
 |---|---|
-| `tokoh.import.json` | 421 tokoh baru, format `unifisika.import.v1`, lolos `ImportValidator` (dijaga `tests/Feature/TokohWikidataImportFileTest.php`). Semua menjadi usulan **baru** (`create`) |
-| `tautan.json` | 720 usulan tautan tokoh–teori (`theory_person`) beserta peran, tingkat keyakinan, dan bukti ber-URL; ditambah `weak_candidates` (63 tokoh) dan `unconfirmed_hints` (15 petunjuk) yang **tidak** dimasukkan |
+| `tokoh.import.json` | Format `unifisika.import.v1`, lolos `ImportValidator` (dijaga `tests/Feature/TokohWikidataImportFileTest.php`): `people[]` = 421 tokoh baru, `theory_person[]` = 718 tautan tokoh–teori baru, masing-masing dengan peran, `sort_order`, `source_url` bukti, dan `curation` (keyakinan + kalimat bukti) |
+| `tautan.json` | Yang **tidak** dimasukkan: `skipped_existing` (tautan yang sudah ada; peran hasil kurasi tidak ditimpa), `weak_candidates` (63 tokoh berbukti lemah), `unconfirmed_hints` (15 petunjuk `who` yang tidak terkonfirmasi di artikelnya) |
 
 ## Cakupan
-- Tautan menjangkau **329 teori**: 290 sudah di basis data, 39 masih kandidat impor
-  (`../wikidata-2026-12/teori.import.json`, `../wikipedia-2026-12/teori-susulan.import.json`; `in_db: false`).
-- Peran: contributor medium 320, founder high 223, founder medium 175, critic medium 2.
-- 5 tautan menunjuk tokoh yang sudah ada (Smolin, Wolfram, Ambjørn, Loll); tokoh itu tidak diusulkan ulang.
+- Tautan menjangkau **328 teori**. Semua slug teori diperiksa ada di produksi lewat API publik `/api/v1/teori`
+  (503 teori, 2026-12-16), termasuk 39 kandidat panen Wikidata/Wikipedia yang belum ada di basis data lokal pengembang.
+- Peran: contributor medium 318, founder high 223, founder medium 175, critic medium 2.
+- 3 tautan menunjuk tokoh yang sudah ada (Lee Smolin, Stephen Wolfram); tokoh itu tidak diusulkan ulang.
+- Tautan yang sudah ada di produksi (CDT: Ambjørn, Jurkiewicz, Loll; QCA: D'Ariano, Perinotti, Bisio) tidak diusulkan
+  ulang. `sort_order` tautan baru dimulai setelah tautan yang ada; dalam satu teori diurutkan founder high → founder
+  medium → contributor → critic, lalu nama.
 - Kelengkapan kolom tokoh: `born_year` 403, `birth_date` 357, `birth_place` 391, `country` 399, `fields` 318, `affiliations` 374, `education` 396, `doctoral_advisors` 293, `awards` 312, `website_url` 59.
 
 ## Cara memakai
-1. Admin › Impor: unggah `tokoh.import.json`. Konfirmasi membuat 421 usulan `pending` dengan `source_url` sebagai
-   rujukan di layar tinjauan.
-2. Kurasi › Tinjauan: periksa tiap usulan terhadap rujukannya, lalu sahkan. Status tetap `unverified` kecuali peninjau
-   memilih sumber dan menaikkannya.
-3. Tautan tokoh–teori: format impor **belum** mendukung `theory_person` (docs/07: "tautan tokoh ke teori … form teori").
-   Pasang dari `tautan.json` lewat form teori, mulai dari `confidence: high`. Perluasan format impor dengan
-   `theory_person[]` adalah perubahan Peta Rancangan (Mode Pembaruan) dan menunggu keputusan pemilik.
+1. Rilis kode yang mendukung `theory_person[]` di format impor (Mode Pembaruan, keputusan pemilik 2026-12-16).
+2. Admin › Impor: unggah `tokoh.import.json`. Pratinjau terhadap produksi 2026-12-16 mestinya memberi 421 tokoh
+   dan 718 tautan, semuanya baru. Konfirmasi membuat usulan `pending` dengan `source_url` sebagai rujukan di layar
+   tinjauan.
+3. Kurasi › Tinjauan: sahkan **tokoh lebih dulu**. Usulan tautan ke tokoh yang belum disahkan tertahan dengan pesan dan
+   tetap `pending`. Status tokoh tetap `unverified` kecuali peninjau memilih sumber dan menaikkannya; tautan tidak punya
+   status sendiri (perubahannya tercatat di riwayat tokoh).
+4. Periksa peran saat mengesahkan tautan, terutama `founder medium` (lihat tabel aturan di bawah); peran bisa diubah
+   setelahnya di form teori.
 
 ## Asal data (alur deterministik)
 1. **QID teori.** 351 teori basis data dipetakan dari URL Wikipedia di klaim sumbernya (API `pageprops`), 62 teori inti
@@ -43,7 +48,7 @@ ke tokoh (`theory_person`). Tokoh-tokoh dasar (Newton, Maxwell, Einstein, Bohr, 
    muncul di teks artikel. Petunjuk yang tak lolos masuk `unconfirmed_hints`.
 5. **Biodata** dari entitas Wikidata tiap tokoh (rincian di `curation.data` tiap baris) dan ringkasan Wikipedia.
 
-## Aturan peran dan keyakinan (`tautan.json`)
+## Aturan peran dan keyakinan (`theory_person[].curation`)
 | Bukti | Peran | Keyakinan |
 |---|---|---|
 | P61 atau P170 Wikidata | founder | high |

@@ -2,6 +2,8 @@
 
 use App\Models\Branch;
 use App\Models\Person;
+use App\Models\Theory;
+use App\Services\IntakeService;
 use App\Support\ImportValidator;
 use Database\Seeders\BranchSeeder;
 
@@ -14,16 +16,43 @@ function tokohWdSeed(string $file): array
     return json_decode(file_get_contents(base_path(TOKOH_WD_DIR.$file)), true, 512, JSON_THROW_ON_ERROR);
 }
 
+/**
+ * Slug yang sudah ada di basis data tujuan: teori dari berkas seed (paket ini disusun terhadap produksi 2026-12-16,
+ * yang sudah memuat kandidat panen Wikidata/Wikipedia) dan tokoh paket sebelumnya.
+ *
+ * @return array{theories: list<string>, people: list<string>}
+ */
+function tokohWdKnown(): array
+{
+    $theories = [];
+    foreach (glob(base_path(TOKOH_WD_DIR.'*/*.json')) ?: [] as $file) {
+        $data = json_decode(file_get_contents($file), true);
+        foreach (is_array($data) ? ($data['theories'] ?? []) : [] as $row) {
+            $theories[] = $row['slug'] ?? '';
+        }
+    }
+    $theories = array_merge($theories, array_column(tokohWdSeed('peta-awal.json')['theories'], 'slug'));
+
+    return [
+        'theories' => array_values(array_unique($theories)),
+        'people' => array_merge(
+            array_column(tokohWdSeed('tokoh-2026-12/tokoh.import.json')['people'], 'slug'),
+            array_column(tokohWdSeed('tokoh-2026-12/pemilik.import.json')['people'], 'slug'),
+        ),
+    ];
+}
+
 beforeEach(function () {
     $this->seed(BranchSeeder::class);
 });
 
-it('berkas tokoh Wikidata lolos ImportValidator dan hanya berisi people[]', function () {
+it('berkas tokoh Wikidata lolos ImportValidator dan hanya berisi people[] dan theory_person[]', function () {
     $payload = tokohWdSeed('tokoh-wikidata-2026-12/tokoh.import.json');
 
-    expect(app(ImportValidator::class)->validate($payload, Branch::pluck('slug')->all()))->toBe([])
-        ->and(array_keys($payload))->toBe(['schema', 'people'])
-        ->and($payload['people'])->not->toBeEmpty();
+    expect(app(ImportValidator::class)->validate($payload, Branch::pluck('slug')->all(), tokohWdKnown()))->toBe([])
+        ->and(array_keys($payload))->toBe(['schema', 'people', 'theory_person'])
+        ->and($payload['people'])->not->toBeEmpty()
+        ->and($payload['theory_person'])->not->toBeEmpty();
 });
 
 it('setiap tokoh membawa URL sumber, QID Wikidata, catatan kurasi, dan bio dua bahasa bila bersumber Wikipedia', function () {
@@ -54,32 +83,39 @@ it('tokoh Wikidata tidak menggandakan tokoh paket sebelumnya (slug dan QID)', fu
         ->and(count(array_unique($newQids)))->toBe(count($newQids));
 });
 
-it('setiap usulan tautan menunjuk teori di berkas seed, tokoh yang dikenal, peran sah, dan bukti ber-URL', function () {
-    $theories = [];
-    foreach (glob(base_path(TOKOH_WD_DIR.'*/*.json')) ?: [] as $file) {
-        $data = json_decode(file_get_contents($file), true);
-        foreach (is_array($data) ? ($data['theories'] ?? []) : [] as $row) {
-            $theories[$row['slug'] ?? ''] = true;
-        }
-    }
-    foreach (tokohWdSeed('peta-awal.json')['theories'] as $row) {
-        $theories[$row['slug']] = true;
-    }
-    $people = array_flip(array_merge(
-        array_column(tokohWdSeed('tokoh-2026-12/tokoh.import.json')['people'], 'slug'),
-        array_column(tokohWdSeed('tokoh-wikidata-2026-12/tokoh.import.json')['people'], 'slug'),
-    ));
-
-    $links = tokohWdSeed('tokoh-wikidata-2026-12/tautan.json')['theory_person'];
-    expect($links)->not->toBeEmpty();
-    foreach ($links as $i => $link) {
-        expect(isset($theories[$link['theory']]))->toBeTrue("theory_person[{$i}].theory {$link['theory']}")
-            ->and(isset($people[$link['person']]))->toBeTrue("theory_person[{$i}].person {$link['person']}")
-            ->and(Person::THEORY_ROLES)->toContain($link['role'])
-            ->and(['high', 'medium'])->toContain($link['confidence'])
-            ->and($link['evidence'])->not->toBeEmpty();
-        foreach ($link['evidence'] as $ev) {
+it('setiap tautan membawa peran sah, URL sumber, keyakinan high/medium, dan bukti ber-URL', function () {
+    foreach (tokohWdSeed('tokoh-wikidata-2026-12/tokoh.import.json')['theory_person'] as $i => $link) {
+        expect(Person::THEORY_ROLES)->toContain($link['role'])
+            ->and(ImportValidator::isSourceUrl($link['source_url'] ?? null))->toBeTrue("theory_person[{$i}].source_url")
+            ->and(['high', 'medium'])->toContain($link['curation']['confidence'] ?? null)
+            ->and($link['curation']['evidence'] ?? [])->not->toBeEmpty();
+        foreach ($link['curation']['evidence'] as $ev) {
             expect(ImportValidator::isSourceUrl($ev['url']))->toBeTrue("theory_person[{$i}].evidence");
         }
     }
+});
+
+it('tidak mengusulkan ulang tautan yang sudah ada di paket tokoh sebelumnya (peran hasil kurasi tidak ditimpa)', function () {
+    $proposed = array_map(fn (array $l) => $l['theory'].'|'.$l['person'], tokohWdSeed('tokoh-wikidata-2026-12/tokoh.import.json')['theory_person']);
+    $skipped = array_map(fn (array $l) => $l['theory'].'|'.$l['person'], tokohWdSeed('tokoh-wikidata-2026-12/tautan.json')['skipped_existing']);
+
+    expect(array_intersect($proposed, $skipped))->toBe([])
+        ->and($skipped)->toContain('causal-dynamical-triangulation|jan-ambjorn', 'causal-dynamical-triangulation|renate-loll');
+});
+
+it('pratinjau impor berkas ini di basis data berisi teori dan tokoh lama: semua baris baru, tanpa galat', function () {
+    $branch = Branch::orderBy('id')->value('id');
+    foreach (tokohWdKnown()['theories'] as $slug) {
+        Theory::create(['branch_id' => $branch, 'slug' => $slug, 'name' => ['id' => $slug], 'summary' => ['id' => $slug], 'category' => 'extension']);
+    }
+    foreach (tokohWdKnown()['people'] as $slug) {
+        Person::create(['slug' => $slug, 'name' => $slug]);
+    }
+
+    $preview = app(IntakeService::class)->preview(tokohWdSeed('tokoh-wikidata-2026-12/tokoh.import.json'));
+
+    expect($preview['errors'])->toBe([])
+        ->and(array_keys($preview['counts']))->toBe(['people', 'theory_person'])
+        ->and($preview['counts']['people'])->toBe(['create' => count(tokohWdSeed('tokoh-wikidata-2026-12/tokoh.import.json')['people'])])
+        ->and($preview['counts']['theory_person'])->toBe(['create' => count(tokohWdSeed('tokoh-wikidata-2026-12/tokoh.import.json')['theory_person'])]);
 });

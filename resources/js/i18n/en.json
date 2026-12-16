@@ -1168,6 +1168,7 @@
             "relation": "Relation",
             "experiment_theory": "Experiment–theory link",
             "problem_theory": "Problem–theory link",
+            "theory_person": "Person–theory link",
             "theory_variable": "Theory–variable link",
             "regime": "Domain of validity",
             "person": "Person"
@@ -1211,6 +1212,7 @@
             "relations": "Relations",
             "experiment_theory": "Experiment–theory links",
             "problem_theory": "Problem–theory links",
+            "theory_person": "Person–theory links",
             "theory_variables": "Variable usage",
             "regimes": "Domains of validity",
             "people": "People"

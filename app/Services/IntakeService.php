@@ -419,7 +419,7 @@ class IntakeService
      * variabel, relasi, pivot di antara entitas itu, dan rezim teori (F-10). Berkasnya lulus pratinjau impor
      * (docs/23 F-16), kecuali bila form admin menyimpan lebih dari satu rezim berkunci (teori, sumbu, teruji) sama:
      * semuanya tetap diekspor dan pratinjau menandainya sebagai baris ganda.
-     * Tokoh ikut tanpa foto dan tanpa tautan ke teori (keduanya lewat form admin). Sumber, persamaan, dan kartu skor
+     * Tokoh ikut tanpa foto (lewat form admin), beserta tautannya ke teori yang tidak terhapus. Sumber, persamaan, dan kartu skor
      * tidak termasuk format `unifisika.import.v1` jalur ini.
      *
      * @return array<string, mixed>
@@ -454,6 +454,13 @@ class IntakeService
                 'problem' => $problems[$r->problem_id], 'theory' => $theorySlugs[$r->theory_id],
                 'role' => $r->role, 'label' => $this->decodePivot($r->label),
             ]))->all();
+        $people = Person::pluck('slug', 'id');
+        $payload['theory_person'] = DB::table('theory_person')->whereIn('theory_id', $theorySlugs->keys())
+            ->orderBy('theory_id')->orderBy('sort_order')->orderBy('person_id')->get()
+            ->map(fn ($r) => [
+                'theory' => $theorySlugs[$r->theory_id], 'person' => $people[$r->person_id],
+                'role' => $r->role, 'sort_order' => (int) $r->sort_order,
+            ])->all();
         $payload['theory_variables'] = DB::table('theory_variable')->whereIn('theory_id', $theorySlugs->keys())
             ->orderBy('theory_id')->orderBy('sort_order')->orderBy('variable_id')->get()
             ->map(fn ($r) => $this->compact([
@@ -494,6 +501,9 @@ class IntakeService
                 : null,
             'problem_theory' => ($p = OpenProblem::where('slug', $row['problem'] ?? null)->value('id')) && ($t = $theoryId($row['theory'] ?? null))
                 ? DB::table('problem_theory')->where(['problem_id' => $p, 'theory_id' => $t, 'role' => $row['role'] ?? 'involves'])->first()
+                : null,
+            'theory_person' => ($t = $theoryId($row['theory'] ?? null)) && ($p = Person::where('slug', $row['person'] ?? null)->value('id'))
+                ? DB::table('theory_person')->where(['theory_id' => $t, 'person_id' => $p])->first()
                 : null,
             'theory_variables' => ($t = $theoryId($row['node'] ?? null)) && ($v = Variable::where('slug', $row['variable'] ?? null)->value('id'))
                 ? DB::table('theory_variable')->where(['theory_id' => $t, 'variable_id' => $v])->first()
@@ -550,6 +560,7 @@ class IntakeService
         return $this->normalizeRow($table, match ($table) {
             'experiment_theory' => [...array_intersect_key($keyRow, array_flip(['experiment', 'theory', 'outcome'])), 'label' => $this->decodePivot($subject->label)],
             'problem_theory' => ['problem' => $keyRow['problem'] ?? null, 'theory' => $keyRow['theory'] ?? null, 'role' => $subject->role, 'label' => $this->decodePivot($subject->label)],
+            'theory_person' => ['theory' => $keyRow['theory'] ?? null, 'person' => $keyRow['person'] ?? null, 'role' => $subject->role, 'sort_order' => (int) $subject->sort_order],
             'theory_variables' => [...array_intersect_key($keyRow, array_flip(['node', 'node_kind', 'variable'])), 'note' => $this->decodePivot($subject->note), 'sort_order' => (int) $subject->sort_order],
         });
     }
@@ -631,6 +642,7 @@ class IntakeService
             'relations' => ($row['from'] ?? '?').' → '.($row['to'] ?? '?'),
             'experiment_theory' => ($row['experiment'] ?? '?').' ↔ '.($row['theory'] ?? '?'),
             'problem_theory' => ($row['problem'] ?? '?').' ↔ '.($row['theory'] ?? '?'),
+            'theory_person' => ($row['person'] ?? '?').' ↔ '.($row['theory'] ?? '?'),
             'theory_variables' => ($row['node'] ?? '?').' ↔ '.($row['variable'] ?? '?'),
             'regimes' => ($row['theory'] ?? '?').' · '.($row['axis'] ?? '?'),
             default => '',
@@ -743,9 +755,9 @@ class IntakeService
      */
     private function writeSeed(array $payload, array $branches): array
     {
-        $ids = ['theories' => [], 'experiments' => [], 'open_problems' => [], 'variables' => []];
+        $ids = ['theories' => [], 'experiments' => [], 'open_problems' => [], 'variables' => [], 'people' => []];
         $counts = array_fill_keys(['theories', 'equations', 'experiments', 'open_problems', 'variables', 'people',
-            'relations', 'experiment_theory', 'problem_theory', 'theory_variable', 'theory_variable_skipped', 'regimes'], 0);
+            'relations', 'experiment_theory', 'problem_theory', 'theory_person', 'theory_variable', 'theory_variable_skipped', 'regimes'], 0);
 
         foreach ($payload['theories'] ?? [] as $row) {
             $theory = $this->create(Theory::class, [
@@ -822,10 +834,10 @@ class IntakeService
         }
 
         foreach ($payload['people'] ?? [] as $row) {
-            $this->create(Person::class, array_map(
+            $ids['people'][$row['slug']] = $this->create(Person::class, array_map(
                 fn ($v) => $v === '' ? null : $v,
                 $this->normalizeRow('people', $row),
-            ));
+            ))->id;
             $counts['people']++;
         }
 
@@ -858,6 +870,16 @@ class IntakeService
                 'label' => $this->pivotTr($row['label'] ?? null),
             ]);
             $counts['problem_theory']++;
+        }
+
+        foreach ($payload['theory_person'] ?? [] as $row) {
+            DB::table('theory_person')->insert([
+                'theory_id' => $ids['theories'][$row['theory']],
+                'person_id' => $ids['people'][$row['person']],
+                'role' => $row['role'] ?? 'founder',
+                'sort_order' => $row['sort_order'] ?? 0,
+            ]);
+            $counts['theory_person']++;
         }
 
         $order = [];

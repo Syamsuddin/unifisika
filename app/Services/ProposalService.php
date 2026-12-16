@@ -313,6 +313,11 @@ class ProposalService
                 ['theory_id' => $this->theory($row['theory'])->id, 'role' => $row['role'] ?? 'involves'],
                 array_intersect_key($row, ['label' => true]),
             ],
+            'theory_person' => [
+                Person::where('slug', $row['person'])->firstOrFail(), 'theory_person',
+                ['theory_id' => $this->theory($row['theory'])->id],
+                array_intersect_key($row, ['role' => true, 'sort_order' => true]),
+            ],
             'theory_variables' => [
                 $this->theory($row['node']), 'theory_variable',
                 ['variable_id' => Variable::where('slug', $row['variable'])->firstOrFail()->id],
@@ -322,6 +327,7 @@ class ProposalService
         $keys = [match (true) {
             $parent instanceof Experiment => 'experiment_id',
             $parent instanceof OpenProblem => 'problem_id',
+            $parent instanceof Person => 'person_id',
             default => 'theory_id',
         } => $parent->id, ...$keys];
         $this->review->applyLinkProposal($parent, $pivot, $keys, $values, $reviewer, $proposalId);
