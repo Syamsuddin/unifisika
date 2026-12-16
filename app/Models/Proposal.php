@@ -31,6 +31,7 @@ class Proposal extends Model
         'relation' => 'relations',
         'experiment_theory' => 'experiment_theory',
         'problem_theory' => 'problem_theory',
+        'theory_person' => 'theory_person',
         'theory_variable' => 'theory_variables',
         'regime' => 'regimes',
     ];

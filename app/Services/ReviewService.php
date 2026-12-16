@@ -270,14 +270,14 @@ class ReviewService
     }
 
     /**
-     * Sahkan usulan tautan pivot dari impor (F-16): `experiment_theory`, `problem_theory`, atau `theory_variable`.
-     * Pivot tidak punya klaim (docs/07 claims); perubahannya dicatat sebagai revisi entitas induknya (eksperimen,
-     * masalah terbuka, atau teori, yang snapshot-nya memuat tautan) dengan rujukan usulan.
+     * Sahkan usulan tautan pivot dari impor (F-16): `experiment_theory`, `problem_theory`, `theory_person`, atau
+     * `theory_variable`. Pivot tidak punya klaim (docs/07 claims); perubahannya dicatat sebagai revisi entitas induknya
+     * (eksperimen, masalah terbuka, tokoh, atau teori, yang snapshot-nya memuat tautan) dengan rujukan usulan.
      *
      * @param  array<string, int|string>  $keys  kolom kunci pivot (id)
      * @param  array<string, mixed>  $values  kolom isi pivot (label/note dwibahasa, sort_order)
      */
-    public function applyLinkProposal(Theory|Experiment|OpenProblem $parent, string $table, array $keys, array $values, User $actor, int $proposalId): void
+    public function applyLinkProposal(Theory|Experiment|OpenProblem|Person $parent, string $table, array $keys, array $values, User $actor, int $proposalId): void
     {
         foreach (['label', 'note'] as $field) {
             if (array_key_exists($field, $values)) {

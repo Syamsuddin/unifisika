@@ -107,6 +107,28 @@ it('memakai DEFAULT role saat memeriksa problem_theory ganda', function () {
         ->toContain('problem_theory[1]: baris ganda untuk (problem, theory, role).');
 });
 
+it('memeriksa tautan tokoh ke teori: rujukan tokoh, peran sah, dan satu baris per (teori, tokoh)', function () {
+    $people = fn (array &$p) => $p['people'] = [['slug' => 'oa', 'name' => 'Tokoh A']];
+
+    expect(validateWith(function (array &$p) use ($people) {
+        $people($p);
+        $p['theory_person'] = [['theory' => 'ta', 'person' => 'oa'], ['theory' => 'tb', 'person' => 'oa', 'role' => 'critic', 'sort_order' => 2]];
+    }))->toBe([]);
+
+    $errors = validateWith(function (array &$p) use ($people) {
+        $people($p);
+        $p['theory_person'] = [
+            ['theory' => 'ta', 'person' => 'oa'],
+            ['theory' => 'ta', 'person' => 'oa', 'role' => 'contributor'],
+            ['theory' => 'tb', 'person' => 'ox'],
+            ['theory' => 'tb', 'person' => 'oa', 'role' => 'pendiri'],
+        ];
+    });
+    expect($errors)->toContain('theory_person[1]: baris ganda untuk (theory, person).')
+        ->toContain("theory_person[2].person: rujukan 'ox' tidak ditemukan di people.")
+        ->toContain("theory_person[3].role: nilai 'pendiri' tidak sah.");
+});
+
 it('menolak kunci format yang belum punya jalur tulis agar isinya tidak hilang diam-diam', function () {
     expect(validateWith(fn (array &$p) => $p['sources'] = [['title' => 'x']]))
         ->toContain('sources: belum didukung jalur impor ini; kosongkan atau impor lewat kurasi.');

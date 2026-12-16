@@ -21,9 +21,11 @@ const TABLES = [
     'experiments',
     'open_problems',
     'variables',
+    'people',
     'relations',
     'experiment_theory',
     'problem_theory',
+    'theory_person',
     'theory_variables',
     'regimes',
 ];

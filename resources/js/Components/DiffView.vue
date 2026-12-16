@@ -59,6 +59,12 @@ const KIND_LABEL = {
         role: 'admin.problem.role',
         label: 'admin.problem.label',
     },
+    theory_person: {
+        theory: 'admin.experiment.theory',
+        person: 'admin.theory.person',
+        role: 'admin.theory.person_role',
+        sort_order: 'admin.form.sort_order',
+    },
     theory_variable: {
         node: 'admin.experiment.theory',
         node_kind: 'import.field.node_kind',
@@ -107,8 +113,8 @@ const ENUM = {
     node_kind: 'import.kind',
     axis: 'admin.axis',
 };
-// `status` hanya enum pada masalah terbuka.
-const KIND_ENUM = { open_problem: { status: 'home.problem_status' } };
+// `status` hanya enum pada masalah terbuka; `role` tautan tokoh memakai peran tokoh, bukan peran masalah.
+const KIND_ENUM = { open_problem: { status: 'home.problem_status' }, theory_person: { role: 'admin.person_role' } };
 
 const changedCount = computed(() => props.rows.filter((r) => r.changed).length);
 

@@ -1,0 +1,1115 @@
+{
+  "note": "Tautan tokoh-teori yang dipakai ada di tokoh.import.json (theory_person[]). Berkas ini mencatat yang TIDAK dimasukkan.",
+  "accessed": "2026-12-16",
+  "skipped_existing": [
+    {
+      "theory": "causal-dynamical-triangulation",
+      "person": "jan-ambjorn",
+      "proposed_role": "contributor",
+      "confidence": "medium"
+    },
+    {
+      "theory": "causal-dynamical-triangulation",
+      "person": "renate-loll",
+      "proposed_role": "contributor",
+      "confidence": "medium"
+    }
+  ],
+  "weak_candidates": [
+    {
+      "wikidata_qid": "Q2638692",
+      "name": "Albert Schwarz",
+      "theories": [
+        {
+          "theory": "chern-simons-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The Chern–Simons theory is a 3-dimensional topological quantum field theory of Schwarz type.",
+              "url": "https://en.wikipedia.org/wiki/Chern%E2%80%93Simons_theory?oldid=1388214720"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q2835252",
+      "name": "Alfred Lauck Parson",
+      "theories": [
+        {
+          "theory": "toroidal-ring-model",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The toroidal ring model, known originally as the Parson magneton or magnetic electron, is a physical model of subatomic particles.",
+              "url": "https://en.wikipedia.org/wiki/Toroidal_ring_model?oldid=1388925882"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q515723",
+      "name": "Andrzej Trautman",
+      "theories": [
+        {
+          "theory": "newton-cartan-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Künzle, Andrzej Trautman, and others.",
+              "url": "https://en.wikipedia.org/wiki/Newton%E2%80%93Cartan_theory?oldid=1306640702"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q89495",
+      "name": "Arthur Erich Haas",
+      "theories": [
+        {
+          "theory": "bohr",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "In the history of atomic physics, it followed and ultimately replaced several earlier models, including Joseph Larmor's Solar System model (1897), Jean Perrin's model (1901), the cubical model (1902), Hantaro Nagaoka's Saturnian model (1904), the plum pudding model (1904), Arthur Haas's quantum model (1910), the Rutherford model (1911), and John William Nicholson's nuclear quantum model (1912).",
+              "url": "https://en.wikipedia.org/wiki/Bohr_model?oldid=1391137261"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q370094",
+      "name": "Arthur Jaffe",
+      "theories": [
+        {
+          "theory": "constructive-quantum-field-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Notable work in the field by James Glimm and Arthur Jaffe showed that with d < 4 many examples can be found.",
+              "url": "https://en.wikipedia.org/wiki/Constructive_quantum_field_theory?oldid=1367653064"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q15900993",
+      "name": "Barry C. Barish",
+      "theories": [
+        {
+          "theory": "gelombang",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The 2017 Nobel Prize in Physics was subsequently awarded to Rainer Weiss, Kip Thorne and Barry Barish for their role in the direct detection of gravitational waves.",
+              "url": "https://en.wikipedia.org/wiki/Gravitational_wave?oldid=1388400854"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q1040160",
+      "name": "C. R. Hagen",
+      "theories": [
+        {
+          "theory": "higgs-mechanism",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Hagen, and Tom Kibble.",
+              "url": "https://en.wikipedia.org/wiki/Higgs_mechanism?oldid=1384948944"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q85234",
+      "name": "Carl Wilhelm Wirtz",
+      "theories": [
+        {
+          "theory": "hubble-s-law",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Before Hubble, astronomer Carl Wilhelm Wirtz had, in 1922 and 1924, deduced with his own data that galaxies that appeared smaller and dimmer had larger redshifts and thus that more distant galaxies recede faster from the observer.",
+              "url": "https://en.wikipedia.org/wiki/Hubble%27s_law?oldid=1388383445"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q62910",
+      "name": "Carver Mead",
+      "theories": [
+        {
+          "theory": "transactional-interpretation",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The quantum mechanism behind transaction formation has been demonstrated explicitly for the case of a photon transfer between atoms in Sect. 5.4 of Carver Mead's book Collective Electrodynamics.",
+              "url": "https://en.wikipedia.org/wiki/Transactional_interpretation?oldid=1386379631"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q2966651",
+      "name": "Christopher T. Hill",
+      "theories": [
+        {
+          "theory": "heavy-quark-effective-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The effective theory was formalised in 1990 by Howard Georgi, Estia Eichten and Christopher Hill, building upon the works of Nathan Isgur and Mark Wise, Mikhail Voloshin and Mikhail Shifman, and others.",
+              "url": "https://en.wikipedia.org/wiki/Heavy_quark_effective_theory?oldid=1382470820"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q331623",
+      "name": "Curtis Callan",
+      "theories": [
+        {
+          "theory": "cghs-model",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The Callan–Giddings–Harvey–Strominger (CGHS) model is a toy model of general relativity in 1 spatial and 1 time dimension.",
+              "url": "https://en.wikipedia.org/wiki/CGHS_model?oldid=1293902679"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q122366",
+      "name": "Daniel Bernoulli",
+      "theories": [
+        {
+          "theory": "hamilton-jacobi-equation",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "In this sense, it fulfilled a long-held goal of theoretical physics (dating at least to Johann Bernoulli in the eighteenth century) of finding an analogy between the propagation of light and the motion of a particle.",
+              "url": "https://en.wikipedia.org/wiki/Hamilton%E2%80%93Jacobi_equation?oldid=1391875326"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q1370150",
+      "name": "Estia J. Eichten",
+      "theories": [
+        {
+          "theory": "heavy-quark-effective-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The effective theory was formalised in 1990 by Howard Georgi, Estia Eichten and Christopher Hill, building upon the works of Nathan Isgur and Mark Wise, Mikhail Voloshin and Mikhail Shifman, and others.",
+              "url": "https://en.wikipedia.org/wiki/Heavy_quark_effective_theory?oldid=1382470820"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q75845",
+      "name": "Friedrich Wilhelm Bessel",
+      "theories": [
+        {
+          "theory": "heliocentrism",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "With the observations of William Herschel, Friedrich Bessel, and other astronomers, it was realized that the Sun, while near the barycenter of the Solar System, was not central in the universe.",
+              "url": "https://en.wikipedia.org/wiki/Heliocentrism?oldid=1391767979"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q5520495",
+      "name": "Ganapathy Baskaran",
+      "theories": [
+        {
+          "theory": "resonating-valence-bond-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Anderson and Ganapathy Baskaran in 1987.",
+              "url": "https://en.wikipedia.org/wiki/Resonating_valence_bond_theory?oldid=1347565506"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q538846",
+      "name": "Garrett Birkhoff",
+      "theories": [
+        {
+          "theory": "quantum-logic",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The formal system takes as its starting point an obs­ervation of Garrett Birkhoff and John von Neumann, that the structure of experimental tests in classical mechanics forms a Boolean algebra, but the structure of experimental tests in quantum mechanics forms a much more complicated structure.",
+              "url": "https://en.wikipedia.org/wiki/Quantum_logic?oldid=1390027793"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q281170",
+      "name": "Harlow Shapley",
+      "theories": [
+        {
+          "theory": "galactocentrism",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "William Herschel's heliocentric model of the universe, which was regarded as the standard model of cosmology in the 19th century, was overthrown by astronomer Harlow Shapley's work on globular clusters in 1918.",
+              "url": "https://en.wikipedia.org/wiki/Galactocentrism?oldid=1382587524"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q1130745",
+      "name": "Harold E. Puthoff",
+      "theories": [
+        {
+          "theory": "polarizable-vacuum",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Puthoff, Robert H.",
+              "url": "https://en.wikipedia.org/wiki/Polarizable_vacuum?oldid=1383846952"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q110181",
+      "name": "Henrietta Swan Leavitt",
+      "theories": [
+        {
+          "theory": "hubble-s-law",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Combining Slipher's velocities with Henrietta Swan Leavitt's intergalactic distance calculations and methodology allowed Hubble to better calculate an expansion rate for the universe.",
+              "url": "https://en.wikipedia.org/wiki/Hubble%27s_law?oldid=1388383445"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q331423",
+      "name": "James Bjorken",
+      "theories": [
+        {
+          "theory": "color-glass-condensate",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "During such collision, one is sensitive to the gluons that have very small momenta, or more precisely a very small xBj Bjorken scaling variable.",
+              "url": "https://en.wikipedia.org/wiki/Color-glass_condensate?oldid=1388590363"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q370116",
+      "name": "James Glimm",
+      "theories": [
+        {
+          "theory": "constructive-quantum-field-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Notable work in the field by James Glimm and Arthur Jaffe showed that with d < 4 many examples can be found.",
+              "url": "https://en.wikipedia.org/wiki/Constructive_quantum_field_theory?oldid=1367653064"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q134085",
+      "name": "Jean-Baptiste Perrin",
+      "theories": [
+        {
+          "theory": "bohr",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "In the history of atomic physics, it followed and ultimately replaced several earlier models, including Joseph Larmor's Solar System model (1897), Jean Perrin's model (1901), the cubical model (1902), Hantaro Nagaoka's Saturnian model (1904), the plum pudding model (1904), Arthur Haas's quantum model (1910), the Rutherford model (1911), and John William Nicholson's nuclear quantum model (1912).",
+              "url": "https://en.wikipedia.org/wiki/Bohr_model?oldid=1391137261"
+            },
+            {
+              "kind": "lead",
+              "detail": "In the history of atomic physics, it followed and ultimately replaced several earlier models, including Joseph Larmor's Solar System model (1897), Jean Perrin's model (1901), the cubical model (1902), Hantaro Nagaoka's Saturnian model (1904), the plum pudding model (1904), Arthur Haas's quantum model (1910), the Rutherford model (1911), and John William Nicholson's nuclear quantum model (1912).",
+              "url": "https://en.wikipedia.org/wiki/Bohr_model?oldid=1391137261"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q227897",
+      "name": "Johann Bernoulli",
+      "theories": [
+        {
+          "theory": "hamilton-jacobi-equation",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "In this sense, it fulfilled a long-held goal of theoretical physics (dating at least to Johann Bernoulli in the eighteenth century) of finding an analogy between the propagation of light and the motion of a particle.",
+              "url": "https://en.wikipedia.org/wiki/Hamilton%E2%80%93Jacobi_equation?oldid=1391875326"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q62066767",
+      "name": "John Francis Donoghue",
+      "theories": [
+        {
+          "theory": "quadratic-gravity",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "John Donoghue believes quadratic gravity could be a viable theory of quantum gravity.",
+              "url": "https://en.wikipedia.org/wiki/Quadratic_gravity?oldid=1347502146"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q6264231",
+      "name": "John William Nicholson",
+      "theories": [
+        {
+          "theory": "bohr",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "In the history of atomic physics, it followed and ultimately replaced several earlier models, including Joseph Larmor's Solar System model (1897), Jean Perrin's model (1901), the cubical model (1902), Hantaro Nagaoka's Saturnian model (1904), the plum pudding model (1904), Arthur Haas's quantum model (1910), the Rutherford model (1911), and John William Nicholson's nuclear quantum model (1912).",
+              "url": "https://en.wikipedia.org/wiki/Bohr_model?oldid=1391137261"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q536500",
+      "name": "Joseph Larmor",
+      "theories": [
+        {
+          "theory": "bohr",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "In the history of atomic physics, it followed and ultimately replaced several earlier models, including Joseph Larmor's Solar System model (1897), Jean Perrin's model (1901), the cubical model (1902), Hantaro Nagaoka's Saturnian model (1904), the plum pudding model (1904), Arthur Haas's quantum model (1910), the Rutherford model (1911), and John William Nicholson's nuclear quantum model (1912).",
+              "url": "https://en.wikipedia.org/wiki/Bohr_model?oldid=1391137261"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q159636",
+      "name": "Joseph Priestley",
+      "theories": [
+        {
+          "theory": "phlogiston-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Phlogiston theory led to experiments that ultimately resulted in the identification (c. 1771), and naming (1777), of oxygen by Joseph Priestley and Antoine Lavoisier, respectively.",
+              "url": "https://en.wikipedia.org/wiki/Phlogiston_theory?oldid=1376062306"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q92735",
+      "name": "Jürgen Schmidhuber",
+      "theories": [
+        {
+          "theory": "mathematical-universe-hypothesis",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Jürgen Schmidhuber argues that it is not possible to assign an equal weight or probability to all mathematical objects a priori due to there being infinitely many of them.",
+              "url": "https://en.wikipedia.org/wiki/Mathematical_universe_hypothesis?oldid=1391175930"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q323320",
+      "name": "Kip S. Thorne",
+      "theories": [
+        {
+          "theory": "membrane-paradigm",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Thorne, R.",
+              "url": "https://en.wikipedia.org/wiki/Membrane_paradigm?oldid=1312199402"
+            }
+          ]
+        },
+        {
+          "theory": "gelombang",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The 2017 Nobel Prize in Physics was subsequently awarded to Rainer Weiss, Kip Thorne and Barry Barish for their role in the direct detection of gravitational waves.",
+              "url": "https://en.wikipedia.org/wiki/Gravitational_wave?oldid=1388400854"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q125728",
+      "name": "Konrad Osterwalder",
+      "theories": [
+        {
+          "theory": "constructive-quantum-field-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Konrad Osterwalder and Robert Schrader showed that there is an equivalent problem in mathematical probability theory.",
+              "url": "https://en.wikipedia.org/wiki/Constructive_quantum_field_theory?oldid=1367653064"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q6437281",
+      "name": "Kris Sigurdson",
+      "theories": [
+        {
+          "theory": "hylogenesis",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Morrissey, Kris Sigurdson and Sean Tulin.",
+              "url": "https://en.wikipedia.org/wiki/Hylogenesis?oldid=1313396480"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q107405",
+      "name": "Lars Onsager",
+      "theories": [
+        {
+          "theory": "ising-model",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The two-dimensional square-lattice Ising model is much harder and was only given an analytic description much later, by Lars Onsager (1944).",
+              "url": "https://en.wikipedia.org/wiki/Ising_model?oldid=1387301398"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q15455688",
+      "name": "Leon Takhtajan",
+      "theories": [
+        {
+          "theory": "nambu-mechanics",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "In 1994, Leon Takhtajan revisited Nambu dynamics.",
+              "url": "https://en.wikipedia.org/wiki/Nambu_mechanics?oldid=1314525024"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q1030228",
+      "name": "Ludvig Faddeev",
+      "theories": [
+        {
+          "theory": "chiral-model",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Its integrability was shown by Faddeev and Reshetikhin in 1982 through the quantum inverse scattering method.",
+              "url": "https://en.wikipedia.org/wiki/Chiral_model?oldid=1386444170"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q76683",
+      "name": "Ludwig Prandtl",
+      "theories": [
+        {
+          "theory": "triple-deck-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "This coupling between velocity and pressure reintroduces ellipticity to the problem, which is in contrast to the parabolic nature of the classical boundary layer of Prandtl.",
+              "url": "https://en.wikipedia.org/wiki/Triple_deck_theory?oldid=1344194989"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q1770175",
+      "name": "Mark B. Wise",
+      "theories": [
+        {
+          "theory": "heavy-quark-effective-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The effective theory was formalised in 1990 by Howard Georgi, Estia Eichten and Christopher Hill, building upon the works of Nathan Isgur and Mark Wise, Mikhail Voloshin and Mikhail Shifman, and others.",
+              "url": "https://en.wikipedia.org/wiki/Heavy_quark_effective_theory?oldid=1382470820"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q3296126",
+      "name": "Mary Adela Blagg",
+      "theories": [
+        {
+          "theory": "titius-bode-law",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Later work by Mary Adela Blagg and D.",
+              "url": "https://en.wikipedia.org/wiki/Titius%E2%80%93Bode_law?oldid=1382612267"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q369588",
+      "name": "Maxim Kontsevich",
+      "theories": [
+        {
+          "theory": "topological-quantum-field-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Donaldson, Jones, Witten, and Kontsevich have all won Fields Medals for mathematical work related to topological field theory.",
+              "url": "https://en.wikipedia.org/wiki/Topological_quantum_field_theory?oldid=1387595208"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q1396901",
+      "name": "Mikhail Shifman",
+      "theories": [
+        {
+          "theory": "heavy-quark-effective-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The effective theory was formalised in 1990 by Howard Georgi, Estia Eichten and Christopher Hill, building upon the works of Nathan Isgur and Mark Wise, Mikhail Voloshin and Mikhail Shifman, and others.",
+              "url": "https://en.wikipedia.org/wiki/Heavy_quark_effective_theory?oldid=1382470820"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q1930238",
+      "name": "Mikhail Voloshin",
+      "theories": [
+        {
+          "theory": "heavy-quark-effective-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The effective theory was formalised in 1990 by Howard Georgi, Estia Eichten and Christopher Hill, building upon the works of Nathan Isgur and Mark Wise, Mikhail Voloshin and Mikhail Shifman, and others.",
+              "url": "https://en.wikipedia.org/wiki/Heavy_quark_effective_theory?oldid=1382470820"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q381772",
+      "name": "Nathan Isgur",
+      "theories": [
+        {
+          "theory": "heavy-quark-effective-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The effective theory was formalised in 1990 by Howard Georgi, Estia Eichten and Christopher Hill, building upon the works of Nathan Isgur and Mark Wise, Mikhail Voloshin and Mikhail Shifman, and others.",
+              "url": "https://en.wikipedia.org/wiki/Heavy_quark_effective_theory?oldid=1382470820"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q460475",
+      "name": "Nick Bostrom",
+      "theories": [
+        {
+          "theory": "anthropic-principle",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Philosopher Nick Bostrom counts thirty, but the underlying principles can be divided into \"weak\" and \"strong\" forms, depending on the types of cosmological claims they entail.",
+              "url": "https://en.wikipedia.org/wiki/Anthropic_principle?oldid=1391263189"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q452273",
+      "name": "Nicolai Reshetikhin",
+      "theories": [
+        {
+          "theory": "chiral-model",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Its integrability was shown by Faddeev and Reshetikhin in 1982 through the quantum inverse scattering method.",
+              "url": "https://en.wikipedia.org/wiki/Chiral_model?oldid=1386444170"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q545142",
+      "name": "Nima Arkani-Hamed",
+      "theories": [
+        {
+          "theory": "large-extra-dimensions",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "In particle physics and string theory (M-theory), the Arkani-Hamed–Dimopoulos–Dvali model (ADD model), also known as the model with large extra dimensions (LED), is a model framework that attempts to solve the hierarchy problem (Why is the force of gravity so weak compared to the electromagnetic force and the other fundamental forces?).",
+              "url": "https://en.wikipedia.org/wiki/Large_extra_dimensions?oldid=1388427808"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q88089",
+      "name": "Paul Wittich",
+      "theories": [
+        {
+          "theory": "tychonic-system",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The model may have been inspired by Valentin Naboth and Paul Wittich, a Silesian mathematician and astronomer.",
+              "url": "https://en.wikipedia.org/wiki/Tychonic_system?oldid=1389541967"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q526271",
+      "name": "Per-Olov Löwdin",
+      "theories": [
+        {
+          "theory": "luttinger-kohn-model",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "In this model, the influence of all other bands is taken into account by using Löwdin's perturbation method.",
+              "url": "https://en.wikipedia.org/wiki/Luttinger%E2%80%93Kohn_model?oldid=1298737706"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q33296265",
+      "name": "Rachel Rosen",
+      "theories": [
+        {
+          "theory": "bimetric-gravity",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Several bimetric theories with massive gravitons exist, such as those attributed to Nathan Rosen (1909–1995) or Mordehai Milgrom with relativistic extensions of Modified Newtonian Dynamics (MOND).",
+              "url": "https://en.wikipedia.org/wiki/Bimetric_gravity?oldid=1363067674"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q2128461",
+      "name": "Rainer Weiss",
+      "theories": [
+        {
+          "theory": "gelombang",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The 2017 Nobel Prize in Physics was subsequently awarded to Rainer Weiss, Kip Thorne and Barry Barish for their role in the direct detection of gravitational waves.",
+              "url": "https://en.wikipedia.org/wiki/Gravitational_wave?oldid=1388400854"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q7293943",
+      "name": "Raphael Bousso",
+      "theories": [
+        {
+          "theory": "holographic-principle",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Susskind said, \"The three-dimensional world of ordinary experience—the universe filled with galaxies, stars, planets, houses, boulders, and people—is a hologram, an image of reality coded on a distant two-dimensional surface.\" As pointed out by Raphael Bousso, Thorn observed in 1978 that string theory admits a lower-dimensional description from  which gravity emerges in what would now be called a ",
+              "url": "https://en.wikipedia.org/wiki/Holographic_principle?oldid=1386091343"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q2733672",
+      "name": "Richard H. Price",
+      "theories": [
+        {
+          "theory": "membrane-paradigm",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Price and D.",
+              "url": "https://en.wikipedia.org/wiki/Membrane_paradigm?oldid=1312199402"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q2156753",
+      "name": "Robert G. Chambers",
+      "theories": [
+        {
+          "theory": "mattis-bardeen-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Chambers in 1950.",
+              "url": "https://en.wikipedia.org/wiki/Mattis%E2%80%93Bardeen_theory?oldid=1384649782"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q1432895",
+      "name": "Robert Schrader",
+      "theories": [
+        {
+          "theory": "constructive-quantum-field-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Konrad Osterwalder and Robert Schrader showed that there is an equivalent problem in mathematical probability theory.",
+              "url": "https://en.wikipedia.org/wiki/Constructive_quantum_field_theory?oldid=1367653064"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q1386035",
+      "name": "Savas Dimopoulos",
+      "theories": [
+        {
+          "theory": "large-extra-dimensions",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "In particle physics and string theory (M-theory), the Arkani-Hamed–Dimopoulos–Dvali model (ADD model), also known as the model with large extra dimensions (LED), is a model framework that attempts to solve the hierarchy problem (Why is the force of gravity so weak compared to the electromagnetic force and the other fundamental forces?).",
+              "url": "https://en.wikipedia.org/wiki/Large_extra_dimensions?oldid=1388427808"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q334039",
+      "name": "Simon Donaldson",
+      "theories": [
+        {
+          "theory": "topological-quantum-field-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Donaldson, Jones, Witten, and Kontsevich have all won Fields Medals for mathematical work related to topological field theory.",
+              "url": "https://en.wikipedia.org/wiki/Topological_quantum_field_theory?oldid=1387595208"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q23981280",
+      "name": "Steven Giddings",
+      "theories": [
+        {
+          "theory": "cghs-model",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The Callan–Giddings–Harvey–Strominger (CGHS) model is a toy model of general relativity in 1 spatial and 1 time dimension.",
+              "url": "https://en.wikipedia.org/wiki/CGHS_model?oldid=1293902679"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q5996859",
+      "name": "Sverre Aarseth",
+      "theories": [
+        {
+          "theory": "gurzadyan-savvidy-relaxation",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Among the efficient methods of study of N-body gravitating systems are the numerical simulations, particularly, Sverre Aarseth's  N-body codes are widely used.",
+              "url": "https://en.wikipedia.org/wiki/Gurzadyan%E2%80%93Savvidy_relaxation?oldid=1344410755"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q926167",
+      "name": "Tom Kibble",
+      "theories": [
+        {
+          "theory": "higgs-mechanism",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Hagen, and Tom Kibble.",
+              "url": "https://en.wikipedia.org/wiki/Higgs_mechanism?oldid=1384948944"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q27151055",
+      "name": "Tsutomu Yanagida",
+      "theories": [
+        {
+          "theory": "seesaw-mechanism",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The name of the seesaw mechanism was given by Tsutomu Yanagida in a Tokyo conference in 1981.",
+              "url": "https://en.wikipedia.org/wiki/Seesaw_mechanism?oldid=1358236850"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q7910793",
+      "name": "Valentin Naboth",
+      "theories": [
+        {
+          "theory": "tychonic-system",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The model may have been inspired by Valentin Naboth and Paul Wittich, a Silesian mathematician and astronomer.",
+              "url": "https://en.wikipedia.org/wiki/Tychonic_system?oldid=1389541967"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q369638",
+      "name": "Vaughan Jones",
+      "theories": [
+        {
+          "theory": "topological-quantum-field-theory",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "Donaldson, Jones, Witten, and Kontsevich have all won Fields Medals for mathematical work related to topological field theory.",
+              "url": "https://en.wikipedia.org/wiki/Topological_quantum_field_theory?oldid=1387595208"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q14277",
+      "name": "William Herschel",
+      "theories": [
+        {
+          "theory": "heliocentrism",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "With the observations of William Herschel, Friedrich Bessel, and other astronomers, it was realized that the Sun, while near the barycenter of the Solar System, was not central in the universe.",
+              "url": "https://en.wikipedia.org/wiki/Heliocentrism?oldid=1391767979"
+            }
+          ]
+        },
+        {
+          "theory": "galactocentrism",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "William Herschel's heliocentric model of the universe, which was regarded as the standard model of cosmology in the 19th century, was overthrown by astronomer Harlow Shapley's work on globular clusters in 1918.",
+              "url": "https://en.wikipedia.org/wiki/Galactocentrism?oldid=1382587524"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q323228",
+      "name": "William Kingdon Clifford",
+      "theories": [
+        {
+          "theory": "geometrodynamics",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The origin of this idea can be found in an English mathematician William Kingdon Clifford's works.",
+              "url": "https://en.wikipedia.org/wiki/Geometrodynamics?oldid=1391136665"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wikidata_qid": "Q951957",
+      "name": "Yakov Frenkel",
+      "theories": [
+        {
+          "theory": "sine-gordon-equation",
+          "evidence": [
+            {
+              "kind": "lead",
+              "detail": "The equation was rediscovered by Yakov Frenkel and Tatyana Kontorova (1939) in their study of crystal dislocations known as the Frenkel–Kontorova model.",
+              "url": "https://en.wikipedia.org/wiki/Sine-Gordon_equation?oldid=1390305078"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unconfirmed_hints": [
+    {
+      "theory": "geodesik",
+      "hint": "Marcel Grossmann"
+    },
+    {
+      "theory": "kovariansi",
+      "hint": "Marcel Grossmann"
+    },
+    {
+      "theory": "newtonlim",
+      "hint": "Albert Einstein"
+    },
+    {
+      "theory": "optik",
+      "hint": "Thomas Young"
+    },
+    {
+      "theory": "grup",
+      "hint": "Eugene Wigner"
+    },
+    {
+      "theory": "statistik",
+      "hint": "Einstein"
+    },
+    {
+      "theory": "statistik",
+      "hint": "Enrico Fermi"
+    },
+    {
+      "theory": "statistik",
+      "hint": "Satyendra Nath Bose"
+    },
+    {
+      "theory": "hidrogen",
+      "hint": "Douglas Hartree"
+    },
+    {
+      "theory": "hidrogen",
+      "hint": "Linus Pauling"
+    },
+    {
+      "theory": "yukawa-model",
+      "hint": "Hideki Yukawa"
+    },
+    {
+      "theory": "lovelock-theory-of-gravity",
+      "hint": "Cornelius Lanczos"
+    },
+    {
+      "theory": "aklt-model",
+      "hint": "Haruaki Tazaki"
+    },
+    {
+      "theory": "black-hole-cosmology",
+      "hint": "I. J. Good"
+    },
+    {
+      "theory": "barrett-crane-model",
+      "hint": "Louis Crane"
+    }
+  ]
+}

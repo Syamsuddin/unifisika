@@ -5,6 +5,7 @@ use App\Models\Claim;
 use App\Models\Experiment;
 use App\Models\IntakeBatch;
 use App\Models\OpenProblem;
+use App\Models\Person;
 use App\Models\Proposal;
 use App\Models\Regime;
 use App\Models\Relation;
@@ -81,7 +82,7 @@ function imWrites(): array
     return [
         Theory::withTrashed()->count(), Experiment::count(), OpenProblem::count(), Variable::count(), Relation::count(),
         DB::table('experiment_theory')->count(), DB::table('problem_theory')->count(), DB::table('theory_variable')->count(),
-        Regime::count(), Claim::count(), Revision::count(),
+        Person::count(), DB::table('theory_person')->count(), Regime::count(), Claim::count(), Revision::count(),
     ];
 }
 
@@ -98,6 +99,17 @@ function imSeedGraph(): void
     DB::table('problem_theory')->insert(['problem_id' => $p->id, 'theory_id' => $b->id, 'role' => 'involves', 'label' => null]);
     DB::table('theory_variable')->insert(['theory_id' => $a->id, 'variable_id' => $v->id, 'note' => json_encode(['id' => 'Catatan uji', 'en' => null]), 'sort_order' => 0]);
     Regime::create(['theory_id' => $a->id, 'axis' => 'length_m', 'min_exp' => -2, 'max_exp' => 3.5, 'tested' => true, 'note' => ['id' => 'Catatan rezim uji']]);
+}
+
+/** Tokoh uji bertautan ke teori-a-uji; nama sintetis, bukan biodata siapa pun (docs/20). */
+function imSeedPerson(string $slug = 'tokoh-uji', string $role = 'founder'): Person
+{
+    $person = Person::create(['slug' => $slug, 'name' => "Tokoh {$slug}"]);
+    DB::table('theory_person')->insert([
+        'theory_id' => Theory::where('slug', 'teori-a-uji')->value('id'), 'person_id' => $person->id, 'role' => $role, 'sort_order' => 0,
+    ]);
+
+    return $person;
 }
 
 /** Baris rezim uji; bilangannya sintetis, bukan wilayah berlaku teori mana pun (docs/20). */
@@ -374,7 +386,10 @@ describe('konfirmasi', function () {
 describe('ekspor', function () {
     it('mengunduh berkas yang lulus pratinjau impor tanpa satu pun perubahan', function () {
         imSeedGraph();
-        imTheory('teori-hapus-uji')->delete();
+        imSeedPerson();
+        $gone = imTheory('teori-hapus-uji');
+        DB::table('theory_person')->insert(['theory_id' => $gone->id, 'person_id' => Person::value('id'), 'role' => 'critic', 'sort_order' => 1]);
+        $gone->delete();
 
         $res = $this->actingAs($this->admin)->get('/admin/ekspor')->assertOk()->assertDownload();
         expect($res->headers->get('content-type'))->toStartWith('application/json');
@@ -386,13 +401,15 @@ describe('ekspor', function () {
             ->and(collect($preview->json('rows'))->pluck('action')->unique()->values()->all())->toBe(['unchanged'])
             ->and(collect($payload['theories'])->pluck('slug')->all())->toBe(['teori-a-uji', 'teori-b-uji'])
             ->and(array_map('count', array_diff_key($payload, ['schema' => 1])))->toBe([
-                'theories' => 2, 'experiments' => 1, 'open_problems' => 1, 'variables' => 1, 'people' => 0, 'relations' => 1,
-                'experiment_theory' => 1, 'problem_theory' => 1, 'theory_variables' => 1, 'regimes' => 1,
-            ]);
+                'theories' => 2, 'experiments' => 1, 'open_problems' => 1, 'variables' => 1, 'people' => 1, 'relations' => 1,
+                'experiment_theory' => 1, 'problem_theory' => 1, 'theory_person' => 1, 'theory_variables' => 1, 'regimes' => 1,
+            ])
+            ->and($payload['theory_person'])->toBe([['theory' => 'teori-a-uji', 'person' => 'tokoh-uji', 'role' => 'founder', 'sort_order' => 0]]);
     });
 
     it('menghasilkan berkas mandiri: lulus validator tanpa rujukan ke basis data, dan menjadi teori baru di graf kosong', function () {
         imSeedGraph();
+        imSeedPerson();
         $payload = app(IntakeService::class)->export();
 
         expect(app(ImportValidator::class)->validate($payload, Branch::pluck('slug')->all()))->toBe([]);
@@ -404,7 +421,8 @@ describe('ekspor', function () {
 
         expect($preview['errors'])->toBe([])
             ->and($preview['counts']['theories'])->toBe(['create' => 2])
-            ->and($preview['counts']['relations'])->toBe(['create' => 1]);
+            ->and($preview['counts']['relations'])->toBe(['create' => 1])
+            ->and($preview['counts']['theory_person'])->toBe(['create' => 1]);
     });
 
     it('menulis berkas yang sama lewat unifisika:export', function () {
@@ -513,6 +531,113 @@ describe('sahkan usulan impor', function () {
 });
 
 // F-10 lewat jalur masuk (Mode Pembaruan 2026-12-11): `regimes[]` di unifisika.import.v1, kunci (theory, axis, tested).
+describe('tautan tokoh–teori di jalur impor (Mode Pembaruan 2026-12-16)', function () {
+    it('merencanakan tautan sebagai baru, sama, atau berubah (peran/urutan), dengan rujukan ke tokoh di berkas yang sama', function () {
+        imSeedGraph();
+        imSeedPerson();
+
+        $res = imPreview($this->admin, imPayload([
+            'people' => [['slug' => 'tokoh-baru-uji', 'name' => 'Tokoh baru uji']],
+            'theory_person' => [
+                ['theory' => 'teori-a-uji', 'person' => 'tokoh-uji', 'role' => 'founder', 'sort_order' => 0],
+                ['theory' => 'teori-a-uji', 'person' => 'tokoh-baru-uji', 'role' => 'contributor', 'sort_order' => 1],
+                ['theory' => 'teori-b-uji', 'person' => 'tokoh-uji'],
+            ],
+        ]))->assertOk();
+
+        expect($res->json('errors'))->toBe([])
+            ->and(collect($res->json('rows'))->where('table', 'theory_person')->map(fn ($r) => [$r['label'], $r['action']])->values()->all())->toBe([
+                ['tokoh-uji ↔ teori-a-uji', 'unchanged'],
+                ['tokoh-baru-uji ↔ teori-a-uji', 'create'],
+                ['tokoh-uji ↔ teori-b-uji', 'create'],
+            ]);
+
+        $changed = imPreview($this->admin, imPayload([
+            'theory_person' => [['theory' => 'teori-a-uji', 'person' => 'tokoh-uji', 'role' => 'critic']],
+        ]))->assertOk();
+        expect($changed->json('rows.0.action'))->toBe('update')
+            ->and($changed->json('rows.0.changed'))->toBe(['role']);
+    });
+
+    it('menolak di pratinjau tautan ke tokoh yang tidak ada di berkas maupun basis data, tanpa menulis apa pun', function () {
+        imSeedGraph();
+        $before = imWrites();
+
+        $res = imPreview($this->admin, imPayload([
+            'theory_person' => [['theory' => 'teori-a-uji', 'person' => 'tokoh-tak-ada-uji']],
+        ]))->assertOk();
+
+        expect($res->json('errors'))->toBe(["theory_person[0].person: rujukan 'tokoh-tak-ada-uji' tidak ditemukan di people."])
+            ->and(imWrites())->toBe($before);
+    });
+
+    it('menahan tautan sampai tokohnya disahkan, lalu menulis pivot tanpa klaim dengan revisi tokoh yang merujuk usulan', function () {
+        imSeedGraph();
+        imConfirm($this->admin, imPayload([
+            'people' => [['slug' => 'tokoh-baru-uji', 'name' => 'Tokoh baru uji']],
+            'theory_person' => [['theory' => 'teori-b-uji', 'person' => 'tokoh-baru-uji', 'role' => 'contributor', 'sort_order' => 2]],
+        ]))->assertRedirect('/admin/impor');
+        [$personProposal, $linkProposal] = Proposal::orderBy('id')->get()->all();
+        expect($linkProposal->subject_type)->toBe('theory_person')
+            ->and(DB::table('theory_person')->count())->toBe(0);
+
+        imApprove($this->curator, $linkProposal)->assertSessionHasErrors('payload');
+        expect($linkProposal->fresh()->status)->toBe('pending');
+
+        imApprove($this->curator, $personProposal)->assertRedirect('/kurasi/tinjauan');
+        $claims = Claim::count();
+        app(GraphService::class)->graph('id');
+        imApprove($this->curator, $linkProposal)->assertRedirect('/kurasi/tinjauan');
+
+        $person = Person::where('slug', 'tokoh-baru-uji')->sole();
+        $pivot = DB::table('theory_person')->where('person_id', $person->id)->sole();
+        $revision = Revision::where('subject_type', 'person')->where('subject_id', $person->id)->where('proposal_id', $linkProposal->id)->sole();
+        expect($pivot->theory_id)->toBe(Theory::where('slug', 'teori-b-uji')->value('id'))
+            ->and($pivot->role)->toBe('contributor')
+            ->and((int) $pivot->sort_order)->toBe(2)
+            ->and(Claim::count())->toBe($claims)
+            ->and($revision->after['theories'] ?? null)->toHaveCount(1)
+            ->and($revision->before['theories'] ?? null)->toBe([])
+            ->and($linkProposal->fresh()->status)->toBe('approved')
+            ->and(Cache::has('graf:id'))->toBeFalse();
+    });
+
+    it('mengesahkan koreksi peran tautan yang ada tanpa menggandakan baris, dan memakai DEFAULT founder bila peran kosong', function () {
+        imSeedGraph();
+        $person = imSeedPerson('tokoh-uji', 'contributor');
+        imConfirm($this->admin, imPayload([
+            'theory_person' => [
+                ['theory' => 'teori-a-uji', 'person' => 'tokoh-uji', 'role' => 'founder'],
+                ['theory' => 'teori-b-uji', 'person' => 'tokoh-uji'],
+            ],
+        ]))->assertRedirect('/admin/impor');
+        [$correction, $create] = Proposal::orderBy('id')->get()->all();
+        expect($correction->action)->toBe('update')->and($create->action)->toBe('create');
+
+        imApprove($this->curator, $correction)->assertRedirect('/kurasi/tinjauan');
+        imApprove($this->curator, $create)->assertRedirect('/kurasi/tinjauan');
+
+        $links = DB::table('theory_person')->where('person_id', $person->id)->orderBy('theory_id')->get(['theory_id', 'role'])
+            ->map(fn ($r) => [Theory::find($r->theory_id)->slug, $r->role])->all();
+        expect($links)->toBe([['teori-a-uji', 'founder'], ['teori-b-uji', 'founder']]);
+    });
+
+    it('menampilkan usulan tautan tokoh di antrean dan halaman tinjauan sebagai tautan dengan banding per kolom', function () {
+        imSeedGraph();
+        imSeedPerson();
+        imConfirm($this->admin, imPayload([
+            'theory_person' => [['theory' => 'teori-b-uji', 'person' => 'tokoh-uji', 'role' => 'critic', 'source_url' => 'https://example.org/sumber-uji']],
+        ]));
+        $proposal = Proposal::sole();
+
+        $this->actingAs($this->curator)->get("/kurasi/tinjauan/{$proposal->id}")->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('proposal.kind', 'theory_person')
+                ->where('proposal.source_refs.0.url', 'https://example.org/sumber-uji')
+                ->etc());
+    });
+});
+
 describe('rezim di jalur impor', function () {
     it('merencanakan baris rezim sebagai sama, berubah, atau baru, lalu konfirmasi hanya membuat usulan', function () {
         imSeedGraph();
