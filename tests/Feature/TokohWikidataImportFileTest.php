@@ -103,6 +103,18 @@ it('tidak mengusulkan ulang tautan yang sudah ada di paket tokoh sebelumnya (per
         ->and($skipped)->toContain('causal-dynamical-triangulation|jan-ambjorn', 'causal-dynamical-triangulation|renate-loll');
 });
 
+it('tidak mengusulkan lagi tautan yang ditolak pemilik; tiap penolakan membawa alasan dan tanggal', function () {
+    $proposed = array_map(fn (array $l) => $l['theory'].'|'.$l['person'], tokohWdSeed('tokoh-wikidata-2026-12/tokoh.import.json')['theory_person']);
+    $rejected = tokohWdSeed('tokoh-wikidata-2026-12/tautan.json')['rejected'];
+
+    expect($rejected)->toHaveCount(7)
+        ->and(array_intersect($proposed, array_map(fn (array $l) => $l['theory'].'|'.$l['person'], $rejected)))->toBe([]);
+    foreach ($rejected as $i => $row) {
+        expect(trim($row['reason'] ?? ''))->not->toBe('', "rejected[{$i}].reason")
+            ->and($row['decided'] ?? '')->toMatch('/^\d{4}-\d{2}-\d{2}$/');
+    }
+});
+
 it('pratinjau impor berkas ini di basis data berisi teori dan tokoh lama: semua baris baru, tanpa galat', function () {
     $branch = Branch::orderBy('id')->value('id');
     foreach (tokohWdKnown()['theories'] as $slug) {

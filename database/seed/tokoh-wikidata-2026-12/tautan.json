@@ -1,6 +1,101 @@
 {
   "note": "Tautan tokoh-teori yang dipakai ada di tokoh.import.json (theory_person[]). Berkas ini mencatat yang TIDAK dimasukkan.",
   "accessed": "2026-12-16",
+  "rejected": [
+    {
+      "theory": "einstein-cartan-evans-theory",
+      "person": "albert-einstein",
+      "person_name": "Albert Einstein",
+      "proposed_role": "founder",
+      "confidence": "medium",
+      "evidence_kinds": [
+        "P138",
+        "hint",
+        "sentence"
+      ],
+      "reason": "Dasar bukti hanya \"dinamai menurut\" (P138 Wikidata dan petunjuk named_after); nama teori tidak menjadikan tokoh itu pencetusnya. Ditandai kemungkinan keliru oleh kurator AI, dihapus dari produksi atas keputusan pemilik.",
+      "decided": "2026-12-16"
+    },
+    {
+      "theory": "gauss-bonnet-gravity",
+      "person": "carl-friedrich-gauss",
+      "person_name": "Carl Friedrich Gauss",
+      "proposed_role": "founder",
+      "confidence": "medium",
+      "evidence_kinds": [
+        "lead"
+      ],
+      "reason": "Dasar bukti hanya \"dinamai menurut\" (P138 Wikidata dan petunjuk named_after); nama teori tidak menjadikan tokoh itu pencetusnya. Ditandai kemungkinan keliru oleh kurator AI, dihapus dari produksi atas keputusan pemilik.",
+      "decided": "2026-12-16"
+    },
+    {
+      "theory": "higher-dimensional-einstein-gravity",
+      "person": "albert-einstein",
+      "person_name": "Albert Einstein",
+      "proposed_role": "founder",
+      "confidence": "medium",
+      "evidence_kinds": [
+        "lead"
+      ],
+      "reason": "Dasar bukti hanya \"dinamai menurut\" (P138 Wikidata dan petunjuk named_after); nama teori tidak menjadikan tokoh itu pencetusnya. Ditandai kemungkinan keliru oleh kurator AI, dihapus dari produksi atas keputusan pemilik.",
+      "decided": "2026-12-16"
+    },
+    {
+      "theory": "modified-newtonian-dynamics",
+      "person": "isaac-newton",
+      "person_name": "Isaac Newton",
+      "proposed_role": "founder",
+      "confidence": "medium",
+      "evidence_kinds": [
+        "P138",
+        "hint",
+        "sentence"
+      ],
+      "reason": "Dasar bukti hanya \"dinamai menurut\" (P138 Wikidata dan petunjuk named_after); nama teori tidak menjadikan tokoh itu pencetusnya. Ditandai kemungkinan keliru oleh kurator AI, dihapus dari produksi atas keputusan pemilik.",
+      "decided": "2026-12-16"
+    },
+    {
+      "theory": "newtonlim",
+      "person": "isaac-newton",
+      "person_name": "Isaac Newton",
+      "proposed_role": "founder",
+      "confidence": "medium",
+      "evidence_kinds": [
+        "P138",
+        "lead"
+      ],
+      "reason": "Dasar bukti hanya \"dinamai menurut\" (P138 Wikidata dan petunjuk named_after); nama teori tidak menjadikan tokoh itu pencetusnya. Ditandai kemungkinan keliru oleh kurator AI, dihapus dari produksi atas keputusan pemilik.",
+      "decided": "2026-12-16"
+    },
+    {
+      "theory": "parameterized-post-newtonian-formalism",
+      "person": "isaac-newton",
+      "person_name": "Isaac Newton",
+      "proposed_role": "founder",
+      "confidence": "medium",
+      "evidence_kinds": [
+        "P138",
+        "hint",
+        "sentence"
+      ],
+      "reason": "Dasar bukti hanya \"dinamai menurut\" (P138 Wikidata dan petunjuk named_after); nama teori tidak menjadikan tokoh itu pencetusnya. Ditandai kemungkinan keliru oleh kurator AI, dihapus dari produksi atas keputusan pemilik.",
+      "decided": "2026-12-16"
+    },
+    {
+      "theory": "poincare-gauge-theory",
+      "person": "henri-poincare",
+      "person_name": "Henri Poincaré",
+      "proposed_role": "founder",
+      "confidence": "medium",
+      "evidence_kinds": [
+        "P138",
+        "hint",
+        "sentence"
+      ],
+      "reason": "Dasar bukti hanya \"dinamai menurut\" (P138 Wikidata dan petunjuk named_after); nama teori tidak menjadikan tokoh itu pencetusnya. Ditandai kemungkinan keliru oleh kurator AI, dihapus dari produksi atas keputusan pemilik.",
+      "decided": "2026-12-16"
+    }
+  ],
   "skipped_existing": [
     {
       "theory": "causal-dynamical-triangulation",

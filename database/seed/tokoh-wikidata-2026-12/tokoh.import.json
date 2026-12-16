@@ -22763,37 +22763,6 @@
     },
     {
       "theory": "einstein-cartan-evans-theory",
-      "person": "albert-einstein",
-      "role": "founder",
-      "sort_order": 0,
-      "source_url": "https://www.wikidata.org/wiki/Q5349810#P138",
-      "source_urls_extra": [
-        "https://en.wikipedia.org/wiki/Einstein%E2%80%93Cartan%E2%80%93Evans_theory?oldid=1374928463"
-      ],
-      "curation": {
-        "confidence": "medium",
-        "person_name": "Albert Einstein",
-        "evidence": [
-          {
-            "kind": "P138",
-            "detail": "wikidata:P138 named after",
-            "url": "https://www.wikidata.org/wiki/Q5349810#P138"
-          },
-          {
-            "kind": "sentence",
-            "detail": "Einstein–Cartan–Evans theory or ECE theory was an attempted unified theory of physics proposed by the Welsh chemist and physicist Myron Wyn Evans (May 26, 1950 – May 2, 2019), which claimed to unify general relativity, quantum mechanics and electromagnetism.",
-            "url": "https://en.wikipedia.org/wiki/Einstein%E2%80%93Cartan%E2%80%93Evans_theory?oldid=1374928463"
-          },
-          {
-            "kind": "hint",
-            "detail": "who/named_after hint \"Albert Einstein\" resolved to Q937 via Wikidata search; surname appears in article text",
-            "url": "https://en.wikipedia.org/wiki/Einstein%E2%80%93Cartan%E2%80%93Evans_theory?oldid=1374928463"
-          }
-        ]
-      }
-    },
-    {
-      "theory": "einstein-cartan-evans-theory",
       "person": "myron-wyn-evans",
       "role": "founder",
       "sort_order": 1,
@@ -24831,24 +24800,6 @@
     },
     {
       "theory": "gauss-bonnet-gravity",
-      "person": "carl-friedrich-gauss",
-      "role": "founder",
-      "sort_order": 0,
-      "source_url": "https://en.wikipedia.org/wiki/Gauss%E2%80%93Bonnet_gravity?oldid=1261987184",
-      "curation": {
-        "confidence": "medium",
-        "person_name": "Carl Friedrich Gauss",
-        "evidence": [
-          {
-            "kind": "lead",
-            "detail": "In general relativity, Gauss–Bonnet gravity, also referred to as Einstein–Gauss–Bonnet gravity, is a modification of the Einstein–Hilbert action to include the Gauss–Bonnet term (named after Carl Friedrich Gauss and Pierre Ossian Bonnet)   ∫dDx−gG, where  G=R2−4RμνRμν+RμνρσRμνρσ.",
-            "url": "https://en.wikipedia.org/wiki/Gauss%E2%80%93Bonnet_gravity?oldid=1261987184"
-          }
-        ]
-      }
-    },
-    {
-      "theory": "gauss-bonnet-gravity",
       "person": "ossian-bonnet",
       "role": "founder",
       "sort_order": 1,
@@ -26459,24 +26410,6 @@
             "kind": "lead",
             "detail": "The mechanism was proposed in 1962 by Philip Warren Anderson, following work in the late 1950s on symmetry breaking in superconductivity and a 1960 paper by Yoichiro Nambu that discussed its application within particle physics.",
             "url": "https://en.wikipedia.org/wiki/Higgs_mechanism?oldid=1384948944"
-          }
-        ]
-      }
-    },
-    {
-      "theory": "higher-dimensional-einstein-gravity",
-      "person": "albert-einstein",
-      "role": "founder",
-      "sort_order": 0,
-      "source_url": "https://en.wikipedia.org/wiki/Higher-dimensional_Einstein_gravity?oldid=1383328327",
-      "curation": {
-        "confidence": "medium",
-        "person_name": "Albert Einstein",
-        "evidence": [
-          {
-            "kind": "lead",
-            "detail": "Higher-dimensional Einstein gravity is any of various physical theories that attempt to generalize to higher dimensions various results of the standard (four-dimensional) Albert Einstein's gravitational theory, that is, general relativity.",
-            "url": "https://en.wikipedia.org/wiki/Higher-dimensional_Einstein_gravity?oldid=1383328327"
           }
         ]
       }
@@ -29889,37 +29822,6 @@
       }
     },
     {
-      "theory": "modified-newtonian-dynamics",
-      "person": "isaac-newton",
-      "role": "founder",
-      "sort_order": 1,
-      "source_url": "https://www.wikidata.org/wiki/Q1503556#P138",
-      "source_urls_extra": [
-        "https://en.wikipedia.org/wiki/Modified_Newtonian_dynamics?oldid=1389184540"
-      ],
-      "curation": {
-        "confidence": "medium",
-        "person_name": "Isaac Newton",
-        "evidence": [
-          {
-            "kind": "P138",
-            "detail": "wikidata:P138 named after",
-            "url": "https://www.wikidata.org/wiki/Q1503556#P138"
-          },
-          {
-            "kind": "sentence",
-            "detail": "Modified Newtonian dynamics (MOND) is a theory that proposes a modification of Newton's laws to account for observed properties of galaxies.",
-            "url": "https://en.wikipedia.org/wiki/Modified_Newtonian_dynamics?oldid=1389184540"
-          },
-          {
-            "kind": "hint",
-            "detail": "who/named_after hint \"Isaac Newton\" resolved to Q935 via Wikidata search; surname appears in article text",
-            "url": "https://en.wikipedia.org/wiki/Modified_Newtonian_dynamics?oldid=1389184540"
-          }
-        ]
-      }
-    },
-    {
       "theory": "mori-zwanzig-formalism",
       "person": "robert-zwanzig",
       "role": "founder",
@@ -30464,32 +30366,6 @@
       }
     },
     {
-      "theory": "newtonlim",
-      "person": "isaac-newton",
-      "role": "founder",
-      "sort_order": 0,
-      "source_url": "https://www.wikidata.org/wiki/Q7020536#P138",
-      "source_urls_extra": [
-        "https://en.wikipedia.org/wiki/Newtonian_limit?oldid=1385990650"
-      ],
-      "curation": {
-        "confidence": "medium",
-        "person_name": "Isaac Newton",
-        "evidence": [
-          {
-            "kind": "P138",
-            "detail": "wikidata:P138 named after",
-            "url": "https://www.wikidata.org/wiki/Q7020536#P138"
-          },
-          {
-            "kind": "lead",
-            "detail": "Under these conditions, Newton's law of universal gravitation may be used to obtain values that are accurate.",
-            "url": "https://en.wikipedia.org/wiki/Newtonian_limit?oldid=1385990650"
-          }
-        ]
-      }
-    },
-    {
       "theory": "newtonmek",
       "person": "isaac-newton",
       "role": "founder",
@@ -30643,37 +30519,6 @@
             "kind": "sentence",
             "detail": "An improved theory introduced in 2004 gives exact solutions to problems involving wave diffraction by conducting scatterers.   == See also == Optical physics Electromagnetic modeling Fresnel's physical optics Fourier optics History of optics Negative-index metamaterials   == References == Serway, Raymond A.; Jewett, John W. (2004).",
             "url": "https://en.wikipedia.org/wiki/Physical_optics?oldid=1364474569"
-          }
-        ]
-      }
-    },
-    {
-      "theory": "parameterized-post-newtonian-formalism",
-      "person": "isaac-newton",
-      "role": "founder",
-      "sort_order": 0,
-      "source_url": "https://www.wikidata.org/wiki/Q2621284#P138",
-      "source_urls_extra": [
-        "https://en.wikipedia.org/wiki/Parameterized_post-Newtonian_formalism?oldid=1386719321"
-      ],
-      "curation": {
-        "confidence": "medium",
-        "person_name": "Isaac Newton",
-        "evidence": [
-          {
-            "kind": "P138",
-            "detail": "wikidata:P138 named after",
-            "url": "https://www.wikidata.org/wiki/Q2621284#P138"
-          },
-          {
-            "kind": "sentence",
-            "detail": "The lowest order term will be Newton's law of universal gravitation.",
-            "url": "https://en.wikipedia.org/wiki/Parameterized_post-Newtonian_formalism?oldid=1386719321"
-          },
-          {
-            "kind": "hint",
-            "detail": "who/named_after hint \"Isaac Newton\" matched to a person linked in the article",
-            "url": "https://en.wikipedia.org/wiki/Parameterized_post-Newtonian_formalism?oldid=1386719321"
           }
         ]
       }
@@ -31249,37 +31094,6 @@
             "kind": "lead",
             "detail": "Thomson in 1904 following his discovery of the electron in 1897, and was rendered obsolete by Ernest Rutherford's discovery of the atomic nucleus in 1911.",
             "url": "https://en.wikipedia.org/wiki/Plum_pudding_model?oldid=1390895730"
-          }
-        ]
-      }
-    },
-    {
-      "theory": "poincare-gauge-theory",
-      "person": "henri-poincare",
-      "role": "founder",
-      "sort_order": 0,
-      "source_url": "https://www.wikidata.org/wiki/Q136296967#P138",
-      "source_urls_extra": [
-        "https://en.wikipedia.org/wiki/Poincar%C3%A9_gauge_theory?oldid=1354164820"
-      ],
-      "curation": {
-        "confidence": "medium",
-        "person_name": "Henri Poincaré",
-        "evidence": [
-          {
-            "kind": "P138",
-            "detail": "wikidata:P138 named after",
-            "url": "https://www.wikidata.org/wiki/Q136296967#P138"
-          },
-          {
-            "kind": "sentence",
-            "detail": "In theoretical physics, Poincaré gauge theory (PGT) is a classical field theory that describes gravitational interactions as a gauge theory based on enforcing the local Poincaré group—the group consisting of translations and Lorentz rotations.",
-            "url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_gauge_theory?oldid=1354164820"
-          },
-          {
-            "kind": "hint",
-            "detail": "who/named_after hint \"Henri Poincaré\" resolved to Q81082 via Wikidata search; surname appears in article text",
-            "url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_gauge_theory?oldid=1354164820"
           }
         ]
       }
