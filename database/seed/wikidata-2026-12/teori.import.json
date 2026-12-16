@@ -1,0 +1,1590 @@
+{
+ "schema": "unifisika.import.v1",
+ "note": "Panen Wikidata 2026-12-16: item turunan (P31/P279) kelas physical theory (Q9357058), interpretation of quantum mechanics (Q899137), dan cosmological model (Q3318059) beserta subkelasnya yang punya artikel Wikipedia bahasa Inggris, setelah duplikat dan non-teori dibuang (lihat README). Semua klaim harus origin=web, review_status=unverified, sumber = source_url per baris. branch, category, dan evidence_status adalah tebakan (lihat curation), wajib ditinjau. Teks id adalah draf terjemahan AI kecuali label id Wikidata. Untuk jalur impor F-16 (usulan + tinjauan); jangan dipakai dengan seed-import.",
+ "theories": [
+  {
+   "slug": "gurzadyan-savvidy-relaxation",
+   "branch": "kosmologi-astrofisika",
+   "name": {
+    "id": "Relaksasi Gurzadyan–Savvidy",
+    "en": "Gurzadyan–Savvidy relaxation"
+   },
+   "summary": {
+    "id": "Teori Vahe Gurzadyan dan George Savvidy yang menjelaskan relaksasi dinamika sistem banyak-benda bergravitasi, seperti gugus bintang dan galaksi, seiring waktu.",
+    "en": "Theory by Vahe Gurzadyan and George Savvidy explaining how the dynamics of N-body gravitating systems such as star clusters and galaxies relax over time."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "Vahe Gurzadyan, George Savvidy",
+   "source_url": "https://en.wikipedia.org/wiki/Gurzadyan–Savvidy_relaxation",
+   "wikidata": "https://www.wikidata.org/wiki/Q109322842",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1344410755, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "scaled-particle-theory",
+   "branch": "termodinamika-statistik",
+   "name": {
+    "id": "Teori partikel berskala",
+    "en": "Scaled particle theory"
+   },
+   "summary": {
+    "id": "Teori kesetimbangan fluida bola-keras yang memberi persamaan keadaan hampiran bagi campuran bola keras beserta sifat termodinamikanya, seperti tegangan permukaan.",
+    "en": "Equilibrium theory of hard-sphere fluids giving an approximate equation of state for hard-sphere mixtures and their thermodynamic properties such as surface tension."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Scaled_particle_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q110876739",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1317774357, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "schwinger-variational-principle",
+   "branch": "mekanika-kuantum",
+   "name": {
+    "id": "Prinsip variasi Schwinger",
+    "en": "Schwinger variational principle"
+   },
+   "summary": {
+    "id": "Prinsip variasi yang menyatakan matriks-T hamburan sebagai fungsional dari dua fungsi gelombang yang belum diketahui, yang stasioner tepat ketika keduanya memenuhi persamaan Lippmann–Schwinger.",
+    "en": "Variational principle that expresses the scattering T-matrix as a functional of two unknown wave functions, stationary exactly when they satisfy the Lippmann–Schwinger equation."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Schwinger_variational_principle",
+   "wikidata": "https://www.wikidata.org/wiki/Q25325219",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1346854159, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "double-copy-theory",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Teori salinan ganda",
+    "en": "Double copy theory"
+   },
+   "summary": {
+    "id": "Dualitas perturbatif yang dihipotesiskan antara teori gauge dan gravitasi: amplitudo hamburan gravitasi diperoleh dari amplitudo teori gauge non-Abel dengan mengganti faktor warna dengan faktor kinematik.",
+    "en": "Hypothesized perturbative duality between gauge theory and gravity, in which gravity scattering amplitudes follow from non-Abelian gauge-theory amplitudes by replacing colour factors with kinematic factors."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Double_copy_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q28408358",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "yang-mills-theory",
+   "curation": {
+    "evidence_status": "diturunkan dari rumpun: kandidat-penyatuan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1317063076, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "green-s-law",
+   "branch": "mekanika-klasik",
+   "name": {
+    "id": "Hukum Green",
+    "en": "Green's law"
+   },
+   "summary": {
+    "id": "Hukum kekekalan yang menggambarkan evolusi gelombang gravitasi permukaan yang tidak pecah saat merambat di air dangkal dengan kedalaman dan lebar yang berubah perlahan.",
+    "en": "Conservation law describing the evolution of non-breaking surface gravity waves propagating in shallow water of gradually varying depth and width."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Green's_law",
+   "wikidata": "https://www.wikidata.org/wiki/Q28454272",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1272553837, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "viehland-mason-theory",
+   "branch": "termodinamika-statistik",
+   "name": {
+    "id": "Teori Viehland–Mason",
+    "en": "Viehland–Mason theory"
+   },
+   "summary": {
+    "id": "Teori kinetik dua-suhu tentang transpor ion renik melalui gas netral dalam medan elektrostatik seragam, yang menjelaskan mengapa suhu ion bisa berbeda dari suhu gas.",
+    "en": "Two-temperature kinetic theory of the transport of trace ions through neutral gases in a uniform electrostatic field, explaining why the ions can have a different temperature from the gas."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Viehland–Mason_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q7928256",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1237568188, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "triple-deck-theory",
+   "branch": "mekanika-klasik",
+   "name": {
+    "id": "Teori tiga lapis",
+    "en": "Triple deck theory"
+   },
+   "summary": {
+    "id": "Teori yang menggambarkan struktur lapisan batas tiga lapis ketika gangguannya cukup besar; teori ini menjelaskan pemisahan lapisan batas.",
+    "en": "Theory describing a three-layered boundary-layer structure under sufficiently large disturbances; it explains boundary-layer separation."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Triple_deck_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q96410850",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1344194989, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "six-dimensional-holomorphic-chern-simons-theory",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Teori Chern–Simons holomorfik enam dimensi",
+    "en": "Six-dimensional holomorphic Chern–Simons theory"
+   },
+   "summary": {
+    "id": "Teori gauge pada lipatan kompleks tiga dimensi, analog kompleks teori Chern–Simons; disebut enam dimensi menurut dimensi riil lipatannya.",
+    "en": "Gauge theory on a three-dimensional complex manifold, a complex analogue of Chern–Simons theory; called six-dimensional after the real dimension of the manifold."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Six-dimensional_holomorphic_Chern–Simons_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q120703744",
+   "found_in": "Wikidata: quantum field theory",
+   "similar_in_db": "chern-simons-theory, four-dimensional-chern-simons-theory",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1307267892, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "topological-yang-mills-theory",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Teori Yang–Mills topologis",
+    "en": "Topological Yang–Mills theory"
+   },
+   "summary": {
+    "id": "Suku invarian gauge (suku theta) yang dapat ditambahkan pada aksi teori medan empat dimensi; suku ini tidak mengubah persamaan gerak klasik dan hanya berpengaruh pada tingkat kuantum.",
+    "en": "Gauge-invariant term (the theta term) that can be added to the action of four-dimensional field theories; it leaves the classical equations of motion unchanged and acts only at the quantum level."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Topological_Yang–Mills_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q117705912",
+   "found_in": "Wikidata: topological quantum field theory",
+   "similar_in_db": "yang-mills-theory",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1195654989, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "lorentz-violating-electrodynamics",
+   "branch": "relativitas-khusus",
+   "name": {
+    "id": "Elektrodinamika pelanggar Lorentz",
+    "en": "Lorentz-violating electrodynamics"
+   },
+   "summary": {
+    "id": "Perluasan teori elektromagnetik Maxwell yang melanggar simetri Lorentz, dipakai sebagai kerangka uji eksperimental relativitas dengan foton.",
+    "en": "Extension of Maxwell's theory of electromagnetism that violates Lorentz symmetry, used as a framework for experimental tests of relativity with photons."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Lorentz-violating_electrodynamics",
+   "wikidata": "https://www.wikidata.org/wiki/Q15087989",
+   "found_in": "Wikidata: gauge theory",
+   "similar_in_db": "maxwell, rk",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1359018289, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "galilean-electromagnetism",
+   "branch": "elektromagnetik-optik",
+   "name": {
+    "id": "Elektromagnetisme Galileo",
+    "en": "Galilean electromagnetism"
+   },
+   "summary": {
+    "id": "Teori medan elektromagnetik yang konsisten dengan invariansi Galileo, yaitu limit Galileo persamaan Maxwell, berguna untuk medan di sekitar muatan yang bergerak dengan kecepatan nonrelativistik.",
+    "en": "Electromagnetic field theory consistent with Galilean invariance, the Galilean limit of Maxwell's equations, useful for fields near charges moving at non-relativistic speeds."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Galilean_electromagnetism",
+   "wikidata": "https://www.wikidata.org/wiki/Q25304651",
+   "found_in": "Wikidata: classical field theory",
+   "similar_in_db": "maxwell",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1389301953, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "sigma-model",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Model sigma",
+    "en": "Sigma model"
+   },
+   "summary": {
+    "id": "Teori medan yang menggambarkan medan sebagai partikel titik yang terbatas bergerak pada lipatan tetap, biasanya grup Lie atau ruang simetris; bisa dikuantisasi atau tidak.",
+    "en": "Field theory that describes the field as a point particle confined to move on a fixed manifold, usually a Lie group or a symmetric space; it may or may not be quantized."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Sigma_model",
+   "wikidata": "https://www.wikidata.org/wiki/Q7512415",
+   "found_in": "Wikidata: quantum field theory",
+   "similar_in_db": "non-linear-sigma-model",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1332620061, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "eotvos-rule",
+   "branch": "termodinamika-statistik",
+   "name": {
+    "id": "Aturan Eötvös",
+    "en": "Eötvös rule"
+   },
+   "summary": {
+    "id": "Aturan untuk meramalkan tegangan permukaan cairan murni pada suhu berapa pun dari kerapatan, massa molar, dan suhu kritisnya; tegangan permukaan lenyap di titik kritis.",
+    "en": "Rule for predicting the surface tension of a pure liquid at any temperature from its density, molar mass and critical temperature; the surface tension vanishes at the critical point."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "Loránd Eötvös",
+   "source_url": "https://en.wikipedia.org/wiki/Eötvös_rule",
+   "wikidata": "https://www.wikidata.org/wiki/Q442601",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1390551571, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "corpuscularianism",
+   "branch": "teori-terbantah",
+   "name": {
+    "id": "Korpuskularianisme",
+    "en": "Corpuscularianism"
+   },
+   "summary": {
+    "id": "Sekumpulan teori yang menjelaskan perubahan alam lewat interaksi partikel (korpuskel) yang, berbeda dari atom, memiliki sifat sendiri dan masih dapat dibagi.",
+    "en": "Set of theories explaining natural transformations by the interaction of particles (corpuscles) that, unlike atoms, have their own properties and are further divisible."
+   },
+   "category": "classical",
+   "evidence_status": "refuted",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Corpuscularianism",
+   "wikidata": "https://www.wikidata.org/wiki/Q2593909",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "history-of-atomic-theory",
+   "curation": {
+    "evidence_status": "diturunkan dari rumpun: teori-terbantah; override: gagasan filsafat alam pra-modern yang digantikan teori atom; bukan kategori Wikipedia",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1389675571, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "bragg-gray-cavity-theory",
+   "branch": "atom-nuklir-partikel",
+   "name": {
+    "id": "Teori rongga Bragg–Gray",
+    "en": "Bragg–Gray cavity theory"
+   },
+   "summary": {
+    "id": "Teori yang menghubungkan dosis radiasi dalam rongga kecil suatu bahan dengan dosis yang akan ada di medium sekitarnya tanpa rongga itu; dikembangkan pada 1936 oleh L. H. Gray, W. H. Bragg, dan W. L. Bragg.",
+    "en": "Theory relating the radiation dose in a small cavity of material to the dose that would exist in the surrounding medium without the cavity; developed in 1936 by L. H. Gray, W. H. Bragg and W. L. Bragg."
+   },
+   "category": "old_quantum",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Bragg–Gray_cavity_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q3526751",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1260320577, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "flow-plasticity-theory",
+   "branch": "mekanika-klasik",
+   "name": {
+    "id": "teori plastisitas",
+    "en": "Flow plasticity theory"
+   },
+   "summary": {
+    "id": "Teori mekanika benda padat yang menggambarkan perilaku plastis bahan dengan mengandaikan adanya aturan alir yang menentukan besar deformasi plastis.",
+    "en": "Solid mechanics theory describing the plastic behaviour of materials, assuming a flow rule that determines the amount of plastic deformation."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Flow_plasticity_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q1558058",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "continuum-mechanics",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "label id Wikidata",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1335322470, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "supersymmetric-gauge-theory",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Teori gauge supersimetris",
+    "en": "Supersymmetric gauge theory"
+   },
+   "summary": {
+    "id": "Teori medan kuantum yang memiliki simetri gauge internal sekaligus supersimetri.",
+    "en": "Quantum field theory with both internal gauge symmetry and supersymmetry."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Supersymmetric_gauge_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q3526767",
+   "found_in": "Wikidata: gauge theory",
+   "similar_in_db": "n-1-supersymmetric-yang-mills-theory",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Supersymmetric quantum field theory",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1386671725, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "nonsingular-black-hole-models",
+   "branch": "relativitas-umum",
+   "name": {
+    "id": "Model lubang hitam tanpa singularitas",
+    "en": "Nonsingular black hole models"
+   },
+   "summary": {
+    "id": "Model lubang hitam tanpa singularitas gravitasi, yang menghindari masalah model lubang hitam baku seperti hilangnya informasi.",
+    "en": "Models of black holes without gravitational singularities, which avoid problems of the standard black hole model such as information loss."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Nonsingular_black_hole_models",
+   "wikidata": "https://www.wikidata.org/wiki/Q3646316",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "lubanghitam",
+   "curation": {
+    "evidence_status": "override: teks sumber menyebutnya model alternatif yang menghindari masalah model lubang hitam baku",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1328350560, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "time-dependent-ginzburg-landau-theory",
+   "branch": "zat-mampat",
+   "name": {
+    "id": "Teori Ginzburg–Landau bergantung waktu",
+    "en": "Time-dependent Ginzburg–Landau theory"
+   },
+   "summary": {
+    "id": "Persamaan yang memberi evolusi waktu persamaan Ginzburg–Landau keadaan tunak; bersifat fenomenologis, tetapi berguna untuk ramalan kualitatif superkonduktor dalam keadaan campuran.",
+    "en": "Equations giving the time evolution of the steady-state Ginzburg–Landau equations; phenomenological, but useful for qualitative predictions about superconductors in the mixed state."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Time-dependent_Ginzburg–Landau_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q136734922",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "ginzburg-landau-theory",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1383364523, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "cosmological-perturbation-theory",
+   "branch": "kosmologi-astrofisika",
+   "name": {
+    "id": "Teori gangguan kosmologis",
+    "en": "Cosmological perturbation theory"
+   },
+   "summary": {
+    "id": "Teori yang menjelaskan pertumbuhan struktur dalam model Ledakan Besar, dalam bentuk Newton maupun relativitas umum, lewat gangguan kecil yang tumbuh di bawah gaya gravitasi dan tekanan.",
+    "en": "Theory by which the growth of structure is understood in the Big Bang model, in Newtonian or general-relativistic form, through small perturbations that grow under gravity and pressure."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Cosmological_perturbation_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q3526841",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "big-bang, lambda-cdm-model",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1363640684, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "wheeler-feynman-absorber-theory",
+   "branch": "elektromagnetik-optik",
+   "name": {
+    "id": "Teori penyerap Wheeler–Feynman",
+    "en": "Wheeler–Feynman absorber theory"
+   },
+   "summary": {
+    "id": "Teori elektrodinamika, dinamai menurut Richard Feynman dan John Wheeler, yang berbasis aksi jarak jauh relativistik antarpartikel bermuatan tanpa medan elektromagnetik mandiri.",
+    "en": "Theory of electrodynamics, named after Richard Feynman and John Wheeler, based on relativistic action at a distance between charged particles, with no independent electromagnetic field."
+   },
+   "category": "classical",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Wheeler–Feynman_absorber_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q3526772",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "transactional-interpretation",
+   "curation": {
+    "evidence_status": "override: teori elektrodinamika alternatif (aksi jarak jauh tanpa medan mandiri), bukan teori baku",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1380083220, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "hamaker-theory",
+   "branch": "zat-mampat",
+   "name": {
+    "id": "Teori Hamaker",
+    "en": "Hamaker theory"
+   },
+   "summary": {
+    "id": "Teori yang memperluas gaya van der Waals dari pasangan molekul ke benda makroskopik dengan menjumlahkan gaya antarmolekulnya; dinamai menurut H. C. Hamaker.",
+    "en": "Theory extending van der Waals forces from pairs of molecules to macroscopic bodies by summing the intermolecular forces; named after H. C. Hamaker."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "Hugo Christiaan Hamaker",
+   "source_url": "https://en.wikipedia.org/wiki/Hamaker_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q3984148",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "lifshitz-theory-of-van-der-waals-force",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1167088844, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "kopp-s-law",
+   "branch": "termodinamika-statistik",
+   "name": {
+    "id": "Hukum Kopp",
+    "en": "Kopp's law"
+   },
+   "summary": {
+    "id": "Hubungan yang ditemukan Hermann Kopp bahwa kapasitas kalor molekuler senyawa padat sama dengan jumlah kapasitas kalor atomik unsur-unsur penyusunnya.",
+    "en": "Relationship found by Hermann Kopp that the molecular heat capacity of a solid compound is the sum of the atomic heat capacities of its elements."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "Hermann Franz Moritz Kopp",
+   "source_url": "https://en.wikipedia.org/wiki/Kopp's_law",
+   "wikidata": "https://www.wikidata.org/wiki/Q4184790",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "dulong-petit-law",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1362089774, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "airy-wave-theory",
+   "branch": "mekanika-klasik",
+   "name": {
+    "id": "Teori gelombang Airy",
+    "en": "Airy wave theory"
+   },
+   "summary": {
+    "id": "Deskripsi linear gelombang gravitasi di permukaan lapisan fluida homogen berkedalaman rata-rata seragam, dengan asumsi aliran tak kental, tak termampatkan, dan tak berpusar; pertama diterbitkan dengan benar oleh George Biddell Airy.",
+    "en": "Linearized description of gravity waves on the surface of a homogeneous fluid layer of uniform mean depth, assuming inviscid, incompressible and irrotational flow; first published correctly by George Biddell Airy."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Airy_wave_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q4699087",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "label id Wikidata",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1385424951, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "implicate-and-explicate-order",
+   "branch": "mekanika-kuantum",
+   "name": {
+    "id": "Tatanan implisit dan eksplisit",
+    "en": "Implicate and explicate order"
+   },
+   "summary": {
+    "id": "Konsep ontologis untuk teori kuantum yang dicetuskan David Bohm pada awal 1980-an, yang menggambarkan dua kerangka untuk memahami fenomena yang sama, dengan penekanan pada keutuhan dan nonlokalitas.",
+    "en": "Ontological concepts for quantum theory coined by David Bohm in the early 1980s, describing two frameworks for understanding the same phenomenon, with emphasis on wholeness and non-locality."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "David Bohm",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Implicate_and_explicate_order",
+   "wikidata": "https://www.wikidata.org/wiki/Q1218648",
+   "found_in": "Wikidata: interpretation of quantum mechanics",
+   "similar_in_db": "de-broglie-bohm-theory",
+   "curation": {
+    "evidence_status": "override: konsep ontologis tafsir kuantum, bukan teori baku",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1330097736, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "concentric-spheres",
+   "branch": "teori-terbantah",
+   "name": {
+    "id": "Bola-bola konsentris",
+    "en": "Concentric spheres"
+   },
+   "summary": {
+    "id": "Model kosmologi geosentris Yunani kuno, dikembangkan Eudoxus, Callippus, dan Aristoteles, yang memakai bola-bola langit yang semuanya berpusat di Bumi.",
+    "en": "Ancient Greek geocentric cosmological model, developed by Eudoxus, Callippus and Aristotle, using celestial spheres all centred on the Earth."
+   },
+   "category": "classical",
+   "evidence_status": "refuted",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Concentric_spheres",
+   "wikidata": "https://www.wikidata.org/wiki/Q5158346",
+   "found_in": "Wikidata: cosmological model",
+   "similar_in_db": "celestial-spheres, geocentrism",
+   "curation": {
+    "evidence_status": "diturunkan dari rumpun: teori-terbantah; override: model geosentris Yunani kuno yang digantikan; bukan kategori Wikipedia",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1371953061, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "ds-cft-correspondence",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "korespondensi de Sitter/teori medan konformal",
+    "en": "DS/CFT correspondence"
+   },
+   "summary": {
+    "id": "Analog ruang de Sitter dari korespondensi AdS/CFT, diusulkan Andrew Strominger pada 2001, dengan teori medan konformal dugaan yang berada di batas masa depan.",
+    "en": "De Sitter space analogue of the AdS/CFT correspondence, proposed by Andrew Strominger in 2001, in which the conjectured conformal field theory lives on a boundary in the future."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "Andrew Strominger",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/DS/CFT_correspondence",
+   "wikidata": "https://www.wikidata.org/wiki/Q5206096",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "holographic-principle",
+   "year_label": "2001",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: String theory, String theory stubs",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "label id Wikidata",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1337445606, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "feynman-checkerboard",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Papan catur Feynman",
+    "en": "Feynman checkerboard"
+   },
+   "summary": {
+    "id": "Rumusan jumlah-atas-lintasan Richard Feynman untuk kernel partikel bebas berspin 1/2 dalam satu dimensi ruang, yang menyatakan solusi persamaan Dirac dalam 1+1 dimensi sebagai jumlah diskret.",
+    "en": "Richard Feynman's sum-over-paths formulation of the kernel for a free spin-1/2 particle in one spatial dimension, representing solutions of the Dirac equation in 1+1 dimensions as discrete sums."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Feynman_checkerboard",
+   "wikidata": "https://www.wikidata.org/wiki/Q5446134",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "dirac, path-integral-formulation",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1233801895, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "geometrothermodynamics",
+   "branch": "termodinamika-statistik",
+   "name": {
+    "id": "Geometrotermodinamika",
+    "en": "Geometrothermodynamics"
+   },
+   "summary": {
+    "id": "Formalisme yang dikembangkan Hernando Quevedo pada 2007 untuk menggambarkan sistem termodinamika dengan konsep geometri diferensial.",
+    "en": "Formalism developed in 2007 by Hernando Quevedo to describe thermodynamic systems in terms of differential geometry."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Geometrothermodynamics",
+   "wikidata": "https://www.wikidata.org/wiki/Q5535512",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1376060229, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "gupta-bleuler-formalism",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Formalisme Gupta–Bleuler",
+    "en": "Gupta–Bleuler formalism"
+   },
+   "summary": {
+    "id": "Metode kuantisasi medan elektromagnetik yang berasal dari Suraj N. Gupta dan Konrad Bleuler.",
+    "en": "Method of quantizing the electromagnetic field, due to Suraj N. Gupta and Konrad Bleuler."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "Suraj N. Gupta, Konrad Bleuler",
+   "named_after": "Suraj N. Gupta, Konrad Bleuler",
+   "source_url": "https://en.wikipedia.org/wiki/Gupta–Bleuler_formalism",
+   "wikidata": "https://www.wikidata.org/wiki/Q5619713",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "qed",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1328217411, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "heavy-baryon-chiral-perturbation-theory",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Teori gangguan kiral barion berat",
+    "en": "Heavy baryon chiral perturbation theory"
+   },
+   "summary": {
+    "id": "Teori medan kuantum efektif untuk interaksi pion, nukleon, dan barion; perluasan teori gangguan kiral.",
+    "en": "Effective quantum field theory for the interactions of pions, nucleons and baryons; an extension of chiral perturbation theory."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Heavy_baryon_chiral_perturbation_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q5695013",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "chiral-perturbation-theory",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1390035544, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "hylogenesis",
+   "branch": "kosmologi-astrofisika",
+   "name": {
+    "id": "Hilogenesis",
+    "en": "Hylogenesis"
+   },
+   "summary": {
+    "id": "Teori tentang mekanisme asal-usul bersama materi gelap dan antimateri, diusulkan pada 2010 oleh Davoudiasl, Morrissey, Sigurdson, dan Tulin.",
+    "en": "Theory of a mechanism for the common origin of dark matter and antimatter, proposed in 2010 by Davoudiasl, Morrissey, Sigurdson and Tulin."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Hylogenesis",
+   "wikidata": "https://www.wikidata.org/wiki/Q5956238",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: Physics beyond the Standard Model",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1313396480, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "landau-hopf-theory-of-turbulence",
+   "branch": "teori-terbantah",
+   "name": {
+    "id": "Teori turbulensi Landau–Hopf",
+    "en": "Landau–Hopf theory of turbulence"
+   },
+   "summary": {
+    "id": "Teori tentang bagaimana aliran fluida menjadi turbulen, dinamai menurut Lev Landau dan Eberhard Hopf, yang diterima sampai pertengahan 1970-an; teori ini menyatakan aliran yang makin cepat mengembangkan makin banyak moda Fourier.",
+    "en": "Theory of how fluid flow becomes turbulent, named for Lev Landau and Eberhard Hopf, accepted until the mid-1970s; it holds that a faster flow develops more and more Fourier modes."
+   },
+   "category": "classical",
+   "evidence_status": "refuted",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Landau–Hopf_theory_of_turbulence",
+   "wikidata": "https://www.wikidata.org/wiki/Q6484337",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari rumpun: teori-terbantah; override: teks sumber menyebutnya teori yang diterima hanya sampai pertengahan 1970-an",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1026693397, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "gold-universe",
+   "branch": "kosmologi-astrofisika",
+   "name": {
+    "id": "Alam semesta Gold",
+    "en": "Gold universe"
+   },
+   "summary": {
+    "id": "Model kosmologi yang membuat alam semesta mengembang setelah Ledakan Besar dengan entropi yang naik, lalu menyusut kembali dengan panah waktu termodinamika terbalik sampai Rengkuhan Besar.",
+    "en": "Cosmological model in which the universe expands after a Big Bang with increasing entropy, then recontracts with the thermodynamic arrow of time reversed until a Big Crunch."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "Thomas Gold",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Gold_universe",
+   "wikidata": "https://www.wikidata.org/wiki/Q13576223",
+   "found_in": "Wikidata: non-standard cosmology",
+   "similar_in_db": "big-crunch",
+   "curation": {
+    "evidence_status": "override: model kosmologi alternatif, bukan model baku",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1347672569, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "galactocentrism",
+   "branch": "teori-terbantah",
+   "name": {
+    "id": "Galaktosentrisme",
+    "en": "Galactocentrism"
+   },
+   "summary": {
+    "id": "Teori bahwa Galaksi Bimasakti berada di atau dekat pusat alam semesta; teori ini bersandar pada anggapan bahwa Bimasakti adalah satu-satunya galaksi.",
+    "en": "Theory that the Milky Way Galaxy is at or near the centre of the Universe; it relied on the assumption that the Milky Way is the only galaxy."
+   },
+   "category": "classical",
+   "evidence_status": "refuted",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Galactocentrism",
+   "wikidata": "https://www.wikidata.org/wiki/Q5517816",
+   "found_in": "Wikidata: non-standard cosmology",
+   "similar_in_db": "heliocentrism, geocentrism",
+   "curation": {
+    "evidence_status": "diturunkan dari rumpun: teori-terbantah; override: teks sumber menyebutnya pernah menjadi model baku yang bersandar pada anggapan Bimasakti satu-satunya galaksi",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1382587524, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "p-form-electrodynamics",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Elektrodinamika bentuk-p",
+    "en": "P-form electrodynamics"
+   },
+   "summary": {
+    "id": "Perumuman teori elektromagnetik Maxwell yang menjadikan medan gauge berupa bentuk-p dan kuat medannya bentuk-(p+1).",
+    "en": "Generalization of Maxwell's theory of electromagnetism in which the gauge field is a p-form and the field strength a (p+1)-form."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/P-form_electrodynamics",
+   "wikidata": "https://www.wikidata.org/wiki/Q7116931",
+   "found_in": "Wikidata: gauge theory",
+   "similar_in_db": "maxwell",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: String theory",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1388850866, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "scheutjens-fleer-theory",
+   "branch": "termodinamika-statistik",
+   "name": {
+    "id": "Teori Scheutjens–Fleer",
+    "en": "Scheutjens–Fleer theory"
+   },
+   "summary": {
+    "id": "Teori medan swakonsisten berbasis kisi yang menjadi dasar banyak analisis komputasi adsorpsi polimer.",
+    "en": "Lattice-based self-consistent field theory that underlies many computational analyses of polymer adsorption."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Scheutjens–Fleer_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q7431228",
+   "found_in": "Wikidata: field theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1213449898, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "mersenne-s-laws",
+   "branch": "mekanika-klasik",
+   "name": {
+    "id": "Hukum Mersenne",
+    "en": "Mersenne's laws"
+   },
+   "summary": {
+    "id": "Hukum-hukum yang menggambarkan frekuensi getar dawai tegang atau monokord, dipakai dalam penalaan musik dan pembuatan alat musik.",
+    "en": "Laws describing the frequency of oscillation of a stretched string or monochord, used in musical tuning and instrument construction."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "Marin Mersenne",
+   "source_url": "https://en.wikipedia.org/wiki/Mersenne's_laws",
+   "wikidata": "https://www.wikidata.org/wiki/Q6820536",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1378790247, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "mixed-dark-matter",
+   "branch": "kosmologi-astrofisika",
+   "name": {
+    "id": "Materi gelap campuran",
+    "en": "Mixed dark matter"
+   },
+   "summary": {
+    "id": "Model materi gelap yang diusulkan pada akhir 1990-an.",
+    "en": "Dark matter model proposed during the late 1990s."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Mixed_dark_matter",
+   "wikidata": "https://www.wikidata.org/wiki/Q6883958",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "lambda-cdm-model",
+   "curation": {
+    "evidence_status": "override: model materi gelap yang diusulkan, bukan model baku",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1366190337, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "sspsf-model",
+   "branch": "kosmologi-astrofisika",
+   "name": {
+    "id": "Model SSPSF",
+    "en": "SSPSF model"
+   },
+   "summary": {
+    "id": "Model pembentukan bintang, diusulkan Mueller dan Arnett pada 1976, yang membuat pembentukan bintang merambat lewat gelombang kejut dari angin bintang dan supernova yang melintasi gas antarbintang.",
+    "en": "Model of star formation, proposed by Mueller and Arnett in 1976, in which star formation propagates through shock waves from stellar winds and supernovae crossing the interstellar gas."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/SSPSF_model",
+   "wikidata": "https://www.wikidata.org/wiki/Q7393044",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "year_label": "1976",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1283937472, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "scherk-schwarz-mechanism",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Mekanisme Scherk–Schwarz",
+    "en": "Scherk–Schwarz mechanism"
+   },
+   "summary": {
+    "id": "Mekanisme pemampatan suatu teori dengan syarat batas taktrivial (pilinan) yang bersesuaian dengan simetri teori itu.",
+    "en": "Mechanism in which a theory is compactified with nontrivial boundary conditions (a twist) corresponding to a symmetry of the theory."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Scherk–Schwarz_mechanism",
+   "wikidata": "https://www.wikidata.org/wiki/Q7431194",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "supergravity",
+   "curation": {
+    "evidence_status": "diturunkan dari rumpun: kandidat-penyatuan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1307101195, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "one-electron-universe",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Alam semesta satu elektron",
+    "en": "One-electron universe"
+   },
+   "summary": {
+    "id": "Hipotesis, diusulkan John Wheeler kepada Richard Feynman pada 1940, bahwa semua elektron dan positron adalah wujud dari satu entitas tunggal yang bergerak maju-mundur dalam waktu.",
+    "en": "Hypothesis, proposed by John Wheeler to Richard Feynman in 1940, that all electrons and positrons are manifestations of a single entity moving backwards and forwards in time."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "John Archibald Wheeler",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/One-electron_universe",
+   "wikidata": "https://www.wikidata.org/wiki/Q4455142",
+   "found_in": "Wikidata: cosmological model",
+   "similar_in_db": "qed",
+   "year_label": "1940",
+   "curation": {
+    "evidence_status": "override: teks sumber menyebutnya hipotesis",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1381899394, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "bumblebee-models",
+   "branch": "kandidat-penyatuan",
+   "name": {
+    "id": "Model bumblebee",
+    "en": "Bumblebee models"
+   },
+   "summary": {
+    "id": "Teori medan efektif bagi medan vektor bernilai harap vakum yang merusak simetri Lorentz secara spontan.",
+    "en": "Effective field theories of a vector field with a vacuum expectation value that spontaneously breaks Lorentz symmetry."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Bumblebee_models",
+   "wikidata": "https://www.wikidata.org/wiki/Q4997254",
+   "found_in": "Wikidata: quantum field theory",
+   "similar_in_db": "spontaneous-symmetry-breaking",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: String theory",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1331813295, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "chiral-gauge-theory",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Teori gauge kiral",
+    "en": "Chiral gauge theory"
+   },
+   "summary": {
+    "id": "Teori medan kuantum dengan fermion kiral bermuatan, seperti bagian elektrolemah Model Standar; anomalinya harus saling meniadakan agar teori itu konsisten.",
+    "en": "Quantum field theory with charged chiral fermions, such as the electroweak part of the Standard Model; anomalies must cancel for it to be consistent."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Chiral_gauge_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q5101831",
+   "found_in": "Wikidata: gauge theory",
+   "similar_in_db": "standar, gauge-theory",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1375359389, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "scalar-field-theory",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Teori medan skalar",
+    "en": "Scalar field theory"
+   },
+   "summary": {
+    "id": "Teori klasik atau kuantum yang invarian relativistik tentang medan skalar.",
+    "en": "Relativistically invariant classical or quantum theory of scalar fields."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Scalar_field_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q5979196",
+   "found_in": "Wikidata: field theory",
+   "similar_in_db": "quartic-interaction",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1359759118, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "polymer-field-theory",
+   "branch": "termodinamika-statistik",
+   "name": {
+    "id": "Teori medan polimer",
+    "en": "Polymer field theory"
+   },
+   "summary": {
+    "id": "Teori medan statistik untuk sistem polimer netral atau bermuatan, diperoleh dengan menulis ulang fungsi partisi sebagai integral fungsional atas medan bantu.",
+    "en": "Statistical field theory of neutral or charged polymer systems, obtained by rewriting the partition function as a functional integral over an auxiliary field."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Polymer_field_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q7226548",
+   "found_in": "Wikidata: field theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1321276611, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "qubit-field-theory",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Teori medan qubit",
+    "en": "Qubit field theory"
+   },
+   "summary": {
+    "id": "Teori medan kuantum yang melonggarkan relasi komutasi kanonik antara pasangan observabel.",
+    "en": "Quantum field theory in which the canonical commutation relations between pairs of observables are relaxed."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Qubit_field_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q7269658",
+   "found_in": "Wikidata: field theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1387254902, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "appell-s-equation-of-motion",
+   "branch": "mekanika-klasik",
+   "name": {
+    "id": "Persamaan gerak Appell",
+    "en": "Appell's equation of motion"
+   },
+   "summary": {
+    "id": "Rumusan umum alternatif mekanika klasik yang dijabarkan Josiah Willard Gibbs pada 1879 dan Paul Émile Appell pada 1900.",
+    "en": "Alternative general formulation of classical mechanics described by Josiah Willard Gibbs in 1879 and Paul Émile Appell in 1900."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "Paul Appell",
+   "source_url": "https://en.wikipedia.org/wiki/Appell's_equation_of_motion",
+   "wikidata": "https://www.wikidata.org/wiki/Q1002309",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "lagrangian-mechanics, gauss-s-principle-of-least-constraint",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1358057323, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "babcock-model",
+   "branch": "kosmologi-astrofisika",
+   "name": {
+    "id": "Model Babcock",
+    "en": "Babcock model"
+   },
+   "summary": {
+    "id": "Mekanisme, dinamai menurut Horace W. Babcock, yang berusaha menjelaskan pola magnetik dan bintik Matahari.",
+    "en": "Mechanism, named after Horace W. Babcock, that attempts to explain the magnetic and sunspot patterns observed on the Sun."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "Horace W. Babcock",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Babcock_model",
+   "wikidata": "https://www.wikidata.org/wiki/Q1036889",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1195814036, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "density-wave-theory",
+   "branch": "kosmologi-astrofisika",
+   "name": {
+    "id": "Teori gelombang kerapatan",
+    "en": "Density wave theory"
+   },
+   "summary": {
+    "id": "Teori yang diusulkan C. C. Lin dan Frank Shu pada pertengahan 1960-an untuk menjelaskan struktur lengan galaksi spiral sebagai pola kuasi-stasioner yang berumur panjang.",
+    "en": "Theory proposed by C. C. Lin and Frank Shu in the mid-1960s to explain the spiral arm structure of spiral galaxies as a long-lived quasi-stationary pattern."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Density_wave_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q1209551",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1390553211, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "quantum-darwinism",
+   "branch": "mekanika-kuantum",
+   "name": {
+    "id": "Darwinisme kuantum",
+    "en": "Quantum Darwinism"
+   },
+   "summary": {
+    "id": "Teori, diusulkan pada 2003 oleh Wojciech Zurek dan rekan-rekannya, yang menjelaskan kemunculan dunia klasik lewat seleksi keadaan penunjuk yang stabil oleh lingkungan.",
+    "en": "Theory, proposed in 2003 by Wojciech Zurek and collaborators, explaining the emergence of the classical world through environment-induced selection of stable pointer states."
+   },
+   "category": "extension",
+   "evidence_status": "speculative",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "Darwinism",
+   "source_url": "https://en.wikipedia.org/wiki/Quantum_Darwinism",
+   "wikidata": "https://www.wikidata.org/wiki/Q904190",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "dekoherensi",
+   "curation": {
+    "evidence_status": "override: program teoretis tentang kemunculan dunia klasik, belum teori baku",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1391273583, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "elastica-theory",
+   "branch": "mekanika-klasik",
+   "name": {
+    "id": "Teori elastika",
+    "en": "Elastica theory"
+   },
+   "summary": {
+    "id": "Teori mekanika bahan padat, dikembangkan Leonhard Euler, yang memungkinkan lendutan elastis struktur yang sangat besar.",
+    "en": "Theory of the mechanics of solid materials, developed by Leonhard Euler, that allows very large elastic deflections of structures."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Elastica_theory",
+   "wikidata": "https://www.wikidata.org/wiki/Q1324959",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "continuum-mechanics",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1390467173, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "schwinger-s-quantum-action-principle",
+   "branch": "medan-kuantum-model-standar",
+   "name": {
+    "id": "Prinsip aksi kuantum Schwinger",
+    "en": "Schwinger's quantum action principle"
+   },
+   "summary": {
+    "id": "Pendekatan variasi untuk mekanika kuantum dan teori medan kuantum yang diperkenalkan Julian Schwinger dalam serangkaian artikel sejak 1950.",
+    "en": "Variational approach to quantum mechanics and quantum field theory introduced by Julian Schwinger in a series of articles starting in 1950."
+   },
+   "category": "extension",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Schwinger's_quantum_action_principle",
+   "wikidata": "https://www.wikidata.org/wiki/Q1464689",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "path-integral-formulation, action-principles",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1350847178, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau"
+   },
+   "accessed": "2026-12-16"
+  },
+  {
+   "slug": "runaway-breakdown",
+   "branch": "elektromagnetik-optik",
+   "name": {
+    "id": "Dadal lari",
+    "en": "Runaway breakdown"
+   },
+   "summary": {
+    "id": "Teori tentang awal mula petir yang diusulkan Alex Gurevich pada 1992.",
+    "en": "Theory of lightning initiation proposed by Alex Gurevich in 1992."
+   },
+   "category": "classical",
+   "evidence_status": "established",
+   "is_candidate": false,
+   "who": "Aleksandr Gurevich",
+   "named_after": "",
+   "source_url": "https://en.wikipedia.org/wiki/Runaway_breakdown",
+   "wikidata": "https://www.wikidata.org/wiki/Q1534899",
+   "found_in": "Wikidata: physical theory",
+   "similar_in_db": "",
+   "curation": {
+    "evidence_status": "diturunkan dari kategori Wikipedia: bawaan",
+    "category": "tebakan dari rumpun; wajib ditinjau",
+    "branch": "tebakan kurator AI dari kategori Wikipedia dan isi ringkasan; wajib ditinjau",
+    "name_id": "draf terjemahan AI dari name.en (origin=ai, unverified); wajib ditinjau",
+    "summary": "en: parafrase deskripsi Wikidata dan paragraf pembuka Wikipedia (revisi 1294851417, diakses 2026-12-16) tanpa fakta tambahan; id: draf terjemahan AI dari summary.en (origin=ai, unverified); wajib ditinjau",
+    "who": "who = P61/P170, named_after = P138, year_label = P575/P571 dari Wikidata"
+   },
+   "accessed": "2026-12-16"
+  }
+ ]
+}
