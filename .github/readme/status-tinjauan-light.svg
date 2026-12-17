@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="274" viewBox="0 0 880 274" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Status tinjauan</title><desc>Porsi terverifikasi, bersumber, dan belum diverifikasi pada simpul, teori, dan relasi.</desc>
+<text x="0.0" y="20.0" font-size="16" fill="#1f2328" text-anchor="start" font-weight="600">Status tinjauan: tidak ada yang disembunyikan</text>
+<text x="0.0" y="40.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Terverifikasi = disahkan kurator dengan sumber terikat · sumber: /graf.json produksi, 2026-12-16</text>
+<rect x="0.0" y="55.0" width="10.0" height="10.0" rx="2" fill="#257de0"/>
+<text x="15.0" y="64.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Terverifikasi</text>
+<rect x="125.0" y="55.0" width="10.0" height="10.0" rx="2" fill="#f47230"/>
+<text x="140.0" y="64.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Bersumber</text>
+<rect x="222.0" y="55.0" width="10.0" height="10.0" rx="2" fill="#00b894"/>
+<text x="237.0" y="64.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Belum diverifikasi</text>
+<text x="200.0" y="113.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Simpul graf (575)</text>
+<rect x="210.0" y="96.0" width="22.9" height="26.0" rx="0" fill="#257de0"/>
+<text x="222.4" y="92.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="400">22</text>
+<rect x="234.9" y="96.0" width="453.6" height="26.0" rx="0" fill="#f47230"/>
+<text x="462.7" y="113.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">403</text>
+<path d="M690.4,96.0 H856.0 Q860.0,96.0 860.0,100.0 V118.0 Q860.0,122.0 856.0,122.0 H690.4 Z" fill="#00b894"/>
+<text x="775.2" y="113.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">150</text>
+<text x="200.0" y="161.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Teori (503)</text>
+<rect x="210.0" y="144.0" width="26.4" height="26.0" rx="0" fill="#257de0"/>
+<text x="224.2" y="140.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="400">22</text>
+<rect x="238.4" y="144.0" width="518.8" height="26.0" rx="0" fill="#f47230"/>
+<text x="498.8" y="161.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">403</text>
+<path d="M759.2,144.0 H856.0 Q860.0,144.0 860.0,148.0 V166.0 Q860.0,170.0 856.0,170.0 H759.2 Z" fill="#00b894"/>
+<text x="809.6" y="161.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">78</text>
+<text x="200.0" y="209.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Relasi teori–teori (865)</text>
+<rect x="210.0" y="192.0" width="34.8" height="26.0" rx="0" fill="#f47230"/>
+<text x="228.4" y="209.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">49</text>
+<path d="M246.8,192.0 H856.0 Q860.0,192.0 860.0,196.0 V214.0 Q860.0,218.0 856.0,218.0 H246.8 Z" fill="#00b894"/>
+<text x="553.4" y="209.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">816</text>
+<text x="0.0" y="264.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">Lencana &quot;Belum diverifikasi&quot; tampil di setiap kartu, view, dan respons API; angka ini turun saat kurator meninjau klaim.</text>
+</svg>
