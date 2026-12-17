@@ -102,6 +102,16 @@
             "height": 675
         },
         {
+            "theory_slug": "airy-wave-theory",
+            "kind": "infografis",
+            "file": "berkas/airy-wave-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/airy-wave-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "aklt-model",
             "kind": "infografis",
             "file": "berkas/aklt-model.webp",
@@ -176,6 +186,16 @@
             "height": 675
         },
         {
+            "theory_slug": "appell-s-equation-of-motion",
+            "kind": "infografis",
+            "file": "berkas/appell-s-equation-of-motion.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/appell-s-equation-of-motion",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "aqual",
             "kind": "infografis",
             "file": "berkas/aqual.webp",
@@ -222,6 +242,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/axiomatic-quantum-field-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "babcock-model",
+            "kind": "infografis",
+            "file": "berkas/babcock-model.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/babcock-model",
             "width": 1200,
             "height": 675
         },
@@ -276,6 +306,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/bf-model",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "bi-scalar-tensor-vector-gravity",
+            "kind": "infografis",
+            "file": "berkas/bi-scalar-tensor-vector-gravity.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/bi-scalar-tensor-vector-gravity",
             "width": 1200,
             "height": 675
         },
@@ -436,6 +476,16 @@
             "height": 675
         },
         {
+            "theory_slug": "bragg-gray-cavity-theory",
+            "kind": "infografis",
+            "file": "berkas/bragg-gray-cavity-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/bragg-gray-cavity-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "brane-cosmology",
             "kind": "infografis",
             "file": "berkas/brane-cosmology.webp",
@@ -462,6 +512,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/bullough-dodd-model",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "bumblebee-models",
+            "kind": "infografis",
+            "file": "berkas/bumblebee-models.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/bumblebee-models",
             "width": 1200,
             "height": 675
         },
@@ -578,6 +638,16 @@
             "height": 675
         },
         {
+            "theory_slug": "chiral-gauge-theory",
+            "kind": "infografis",
+            "file": "berkas/chiral-gauge-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/chiral-gauge-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "chiral-model",
             "kind": "commons",
             "file": "berkas/chiral-model.webp",
@@ -678,6 +748,26 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/composite-gravity",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "composite-higgs-models",
+            "kind": "infografis",
+            "file": "berkas/composite-higgs-models.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/composite-higgs-models",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "concentric-spheres",
+            "kind": "infografis",
+            "file": "berkas/concentric-spheres.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/concentric-spheres",
             "width": 1200,
             "height": 675
         },
@@ -824,6 +914,16 @@
             "height": 675
         },
         {
+            "theory_slug": "corpuscularianism",
+            "kind": "infografis",
+            "file": "berkas/corpuscularianism.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/corpuscularianism",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "cosmic-inflation",
             "kind": "infografis",
             "file": "berkas/cosmic-inflation.webp",
@@ -840,6 +940,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/cosmological-natural-selection",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "cosmological-perturbation-theory",
+            "kind": "infografis",
+            "file": "berkas/cosmological-perturbation-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/cosmological-perturbation-theory",
             "width": 1200,
             "height": 675
         },
@@ -986,6 +1096,18 @@
             "height": 675
         },
         {
+            "theory_slug": "density-wave-theory",
+            "kind": "commons",
+            "file": "berkas/density-wave-theory.webp",
+            "license": "Public domain",
+            "attribution": "Hubble data: NASA, ESA, and A. Zezas (Harvard-Smithsonian Center for Astrophysics); GALEX data: NASA, JPL-Caltech, GALEX Team, J. Huchra et al. (Harvard-Smithsonian Center for Astrophysics); Spitzer… / Wikimedia Commons",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Sig07-009.jpg",
+            "commons_file": "Sig07-009.jpg",
+            "description_en": "Multiwavelength M81",
+            "width": 933,
+            "height": 720
+        },
+        {
             "theory_slug": "dgp-model",
             "kind": "infografis",
             "file": "berkas/dgp-model.webp",
@@ -1048,6 +1170,16 @@
             "height": 512
         },
         {
+            "theory_slug": "double-copy-theory",
+            "kind": "infografis",
+            "file": "berkas/double-copy-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/double-copy-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "double-field-theory",
             "kind": "infografis",
             "file": "berkas/double-field-theory.webp",
@@ -1064,6 +1196,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/doubly-special-relativity",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "ds-cft-correspondence",
+            "kind": "infografis",
+            "file": "berkas/ds-cft-correspondence.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/ds-cft-correspondence",
             "width": 1200,
             "height": 675
         },
@@ -1200,6 +1342,16 @@
             "height": 675
         },
         {
+            "theory_slug": "elastica-theory",
+            "kind": "infografis",
+            "file": "berkas/elastica-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/elastica-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "eleven-dimensional-supergravity",
             "kind": "infografis",
             "file": "berkas/eleven-dimensional-supergravity.webp",
@@ -1292,6 +1444,18 @@
             "height": 600
         },
         {
+            "theory_slug": "eotvos-rule",
+            "kind": "commons",
+            "file": "berkas/eotvos-rule.webp",
+            "license": "CC0",
+            "attribution": "Д.Ильин : vectorization / Wikimedia Commons",
+            "source_url": "https://commons.wikimedia.org/wiki/File:SFT-benzene.svg",
+            "commons_file": "SFT-benzene.svg",
+            "description_en": "Diagram shows surface tension of benzene",
+            "width": 810,
+            "height": 720
+        },
+        {
             "theory_slug": "er-epr",
             "kind": "infografis",
             "file": "berkas/er-epr.webp",
@@ -1364,6 +1528,16 @@
             "height": 675
         },
         {
+            "theory_slug": "extended-theories-of-gravity",
+            "kind": "infografis",
+            "file": "berkas/extended-theories-of-gravity.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/extended-theories-of-gravity",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "f-r-gravity",
             "kind": "infografis",
             "file": "berkas/f-r-gravity.webp",
@@ -1416,6 +1590,18 @@
             "height": 653
         },
         {
+            "theory_slug": "feynman-checkerboard",
+            "kind": "commons",
+            "file": "berkas/feynman-checkerboard.webp",
+            "license": "CC BY-SA 3.0",
+            "attribution": "User:JocK , Daniel M. Short / Wikimedia Commons",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Feynman_checkerboard.svg",
+            "commons_file": "Feynman_checkerboard.svg",
+            "description_en": "Illustration of the Feynman checkerboard.",
+            "width": 888,
+            "height": 720
+        },
+        {
             "theory_slug": "flipped-so-10",
             "kind": "infografis",
             "file": "berkas/flipped-so-10.webp",
@@ -1446,6 +1632,16 @@
             "description_en": "A lattice model showing a solvent (gray dots) and a polymer (black connected dots) separately, then combined into a mixed lattice where the polymer chains occupy some of the sites among the solvent molecules.",
             "width": 960,
             "height": 665
+        },
+        {
+            "theory_slug": "flow-plasticity-theory",
+            "kind": "infografis",
+            "file": "berkas/flow-plasticity-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/flow-plasticity-theory",
+            "width": 1200,
+            "height": 675
         },
         {
             "theory_slug": "fluid-theory-of-electricity",
@@ -1500,6 +1696,16 @@
             "height": 480
         },
         {
+            "theory_slug": "fowler-nordheim-theory",
+            "kind": "infografis",
+            "file": "berkas/fowler-nordheim-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/fowler-nordheim-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "fractal-cosmology",
             "kind": "infografis",
             "file": "berkas/fractal-cosmology.webp",
@@ -1550,6 +1756,26 @@
             "height": 675
         },
         {
+            "theory_slug": "galactocentrism",
+            "kind": "infografis",
+            "file": "berkas/galactocentrism.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/galactocentrism",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "galilean-electromagnetism",
+            "kind": "infografis",
+            "file": "berkas/galilean-electromagnetism.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/galilean-electromagnetism",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "galileo",
             "kind": "infografis",
             "file": "berkas/galileo.webp",
@@ -1596,6 +1822,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/gauge-theory-gravity",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "gauge-vector-tensor-gravity",
+            "kind": "infografis",
+            "file": "berkas/gauge-vector-tensor-gravity.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/gauge-vector-tensor-gravity",
             "width": 1200,
             "height": 675
         },
@@ -1694,6 +1930,26 @@
             "height": 675
         },
         {
+            "theory_slug": "geometrodynamics",
+            "kind": "infografis",
+            "file": "berkas/geometrodynamics.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/geometrodynamics",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "geometrothermodynamics",
+            "kind": "infografis",
+            "file": "berkas/geometrothermodynamics.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/geometrothermodynamics",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "georgi-glashow-model",
             "kind": "commons",
             "file": "berkas/georgi-glashow-model.webp",
@@ -1726,6 +1982,16 @@
             "height": 675
         },
         {
+            "theory_slug": "gold-universe",
+            "kind": "infografis",
+            "file": "berkas/gold-universe.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/gold-universe",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "grand-unified-theory",
             "kind": "infografis",
             "file": "berkas/grand-unified-theory.webp",
@@ -1746,6 +2012,18 @@
             "description_en": "Diagram regarding the confirmation of Gravitomagnetism by Gravity Probe B.",
             "width": 960,
             "height": 621
+        },
+        {
+            "theory_slug": "green-s-law",
+            "kind": "commons",
+            "file": "berkas/green-s-law.webp",
+            "license": "CC BY-SA 3.0",
+            "attribution": "Régis Lachaume / Wikimedia Commons",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Propagation_du_tsunami_en_profondeur_variable.gif",
+            "commons_file": "Propagation_du_tsunami_en_profondeur_variable.gif",
+            "description_en": "Author: Régis Lachaume. Propagation of a tsunami offshore, showing the variation of wavelength and amplitude as a function of depth.",
+            "width": 429,
+            "height": 225
         },
         {
             "theory_slug": "gross-neveu-model",
@@ -1780,12 +2058,42 @@
             "height": 720
         },
         {
+            "theory_slug": "gupta-bleuler-formalism",
+            "kind": "infografis",
+            "file": "berkas/gupta-bleuler-formalism.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/gupta-bleuler-formalism",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "gurzadyan-savvidy-relaxation",
+            "kind": "infografis",
+            "file": "berkas/gurzadyan-savvidy-relaxation.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/gurzadyan-savvidy-relaxation",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "gyrokinetics",
             "kind": "infografis",
             "file": "berkas/gyrokinetics.webp",
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/gyrokinetics",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "hamaker-theory",
+            "kind": "infografis",
+            "file": "berkas/hamaker-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/hamaker-theory",
             "width": 1200,
             "height": 675
         },
@@ -1862,6 +2170,16 @@
             "height": 675
         },
         {
+            "theory_slug": "heavy-baryon-chiral-perturbation-theory",
+            "kind": "infografis",
+            "file": "berkas/heavy-baryon-chiral-perturbation-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/heavy-baryon-chiral-perturbation-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "heavy-quark-effective-theory",
             "kind": "infografis",
             "file": "berkas/heavy-quark-effective-theory.webp",
@@ -1892,6 +2210,16 @@
             "description_en": "Heliocentric universe, Harmonia Macrocosmica",
             "width": 570,
             "height": 480
+        },
+        {
+            "theory_slug": "hertz-s-principle-of-least-curvature",
+            "kind": "infografis",
+            "file": "berkas/hertz-s-principle-of-least-curvature.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/hertz-s-principle-of-least-curvature",
+            "width": 1200,
+            "height": 675
         },
         {
             "theory_slug": "heterotic-string-theory",
@@ -2040,6 +2368,16 @@
             "height": 625
         },
         {
+            "theory_slug": "hylogenesis",
+            "kind": "infografis",
+            "file": "berkas/hylogenesis.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/hylogenesis",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "idris-dimensi-4-dari-grup-penutup",
             "kind": "infografis",
             "file": "berkas/idris-dimensi-4-dari-grup-penutup.webp",
@@ -2066,6 +2404,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/idris-panah-waktu-pertumbuhan",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "implicate-and-explicate-order",
+            "kind": "infografis",
+            "file": "berkas/implicate-and-explicate-order.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/implicate-and-explicate-order",
             "width": 1200,
             "height": 675
         },
@@ -2258,6 +2606,16 @@
             "height": 675
         },
         {
+            "theory_slug": "kopp-s-law",
+            "kind": "infografis",
+            "file": "berkas/kopp-s-law.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/kopp-s-law",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "kosmologi",
             "kind": "infografis",
             "file": "berkas/kosmologi.webp",
@@ -2320,6 +2678,16 @@
             "height": 480
         },
         {
+            "theory_slug": "landau-hopf-theory-of-turbulence",
+            "kind": "infografis",
+            "file": "berkas/landau-hopf-theory-of-turbulence.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/landau-hopf-theory-of-turbulence",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "landau-theory",
             "kind": "infografis",
             "file": "berkas/landau-theory.webp",
@@ -2378,6 +2746,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/lieb-liniger-model",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "lifshitz-theory-of-van-der-waals-force",
+            "kind": "infografis",
+            "file": "berkas/lifshitz-theory-of-van-der-waals-force.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/lifshitz-theory-of-van-der-waals-force",
             "width": 1200,
             "height": 675
         },
@@ -2506,6 +2884,16 @@
             "description_en": "An atom where the electrons are fixed with strings.",
             "width": 809,
             "height": 720
+        },
+        {
+            "theory_slug": "lorentz-violating-electrodynamics",
+            "kind": "infografis",
+            "file": "berkas/lorentz-violating-electrodynamics.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/lorentz-violating-electrodynamics",
+            "width": 1200,
+            "height": 675
         },
         {
             "theory_slug": "lovelock-theory-of-gravity",
@@ -2664,6 +3052,16 @@
             "height": 675
         },
         {
+            "theory_slug": "matrix-theory-physics",
+            "kind": "infografis",
+            "file": "berkas/matrix-theory-physics.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/matrix-theory-physics",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "mattis-bardeen-theory",
             "kind": "infografis",
             "file": "berkas/mattis-bardeen-theory.webp",
@@ -2734,6 +3132,18 @@
             "height": 675
         },
         {
+            "theory_slug": "mersenne-s-laws",
+            "kind": "commons",
+            "file": "berkas/mersenne-s-laws.webp",
+            "license": "CC BY-SA 3.0",
+            "attribution": "Hyacinth / Wikimedia Commons",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Mersenne%27s_laws.svg",
+            "commons_file": "Mersenne's_laws.svg",
+            "description_en": "Illustration of Mersenne's laws, the frequency of a string is determined by three factors: length, tension, and mass/thickness.",
+            "width": 960,
+            "height": 482
+        },
+        {
             "theory_slug": "metric-affine-gravitation-theory",
             "kind": "infografis",
             "file": "berkas/metric-affine-gravitation-theory.webp",
@@ -2790,6 +3200,26 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/mirror-matter",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "mixed-dark-matter",
+            "kind": "infografis",
+            "file": "berkas/mixed-dark-matter.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/mixed-dark-matter",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "mode-coupling-theory",
+            "kind": "infografis",
+            "file": "berkas/mode-coupling-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/mode-coupling-theory",
             "width": 1200,
             "height": 675
         },
@@ -2896,6 +3326,16 @@
             "height": 675
         },
         {
+            "theory_slug": "neutrino-theory-of-light",
+            "kind": "infografis",
+            "file": "berkas/neutrino-theory-of-light.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/neutrino-theory-of-light",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "newton-cartan-theory",
             "kind": "infografis",
             "file": "berkas/newton-cartan-theory.webp",
@@ -2968,6 +3408,16 @@
             "height": 675
         },
         {
+            "theory_slug": "non-equilibrium-statistical-mechanics",
+            "kind": "infografis",
+            "file": "berkas/non-equilibrium-statistical-mechanics.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/non-equilibrium-statistical-mechanics",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "non-linear-sigma-model",
             "kind": "infografis",
             "file": "berkas/non-linear-sigma-model.webp",
@@ -2994,6 +3444,26 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/noncommutative-quantum-field-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "noncommutative-standard-model",
+            "kind": "infografis",
+            "file": "berkas/noncommutative-standard-model.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/noncommutative-standard-model",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "nonsingular-black-hole-models",
+            "kind": "infografis",
+            "file": "berkas/nonsingular-black-hole-models.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/nonsingular-black-hole-models",
             "width": 1200,
             "height": 675
         },
@@ -3028,12 +3498,32 @@
             "height": 675
         },
         {
+            "theory_slug": "one-electron-universe",
+            "kind": "infografis",
+            "file": "berkas/one-electron-universe.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/one-electron-universe",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "optik",
             "kind": "infografis",
             "file": "berkas/optik.webp",
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/optik",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "p-form-electrodynamics",
+            "kind": "infografis",
+            "file": "berkas/p-form-electrodynamics.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/p-form-electrodynamics",
             "width": 1200,
             "height": 675
         },
@@ -3150,6 +3640,18 @@
             "height": 720
         },
         {
+            "theory_slug": "plasma-cosmology",
+            "kind": "commons",
+            "file": "berkas/plasma-cosmology.webp",
+            "license": "CC0",
+            "attribution": "Justin Kunimune / Wikimedia Commons",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Klein-Alfv%C3%A9n_cosmology.svg",
+            "commons_file": "Klein-Alfvén_cosmology.svg",
+            "description_en": "A plot of the size of the universe versus time for the nonstandard Klein–Alfvén theory of the universe. Under Klein–Alfvén cosmology, the universe started as a very large and sparse ambiplasma of matter and antimatter. Gravity caused it to contract, which increased the density, which caused the matter and antimatter to interact and annihilate. This annihilation created large amounts of energy tha…",
+            "width": 960,
+            "height": 606
+        },
+        {
             "theory_slug": "plum-pudding-model",
             "kind": "commons",
             "file": "berkas/plum-pudding-model.webp",
@@ -3188,6 +3690,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/polarizable-vacuum",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "polymer-field-theory",
+            "kind": "infografis",
+            "file": "berkas/polymer-field-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/polymer-field-theory",
             "width": 1200,
             "height": 675
         },
@@ -3286,6 +3798,16 @@
             "height": 675
         },
         {
+            "theory_slug": "quantum-darwinism",
+            "kind": "infografis",
+            "file": "berkas/quantum-darwinism.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/quantum-darwinism",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "quantum-field-theory",
             "kind": "commons",
             "file": "berkas/quantum-field-theory.webp",
@@ -3378,6 +3900,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/quartic-interaction",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "qubit-field-theory",
+            "kind": "infografis",
+            "file": "berkas/qubit-field-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/qubit-field-theory",
             "width": 1200,
             "height": 675
         },
@@ -3504,6 +4036,16 @@
             "height": 675
         },
         {
+            "theory_slug": "runaway-breakdown",
+            "kind": "infografis",
+            "file": "berkas/runaway-breakdown.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/runaway-breakdown",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "rutherford-model",
             "kind": "infografis",
             "file": "berkas/rutherford-model.webp",
@@ -3544,6 +4086,16 @@
             "height": 675
         },
         {
+            "theory_slug": "scalar-field-theory",
+            "kind": "infografis",
+            "file": "berkas/scalar-field-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/scalar-field-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "scalar-tensor-theory",
             "kind": "infografis",
             "file": "berkas/scalar-tensor-theory.webp",
@@ -3574,6 +4126,36 @@
             "height": 675
         },
         {
+            "theory_slug": "scaled-particle-theory",
+            "kind": "infografis",
+            "file": "berkas/scaled-particle-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/scaled-particle-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "scherk-schwarz-mechanism",
+            "kind": "infografis",
+            "file": "berkas/scherk-schwarz-mechanism.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/scherk-schwarz-mechanism",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "scheutjens-fleer-theory",
+            "kind": "infografis",
+            "file": "berkas/scheutjens-fleer-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/scheutjens-fleer-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "schrodinger",
             "kind": "infografis",
             "file": "berkas/schrodinger.webp",
@@ -3600,6 +4182,26 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/schwinger-model",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "schwinger-s-quantum-action-principle",
+            "kind": "infografis",
+            "file": "berkas/schwinger-s-quantum-action-principle.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/schwinger-s-quantum-action-principle",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "schwinger-variational-principle",
+            "kind": "infografis",
+            "file": "berkas/schwinger-variational-principle.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/schwinger-variational-principle",
             "width": 1200,
             "height": 675
         },
@@ -3644,12 +4246,32 @@
             "height": 675
         },
         {
+            "theory_slug": "sigma-model",
+            "kind": "infografis",
+            "file": "berkas/sigma-model.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/sigma-model",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "sine-gordon-equation",
             "kind": "infografis",
             "file": "berkas/sine-gordon-equation.webp",
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/sine-gordon-equation",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "six-dimensional-holomorphic-chern-simons-theory",
+            "kind": "infografis",
+            "file": "berkas/six-dimensional-holomorphic-chern-simons-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/six-dimensional-holomorphic-chern-simons-theory",
             "width": 1200,
             "height": 675
         },
@@ -3726,14 +4348,26 @@
             "height": 675
         },
         {
+            "theory_slug": "sspsf-model",
+            "kind": "commons",
+            "file": "berkas/sspsf-model.webp",
+            "license": "Public domain",
+            "attribution": "NASA/JPL-Caltech / Wikimedia Commons",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Henize_206_(PIA05517).jpg",
+            "commons_file": "Henize_206_(PIA05517).jpg",
+            "description_en": "This image from NASA Spitzer Space Telescope, shows the wispy filamentary structure of Henize 206, is a four-color composite mosaic created by combining data from an infrared array camera IRAC. The LMC is a small satellite galaxy gravitationally bound to our own Milky Way. Yet the gravitational effects are tearing the companion to shreds in a long-playing drama of 'intergalactic cannibalism.' The…",
+            "width": 858,
+            "height": 720
+        },
+        {
             "theory_slug": "standar",
             "kind": "commons",
             "file": "berkas/standar.webp",
             "license": "Public domain",
-            "attribution": "MissMJ , Cush (original) Hand15 , S Rifqi (translation) / Wikimedia Commons",
-            "source_url": "https://commons.wikimedia.org/wiki/File:Standard_Model_of_Elementary_Particles-id.svg",
-            "commons_file": "Standard_Model_of_Elementary_Particles-id.svg",
-            "description_en": "Model standar dari partikel-partikel dasar: 12 fermion dasar dan 5 boson dasar. Wilayah berwarna cokelat menjodohkan boson (merah) dengan fermionnya (ungu dan hijau). Harap perhatikan bahwa massa beberapa partikel bisa berubah sesuai hasil evaluasi para ilmuwan. Nilai yang dipakai diagram ini berasal dari data tahun 2019 dan mungkin sudah diubah sejak saat itu. Untuk konsensus terakhir, silakan b…",
+            "attribution": "Cush / Wikimedia Commons",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Standard_Model_of_Elementary_Particles.svg",
+            "commons_file": "Standard_Model_of_Elementary_Particles.svg",
+            "description_en": "Standard model of elementary particles: the 12 fundamental fermions and 5 fundamental bosons. Brown loops indicate which bosons (red) couple to which fermions (purple and green). Please note that the masses of certain particles are subject to periodic reevaluation by the scientific community. The values currently reflected in this graphic are as of 2024 and may have been adjusted since. For the l…",
             "width": 752,
             "height": 720
         },
@@ -3894,6 +4528,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/superstring-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "supersymmetric-gauge-theory",
+            "kind": "infografis",
+            "file": "berkas/supersymmetric-gauge-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/supersymmetric-gauge-theory",
             "width": 1200,
             "height": 675
         },
@@ -4062,6 +4706,16 @@
             "height": 675
         },
         {
+            "theory_slug": "time-dependent-ginzburg-landau-theory",
+            "kind": "infografis",
+            "file": "berkas/time-dependent-ginzburg-landau-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/time-dependent-ginzburg-landau-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "tired-light",
             "kind": "infografis",
             "file": "berkas/tired-light.webp",
@@ -4102,6 +4756,16 @@
             "height": 675
         },
         {
+            "theory_slug": "topcolor",
+            "kind": "infografis",
+            "file": "berkas/topcolor.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/topcolor",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "topological-quantum-field-theory",
             "kind": "infografis",
             "file": "berkas/topological-quantum-field-theory.webp",
@@ -4118,6 +4782,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/topological-string-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "topological-yang-mills-theory",
+            "kind": "infografis",
+            "file": "berkas/topological-yang-mills-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/topological-yang-mills-theory",
             "width": 1200,
             "height": 675
         },
@@ -4148,6 +4822,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/trinification",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "triple-deck-theory",
+            "kind": "infografis",
+            "file": "berkas/triple-deck-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/triple-deck-theory",
             "width": 1200,
             "height": 675
         },
@@ -4334,6 +5018,16 @@
             "height": 675
         },
         {
+            "theory_slug": "viehland-mason-theory",
+            "kind": "infografis",
+            "file": "berkas/viehland-mason-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/viehland-mason-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "vis-viva",
             "kind": "infografis",
             "file": "berkas/vis-viva.webp",
@@ -4394,6 +5088,16 @@
             "height": 675
         },
         {
+            "theory_slug": "wheeler-feynman-absorber-theory",
+            "kind": "infografis",
+            "file": "berkas/wheeler-feynman-absorber-theory.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/wheeler-feynman-absorber-theory",
+            "width": 1200,
+            "height": 675
+        },
+        {
             "theory_slug": "whitehead-s-theory-of-gravitation",
             "kind": "infografis",
             "file": "berkas/whitehead-s-theory-of-gravitation.webp",
@@ -4440,6 +5144,16 @@
             "license": "MIT",
             "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
             "source_url": "https://unifisika.hsskab.id/teori/yilmaz-theory-of-gravitation",
+            "width": 1200,
+            "height": 675
+        },
+        {
+            "theory_slug": "yukawa-model",
+            "kind": "infografis",
+            "file": "berkas/yukawa-model.webp",
+            "license": "MIT",
+            "attribution": "UNIFISIKA — infografis dari data graf (cuplikan 2026-12-17)",
+            "source_url": "https://unifisika.hsskab.id/teori/yukawa-model",
             "width": 1200,
             "height": 675
         }

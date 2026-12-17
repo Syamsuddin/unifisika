@@ -7,7 +7,7 @@
  * Isi HANYA dari graf yang sudah ada di basis data (docs/20: tidak mengarang isi fisika): nama id/en, rumpun,
  * kategori, tahun, status bukti, ringkasan id/en, sampai dua persamaan pertama (KaTeX), dan tetangga relasi menurut
  * pengelompokan kartu teori (TheoryCard: prasyarat, dipakai oleh, limit, konflik). Tanda `unverified` tidak
- * disembunyikan (docs/20): relasi belum terverifikasi digambar putus-putus, persamaan membawa label statusnya,
+ * disembunyikan (docs/20): relasi yang belum `verified` (bersumber atau belum diverifikasi) digambar putus-putus, persamaan membawa label statusnya,
  * dan tanggal cuplikan tercetak karena gambar statis bisa tertinggal dari graf.
  *
  * Alur: KERJA/infografis/{slug}.html -> Chrome headless -> {slug}.png -> GD -> PAKET/berkas/{slug}.webp, lalu
@@ -206,7 +206,7 @@ HTML;
         $html .= '<p class="empty">Belum ada relasi atau persamaan tercatat di graf · No relations or equations recorded yet</p>';
     }
     $html .= "</div><footer><span><b>UNIFISIKA</b> · {$e($url)}</span>"
-        .($hasRelations ? '<span class="legend"><span><i></i>terverifikasi · verified</span><span><i class="d"></i>belum diverifikasi · unverified</span></span>' : '')
+        .($hasRelations ? '<span class="legend"><span><i></i>terverifikasi · verified</span><span><i class="d"></i>bersumber/belum diverifikasi · sourced/unverified</span></span>' : '')
         ."<span>Cuplikan · Snapshot {$snapshot}</span></footer></main>";
     $html .= <<<'HTML'
 <script>
