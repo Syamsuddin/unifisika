@@ -1,0 +1,18 @@
+flowchart TB
+    euclid["Geometri Euclid<br/><i>unverified</i>"] -->|prasyarat matematika:<br/>geometri jarak dan koordinat| gauss["Kelengkungan Gauss<br/><i>unverified</i>"]
+    gauss -->|prasyarat matematika:<br/>kelengkungan intrinsik diperumum ke n dimensi| riemann["Geometri Riemann<br/><i>unverified</i>"]
+    riemann -->|prasyarat matematika:<br/>kerangka geometri relativitas umum| gr["Relativitas umum<br/><i>sourced</i>"]
+    gr -->|limit: limit Newton<br/>medan lemah, gerak lambat| newton["Gravitasi Newton<br/><i>unverified</i>"]
+    efe["Persamaan medan Einstein<br/><i>unverified</i>"] -->|limit: medan lemah<br/>dan kecepatan rendah| newton
+    string["Teori dawai<br/><i>verified</i>"] -->|limit: persamaan gerak dawai<br/>memperumum persamaan Einstein| efe
+    gr -->|mewarisi: langsung berdasar<br/>rumusan geometris Einstein| lqg["Gravitasi kuantum simpal<br/><i>verified</i>"]
+    maxwell["Elektromagnetik Maxwell<br/><i>unverified</i>"] -->|menyatukan: upaya Einstein menyatukan<br/>elektromagnetisme dengan RU| uft["Teori medan terpadu<br/><i>sourced</i>"]
+    uft -->|mewarisi: penyatuan gaya-gaya<br/>fundamental dalam satu teori| toe["Teori segala sesuatu<br/><i>sourced</i>"]
+    toe -->|mewarisi: kandidat<br/>teori segala sesuatu| string
+
+    classDef verified stroke:#00a888,stroke-width:3px
+    classDef sourced stroke:#338ced,stroke-width:2px
+    classDef unverified stroke:#e76624,stroke-width:1px,stroke-dasharray:4 3
+    class string,lqg verified
+    class gr,uft,toe sourced
+    class euclid,gauss,riemann,newton,efe,maxwell unverified
