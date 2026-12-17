@@ -7,10 +7,10 @@
 **Atlas teori fisika dan ukuran jaraknya menuju Theory of Everything.**<br>
 *One sourced knowledge graph of physics, from Euclidean geometry to the candidates for a Theory of Everything.*
 
-[![Atlas daring](https://img.shields.io/website?url=https%3A%2F%2Funifisika.hsskab.id&label=atlas%20daring&up_message=unifisika.hsskab.id&down_message=offline&style=for-the-badge)](https://unifisika.hsskab.id)
-[![Teori](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Funifisika.hsskab.id%2Fapi%2Fv1%2Fteori%3Fper_halaman%3D1&query=%24.meta.total&label=teori&style=for-the-badge&color=257de0)](https://unifisika.hsskab.id/peta)
-[![Rumpun](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Funifisika.hsskab.id%2Fapi%2Fv1%2Frumpun%3Fper_halaman%3D1&query=%24.meta.total&label=rumpun&style=for-the-badge&color=6a4ce2)](https://unifisika.hsskab.id/api/v1/rumpun)
-[![Masalah terbuka](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Funifisika.hsskab.id%2Fapi%2Fv1%2Fmasalah%3Fper_halaman%3D1&query=%24.meta.total&label=masalah%20terbuka&style=for-the-badge&color=f47230)](https://unifisika.hsskab.id/frontier)
+[![Atlas daring](https://img.shields.io/badge/atlas_daring-unifisika.hsskab.id-2ea44f?style=for-the-badge)](https://unifisika.hsskab.id)
+[![Teori](https://img.shields.io/badge/teori-503-257de0?style=for-the-badge)](https://unifisika.hsskab.id/peta)
+[![Rumpun](https://img.shields.io/badge/rumpun-13-6a4ce2?style=for-the-badge)](https://unifisika.hsskab.id/api/v1/rumpun)
+[![Masalah terbuka](https://img.shields.io/badge/masalah_terbuka-22-f47230?style=for-the-badge)](https://unifisika.hsskab.id/frontier)
 
 [![Indeks ToE](https://img.shields.io/badge/Indeks_ToE-I(S)%3DG%C2%B7U%C2%B7(%CE%B1R%2B(1%E2%88%92%CE%B1)P)-0e3d7e)](#indeks-toe-jarak-yang-bisa-diaudit)
 [![API v1](https://img.shields.io/badge/API_v1-hanya_baca%2C_tanpa_kunci-00b894)](#akses-mesin-api-v1-dan-mcp)
@@ -81,7 +81,7 @@ UNIFISIKA menyimpan semua itu sebagai satu graf bertipe. Setiap view adalah proy
 
 ## Atlas dalam angka
 
-Angka di bawah diambil dari `/graf.json` dan beranda produksi pada 2026-12-16. Angka terkini ada di [beranda atlas](https://unifisika.hsskab.id) dan di badge di atas.
+Angka di bawah diambil dari `/graf.json` dan beranda produksi pada 2026-12-16. Angka terkini ada di [beranda atlas](https://unifisika.hsskab.id).
 
 | Simpul | Jumlah | | Isi pendukung | Jumlah |
 |---|---:|---|---|---:|
@@ -131,26 +131,12 @@ Rumpun *Teori terbantah* sengaja ada. Eter, alam semesta statis, geosentrisme, t
 
 Diagram ini memuat empat jalur terpendek yang dikembalikan `GET /api/v1/jalur` di produksi, apa adanya, termasuk label relasinya. Status tinjauan tiap simpul tertulis di bawah namanya.
 
-```mermaid
-flowchart TB
-    euclid["Geometri Euclid<br/><i>unverified</i>"] -->|prasyarat matematika:<br/>geometri jarak dan koordinat| gauss["Kelengkungan Gauss<br/><i>unverified</i>"]
-    gauss -->|prasyarat matematika:<br/>kelengkungan intrinsik diperumum ke n dimensi| riemann["Geometri Riemann<br/><i>unverified</i>"]
-    riemann -->|prasyarat matematika:<br/>kerangka geometri relativitas umum| gr["Relativitas umum<br/><i>sourced</i>"]
-    gr -->|limit: limit Newton<br/>medan lemah, gerak lambat| newton["Gravitasi Newton<br/><i>unverified</i>"]
-    efe["Persamaan medan Einstein<br/><i>unverified</i>"] -->|limit: medan lemah<br/>dan kecepatan rendah| newton
-    string["Teori dawai<br/><i>verified</i>"] -->|limit: persamaan gerak dawai<br/>memperumum persamaan Einstein| efe
-    gr -->|mewarisi: langsung berdasar<br/>rumusan geometris Einstein| lqg["Gravitasi kuantum simpal<br/><i>verified</i>"]
-    maxwell["Elektromagnetik Maxwell<br/><i>unverified</i>"] -->|menyatukan: upaya Einstein menyatukan<br/>elektromagnetisme dengan RU| uft["Teori medan terpadu<br/><i>sourced</i>"]
-    uft -->|mewarisi: penyatuan gaya-gaya<br/>fundamental dalam satu teori| toe["Teori segala sesuatu<br/><i>sourced</i>"]
-    toe -->|mewarisi: kandidat<br/>teori segala sesuatu| string
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/jalur-graf-dark.png">
+  <img src=".github/readme/jalur-graf-light.png" width="640" alt="Diagram empat jalur nyata dari /api/v1/jalur: Geometri Euclid → Kelengkungan Gauss → Geometri Riemann → Relativitas umum (prasyarat matematika); Relativitas umum dan Persamaan medan Einstein → Gravitasi Newton (limit); Teori dawai → Persamaan medan Einstein (limit); Relativitas umum → Gravitasi kuantum simpal (mewarisi); Elektromagnetik Maxwell → Teori medan terpadu → Teori segala sesuatu → Teori dawai. Teori dawai dan gravitasi kuantum simpal verified; relativitas umum, teori medan terpadu, dan teori segala sesuatu sourced; lainnya unverified.">
+</picture></p>
 
-    classDef verified stroke:#00a888,stroke-width:3px
-    classDef sourced stroke:#338ced,stroke-width:2px
-    classDef unverified stroke:#e76624,stroke-width:1px,stroke-dasharray:4 3
-    class string,lqg verified
-    class gr,uft,toe sourced
-    class euclid,gauss,riemann,newton,efe,maxwell unverified
-```
+<sub>Sumber diagram: <a href=".github/readme/jalur-graf.mmd"><code>.github/readme/jalur-graf.mmd</code></a> (Mermaid).</sub>
 
 Coba sendiri: `curl 'https://unifisika.hsskab.id/api/v1/jalur?dari=newtongrav&ke=string-theory'`.
 
@@ -184,19 +170,12 @@ Anggota berkategori matematika dibuang dari $S$ lebih dulu. $T$ adalah himpunan 
 
 Parameter bawaan $\alpha = \beta = 0{,}5$ tersimpan di [`config/toe_index.php`](config/toe_index.php), bukan di basis data, sehingga setiap perubahan bobot tercatat di riwayat git. Sifat berikut diuji otomatis: $I = 1$ hanya bila $G = U = R = P = 1$; syarat berbobot 0 tidak mengubah skor; bobot berlaku sama untuk semua kandidat; dan anggota baru yang tidak menyerap anggota lain tidak menaikkan $U$.
 
-```mermaid
-flowchart LR
-    S["Himpunan S<br/>(satu teori, pilihan ≤ 12,<br/>atau garis dasar T)"] --> M["buang anggota<br/>kategori math"]
-    M --> G{"ada anggota<br/>refuted?"}
-    G -->|ya| Z["G = 0 → I = 0"]
-    G -->|tidak| U["U = k^(−β)<br/>k = kerangka mandiri<br/>lewat rantai limit_of"]
-    M --> R["R: reproduksi teori mapan T<br/>lewat limit_of × bobot basis"]
-    M --> P["P: capaian bersumber<br/>pada syarat S01–S13<br/>× bobot profil"]
-    U --> I["I(S) = G · U · (αR + (1−α)P)"]
-    R --> I
-    P --> I
-    I --> D["tampil bersama profil, tanggal hitung,<br/>empat komponen, dan daftar k kerangka"]
-```
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/alur-indeks-toe-dark.png">
+  <img src=".github/readme/alur-indeks-toe-light.png" width="100%" alt="Alur hitung Indeks ToE: himpunan S, buang anggota kategori math, cek anggota refuted (G), hitung U dari kerangka mandiri, R dari reproduksi teori mapan lewat limit_of, P dari capaian bersumber pada S01–S13, lalu I(S) = G · U · (αR + (1−α)P) yang tampil bersama profil, tanggal, komponen, dan daftar kerangka.">
+</picture></p>
+
+<sub>Sumber diagram: <a href=".github/readme/alur-indeks-toe.mmd"><code>.github/readme/alur-indeks-toe.mmd</code></a> (Mermaid).</sub>
 
 ### Tiga belas syarat ToE
 
@@ -288,17 +267,12 @@ Sebagai rujukan ilmiah, atlas ini menerapkan disiplin editorial yang ditegakkan 
 6. **AI tidak menulis fakta.** Draf AI masuk antrean seperti usulan manusia.
 7. **Tidak ada isi fisika di kode.** Tahun, nama, angka, dan rumus hanya berasal dari data bersumber, tidak pernah dari kode, seeder, atau tes.
 
-```mermaid
-flowchart LR
-    U["Usulan pengguna<br/>(dengan rujukan)"] --> V
-    J["Impor JSON<br/>unifisika.import.v1"] --> V
-    A["Draf AI lewat API"] --> V
-    V["Validator yang sama<br/>+ pratinjau"] --> Q["Antrean tinjauan"]
-    Q --> K{"Kurator<br/>(bukan pengusul)"}
-    K -->|sahkan + sumber| W["Klaim + revisi ditulis<br/>lewat Service"]
-    K -->|tolak + catatan| X["Ditolak, tercatat"]
-    W --> S1["unverified"] --> S2["sourced"] --> S3["verified<br/>(wajib sumber)"]
-```
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/alur-tinjauan-dark.png">
+  <img src=".github/readme/alur-tinjauan-light.png" width="560" alt="Alur tinjauan: usulan pengguna, impor JSON, dan draf AI melewati validator yang sama ke antrean tinjauan; kurator yang bukan pengusul mengesahkan dengan sumber (klaim dan revisi ditulis lewat Service, status naik dari unverified ke sourced ke verified yang wajib sumber) atau menolak dengan catatan.">
+</picture></p>
+
+<sub>Sumber diagram: <a href=".github/readme/alur-tinjauan.mmd"><code>.github/readme/alur-tinjauan.mmd</code></a> (Mermaid).</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/status-tinjauan-dark.svg">
@@ -310,23 +284,12 @@ Grafik ini kami tampilkan apa adanya. Sebagian besar teori sudah **bersumber**, 
 <details>
 <summary><b>Diagram entitas</b></summary>
 
-```mermaid
-erDiagram
-    branches ||--o{ theories : "rumpun"
-    theories ||--o{ relations : "asal / tujuan"
-    theories ||--o{ equations : "memuat"
-    theories ||--o{ regimes : "wilayah berlaku"
-    theories }o--o{ variables : "theory_variable"
-    theories }o--o{ experiments : "experiment_theory"
-    theories }o--o{ open_problems : "problem_theory"
-    theories }o--o{ people : "theory_person"
-    theories ||--o{ candidate_scores : "capaian"
-    criteria ||--o{ candidate_scores : "S01–S13"
-    claims }o--o| sources : "bersumber"
-    claims }o--|| theories : "subjek (morf)"
-    revisions }o--|| theories : "subjek (morf)"
-    media |o--o{ people : "foto berlisensi"
-```
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/diagram-entitas-dark.png">
+  <img src=".github/readme/diagram-entitas-light.png" width="100%" alt="Diagram entitas: rumpun, teori, relasi, persamaan, rezim, variabel, eksperimen, masalah terbuka, tokoh, capaian kandidat dan syarat S01–S13, klaim bersumber, revisi, dan media.">
+</picture></p>
+
+<sub>Sumber diagram: <a href=".github/readme/diagram-entitas.mmd"><code>.github/readme/diagram-entitas.mmd</code></a> (Mermaid).</sub>
 
 </details>
 
@@ -387,26 +350,12 @@ Caranya: daftar di [atlas](https://unifisika.hsskab.id/daftar), verifikasi email
 
 Satu aplikasi web *monolith*: Laravel dengan Inertia dan Vue 3. Rincian keputusan arsitektur ada di [docs/08](docs/08_ARCHITECTURE.md).
 
-```mermaid
-flowchart TB
-    subgraph Peramban
-        P["Halaman Vue 3 (Inertia)"] --> St["store Pinia:<br/>satu salinan /graf.json"]
-        St --> Vw["Cytoscape · D3 · 3d-force-graph · KaTeX"]
-    end
-    subgraph Server["Server Laravel"]
-        C["Controller tipis"] --> Sv["Service: Graph, Analysis,<br/>ToeIndex, Review, Intake"]
-        Sv --> DB[("MySQL 8<br/>graf relasional")]
-        Sv --> Ca["cache graf per locale,<br/>dibuang setiap tulis"]
-    end
-    subgraph Mesin
-        API["/api/v1 · hanya GET"]
-        MCP["server MCP Node<br/>stdio · Streamable HTTP /mcp"]
-    end
-    P <--> C
-    API --> Sv
-    MCP --> API
-    AI["Claude · ChatGPT"] --> MCP
-```
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/arsitektur-dark.png">
+  <img src=".github/readme/arsitektur-light.png" width="100%" alt="Arsitektur: halaman Vue 3 lewat Inertia dengan satu salinan /graf.json di store Pinia; controller tipis ke Service Laravel ke MySQL 8 dan cache graf; /api/v1 hanya GET dipakai server MCP yang melayani Claude dan ChatGPT.">
+</picture></p>
+
+<sub>Sumber diagram: <a href=".github/readme/arsitektur.mmd"><code>.github/readme/arsitektur.mmd</code></a> (Mermaid).</sub>
 
 | Lapisan | Teknologi |
 |---|---|

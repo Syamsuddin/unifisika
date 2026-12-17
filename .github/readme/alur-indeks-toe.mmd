@@ -1,0 +1,11 @@
+flowchart TB
+    S["Himpunan S<br/>(satu teori, pilihan ≤ 12,<br/>atau garis dasar T)"] --> M["buang anggota<br/>kategori math"]
+    M --> G{"ada anggota<br/>refuted?"}
+    G -->|ya| Z["G = 0 → I = 0"]
+    G -->|tidak| U["U = k^(−β)<br/>k = kerangka mandiri<br/>lewat rantai limit_of"]
+    M --> R["R: reproduksi teori mapan T<br/>lewat limit_of × bobot basis"]
+    M --> P["P: capaian bersumber<br/>pada syarat S01–S13<br/>× bobot profil"]
+    U --> I["I(S) = G · U · (αR + (1−α)P)"]
+    R --> I
+    P --> I
+    I --> D["tampil bersama profil, tanggal hitung,<br/>empat komponen, dan daftar k kerangka"]

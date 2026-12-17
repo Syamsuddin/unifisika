@@ -1,0 +1,9 @@
+flowchart TB
+    U["Usulan pengguna<br/>(dengan rujukan)"] --> V
+    J["Impor JSON<br/>unifisika.import.v1"] --> V
+    A["Draf AI lewat API"] --> V
+    V["Validator yang sama<br/>+ pratinjau"] --> Q["Antrean tinjauan"]
+    Q --> K{"Kurator<br/>(bukan pengusul)"}
+    K -->|sahkan + sumber| W["Klaim + revisi ditulis<br/>lewat Service"]
+    K -->|tolak + catatan| X["Ditolak, tercatat"]
+    W --> S1["unverified"] --> S2["sourced"] --> S3["verified<br/>(wajib sumber)"]

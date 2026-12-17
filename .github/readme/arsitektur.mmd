@@ -1,0 +1,18 @@
+flowchart TB
+    subgraph Peramban
+        P["Halaman Vue 3 (Inertia)"] --> St["store Pinia:<br/>satu salinan /graf.json"]
+        St --> Vw["Cytoscape · D3 · 3d-force-graph · KaTeX"]
+    end
+    subgraph Server["Server Laravel"]
+        C["Controller tipis"] --> Sv["Service: Graph, Analysis,<br/>ToeIndex, Review, Intake"]
+        Sv --> DB[("MySQL 8<br/>graf relasional")]
+        Sv --> Ca["cache graf per locale,<br/>dibuang setiap tulis"]
+    end
+    subgraph Mesin
+        API["/api/v1 · hanya GET"]
+        MCP["server MCP Node<br/>stdio · Streamable HTTP /mcp"]
+    end
+    P <--> C
+    API --> Sv
+    MCP --> API
+    AI["Claude · ChatGPT"] --> MCP
