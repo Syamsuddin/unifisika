@@ -622,6 +622,26 @@ class ReviewService
      *
      * @param  array{license: string, attribution: string, source_url: string}  $meta
      */
+    /**
+     * Ganti gambar teori dari paket (unifisika:theory-images --timpa): pasang media baru dengan satu revisi, lalu
+     * hapus media lama beserta berkasnya bila tidak lagi dipakai teori atau tokoh mana pun (tanpa media yatim).
+     * Pemanggil memutuskan bahwa gambar lama memang berasal dari paket; gambar pilihan admin tidak lewat sini.
+     *
+     * @param  array{license: string, attribution: string, source_url: string}  $meta
+     */
+    public function replaceTheoryImage(Theory $theory, string $path, array $meta, User $actor): Media
+    {
+        $old = $theory->image_media_id ? Media::find($theory->image_media_id) : null;
+        $media = $this->importTheoryImage($theory, $path, $meta, $actor);
+        if ($old && ! $old->theories()->withTrashed()->exists() && ! $old->people()->exists()) {
+            $oldPath = $old->path;
+            $old->delete();
+            Storage::disk('public')->delete($oldPath);
+        }
+
+        return $media;
+    }
+
     public function importTheoryImage(Theory $theory, string $path, array $meta, User $actor): Media
     {
         $media = $this->storeMedia(new UploadedFile($path, basename($path), null, null, true), $meta, $actor);
