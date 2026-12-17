@@ -53,3 +53,10 @@ Keputusan pemilik: tambah dua alat ke server `/mcp` yang ada (bukan endpoint bar
 - [x] `fetch` → `{id,title,text,url,metadata}` dengan `text` = badan `/api/v1/teori/{slug}` byte demi byte; 404/429 dan galat jaringan → galat alat beramplop sama; `id` yang bisa keluar jalur ditolak sebelum permintaan (`chatgpt.test.js`; uji mutasi 6/6 tertangkap; uji nyata ke API produksi: tiga kueri `search`, `fetch newtongrav`, 404)
 - [ ] Produksi: setelah rilis, `https://unifisika.hsskab.id/mcp` menjawab `tools/list` dengan sepuluh alat; ditambahkan di ChatGPT sebagai server MCP kustom (tanpa autentikasi) dan satu panggilan `search` + `fetch` berhasil (manual)
 - Verifikasi: `npm --prefix mcp test` · `bash scripts/validate.sh`
+
+### F-04 gambar teori: opsi `--timpa` (diminta pemilik 2026-12-17)
+Keputusan pemilik: ganti 433 infografis lama dengan versi paket dari data produksi, tanpa menyentuh gambar pilihan admin.
+- [x] `unifisika:theory-images --timpa` mengganti gambar terpasang yang berasal dari paket (atribusi berawalan `UNIFISIKA — infografis dari data graf`, atau URL sumber sama dengan barisnya) dengan satu revisi teori per penggantian, lalu menghapus media lama beserta berkasnya bila tidak lagi dipakai; `--dry-run` tidak menulis; tanpa `--timpa` perilaku lama tetap (`tests/Feature/TheoryImageTest.php` "--timpa mengganti infografis…")
+- [x] Berkas yang isinya identik dengan media terpasang dilewati tanpa media atau revisi baru; gambar pilihan admin dari sumber lain dilaporkan "tidak ditimpa" dan tidak disentuh; media lama yang masih dipakai teori lain tidak dihapus (`TheoryImageTest` tiga uji `--timpa` lain; uji mutasi 6/6 tertangkap)
+- [ ] Produksi: `--timpa --dry-run` lalu `--timpa` atas paket `gambar-teori-2026-12`; infografis lama terganti, jumlah media yatim 0 (manual)
+- Verifikasi: `php artisan test --filter=TheoryImageTest` · `php artisan test` · `bash scripts/validate.sh`

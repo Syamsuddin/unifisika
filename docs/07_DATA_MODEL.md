@@ -56,7 +56,7 @@ Tabel bawaan Laravel (`jobs`, `failed_jobs`, `sessions`, `cache`, `password_rese
 | is_framework_root | boolean | DEFAULT false | kerangka mandiri yang disengaja (mis. RU, Model Standar); dipakai indikator keterhubungan |
 | map_col | smallint | NULL | tata letak preset peta |
 | map_row | smallint | NULL |  |
-| image_media_id | bigint | FK media SET NULL, NULL | gambar teori berlisensi (Mode Pembaruan, keputusan pemilik 2026-12-17); NULL ⇒ kartu tanpa gambar. Dipilih admin di form teori atau dipasang `unifisika:theory-images`; tidak lewat impor/usulan. Pasang/lepas menulis revisi saja (klaim isi tetap) |
+| image_media_id | bigint | FK media SET NULL, NULL | gambar teori berlisensi (Mode Pembaruan, keputusan pemilik 2026-12-17); NULL ⇒ kartu tanpa gambar. Dipilih admin di form teori atau dipasang `unifisika:theory-images` (`--timpa` hanya mengganti gambar asal paket; media lama yang tak lagi dipakai dihapus); tidak lewat impor/usulan. Pasang/lepas menulis revisi saja (klaim isi tetap) |
 | timestamps, deleted_at |  |  | soft delete |
 
 ## relations  (F-02)

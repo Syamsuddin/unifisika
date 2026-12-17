@@ -31,7 +31,12 @@ impor `unifisika.import.v1`: dipasang dengan `php artisan unifisika:theory-image
    docs/20 #11: lisensi, atribusi, URL sumber wajib). Teori yang sudah bergambar tidak ditimpa; aman diulang.
    Baris untuk teori yang tidak ada di basis data tujuan ditolak dan dilaporkan (perintah keluar dengan gagal),
    baris lain tetap dipasang.
-3. Mengganti atau melepas gambar: form teori (Admin › Teori › Ubah, pilihan "Gambar").
+3. Memperbarui gambar yang sudah terpasang dari versi paket ini (mis. infografis cuplikan lama):
+   `php artisan unifisika:theory-images database/seed/gambar-teori-2026-12 --timpa --dry-run` lalu tanpa
+   `--dry-run`. Hanya gambar asal paket yang diganti (atribusi infografis UNIFISIKA atau URL sumber sama dengan
+   barisnya); berkas identik dilewati; gambar pilihan admin dari sumber lain dilaporkan dan tidak disentuh. Tiap
+   penggantian menulis satu revisi teori, dan media lama yang tidak lagi dipakai dihapus.
+4. Mengganti atau melepas gambar satu per satu: form teori (Admin › Teori › Ubah, pilihan "Gambar").
 
 ## Cara paket dibuat
 Paket dibuat dari **data produksi** yang diambil lewat endpoint publik hanya-baca (tanpa dump basis data):

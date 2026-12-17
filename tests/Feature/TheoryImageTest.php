@@ -1,5 +1,6 @@
 <?php
 
+use App\Console\Commands\TheoryImagesCommand;
 use App\Models\Branch;
 use App\Models\Claim;
 use App\Models\Media;
@@ -201,6 +202,79 @@ describe('unifisika:theory-images', function () {
         $this->artisan('unifisika:theory-images', ['dir' => $dir])->assertSuccessful();
 
         expect(Media::count())->toBe(1);
+    });
+
+    it('--timpa mengganti infografis paket dengan satu revisi dan menghapus media lama; uji kering tidak menulis', function () {
+        $old = imageMedia('lama');
+        $old->forceFill(['attribution' => TheoryImagesCommand::INFOGRAPHIC.' (cuplikan uji)', 'source_url' => 'https://example.test/teori-lama'])->save();
+        $this->theory->forceFill(['image_media_id' => $old->id])->save();
+        $dir = imagePackage([imageRow()], ['berkas/a.webp' => 'webp']);
+
+        $this->artisan('unifisika:theory-images', ['dir' => $dir])->assertSuccessful();
+        expect($this->theory->refresh()->image_media_id)->toBe($old->id);
+
+        $this->artisan('unifisika:theory-images', ['dir' => $dir, '--timpa' => true, '--dry-run' => true])->assertSuccessful();
+        expect($this->theory->refresh()->image_media_id)->toBe($old->id)->and(Media::count())->toBe(1);
+
+        $revisions = Revision::where('subject_type', 'theory')->count();
+        $this->artisan('unifisika:theory-images', ['dir' => $dir, '--timpa' => true])->assertSuccessful();
+
+        $media = Media::sole();
+        expect($media->id)->not->toBe($old->id)
+            ->and($this->theory->refresh()->image_media_id)->toBe($media->id)
+            ->and($media->source_url)->toBe('https://example.test/a')
+            ->and(Revision::where('subject_type', 'theory')->count())->toBe($revisions + 1);
+        Storage::disk('public')->assertMissing('media/lama.webp');
+        Storage::disk('public')->assertExists($media->path);
+    });
+
+    it('--timpa juga mengganti media ber-URL sumber sama, tetapi melewati berkas yang isinya identik', function () {
+        $dir = imagePackage([imageRow()], ['berkas/a.webp' => 'webp']);
+        $this->artisan('unifisika:theory-images', ['dir' => $dir])->assertSuccessful();
+        $first = Media::sole();
+
+        $this->artisan('unifisika:theory-images', ['dir' => $dir, '--timpa' => true])->assertSuccessful();
+        expect(Media::sole()->id)->toBe($first->id);
+
+        $image = imagecreatetruecolor(32, 24);
+        imagefill($image, 0, 0, imagecolorallocate($image, 200, 10, 10));
+        imagewebp($image, "{$dir}/berkas/a.webp");
+        $this->artisan('unifisika:theory-images', ['dir' => $dir, '--timpa' => true])->assertSuccessful();
+
+        expect(Media::sole()->id)->not->toBe($first->id);
+        Storage::disk('public')->assertMissing($first->path);
+    });
+
+    it('--timpa tidak menyentuh gambar pilihan admin dari sumber lain', function () {
+        $chosen = imageMedia('pilihan-admin');
+        $this->theory->forceFill(['image_media_id' => $chosen->id])->save();
+        $dir = imagePackage([imageRow()], ['berkas/a.webp' => 'webp']);
+
+        $this->artisan('unifisika:theory-images', ['dir' => $dir, '--timpa' => true])
+            ->expectsOutputToContain('tidak ditimpa (gambar terpasang bukan dari paket')
+            ->assertSuccessful();
+
+        expect($this->theory->refresh()->image_media_id)->toBe($chosen->id)->and(Media::count())->toBe(1);
+        Storage::disk('public')->assertExists('media/pilihan-admin.webp');
+    });
+
+    it('--timpa tidak menghapus media lama yang masih dipakai teori lain', function () {
+        $old = imageMedia('bersama');
+        $old->forceFill(['attribution' => TheoryImagesCommand::INFOGRAPHIC.' (cuplikan uji)'])->save();
+        $other = Theory::create([
+            'branch_id' => $this->theory->branch_id, 'slug' => 'teori-lain-uji',
+            'name' => ['id' => 'Teori lain uji'], 'summary' => ['id' => 'Ringkasan uji'], 'category' => 'classical',
+            'image_media_id' => $old->id,
+        ]);
+        $this->theory->forceFill(['image_media_id' => $old->id])->save();
+        $dir = imagePackage([imageRow()], ['berkas/a.webp' => 'webp']);
+
+        $this->artisan('unifisika:theory-images', ['dir' => $dir, '--timpa' => true])->assertSuccessful();
+
+        expect($this->theory->refresh()->image_media_id)->not->toBe($old->id)
+            ->and($other->refresh()->image_media_id)->toBe($old->id)
+            ->and(Media::whereKey($old->id)->exists())->toBeTrue();
+        Storage::disk('public')->assertExists('media/bersama.webp');
     });
 
     it('menolak baris tanpa kredit, SVG, teori tak dikenal, dan jalur berkas keluar paket', function (array $row, array $files) {

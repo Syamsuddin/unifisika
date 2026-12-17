@@ -13,7 +13,7 @@
 | Format + lint | `vendor/bin/pint` · `npm run lint` |
 | Buang cache graf | `php artisan unifisika:graph-flush` |
 | Ekspor data | `php artisan unifisika:export storage/app/export.json` |
-| Pasang gambar teori dari paket | `php artisan unifisika:theory-images database/seed/gambar-teori-2026-12 [--dry-run] [--admin=email]` (tidak menimpa teori yang sudah bergambar) |
+| Pasang gambar teori dari paket | `php artisan unifisika:theory-images database/seed/gambar-teori-2026-12 [--dry-run] [--timpa] [--admin=email]` (tanpa `--timpa` tidak menimpa teori yang sudah bergambar; `--timpa` hanya mengganti gambar yang berasal dari paket: infografis UNIFISIKA atau URL sumber sama, berkas identik dilewati, gambar pilihan admin tidak disentuh) |
 | Backup DB | `mysqldump --single-transaction $DB_DATABASE > backup-$(date +%F).sql` |
 | Cek API | `curl -s $APP_URL/api/v1/rumpun` |
 | Server MCP: pasang, tes, jalankan | `npm --prefix mcp install` · `npm --prefix mcp test` · `npm --prefix mcp start` (stdio) · `npm --prefix mcp run start:http` (HTTP di `/mcp`) |
